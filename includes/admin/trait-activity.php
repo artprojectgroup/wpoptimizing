@@ -41,6 +41,7 @@ trait WPOptimizing_Activity_Trait {
 			'added'    => __( 'Added', 'wpoptimizing' ),
 			'removed'  => __( 'Removed', 'wpoptimizing' ),
 			'executed' => __( 'Executed', 'wpoptimizing' ), // A remote action (MainWP), see wpoptimizing_activity_remote().
+			'warning'  => __( 'Warning', 'wpoptimizing' ), // Something WPOptimizing could not do safely (wpconfig-block.php).
 		);
 
 		// Filters (scope 'act'): type, action and search — read the same params the
@@ -59,8 +60,8 @@ trait WPOptimizing_Activity_Trait {
 			$af = '';
 		}
 
-		$needle       = strtolower( $q );
-		$rows         = array();
+		$needle = strtolower( $q );
+		$rows   = array();
 		foreach ( $log as $e ) {
 			$type   = (string) ( $e['type'] ?? '' );
 			$action = (string) ( $e['action'] ?? '' );
@@ -76,7 +77,7 @@ trait WPOptimizing_Activity_Trait {
 			if ( '' !== $needle && false === strpos( strtolower( $name . ' ' . $owner ), $needle ) ) {
 				continue;
 			}
-			$act_cls = ( 'removed' === $action ) ? 'wpopt-status-inactive' : 'wpopt-status-active';
+			$act_cls = 'warning' === $action ? 'wpopt-status-orphan' : ( 'removed' === $action ? 'wpopt-status-inactive' : 'wpopt-status-active' );
 			$rows[]  = array(
 				'cells' => array(
 					'date'   => esc_html( $ts > 0 ? wpoptimizing_datetime( $ts ) : '—' ),

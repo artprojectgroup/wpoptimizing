@@ -153,8 +153,22 @@ function wpoptimizing_wpconfig_backup( $contents ) {
 	}
 	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Private copy of wp-config.php in the plugin's data folder.
 	$ok = false !== @file_put_contents( $file, WPOPTIMIZING_WPCONFIG_BACKUP_GUARD . $contents, LOCK_EX ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Best effort.
-	if ( $ok ) {
-		@chmod( $file, 0600 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Only the owner may read the credentials.
+	// Only the owner may read the credentials. A host that disables chmod() (an undefined
+	// function since PHP 8) or refuses it leaves the copy with the default permissions: the
+	// activity log says so, because the copy holds the database password.
+	if ( $ok && ! ( function_exists( 'chmod' ) && @chmod( $file, 0600 ) ) && function_exists( 'wpoptimizing_activity_log_append' ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Best effort; the failure is logged.
+		wpoptimizing_activity_log_append(
+			array(
+				array(
+					'type'   => 'file',
+					'action' => 'warning',
+					/* translators: %s: path of the copy of wp-config.php, relative to wp-content. */
+					'name'   => sprintf( __( 'The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions.', 'wpoptimizing' ), str_replace( wp_normalize_path( WP_CONTENT_DIR ) . '/', '', wp_normalize_path( $file ) ) ),
+				),
+			),
+			'WPOptimizing',
+			time()
+		);
 	}
 	return $ok;
 }
@@ -262,7 +276,8 @@ function wpoptimizing_wpconfig_apply_block( $name, $body, $add ) {
 	}
 	// The rename puts a new file in place: without this a hardened 0600/0640 wp-config
 	// would come out with the default 0644, readable by other accounts on shared hosting.
-	if ( false !== $mode ) {
+	// Hosts that disable chmod() (since PHP 8 an undefined function): the default permissions stay.
+	if ( false !== $mode && function_exists( 'chmod' ) ) {
 		@chmod( $tmp, $mode & 0777 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Keep the original permissions of wp-config.php.
 	}
 	// Atomic swap into place (rename is atomic on POSIX, so a concurrent request

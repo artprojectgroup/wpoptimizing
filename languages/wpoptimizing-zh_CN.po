@@ -18491,3 +18491,10 @@ msgstr "页面为何从缓存提供或未从缓存提供，按原因列出，并
 #: includes/storage/background-data.php
 msgid "This license key is not a WPOptimizing license."
 msgstr "此许可证密钥不是 WPOptimizing 许可证。"
+
+#. translators: %s: path of the copy of wp-config.php, relative to wp-content.
+#: includes/wpconfig-block.php:166
+#, php-format
+msgid "The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions."
+msgstr "无法将 wp-config.php 的副本（%s）限制为仅所有者可读：此主机不允许更改权限。"
+

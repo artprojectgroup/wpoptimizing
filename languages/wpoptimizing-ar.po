@@ -19136,3 +19136,10 @@ msgstr "لماذا تُقدَّم الصفحات من ذاكرة التخزين 
 #: includes/storage/background-data.php
 msgid "This license key is not a WPOptimizing license."
 msgstr "مفتاح الترخيص هذا ليس ترخيص WPOptimizing."
+
+#. translators: %s: path of the copy of wp-config.php, relative to wp-content.
+#: includes/wpconfig-block.php:166
+#, php-format
+msgid "The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions."
+msgstr "تعذّر قصر نسخة wp-config.php ‏(%s) على مالكها: هذه الاستضافة لا تسمح بتغيير الأذونات."
+

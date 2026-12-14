@@ -272,7 +272,9 @@ if ( function_exists( 'wpopt_pc_has_ignored_query' ) && wpopt_pc_has_ignored_que
 // A text file is rebuilt by a request that does not wait for the answer (the loopback after a
 // purge), and a plugin can take seconds to write it: the render goes on to the end when the
 // client leaves. Otherwise PHP stopped it halfway and the copy kept half of llms.txt.
-if ( $wpopt_pc_text ) {
+// Some hosts disable ignore_user_abort(): then PHP may still stop at the client's leave, and
+// the "incomplete" check below keeps that half copy out of the cache.
+if ( $wpopt_pc_text && function_exists( 'ignore_user_abort' ) ) {
 	ignore_user_abort( true );
 }
 
@@ -375,7 +377,7 @@ ob_start(
 			// Sent as an HTML page (a REST answer or a text file is judged by its own rules above).
 			'is_html'           => ! empty( $store['rest'] ) || ! function_exists( 'wpopt_pc_response_is_html' ) || wpopt_pc_response_is_html( headers_list() ),
 			// A render cut short: the client left (and PHP stopped), the time limit, a fatal error.
-			'incomplete'        => function_exists( 'wpopt_pc_render_incomplete' ) && wpopt_pc_render_incomplete( connection_status(), (bool) ignore_user_abort(), error_get_last() ),
+			'incomplete'        => function_exists( 'wpopt_pc_render_incomplete' ) && wpopt_pc_render_incomplete( connection_status(), function_exists( 'ignore_user_abort' ) && (bool) ignore_user_abort(), error_get_last() ),
 		);
 		$code  = function_exists( 'http_response_code' ) ? (int) http_response_code() : 200;
 		// The reason is what the hit diagnostics count; an older engine only answers yes or no.

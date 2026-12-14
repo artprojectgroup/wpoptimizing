@@ -1300,7 +1300,11 @@ function wpopt_pc_cron_send( array $req, $budget = 0.15, $linger = 0.5 ) {
 			),
 		)
 	);
-	$fp     = @stream_socket_client( $remote, $errno, $errstr, (float) $budget, STREAM_CLIENT_CONNECT | STREAM_CLIENT_ASYNC_CONNECT, $ctx ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Unreachable: nothing to do.
+	// Hosts that disable it (an undefined function since PHP 8): no trigger, the cron runs on its own.
+	if ( ! function_exists( 'stream_socket_client' ) ) {
+		return false;
+	}
+	$fp = @stream_socket_client( $remote, $errno, $errstr, (float) $budget, STREAM_CLIENT_CONNECT | STREAM_CLIENT_ASYNC_CONNECT, $ctx ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Unreachable: nothing to do.
 	if ( false === $fp ) {
 		return false;
 	}
@@ -2555,7 +2559,9 @@ function wpopt_pc_write_temp( $file, $contents ) {
 	if ( ! wpopt_pc_mkdir( $dir ) ) {
 		return false;
 	}
-	$tmp = $file . '.tmp.' . getmypid() . '.' . uniqid( '', true );
+	// Random, not the process id: hosts that list getmypid in disable_functions (Kinsta) make it an
+	// undefined function since PHP 8, and every cache write died with an Error that "@" does not stop.
+	$tmp = $file . '.tmp.' . bin2hex( random_bytes( 8 ) );
 	if ( false === @file_put_contents( $tmp, $contents, LOCK_EX ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, PluginCheck.CodeAnalysis.WriteFile.PluginDirectoryWrite
 		@unlink( $tmp ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.unlink_unlink -- A partial temporary file of our own (disk full).
 		return false;

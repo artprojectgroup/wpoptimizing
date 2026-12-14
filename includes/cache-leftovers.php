@@ -315,7 +315,8 @@ function wpoptimizing_cache_leftover_write( $path, $content ) {
 	if ( false === file_put_contents( $tmp, $content, LOCK_EX ) ) {
 		return false;
 	}
-	if ( false !== $mode ) {
+	// Hosts that disable chmod(): the new file keeps the server's default permissions.
+	if ( false !== $mode && function_exists( 'chmod' ) ) {
 		@chmod( $tmp, $mode & 0777 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Keep the original permissions.
 	}
 	if ( ! @rename( $tmp, $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename -- Atomic replace.

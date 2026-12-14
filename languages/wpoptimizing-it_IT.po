@@ -18620,3 +18620,10 @@ msgstr "perché le pagine escono o no dalla cache, per motivo, con l'intestazion
 #: includes/storage/background-data.php
 msgid "This license key is not a WPOptimizing license."
 msgstr "Questa chiave di licenza non è una licenza di WPOptimizing."
+
+#. translators: %s: path of the copy of wp-config.php, relative to wp-content.
+#: includes/wpconfig-block.php:166
+#, php-format
+msgid "The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions."
+msgstr "Non è stato possibile limitare al proprietario la copia di wp-config.php (%s): questo hosting non consente di modificare i permessi."
+

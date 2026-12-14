@@ -388,7 +388,9 @@ function wpoptimizing_rebuild_convert_one( $table ) {
 	if ( function_exists( 'set_time_limit' ) ) {
 		set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- A copy of gigabytes.
 	}
-	ignore_user_abort( true );
+	if ( function_exists( 'ignore_user_abort' ) ) {
+		ignore_user_abort( true );
+	}
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange -- Identifier checked against information_schema.
 	$ok  = $wpdb->query( $wpdb->prepare( 'ALTER TABLE %i ENGINE=InnoDB', $table ) );
 	$err = (string) $wpdb->last_error;
@@ -432,7 +434,9 @@ function wpoptimizing_rebuild_one( $table ) {
 	if ( function_exists( 'set_time_limit' ) ) {
 		set_time_limit( 0 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- A rebuild of gigabytes.
 	}
-	ignore_user_abort( true );
+	if ( function_exists( 'ignore_user_abort' ) ) {
+		ignore_user_abort( true );
+	}
 
 	// Online for InnoDB. Other engines cannot be rebuilt without locking the table, and a
 	// locked multi-gigabyte table is a site that stops writing for minutes: not done.

@@ -550,7 +550,7 @@ function wpoptimizing_backup_restore_file( array $rec ) {
 	if ( false === @file_put_contents( $tmp, $bytes, LOCK_EX ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		return false;
 	}
-	if ( isset( $rec['mode'] ) && (int) $rec['mode'] > 0 ) {
+	if ( isset( $rec['mode'] ) && (int) $rec['mode'] > 0 && function_exists( 'chmod' ) ) {
 		@chmod( $tmp, (int) $rec['mode'] & 0777 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod
 	}
 	if ( ! @rename( $tmp, $path ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.rename_rename
