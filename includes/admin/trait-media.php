@@ -387,7 +387,14 @@ trait WPOptimizing_Media_Trait {
 						'webp_quality'       => isset( $_POST['wpopt_img_webp_quality'] ) ? absint( wp_unslash( $_POST['wpopt_img_webp_quality'] ) ) : 80,
 						'avif_quality'       => isset( $_POST['wpopt_img_avif_quality'] ) ? absint( wp_unslash( $_POST['wpopt_img_avif_quality'] ) ) : 60,
 						'exclude'            => wpoptimizing_image_exclude_normalize( isset( $_POST['wpopt_img_exclude'] ) ? sanitize_textarea_field( wp_unslash( $_POST['wpopt_img_exclude'] ) ) : '' ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Our image exclusion list, not a query argument.
-						'disabled_sizes'     => wpoptimizing_image_disabled_sizes_normalize( isset( $_POST['wpopt_img_disabled_sizes'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['wpopt_img_disabled_sizes'] ) ) : array() ),
+						// A size whose theme or plugin is off right now has no box to tick and stays switched off.
+						'disabled_sizes'     => wpoptimizing_image_disabled_sizes_normalize(
+							wpoptimizing_list_setting_merge(
+								isset( $_POST['wpopt_img_disabled_sizes'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['wpopt_img_disabled_sizes'] ) ) : array(),
+								function_exists( 'wp_get_registered_image_subsizes' ) ? array_keys( wp_get_registered_image_subsizes() ) : array(),
+								(array) ( wpoptimizing_image_settings()['disabled_sizes'] ?? array() )
+							)
+						),
 					),
 					true
 				);
@@ -1988,7 +1995,7 @@ trait WPOptimizing_Media_Trait {
 			fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 			return $cache;
 		}
-		$delim = wpoptimizing_csv_delimiter( $first );
+		$delim  = wpoptimizing_csv_delimiter( $first );
 		$header = array_flip( array_map( 'strtolower', array_map( 'trim', (array) str_getcsv( $first, $delim, '"', '\\' ) ) ) );
 		$pi     = $header['relative_path'] ?? $header['ruta_relativa'] ?? null;
 		$si     = $header['project_slugs'] ?? $header['proyecto_slugs'] ?? null;

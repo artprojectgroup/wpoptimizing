@@ -25,6 +25,28 @@ defined( 'ABSPATH' ) || exit;
 require_once dirname( __DIR__ ) . '/content-purge.php';
 
 /**
+ * What a list setting saves from a form that only offers the values that exist right now.
+ *
+ * Content types, image sizes and templates come from whatever is registered at the time the
+ * screen is drawn: with the plugin or the theme that registers one switched off (an update,
+ * a conflict hunt), its value is not offered, so it cannot arrive, and rebuilding the list from
+ * the request dropped it without a word. Back on, a content type excluded from the page cache
+ * was cached again. What was offered follows the request, ticked or not, so the list can
+ * still be emptied; what could not be offered keeps its stored value. Pure.
+ *
+ * @since 0.1.0
+ * @param array $posted  Values received, already sanitized.
+ * @param array $offered Values the form offered.
+ * @param array $stored  Values saved before.
+ * @return string[]
+ */
+function wpoptimizing_list_setting_merge( array $posted, array $offered, array $stored ) {
+	$offered = array_map( 'strval', $offered );
+	$kept    = array_diff( array_map( 'strval', $stored ), $offered );
+	return array_values( array_unique( array_merge( array_intersect( array_map( 'strval', $posted ), $offered ), $kept ) ) );
+}
+
+/**
  * Options that must NEVER travel between sites, whatever the allowlist or its filter say.
  *
  * This is the second lock, applied after the allowlist filter, so an add-on that widens the

@@ -1147,7 +1147,9 @@ trait WPOptimizing_Cache_Trait {
 		$public_types = get_post_types( array( 'public' => true ) );
 		$posted_types = isset( $_REQUEST['wpopt_pc_reject_post_types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_REQUEST['wpopt_pc_reject_post_types'] ) ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nonce checked by the shared cache action handler; every item goes through sanitize_key().
 		// Only types this site shows publicly: anything else posted is not a choice the form offered.
-		$opt['reject_post_types'] = array_values( array_intersect( array_unique( $posted_types ), array_diff( array_keys( $public_types ), array( 'attachment' ) ) ) );
+		// A type excluded before whose plugin is off right now is not offered either, and keeps its
+		// exclusion: back on, its pages must still not be cached.
+		$opt['reject_post_types'] = wpoptimizing_list_setting_merge( $posted_types, array_diff( array_keys( $public_types ), array( 'attachment' ) ), (array) ( $opt['reject_post_types'] ?? array() ) );
 		$always                   = array( 'rejected' => array() );
 		update_option( 'wpoptimizing_page_cache', $opt, false );
 		if ( wpoptimizing_page_cache_is_active() ) {
@@ -1313,8 +1315,8 @@ trait WPOptimizing_Cache_Trait {
 			)
 		);
 
-		$an   = $this->get_cache_analytics();
-		$csec = isset( $_GET['csec'] ) ? sanitize_key( wp_unslash( $_GET['csec'] ) ) : 'object'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$an    = $this->get_cache_analytics();
+		$csec  = isset( $_GET['csec'] ) ? sanitize_key( wp_unslash( $_GET['csec'] ) ) : 'object'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$csecs = array( 'object', 'page', 'browser', 'dedup', 'analytics', 'cloudflare', 'settings' );
 		if ( ! in_array( $csec, $csecs, true ) ) {
 			$csec = 'object';
