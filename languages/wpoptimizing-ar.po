@@ -9,7 +9,7 @@ msgstr ""
 #. Description of the plugin
 #: wpoptimizing.php
 msgid "All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one."
-msgstr ""
+msgstr "كل ما يحتاجه ووردبريس من تحسين للأداء في إضافة واحدة: تقيس أين يذهب الوقت، وتسرّع الموقع بالتخزين المؤقت وتحسين الواجهة والصور، وتنظّف البقايا مع معرفة مالك كل منها."
 
 #. Author of the plugin
 #: wpoptimizing.php
@@ -1535,8 +1535,8 @@ msgid "Unlock this with Pro"
 msgstr "افتحها مع Pro"
 
 #: includes/admin/class-admin-ui.php:3363
-msgid "The free plan analyses everything and shows up to 25 records in each list. WPOptimizing Pro lets you act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
-msgstr "تحلّل الخطة المجانية كل شيء وتعرض ما يصل إلى 25 سجلًّا في كل قائمة. ويتيح لك WPOptimizing Pro التصرف بناءً عليها: تنظيف اليتيم، وتعطيل التحميل التلقائي، وتحسين الوسائط وغير ذلك. تُنسخ هذه العمليات احتياطيًا قبل تنفيذها، شأنها شأن التنظيف العام، ويمكن استعادتها."
+msgid "Without an active license, the plugin analyzes everything and shows up to 25 records in each list. Activate your license to act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
+msgstr "بدون ترخيص نشط، تحلّل الإضافة كل شيء وتعرض ما يصل إلى 25 سجلًّا في كل قائمة. فعّل ترخيصك للتصرف بناءً عليها: تنظيف اليتيم، وتعطيل التحميل التلقائي، وتحسين الوسائط وغير ذلك. تُنسخ هذه العمليات احتياطيًا قبل تنفيذها، شأنها شأن التنظيف العام، ويمكن استعادتها."
 
 #: includes/admin/class-admin-ui.php:3369
 msgid "Upgrade to Pro"
@@ -9942,8 +9942,8 @@ msgid "Finds files in /uploads with no record in the database, orphaned thumbnai
 msgstr "يعثر على ملفات في ‎/uploads بلا سجل في قاعدة البيانات، وعلى المصغّرات اليتيمة والمرفقات غير المستخدمة، ويُحصي الوسائط المكررة. وتُنسخ عمليات حذف الوسائط احتياطيًا قبل تنفيذها ويمكن استعادتها من تبويب النسخ الاحتياطية."
 
 #: includes/admin/trait-media.php:1336
-msgid "Finds files in /uploads with no record in the database, orphaned thumbnails, and duplicate media (kept one, reassigned). Free shows everything; deletion is a Pro feature. Media deletions are backed up first and can be restored from the Backups tab."
-msgstr "يعثر على ملفات في ‎/uploads بلا سجل في قاعدة البيانات، وعلى المصغّرات اليتيمة والوسائط المكررة (يُبقي واحدة ويعيد توجيه الإشارات إليها). تعرض النسخة المجانية كل شيء؛ والحذف ميزة Pro. وتُنسخ عمليات حذف الوسائط احتياطيًا قبل تنفيذها ويمكن استعادتها من تبويب النسخ الاحتياطية."
+msgid "Finds files in /uploads with no record in the database, orphaned thumbnails, and duplicate media (kept one, reassigned). Media deletions are backed up first and can be restored from the Backups tab."
+msgstr "يعثر على ملفات في ‎/uploads بلا سجل في قاعدة البيانات، وعلى المصغّرات اليتيمة والوسائط المكررة (يُبقي واحدة ويعيد توجيه الإشارات إليها). وتُنسخ عمليات حذف الوسائط احتياطيًا قبل تنفيذها ويمكن استعادتها من تبويب النسخ الاحتياطية."
 
 #: includes/admin/trait-media.php:1339
 msgid "Media & uploads"
@@ -10115,8 +10115,8 @@ msgstr[4] "هل تريد حذف كل المرفقات المُرشَّحة (%d)�
 msgstr[5] "هل تريد حذف كل المرفقات المُرشَّحة (%d)؟ يتم إنشاء نسخة احتياطية أولاً — وتذكّر أن هذه القائمة استدلالية، لذا تأكد من أنها غير مستخدمة فعلاً."
 
 #: includes/admin/trait-media.php:1715
-msgid "Marking as known keeps these files and hides them from the unused list (reset the known list any time). Deletion is a Pro feature."
-msgstr "التحديد كمعروف يحتفظ بهذه الملفات ويخفيها من قائمة غير المستخدمة (يمكنك إعادة تعيين القائمة في أي وقت). الحذف ميزة Pro."
+msgid "Marking as known keeps these files and hides them from the unused list (reset the known list any time). Activate your license to delete them."
+msgstr "التحديد كمعروف يحتفظ بهذه الملفات ويخفيها من قائمة غير المستخدمة (يمكنك إعادة تعيين القائمة في أي وقت). فعّل ترخيصك لحذفها."
 
 #: includes/admin/trait-media.php:1731
 msgid "Listing duplicate images and merging them (one copy kept, its references reassigned) is not included in this plugin."

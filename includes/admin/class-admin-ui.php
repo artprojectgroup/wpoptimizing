@@ -2449,7 +2449,7 @@ class WPOPT_Admin_UI {
 					data.set("nonce", nonce);
 					fetch(url, {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8"}, body:data.toString()})
 						.then(function(r){return r.json();})
-						.then(function(r){ if(r && r.success && r.data && r.data.done){ window.location.reload(); } })
+						.then(function(r){ var wz = document.getElementById("wpopt-wizard-overlay"); if(r && r.success && r.data && r.data.done && (!wz || wz.hidden)){ window.location.reload(); } })
 						.catch(function(){});
 				}
 				setInterval(check, 5000);

@@ -323,6 +323,13 @@ function wpoptimizing_run_full_scan( $reason = 'manual' ) {
 	}
 	set_transient( 'wpoptimizing_scan_lock', 1, 10 * MINUTE_IN_SECONDS );
 	update_option( 'wpoptimizing_scan_started_at', time(), false );
+	// The two rows the end of the analysis writes exist from its start. On a first analysis they
+	// did not, and with a persistent object cache a status poll wrote its old «notoptions» back
+	// after they were created: the screen kept reading them as missing («Last analysis: … ago ()»,
+	// 22/12/2026). See wpoptimizing_scan_state().
+	wp_cache_delete( 'notoptions', 'options' );
+	add_option( 'wpoptimizing_last_scan', 0, '', false );
+	add_option( 'wpoptimizing_last_scan_reason', '', '', false );
 	delete_option( 'wpoptimizing_scan_failed_at' );
 	wpoptimizing_scan_progress_update( 2, __( 'Preparing scan…', 'wpoptimizing' ) );
 
@@ -554,8 +561,10 @@ function wpoptimizing_scan_do_stage( $key, $reason = 'manual' ) {
 			$finished_at = time();
 			update_option( 'wpoptimizing_last_scan', $finished_at, false );
 			update_option( 'wpoptimizing_last_scan_reason', sanitize_key( $reason ), false );
-			// First scan completed — dismiss the onboarding wizard and notice.
-			delete_option( 'wpoptimizing_first_run' );
+			// The welcome wizard is NOT dismissed here: activating the plugin starts an analysis by
+			// itself, and on a small site it ended with the user still halfway through the wizard,
+			// which closed for good with nothing saved (web-sola.local, 22/12/2026). Only the user
+			// closes it: its last step, "Set up later" or the X.
 
 			/**
 			 * Fires after a full scan completes successfully.

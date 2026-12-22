@@ -386,7 +386,9 @@ function wpoptimizing_onboarding_notice() {
 	if ( ! current_user_can( wpoptimizing_cap() ) ) {
 		return;
 	}
-	if ( ! get_option( 'wpoptimizing_first_run' ) ) {
+	// It invites to run the first analysis: once there is one (the plugin starts it by itself on
+	// activation), it has nothing to say, even with the wizard still to be seen.
+	if ( ! get_option( 'wpoptimizing_first_run' ) || (int) get_option( 'wpoptimizing_last_scan', 0 ) > 0 ) {
 		return;
 	}
 	// On the plugin's own page the first-run wizard already invites the first
@@ -953,6 +955,8 @@ function wpoptimizing_render_page() {
 
 	// 6a) First-run wizard — shown when plugin is freshly activated and no scan
 	// done yet. Available in both free and premium (onboarding is not gated).
+	// Activation only raises the flag on a site not analyzed yet: switching the plugin off and on
+	// must not bring the wizard back, as closing it applies its preset over the site's settings.
 	$show_wizard = (bool) get_option( 'wpoptimizing_first_run' );
 
 	// Data-sharing reminder — shown on every WPOptimizing page (never site-wide)
@@ -1059,7 +1063,10 @@ function poll(){
 			if(pctEl)pctEl.textContent=pct+"%%";
 			if(lblEl&&p.label){var base=String(p.label).replace(/[.…\s]+$/,"");lblEl.textContent=base;if(base){var dts=document.createElement("span");dts.className="wpopt-dots";dts.setAttribute("aria-hidden","true");dts.innerHTML="<i>.</i><i>.</i><i>.</i>";lblEl.appendChild(dts);}}
 			if(etaEl)etaEl.textContent=p.eta>0?fmtEta(p.eta):"";
-			if(r.data.done){window.location.reload();}
+			// Never under the open wizard: the reload would lose what is being chosen. Once it is
+			// closed, the next poll reloads.
+			var wz=document.getElementById("wpopt-wizard-overlay");
+			if(r.data.done&&(!wz||wz.hidden)){window.location.reload();}
 		})
 		.catch(function(){});
 }
@@ -1895,7 +1902,7 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	d.set("nonce",nonce);
 	var ps2=document.getElementById("wpopt-wizard-preset");
 	if(ps2&&ps2.value){d.set("profile",ps2.value);}
-	fetch(ajax,{method:"POST",credentials:"same-origin",
+	fetch(ajax,{method:"POST",credentials:"same-origin",keepalive:true,
 		headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},
 		body:d.toString()}).catch(function(){});
 	}

@@ -1266,15 +1266,6 @@ trait WPOptimizing_Media_Trait {
 							'extra_action'     => $trust_extra,
 						)
 					);
-				} else {
-					$this->render_bulk_controls(
-						$table,
-						array(
-							'primary'      => false,
-							'description'  => __( 'Marking as known keeps these files and hides them from the unused list (reset the known list any time). Deletion is a Pro feature.', 'wpoptimizing' ),
-							'extra_action' => $trust_extra,
-						)
-					);
 				}
 				$this->render_trusted_attachments_note();
 				echo '</form>';

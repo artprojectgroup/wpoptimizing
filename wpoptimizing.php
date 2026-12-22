@@ -1879,7 +1879,9 @@ function wpoptimizing_activate_single_site() {
 	if ( function_exists( 'wpoptimizing_register_install' ) ) {
 		wpoptimizing_register_install();
 	}
-	update_option( 'wpoptimizing_first_run', '1', false );
+	if ( ! get_option( 'wpoptimizing_last_scan' ) ) {
+		update_option( 'wpoptimizing_first_run', '1', false );
+	}
 	// Begin measuring autoload read-frequency right away (no button needed).
 	wpoptimizing_load_lib( 'includes/scanners/class-autoload-analyzer.php' );
 	if ( function_exists( 'wpoptimizing_autoload_tracking_ensure' ) ) {

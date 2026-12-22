@@ -1212,7 +1212,34 @@ trait WPOptimizing_Remote_Maps_Trait {
 		if ( 'orphan' !== $cls['status'] && '' !== $cls['slug'] ) {
 			$row['project_slugs']   = $cls['slug'];
 			$row['project_origins'] = '' !== $cls['origin'] ? $cls['origin'] : $auto['tipo'];
+		} else {
+			$this->keep_if_another_installed_uses_it( $row, $auto, $active_index, $installed_index );
 		}
+		return true;
+	}
+
+	/**
+	 * The owner is gone, but another extension that uses the key is installed: not an orphan.
+	 *
+	 * `jetpack_options` on a store without Jetpack: WooCommerce bundles Jetpack's connection and
+	 * creates it (wpoptimizing_attr_suggest_shared_claimants()). `medium`, like a key of the
+	 * runtime map with one installed claimant: it is known who uses it, not that it is theirs.
+	 *
+	 * @param array $row             Row, by reference.
+	 * @param array $auto            wpoptimizing_attr_suggest_auto_match() result.
+	 * @param array $active_index    Active aliases.
+	 * @param array $installed_index Installed aliases.
+	 * @return bool Whether the row was given to the installed one.
+	 */
+	protected function keep_if_another_installed_uses_it( array &$row, array $auto, array $active_index, array $installed_index ) {
+		$cls = $this->classify_installed_status( (array) ( $auto['otros'] ?? array() ), $active_index, $installed_index );
+		if ( 'orphan' === $cls['status'] ) {
+			return false;
+		}
+		$row['project_slugs']   = $cls['slug'];
+		$row['project_origins'] = '' !== $cls['origin'] ? $cls['origin'] : 'plugin';
+		$row['project_status']  = $cls['status'];
+		$row['confianza']       = 'medium';
 		return true;
 	}
 
@@ -1259,6 +1286,9 @@ trait WPOptimizing_Remote_Maps_Trait {
 		$cls   = $this->classify_installed_status( $auto['slug'], $active_index, $installed_index );
 		$suyos = array_filter( array( strtolower( $auto['slug'] ), strtolower( $cls['slug'] ) ) );
 		if ( ! in_array( $propios[0], $suyos, true ) ) {
+			return false;
+		}
+		if ( 'orphan' === $cls['status'] && $this->keep_if_another_installed_uses_it( $row, $auto, $active_index, $installed_index ) ) {
 			return false;
 		}
 		/*

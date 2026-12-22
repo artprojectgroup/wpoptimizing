@@ -72,6 +72,7 @@ function wpoptimizing_brand_logo() {
 	return esc_url_raw( trim( $url ) );
 }
 
+
 /**
  * Whether white-label mode is active.
  *

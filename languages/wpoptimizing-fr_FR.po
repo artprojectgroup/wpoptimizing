@@ -9,7 +9,7 @@ msgstr ""
 #. Description of the plugin
 #: wpoptimizing.php
 msgid "All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one."
-msgstr ""
+msgstr "Toute l’optimisation des performances dont votre WordPress a besoin dans une seule extension : elle mesure où passe le temps, accélère le site grâce au cache et à l’optimisation des pages et des images, et nettoie les résidus en sachant à qui appartient chacun."
 
 #. Author of the plugin
 #: wpoptimizing.php
@@ -1491,8 +1491,8 @@ msgid "Unlock this with Pro"
 msgstr "Débloquez-le avec Pro"
 
 #: includes/admin/class-admin-ui.php:3363
-msgid "The free plan analyses everything and shows up to 25 records in each list. WPOptimizing Pro lets you act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
-msgstr "Le plan gratuit analyse tout et affiche jusqu'à 25 enregistrements dans chaque liste. WPOptimizing Pro vous permet d'agir dessus : nettoyer les orphelins, désactiver l'autoload, optimiser les médias et plus encore. Ces suppressions, comme le nettoyage général, sont sauvegardées au préalable et restaurables."
+msgid "Without an active license, the plugin analyzes everything and shows up to 25 records in each list. Activate your license to act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
+msgstr "Sans licence active, l'extension analyse tout et affiche jusqu'à 25 enregistrements dans chaque liste. Activez votre licence pour agir dessus : nettoyer les orphelins, désactiver l'autoload, optimiser les médias et plus encore. Ces suppressions, comme le nettoyage général, sont sauvegardées au préalable et restaurables."
 
 #: includes/admin/class-admin-ui.php:3369
 msgid "Upgrade to Pro"
@@ -9634,8 +9634,8 @@ msgid "Finds files in /uploads with no record in the database, orphaned thumbnai
 msgstr "Trouve les fichiers de /uploads sans enregistrement en base, les miniatures orphelines et les pièces jointes inutilisées, et compte les médias en double. Les suppressions de médias sont sauvegardées au préalable et restaurables depuis l'onglet Sauvegardes."
 
 #: includes/admin/trait-media.php:1336
-msgid "Finds files in /uploads with no record in the database, orphaned thumbnails, and duplicate media (kept one, reassigned). Free shows everything; deletion is a Pro feature. Media deletions are backed up first and can be restored from the Backups tab."
-msgstr "Trouve les fichiers de /uploads sans enregistrement en base, les miniatures orphelines et les médias en double (un est conservé, les références réaffectées). La version gratuite montre tout ; la suppression est une fonctionnalité Pro. Les suppressions de médias sont sauvegardées au préalable et restaurables depuis l'onglet Sauvegardes."
+msgid "Finds files in /uploads with no record in the database, orphaned thumbnails, and duplicate media (kept one, reassigned). Media deletions are backed up first and can be restored from the Backups tab."
+msgstr "Trouve les fichiers de /uploads sans enregistrement en base, les miniatures orphelines et les médias en double (un est conservé, les références réaffectées). Les suppressions de médias sont sauvegardées au préalable et restaurables depuis l'onglet Sauvegardes."
 
 #: includes/admin/trait-media.php:1339
 msgid "Media & uploads"
@@ -9787,8 +9787,8 @@ msgstr[0] "Supprimer le %d fichier joint filtré ? Une sauvegarde est créée d�
 msgstr[1] "Supprimer TOUS les %d fichiers joints filtrés ? Une sauvegarde est créée d’abord — et n’oubliez pas que cette liste est heuristique, vérifiez donc qu’ils sont réellement inutilisés."
 
 #: includes/admin/trait-media.php:1715
-msgid "Marking as known keeps these files and hides them from the unused list (reset the known list any time). Deletion is a Pro feature."
-msgstr "Marquer comme connu conserve ces fichiers et les masque de la liste des inutilisés (vous pouvez réinitialiser la liste à tout moment). La suppression est une fonctionnalité Pro."
+msgid "Marking as known keeps these files and hides them from the unused list (reset the known list any time). Activate your license to delete them."
+msgstr "Marquer comme connu conserve ces fichiers et les masque de la liste des inutilisés (vous pouvez réinitialiser la liste à tout moment). Activez votre licence pour les supprimer."
 
 #: includes/admin/trait-media.php:1731
 msgid "Listing duplicate images and merging them (one copy kept, its references reassigned) is not included in this plugin."

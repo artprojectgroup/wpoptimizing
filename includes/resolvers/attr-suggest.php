@@ -286,10 +286,72 @@ function wpoptimizing_attr_suggest_auto_match( $value, $type = '' ) {
 	if ( '' !== $type && ! empty( $tipos ) && ! in_array( $type, $tipos, true ) ) {
 		return null;
 	}
-	return array(
+	$out = array(
 		'slug' => (string) $store[ $key ]['slug'],
 		'tipo' => (string) ( $store[ $key ]['tipo'] ?? 'plugin' ),
 	);
+	if ( ! empty( $store[ $key ]['otros'] ) ) {
+		$out['otros'] = array_values( array_map( 'strval', (array) $store[ $key ]['otros'] ) );
+	}
+	return $out;
+}
+
+/**
+ * Every extension the shared runtime map saw registering these names.
+ *
+ * The gateway names the owner of a key, and that is not the same as nobody else using it:
+ * `jetpack_options` is Jetpack's, and WooCommerce creates it too because it bundles Jetpack's
+ * connection. On a store without Jetpack it was listed as an orphan, ready to be deleted, while
+ * WooCommerce was using it (22/12/2026). Streams the file: background use only.
+ *
+ * @param string[] $names Names.
+ * @param string   $file  Map to read; '' for the downloaded one.
+ * @return array<string,string[]> Lowercased name => slugs.
+ */
+function wpoptimizing_attr_suggest_shared_claimants( array $names, $file = '' ) {
+	$want = array_flip( array_map( 'strtolower', array_map( 'trim', array_map( 'strval', $names ) ) ) );
+	unset( $want[''] );
+	if ( '' === $file ) {
+		$file = defined( 'WPOPT_DIR' ) ? rtrim( WPOPT_DIR, '/' ) . '/apg-runtime-map-distrib.csv' : '';
+	}
+	if ( empty( $want ) || '' === $file || ! is_readable( $file ) ) {
+		return array();
+	}
+	$fh = fopen( $file, 'rb' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen -- streaming a ~40 MB file line by line; WP_Filesystem has no streaming read.
+	if ( false === $fh ) {
+		return array();
+	}
+	$out  = array();
+	$cols = array_flip( explode( "\t", trim( (string) fgets( $fh ) ) ) );
+	$cs   = (int) ( $cols['slug'] ?? 0 );
+	$ck   = (int) ( $cols['clave'] ?? 2 );
+	while ( false !== ( $line = fgets( $fh ) ) ) { // phpcs:ignore Generic.CodeAnalysis.AssignmentInCondition.FoundInWhileCondition
+		$f    = explode( "\t", rtrim( $line, "\r\n" ) );
+		$name = strtolower( (string) ( $f[ $ck ] ?? '' ) );
+		if ( isset( $want[ $name ] ) && '' !== (string) ( $f[ $cs ] ?? '' ) ) {
+			$out[ $name ][ strtolower( (string) $f[ $cs ] ) ] = true;
+		}
+	}
+	fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+	return array_map( 'array_keys', $out );
+}
+
+/**
+ * Who else uses a key besides its owner: the other exact matches of the answer (the gateway
+ * sends four at most) and what the shared map saw. Pure.
+ *
+ * @param array    $sug      Normalized suggestion.
+ * @param string[] $reclaman Slugs of the shared map for this name.
+ * @return string[]
+ */
+function wpoptimizing_attr_suggest_others( array $sug, array $reclaman ) {
+	foreach ( (array) ( $sug['candidatos'] ?? array() ) as $c ) {
+		if ( is_array( $c ) && ! empty( $c['exacto'] ) ) {
+			$reclaman[] = (string) ( $c['slug'] ?? '' );
+		}
+	}
+	$reclaman = array_unique( array_filter( array_map( 'strtolower', array_map( 'strval', $reclaman ) ) ) );
+	return array_values( array_diff( $reclaman, array( strtolower( (string) ( $sug['dueno'] ?? '' ) ) ) ) );
 }
 
 /**
@@ -302,9 +364,10 @@ function wpoptimizing_attr_suggest_auto_match( $value, $type = '' ) {
  *
  * @param array $suggestions Map name => normalized suggestion (wpoptimizing_attr_suggest()).
  * @param array $tipos       Map lowercased name => kinds of record it was asked for.
+ * @param array $reclaman    Map lowercased name => slugs that use it (shared map).
  * @return int How many were stored.
  */
-function wpoptimizing_attr_suggest_auto_apply( array $suggestions, array $tipos = array() ) {
+function wpoptimizing_attr_suggest_auto_apply( array $suggestions, array $tipos = array(), array $reclaman = array() ) {
 	$store   = wpoptimizing_attr_suggest_auto_store();
 	$n       = 0;
 	$cambios = 0;
@@ -328,6 +391,7 @@ function wpoptimizing_attr_suggest_auto_apply( array $suggestions, array $tipos 
 			'tipo'  => (string) ( $sug['tipo'] ?? 'plugin' ),
 			't'     => time(),
 			'tipos' => array_values( array_unique( array_filter( array_map( 'strtolower', (array) ( $tipos[ $key ] ?? array() ) ) ) ) ),
+			'otros' => wpoptimizing_attr_suggest_others( $sug, (array) ( $reclaman[ $key ] ?? array() ) ),
 		);
 		++$n;
 		++$cambios;
@@ -366,14 +430,16 @@ function wpoptimizing_attr_suggest_auto_run() {
 	$tipos = ( new WPOPT_Admin_UI() )->pending_db_rows();
 	$ahora = time();
 	foreach ( wpoptimizing_attr_suggest_auto_store() as $key => $fila ) {
-		if ( ! isset( $tipos[ $key ] ) && ( $ahora - (int) ( $fila['t'] ?? 0 ) ) > 7 * DAY_IN_SECONDS ) {
+		// Asked again after a week, or when it was stored before «who else uses it» was kept.
+		if ( ! isset( $tipos[ $key ] ) && ( ! isset( $fila['otros'] ) || ( $ahora - (int) ( $fila['t'] ?? 0 ) ) > 7 * DAY_IN_SECONDS ) ) {
 			$tipos[ $key ] = (array) ( $fila['tipos'] ?? array() );
 		}
 	}
 	$names = wpoptimizing_attr_suggest_auto_turns( array_keys( $tipos ), 1000 );
 	$n     = 0;
+	$usan  = wpoptimizing_attr_suggest_shared_claimants( $names );
 	foreach ( array_chunk( $names, 200 ) as $lote ) {
-		$n += wpoptimizing_attr_suggest_auto_apply( wpoptimizing_attr_suggest( $lote ), array_intersect_key( $tipos, array_flip( $lote ) ) );
+		$n += wpoptimizing_attr_suggest_auto_apply( wpoptimizing_attr_suggest( $lote ), array_intersect_key( $tipos, array_flip( $lote ) ), $usan );
 	}
 	// Their names too, here in the background, so the table shows them the first time.
 	if ( $n > 0 && function_exists( 'wpoptimizing_ext_names_prefetch' ) ) {

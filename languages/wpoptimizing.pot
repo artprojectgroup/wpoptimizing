@@ -1598,7 +1598,7 @@ msgid "Unlock this with Pro"
 msgstr ""
 
 #: includes/admin/class-admin-ui.php:3363
-msgid "The free plan analyses everything and shows up to 25 records in each list. WPOptimizing Pro lets you act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
+msgid "Without an active license, the plugin analyzes everything and shows up to 25 records in each list. Activate your license to act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
 msgstr ""
 
 #: includes/admin/class-admin-ui.php:3369
@@ -10034,7 +10034,7 @@ msgid "Finds files in /uploads with no record in the database, orphaned thumbnai
 msgstr ""
 
 #: includes/admin/trait-media.php:1336
-msgid "Finds files in /uploads with no record in the database, orphaned thumbnails, and duplicate media (kept one, reassigned). Free shows everything; deletion is a Pro feature. Media deletions are backed up first and can be restored from the Backups tab."
+msgid "Finds files in /uploads with no record in the database, orphaned thumbnails, and duplicate media (kept one, reassigned). Media deletions are backed up first and can be restored from the Backups tab."
 msgstr ""
 
 #: includes/admin/trait-media.php:1339
@@ -10193,7 +10193,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/admin/trait-media.php:1715
-msgid "Marking as known keeps these files and hides them from the unused list (reset the known list any time). Deletion is a Pro feature."
+msgid "Marking as known keeps these files and hides them from the unused list (reset the known list any time). Activate your license to delete them."
 msgstr ""
 
 #: includes/admin/trait-media.php:1731
