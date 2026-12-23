@@ -2,7 +2,7 @@
 Contributors: artprojectgroup
 Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 0.1.0
 License: GNU General Public License v3 or later
@@ -128,7 +128,7 @@ WPOptimizing works without any of these. Each one is contacted only when the fea
 
 == Installation ==
 
-1. Upload the wpoptimizing folder to /wp-content/plugins/, or install it from Plugins › Add New.
+1. Upload wpoptimizing.zip from Plugins › Add New › Upload Plugin, or copy the wpoptimizing folder to /wp-content/plugins/.
 2. Activate the plugin through the Plugins screen.
 3. Open WPOptimizing in the admin menu; the welcome wizard helps you pick a profile and the options you want.
 4. Click Analyze now to run your first scan.

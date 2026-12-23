@@ -6,7 +6,7 @@ Tags: rendimiento, limpieza, base de datos, caché, optimización
 
 Requires at least: 6.6
 
-Tested up to: 7.1
+Tested up to: 7.2
 
 Requires PHP: 7.4
 
@@ -132,7 +132,7 @@ WPOptimizing funciona sin ninguno de ellos. Cada uno sólo se contacta cuando se
 
 ## Installation
 
-1. Sube la carpeta wpoptimizing a /wp-content/plugins/, o instálalo desde *Plugins › Añadir nuevo*.
+1. Descarga `wpoptimizing.zip` del [último lanzamiento](https://github.com/artprojectgroup/wpoptimizing/releases/latest) y súbelo desde *Plugins › Añadir nuevo › Subir plugin*.
 2. Activa el plugin en la pantalla *Plugins*.
 3. Abre WPOptimizing en el menú del escritorio; el asistente de bienvenida te ayuda a elegir un perfil y las opciones que quieras.
 4. Pulsa *Analizar ahora* para el primer análisis.
