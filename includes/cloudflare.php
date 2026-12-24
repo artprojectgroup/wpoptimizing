@@ -17,7 +17,7 @@
  * run for a post edited in Gutenberg. What runs on every request is one option read; the HTTP
  * code only runs when there is something to purge.
  *
- * The API token is stored encrypted with the site's salts (token-crypt.php), never exported
+ * The API token is stored encrypted (token-crypt.php), never exported
  * with the settings, and never printed back into the form.
  *
  * @package WPOptimizing
@@ -64,20 +64,90 @@ function wpoptimizing_cf_settings() {
 }
 
 /**
- * The API token in clear, or '' when there is none or it cannot be decrypted.
+ * The API token in clear, or '' when there is none or it cannot be read (see
+ * wpoptimizing_cf_token_unreadable() to tell them apart).
+ *
+ * A token still encrypted with the salts of wp-config.php is written again with the shared key as
+ * soon as it is read: after the next change of salts there would be nothing left to read.
  *
  * @return string
  */
 function wpoptimizing_cf_token() {
 	$stored = wpoptimizing_cf_settings()['token'];
-	if ( '' === $stored ) {
+	if ( '' === $stored || ! function_exists( 'wpoptimizing_token_open' ) ) {
 		return '';
 	}
-	if ( function_exists( 'wpoptimizing_token_decrypt' ) ) {
-		return (string) wpoptimizing_token_decrypt( $stored );
+	$open = wpoptimizing_token_open( $stored );
+	if ( in_array( $open['state'], array( 'salts', 'plain' ), true ) ) {
+		$sealed = (string) wpoptimizing_token_encrypt( $open['value'] );
+		if ( 0 === strpos( $sealed, WPOPT_TOKEN_ENVELOPE_LOCAL ) && wpoptimizing_token_decrypt( $sealed ) === $open['value'] ) {
+			$s          = (array) get_option( WPOPTIMIZING_CF_OPTION, array() );
+			$s['token'] = $sealed;
+			update_option( WPOPTIMIZING_CF_OPTION, $s, false );
+		}
 	}
-	return '';
+	return $open['value'];
 }
+
+/**
+ * Whether there is a token saved that can no longer be read. It is never deleted for that: if the
+ * old salts or the key file come back, so does the token.
+ *
+ * @since 0.1.7
+ * @return bool
+ */
+function wpoptimizing_cf_token_unreadable() {
+	return function_exists( 'wpoptimizing_token_open' ) && 'unreadable' === wpoptimizing_token_open( wpoptimizing_cf_settings()['token'] )['state'];
+}
+
+/**
+ * Why there is no request to make: nothing configured, or a token that cannot be read.
+ *
+ * @since 0.1.7
+ * @return WP_Error
+ */
+function wpoptimizing_cf_not_ready_error() {
+	if ( wpoptimizing_cf_token_unreadable() ) {
+		return new WP_Error( 'wpoptimizing_cf_token_unreadable', __( 'The saved API token can no longer be read: enter it again.', 'wpoptimizing' ) );
+	}
+	return new WP_Error( 'wpoptimizing_cf_not_configured', __( 'Cloudflare is not configured.', 'wpoptimizing' ) );
+}
+
+/**
+ * In the dashboard, read the token once so an old one moves to the shared key even on a site that
+ * hardly ever purges.
+ *
+ * @since 0.1.7
+ * @return void
+ */
+function wpoptimizing_cf_token_upkeep() {
+	if ( ! wp_doing_ajax() && wpoptimizing_cf_configured() ) {
+		wpoptimizing_cf_token();
+	}
+}
+add_action( 'admin_init', 'wpoptimizing_cf_token_upkeep' );
+
+/**
+ * Tell the administrator, anywhere in the dashboard, while the token cannot be read: only a
+ * person can enter it again, and meanwhile Cloudflare keeps the old pages and images.
+ *
+ * @since 0.1.7
+ * @return void
+ */
+function wpoptimizing_cf_token_notice() {
+	if ( ! wpoptimizing_cf_configured() || ! current_user_can( 'manage_options' ) || ! wpoptimizing_cf_token_unreadable() ) {
+		return;
+	}
+	printf(
+		'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+		/* translators: %s: plugin name. */
+		esc_html( sprintf( __( '%s cannot purge Cloudflare.', 'wpoptimizing' ), function_exists( 'wpoptimizing_brand_name' ) ? wpoptimizing_brand_name() : 'WPOptimizing' ) ),
+		esc_html__( 'The API token is saved but can no longer be read, usually because the security keys in wp-config.php were changed. Until you enter it again, Cloudflare may keep serving old pages and images.', 'wpoptimizing' ),
+		esc_url( admin_url( 'admin.php?page=wpoptimizing&tab=cache&csec=cloudflare' ) ),
+		esc_html__( 'Enter the token again', 'wpoptimizing' )
+	);
+}
+add_action( 'admin_notices', 'wpoptimizing_cf_token_notice' );
 
 /**
  * Whether a zone id looks like one: 32 hex characters.
@@ -145,16 +215,20 @@ function wpoptimizing_cf_detected() {
  * @param bool   $on_cleanup Purge everything when WPOptimizing clears caches.
  * @param bool   $on_content Purge the affected URLs when content changes.
  * @param bool   $forget     Remove the stored token and switch the integration off.
- * @return void
+ * @return bool False when a new token was given and this server cannot encrypt it: it is not
+ *              saved in clear, and the previous one stays.
  */
 function wpoptimizing_cf_save( $zone, $token, $on_cleanup, $on_content, $forget = false ) {
 	$current = wpoptimizing_cf_settings();
 	$zone    = strtolower( trim( (string) $zone ) );
 	$stored  = $current['token'];
+	$ok      = true;
 	if ( $forget ) {
 		$stored = '';
 	} elseif ( '' !== trim( (string) $token ) && function_exists( 'wpoptimizing_token_encrypt' ) ) {
-		$stored = (string) wpoptimizing_token_encrypt( trim( (string) $token ) );
+		$sealed = (string) wpoptimizing_token_encrypt( trim( (string) $token ) );
+		$ok     = wpoptimizing_token_is_sealed( $sealed );
+		$stored = $ok ? $sealed : $stored;
 	}
 	update_option(
 		WPOPTIMIZING_CF_OPTION,
@@ -175,6 +249,7 @@ function wpoptimizing_cf_save( $zone, $token, $on_cleanup, $on_content, $forget 
 			| ( ( (int) get_option( WPOPTIMIZING_CF_ACTIVE_OPTION, 0 ) ) & WPOPTIMIZING_CF_BIT_EDGE );
 	}
 	update_option( WPOPTIMIZING_CF_ACTIVE_OPTION, $flags, true );
+	return $ok;
 }
 
 /**
@@ -187,7 +262,7 @@ function wpoptimizing_cf_request( array $body ) {
 	$zone  = wpoptimizing_cf_settings()['zone'];
 	$token = wpoptimizing_cf_token();
 	if ( ! wpoptimizing_cf_zone_is_valid( $zone ) || '' === $token ) {
-		return new WP_Error( 'wpoptimizing_cf_not_configured', __( 'Cloudflare is not configured.', 'wpoptimizing' ) );
+		return wpoptimizing_cf_not_ready_error();
 	}
 	// A zone known to be another domain's: Cloudflare would say yes and purge nothing of ours.
 	$other = wpoptimizing_cf_zone_mismatch();

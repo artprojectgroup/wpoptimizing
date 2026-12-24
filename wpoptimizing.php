@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.1.6
+ * Version:     0.1.7
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.1.6' );
+	define( 'WPOPTIMIZING_VERSION', '0.1.7' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );

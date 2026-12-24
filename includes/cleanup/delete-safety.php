@@ -147,8 +147,9 @@ function wpoptimizing_cron_merge_events( array $cron, array $events ) {
  */
 function wpoptimizing_fs_own_paths() {
 	$content = untrailingslashit( wp_normalize_path( WP_CONTENT_DIR ) );
-	$own     = array( 'wpoptimizing', 'uploads/wpopt-assets' );
-	$abs     = array();
+	// apg-claves: the encryption key every APG plugin shares. Without it their saved secrets are lost.
+	$own = array( 'wpoptimizing', 'uploads/wpopt-assets', 'apg-claves' );
+	$abs = array();
 	if ( defined( 'WPOPT_DIR' ) ) {
 		$abs[] = WPOPT_DIR;
 	}

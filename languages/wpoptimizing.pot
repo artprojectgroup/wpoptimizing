@@ -19122,3 +19122,25 @@ msgstr ""
 #, php-format
 msgid "The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions."
 msgstr ""
+
+#. translators: %s: plugin name.
+#: includes/cloudflare.php
+#, php-format
+msgid "%s cannot purge Cloudflare."
+msgstr ""
+
+#: includes/cloudflare.php
+msgid "The API token is saved but can no longer be read, usually because the security keys in wp-config.php were changed. Until you enter it again, Cloudflare may keep serving old pages and images."
+msgstr ""
+
+#: includes/cloudflare.php
+msgid "Enter the token again"
+msgstr ""
+
+#: includes/cloudflare.php
+msgid "The saved API token can no longer be read: enter it again."
+msgstr ""
+
+#: includes/admin/trait-cache.php
+msgid "The token was not saved: this server cannot encrypt it, because its PHP lacks OpenSSL with AES-256-GCM."
+msgstr ""

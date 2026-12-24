@@ -721,9 +721,16 @@ trait WPOptimizing_Cache_Trait {
 			$this->cache_flash( __( 'That is not a Cloudflare zone ID: it is a 32-character code shown on the zone\'s Overview page.', 'wpoptimizing' ), 'error' );
 			return;
 		}
-		wpoptimizing_cf_save( $zone, $token, $on_cl, $on_ct );
+		if ( ! wpoptimizing_cf_save( $zone, $token, $on_cl, $on_ct ) ) {
+			$this->cache_flash( __( 'The token was not saved: this server cannot encrypt it, because its PHP lacks OpenSSL with AES-256-GCM.', 'wpoptimizing' ), 'error' );
+			return;
+		}
 		if ( ! wpoptimizing_cf_configured() ) {
 			$this->cache_flash( __( 'Cloudflare settings saved. Add the zone ID and an API token to start purging.', 'wpoptimizing' ), 'updated' );
+			return;
+		}
+		if ( wpoptimizing_cf_token_unreadable() ) {
+			$this->cache_flash( wpoptimizing_cf_not_ready_error()->get_error_message(), 'error' );
 			return;
 		}
 		// Cloudflare confirms a purge of URLs outside the zone without purging them: the test
@@ -844,7 +851,7 @@ trait WPOptimizing_Cache_Trait {
 		printf(
 			'<tr><th scope="row"><label for="wpopt_cf_token">%s</label></th><td><input type="password" id="wpopt_cf_token" name="wpopt_cf_token" class="regular-text" value="" placeholder="%s" autocomplete="new-password" spellcheck="false" /><p class="description">%s</p></td></tr>',
 			esc_html__( 'API token', 'wpoptimizing' ),
-			esc_attr( $has_token ? __( 'Saved — leave empty to keep it', 'wpoptimizing' ) : '' ),
+			esc_attr( $has_token ? ( wpoptimizing_cf_token_unreadable() ? __( 'Enter the token again', 'wpoptimizing' ) : __( 'Saved — leave empty to keep it', 'wpoptimizing' ) ) : '' ),
 			esc_html__( 'An API token with the Zone › Cache Purge › Purge permission, not the Global API Key. Stored encrypted and never shown again.', 'wpoptimizing' )
 		);
 		echo '<tr><th scope="row">' . esc_html__( 'When to purge', 'wpoptimizing' ) . '</th><td>';

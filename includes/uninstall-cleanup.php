@@ -356,6 +356,7 @@ function wpoptimizing_uninstall_purge_blog() {
 	$data_dir = wpoptimizing_uninstall_blog_data_dir();
 	wpoptimizing_uninstall_delete_generated_images( $data_dir );
 	wpoptimizing_uninstall_remove_nextgen_rules();
+	// wp-content/apg-claves is NOT deleted: every APG plugin on the site reads its secrets with it.
 	wpoptimizing_uninstall_rrmdir( $data_dir );
 
 	// Minified copies, critical CSS and used-CSS copies (uploads/wpopt-assets).

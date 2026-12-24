@@ -18639,3 +18639,25 @@ msgstr "Esta chave de licença não é uma licença do WPOptimizing."
 msgid "The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions."
 msgstr "Não foi possível limitar ao proprietário a cópia do wp-config.php (%s): este alojamento não permite alterar as permissões."
 
+#. translators: %s: plugin name.
+#: includes/cloudflare.php
+#, php-format
+msgid "%s cannot purge Cloudflare."
+msgstr "%s não consegue purgar o Cloudflare."
+
+#: includes/cloudflare.php
+msgid "The API token is saved but can no longer be read, usually because the security keys in wp-config.php were changed. Until you enter it again, Cloudflare may keep serving old pages and images."
+msgstr "O token da API está guardado, mas já não pode ser lido, normalmente porque as chaves de segurança do wp-config.php foram alteradas. Até o introduzir novamente, o Cloudflare pode continuar a servir páginas e imagens antigas."
+
+#: includes/cloudflare.php
+msgid "Enter the token again"
+msgstr "Introduzir novamente o token"
+
+#: includes/cloudflare.php
+msgid "The saved API token can no longer be read: enter it again."
+msgstr "O token da API guardado já não pode ser lido: introduza-o novamente."
+
+#: includes/admin/trait-cache.php
+msgid "The token was not saved: this server cannot encrypt it, because its PHP lacks OpenSSL with AES-256-GCM."
+msgstr "O token não foi guardado: este servidor não o consegue encriptar, porque falta ao seu PHP o OpenSSL com AES-256-GCM."
+

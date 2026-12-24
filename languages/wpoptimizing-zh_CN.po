@@ -18510,3 +18510,25 @@ msgstr "此许可证密钥不是 WPOptimizing 许可证。"
 msgid "The copy of wp-config.php (%s) could not be limited to its owner: this host does not allow changing permissions."
 msgstr "无法将 wp-config.php 的副本（%s）限制为仅所有者可读：此主机不允许更改权限。"
 
+#. translators: %s: plugin name.
+#: includes/cloudflare.php
+#, php-format
+msgid "%s cannot purge Cloudflare."
+msgstr "%s 无法清除 Cloudflare 缓存。"
+
+#: includes/cloudflare.php
+msgid "The API token is saved but can no longer be read, usually because the security keys in wp-config.php were changed. Until you enter it again, Cloudflare may keep serving old pages and images."
+msgstr "API 令牌已保存，但无法再读取，通常是因为 wp-config.php 中的安全密钥已更改。在您重新输入之前，Cloudflare 可能会继续提供旧的页面和图片。"
+
+#: includes/cloudflare.php
+msgid "Enter the token again"
+msgstr "重新输入令牌"
+
+#: includes/cloudflare.php
+msgid "The saved API token can no longer be read: enter it again."
+msgstr "已保存的 API 令牌无法再读取：请重新输入。"
+
+#: includes/admin/trait-cache.php
+msgid "The token was not saved: this server cannot encrypt it, because its PHP lacks OpenSSL with AES-256-GCM."
+msgstr "令牌未保存：此服务器无法对其加密，因为其 PHP 缺少支持 AES-256-GCM 的 OpenSSL。"
+
