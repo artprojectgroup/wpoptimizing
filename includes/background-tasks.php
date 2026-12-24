@@ -366,10 +366,13 @@ function wpoptimizing_tasks_from_preload( $move ) { // phpcs:ignore Generic.Code
 		return array();
 	}
 	$done = (int) ( $st['done'] ?? 0 );
+	$load = (int) ( $st['waiting_load'] ?? 0 );
 	return array(
 		array(
 			'id'      => 'preload:pages',
 			'label'   => __( 'Preloading the page cache', 'wpoptimizing' ),
+			'status'  => $load > 0 ? 'waiting' : 'running',
+			'load'    => $load,
 			'done'    => $done,
 			'total'   => $done + $pending,
 			'detail'  => $reading ? __( 'Reading the sitemaps…', 'wpoptimizing' ) : '',
