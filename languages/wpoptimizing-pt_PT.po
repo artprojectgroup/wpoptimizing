@@ -9101,6 +9101,12 @@ msgstr "Ainda não foram encontradas imagens pesadas. Abra «Otimização de ima
 msgid "No image needs work: every JPEG and PNG is under 300 KB, within your maximum size and has its WebP or AVIF copy. Images already in WebP or AVIF are not listed."
 msgstr "Nenhuma imagem precisa de trabalho: todos os JPEG e PNG têm menos de 300 KB, estão dentro do seu tamanho máximo e têm a sua cópia WebP ou AVIF. As imagens que já estão em WebP ou AVIF não são listadas."
 
+#. translators: %s: number of images.
+#: includes/admin/trait-media.php
+#, php-format
+msgid "The “Large images” figure in the summary includes %s already in those formats."
+msgstr "O número «Imagens grandes» do resumo inclui %s que já estão nesses formatos."
+
 #: includes/admin/trait-media.php:210 includes/admin/trait-media.php:888
 msgid "Bulk optimization of existing images (recompressing originals and generating their WebP/AVIF copies) is not included in this plugin."
 msgstr "A otimização em lote das imagens existentes (recomprimir os originais e gerar as respetivas cópias WebP/AVIF) não está incluída neste plugin."
@@ -9431,6 +9437,12 @@ msgstr "Peso total das imagens"
 #: includes/admin/trait-media.php:785
 msgid "Large images (≥ 300 KB)"
 msgstr "Imagens grandes (≥ 300 KB)"
+
+#. translators: %s: number of images.
+#: includes/admin/trait-media.php
+#, php-format
+msgid "%s already in WebP/AVIF"
+msgstr "%s já em WebP/AVIF"
 
 #: includes/admin/trait-media.php:786
 msgid "Larger than max size"

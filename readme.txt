@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,10 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.1.5 =
+* Images: the “Re-scan now” button is at the top, with the date of the last analysis, also in “Heaviest images”.
+* Large images: the summary and the heaviest images list say how many are already in WebP or AVIF and need no work.
 
 = 0.1.4 =
 * Analysis results: tables show their real size on servers with MySQL 8; they showed 0 B.

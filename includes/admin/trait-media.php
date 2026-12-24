@@ -176,15 +176,22 @@ trait WPOptimizing_Media_Trait {
 			)
 		);
 
-		$s = function_exists( 'wpoptimizing_image_opt_cached' )
-			? wpoptimizing_image_opt_cached()
-			: ( function_exists( 'wpoptimizing_image_opt_scan' ) ? wpoptimizing_image_opt_scan( false ) : null );
+		$s = $this->image_summary_for_view();
+		$this->render_image_scan_bar( $s, 'heavy' );
 		if ( ! is_array( $s ) ) {
 			$this->render_empty_section_notice( __( 'No heavy images found yet. Open “Image optimization” and run the analysis to populate this list.', 'wpoptimizing' ) );
 			return;
 		}
 		if ( empty( $s['worst'] ) || ! is_array( $s['worst'] ) ) {
-			$this->render_empty_section_notice( __( 'No image needs work: every JPEG and PNG is under 300 KB, within your maximum size and has its WebP or AVIF copy. Images already in WebP or AVIF are not listed.', 'wpoptimizing' ) );
+			$hint = __( 'No image needs work: every JPEG and PNG is under 300 KB, within your maximum size and has its WebP or AVIF copy. Images already in WebP or AVIF are not listed.', 'wpoptimizing' );
+			// The summary counts every large image and this list only the ones it can improve:
+			// without this line, "22 large images" there and "nothing to do" here read as a bug.
+			$large_ng = (int) ( $s['large_nextgen']['count'] ?? 0 );
+			if ( $large_ng > 0 ) {
+				/* translators: %s: number of images. */
+				$hint .= ' ' . sprintf( __( 'The “Large images” figure in the summary includes %s already in those formats.', 'wpoptimizing' ), number_format_i18n( $large_ng ) );
+			}
+			$this->render_empty_section_notice( $hint );
 			return;
 		}
 
@@ -576,6 +583,67 @@ trait WPOptimizing_Media_Trait {
 		echo ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Review them in Orphan files', 'wpoptimizing' ) . ' →</a></p>';
 	}
 
+	/**
+	 * The image summary a screen shows. Cache-first: a normal render never walks the disk; only
+	 * the "Re-scan now" button does. The unified "Analyze now" pass keeps it fresh.
+	 *
+	 * @return array|null
+	 */
+	protected function image_summary_for_view() {
+		if ( ! function_exists( 'wpoptimizing_image_opt_scan' ) ) {
+			return null;
+		}
+		if ( isset( $_GET['wpopt_img_rescan'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce checked next.
+			$nonce = isset( $_GET['_wpopt_img'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpopt_img'] ) ) : '';
+			if ( wp_verify_nonce( $nonce, 'wpopt_img_rescan' ) && current_user_can( wpoptimizing_cap() ) ) {
+				return wpoptimizing_image_opt_scan( true );
+			}
+		}
+		return wpoptimizing_image_opt_cached();
+	}
+
+	/**
+	 * URL that scans the images again and comes back to the given view.
+	 *
+	 * @param string $view msec of the screen: 'optimize' or 'heavy'.
+	 * @return string
+	 */
+	protected function image_rescan_url( $view ) {
+		return wp_nonce_url(
+			add_query_arg(
+				array(
+					'page'             => 'wpoptimizing',
+					'tab'              => 'media',
+					'msec'             => $view,
+					'wpopt_img_rescan' => '1',
+				),
+				admin_url( 'admin.php' )
+			),
+			'wpopt_img_rescan',
+			'_wpopt_img'
+		);
+	}
+
+	/**
+	 * "Re-scan now" button with the age of the analysis, at the top of both image screens: it was
+	 * a small link at the end of the summary, and nobody found it.
+	 *
+	 * @param array|null $s    Image summary, null when there is none yet.
+	 * @param string     $view msec of the screen: 'optimize' or 'heavy'.
+	 * @return void
+	 */
+	protected function render_image_scan_bar( $s, $view ) {
+		echo '<p class="wpopt-btn-row"><a class="button" href="' . esc_url( $this->image_rescan_url( $view ) ) . '">' . esc_html__( 'Re-scan now', 'wpoptimizing' ) . '</a> <span class="description">';
+		if ( ! empty( $s['scanned_at'] ) ) {
+			/* translators: %s: human-readable time difference, e.g. "2 hours". */
+			printf( esc_html__( 'Analyzed %s ago.', 'wpoptimizing' ), esc_html( human_time_diff( (int) $s['scanned_at'] ) ) );
+		}
+		if ( ! empty( $s['capped'] ) ) {
+			echo ' ' . esc_html__( 'Large library: only the first batch was analyzed.', 'wpoptimizing' );
+		}
+		echo '</span></p>';
+	}
+
 	protected function render_image_optimization() {
 		// Lite sólo reduce lo que se sube (recompresión y WebP al subir son Pro): la descripción cuenta sólo eso.
 		$imgopt_desc = __( 'Analyze the images in your uploads — total weight, formats, large files and how many lack a WebP/AVIF copy. Oversized new uploads are scaled down as they arrive, and serving the next-gen copies on the front-end is built in.', 'wpoptimizing' );
@@ -591,43 +659,29 @@ trait WPOptimizing_Media_Trait {
 			return;
 		}
 
-		$force = false;
-		if ( isset( $_GET['wpopt_img_rescan'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nonce checked next.
-			$nonce = isset( $_GET['_wpopt_img'] ) ? sanitize_text_field( wp_unslash( $_GET['_wpopt_img'] ) ) : '';
-			if ( wp_verify_nonce( $nonce, 'wpopt_img_rescan' ) && current_user_can( wpoptimizing_cap() ) ) {
-				$force = true;
-			}
-		}
-		// Cache-first: never run the disk walk during a normal render. The unified
-		// "Analyze now" pass keeps it fresh; "Re-scan now" forces an on-demand refresh.
-		$s = $force
-			? wpoptimizing_image_opt_scan( true )
-			: ( function_exists( 'wpoptimizing_image_opt_cached' ) ? wpoptimizing_image_opt_cached() : wpoptimizing_image_opt_scan( false ) );
+		$s = $this->image_summary_for_view();
 		if ( ! is_array( $s ) ) {
-			$rescan_cold = wp_nonce_url(
-				add_query_arg(
-					array(
-						'page'             => 'wpoptimizing',
-						'tab'              => 'media',
-						'msec'             => 'optimize',
-						'wpopt_img_rescan' => '1',
-					),
-					admin_url( 'admin.php' )
-				),
-				'wpopt_img_rescan',
-				'_wpopt_img'
-			);
 			echo '<div class="notice notice-info inline wpopt-notice"><p>';
 			echo esc_html__( 'The image analysis runs as part of “Analyze now”. Run it to see weight, formats and savings here', 'wpoptimizing' );
-			echo ' — <a href="' . esc_url( $rescan_cold ) . '">' . esc_html__( 'or scan images now', 'wpoptimizing' ) . '</a>.';
+			echo ' — <a href="' . esc_url( $this->image_rescan_url( 'optimize' ) ) . '">' . esc_html__( 'or scan images now', 'wpoptimizing' ) . '</a>.';
 			echo '</p></div>';
 			return;
+		}
+
+		$this->render_image_scan_bar( $s, 'optimize' );
+
+		// Of the large ones, how many are already WebP/AVIF: those need no work and are not listed.
+		$large_ng  = (int) ( $s['large_nextgen']['count'] ?? 0 );
+		$large_sub = '';
+		if ( $large_ng > 0 ) {
+			/* translators: %s: number of images. */
+			$large_sub = sprintf( __( '%s already in WebP/AVIF', 'wpoptimizing' ), number_format_i18n( $large_ng ) );
 		}
 
 		echo '<div class="wpopt-cards-grid wpopt-cards-grid--auto wpopt-cards-grid--3">';
 		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num is-info">%s</div><div class="wpopt-card-label">%s</div></div>', esc_html( number_format_i18n( (int) $s['total']['count'] ) ), esc_html__( 'Images', 'wpoptimizing' ) );
 		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num">%s</div><div class="wpopt-card-label">%s</div></div>', esc_html( size_format( (int) $s['total']['bytes'], 1 ) ), esc_html__( 'Total image weight', 'wpoptimizing' ) );
-		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num is-warn">%s</div><div class="wpopt-card-label">%s</div></div>', esc_html( number_format_i18n( (int) $s['large']['count'] ) ), esc_html__( 'Large images (≥ 300 KB)', 'wpoptimizing' ) );
+		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num is-warn">%s</div><div class="wpopt-card-label">%s</div>%s</div>', esc_html( number_format_i18n( (int) $s['large']['count'] ) ), esc_html__( 'Large images (≥ 300 KB)', 'wpoptimizing' ), '' !== $large_sub ? '<div class="wpopt-card-sub">' . esc_html( $large_sub ) . '</div>' : '' );
 		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num is-warn">%s</div><div class="wpopt-card-label">%s</div></div>', esc_html( number_format_i18n( (int) ( $s['oversized']['count'] ?? 0 ) ) ), esc_html__( 'Larger than max size', 'wpoptimizing' ) );
 		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num is-warn">%s</div><div class="wpopt-card-label">%s</div></div>', esc_html( number_format_i18n( (int) $s['without_nextgen']['count'] ) ), esc_html__( 'Without WebP/AVIF copy', 'wpoptimizing' ) );
 		printf( '<div class="wpopt-card wpopt-card-centered"><div class="wpopt-card-num is-good">%s</div><div class="wpopt-card-label">%s</div></div>', esc_html( size_format( (int) $s['est_savings_bytes'], 1 ) ), esc_html__( 'Estimated WebP savings', 'wpoptimizing' ) );
@@ -718,30 +772,6 @@ trait WPOptimizing_Media_Trait {
 			),
 			esc_html__( 'Image settings →', 'wpoptimizing' )
 		);
-
-		$rescan = wp_nonce_url(
-			add_query_arg(
-				array(
-					'page'             => 'wpoptimizing',
-					'tab'              => 'media',
-					'msec'             => 'optimize',
-					'wpopt_img_rescan' => '1',
-				),
-				admin_url( 'admin.php' )
-			),
-			'wpopt_img_rescan',
-			'_wpopt_img'
-		);
-		echo '<p class="description wpopt-desc-tight">';
-		if ( ! empty( $s['scanned_at'] ) ) {
-			/* translators: %s: human-readable time difference, e.g. "2 hours". */
-			printf( esc_html__( 'Analyzed %s ago.', 'wpoptimizing' ), esc_html( human_time_diff( (int) $s['scanned_at'] ) ) );
-			echo ' ';
-		}
-		if ( ! empty( $s['capped'] ) ) {
-			echo esc_html__( 'Large library: only the first batch was analyzed.', 'wpoptimizing' ) . ' ';
-		}
-		echo '<a href="' . esc_url( $rescan ) . '">' . esc_html__( 'Re-scan now', 'wpoptimizing' ) . '</a></p>';
 	}
 
 	/**

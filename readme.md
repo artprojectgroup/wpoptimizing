@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.4
+Stable tag: 0.1.5
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,11 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.5
+
+- Imágenes: el botón «Volver a analizar» está arriba, con la fecha del último análisis, también en «Imágenes más pesadas».
+- Imágenes grandes: el resumen y la lista de las más pesadas dicen cuántas ya están en WebP o AVIF y no necesitan trabajo.
 
 ### 0.1.4
 

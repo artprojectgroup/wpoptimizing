@@ -9034,6 +9034,12 @@ msgstr "尚未发现大图。打开“图片优化”并运行分析以填充此
 msgid "No image needs work: every JPEG and PNG is under 300 KB, within your maximum size and has its WebP or AVIF copy. Images already in WebP or AVIF are not listed."
 msgstr "没有需要处理的图片：每个 JPEG 和 PNG 都小于 300 KB、不超过你设置的最大尺寸，并且已有 WebP 或 AVIF 副本。已经是 WebP 或 AVIF 格式的图片不会列出。"
 
+#. translators: %s: number of images.
+#: includes/admin/trait-media.php
+#, php-format
+msgid "The “Large images” figure in the summary includes %s already in those formats."
+msgstr "摘要中的“大图片”数量包含 %s 张已是这些格式的图片。"
+
 #: includes/admin/trait-media.php:210 includes/admin/trait-media.php:888
 msgid "Bulk optimization of existing images (recompressing originals and generating their WebP/AVIF copies) is not included in this plugin."
 msgstr "本插件不包含对现有图片的批量优化（重新压缩原图并生成其 WebP/AVIF 副本）。"
@@ -9360,6 +9366,12 @@ msgstr "图片总体积"
 #: includes/admin/trait-media.php:785
 msgid "Large images (≥ 300 KB)"
 msgstr "大图片（≥ 300 KB）"
+
+#. translators: %s: number of images.
+#: includes/admin/trait-media.php
+#, php-format
+msgid "%s already in WebP/AVIF"
+msgstr "其中 %s 张已是 WebP/AVIF"
 
 #: includes/admin/trait-media.php:786
 msgid "Larger than max size"

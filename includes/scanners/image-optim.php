@@ -29,6 +29,7 @@ defined( 'ABSPATH' ) || exit;
  *   total:array{count:int,bytes:int},
  *   by_format:array<string,array{count:int,bytes:int}>,
  *   large:array{count:int,bytes:int},
+ *   large_nextgen:array{count:int,bytes:int},
  *   oversized:array{count:int,bytes:int},
  *   without_nextgen:array{count:int,bytes:int},
  *   without_webp:array{count:int,bytes:int},
@@ -59,6 +60,10 @@ function wpoptimizing_image_opt_summary( array $images, array $opts = array() ) 
 		),
 		'by_format'         => array(),
 		'large'             => array(
+			'count' => 0,
+			'bytes' => 0,
+		),
+		'large_nextgen'     => array(
 			'count' => 0,
 			'bytes' => 0,
 		),
@@ -121,6 +126,10 @@ function wpoptimizing_image_opt_summary( array $images, array $opts = array() ) 
 		if ( $bytes >= $large_min ) {
 			++$out['large']['count'];
 			$out['large']['bytes'] += $bytes;
+			if ( in_array( $ext, $nextgen, true ) ) { // Already WebP/AVIF: large, but nothing to convert.
+				++$out['large_nextgen']['count'];
+				$out['large_nextgen']['bytes'] += $bytes;
+			}
 		}
 
 		// Convertible raster (JPEG/PNG) larger than the configured max dimensions.
@@ -267,7 +276,7 @@ function wpoptimizing_image_opt_worst( array $images, array $opts = array(), $li
  * @return string
  */
 function wpoptimizing_image_opt_cache_key() {
-	return 'wpoptimizing_image_opt_v8';
+	return 'wpoptimizing_image_opt_v9';
 }
 
 /**
@@ -300,6 +309,7 @@ function wpoptimizing_image_nextgen_of_library( $abs, $rel ) {
  * @return array Summary from wpoptimizing_image_opt_summary() + 'scanned_at' + 'capped'.
  */
 function wpoptimizing_image_opt_scan( $force = false ) {
+	// v9: of the large images, how many are already WebP/AVIF.
 	// v8: a WebP the media library serves is an image even with a leftover JPEG beside it (it
 	// counted as a copy), and the copies of leftovers count with the leftovers.
 	// v7: only the images the media library serves (leftovers of other optimizers are counted
