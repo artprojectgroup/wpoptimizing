@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,9 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.1.8 =
+* Background tasks: with WooCommerce, long processes go on right away instead of advancing one step every 5 to 10 minutes.
 
 = 0.1.7 =
 * Cloudflare: changing the security keys in `wp-config.php` no longer leaves the saved token unreadable, and a notice asks for it again if it cannot be read; until now the purge failed without a warning.

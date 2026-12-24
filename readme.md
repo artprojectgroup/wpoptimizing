@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.7
+Stable tag: 0.1.8
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,10 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.8
+
+- Tareas en segundo plano: con WooCommerce, los procesos largos continúan enseguida en lugar de avanzar un paso cada 5 o 10 minutos.
 
 ### 0.1.7
 

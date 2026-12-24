@@ -68,6 +68,8 @@ final class WPOPT_Background_Job {
 	 *     @type bool     $as_user Run each slice as the user who launched the job (capability checks inside).
 	 *     @type int      $stale   Seconds after which a held lock is a dead worker's. Default 150.
 	 *     @type bool     $panel   Shown, while it runs, in the plugin's common progress notice.
+	 *     @type callable $light   Optional. function( array $job ): bool — what comes next hardly uses
+	 *                             the server, so it does not wait for the load to go down.
 	 *     @type callable $label   Optional. Returns what the notice calls it, called when it is shown. A
 	 *                             label stored with the job is in the language of whoever launched
 	 *                             it, and a job launched by cron is in the site's language, not the
@@ -90,6 +92,7 @@ final class WPOPT_Background_Job {
 				'stale'   => 150,
 				'panel'   => false,
 				'label'   => null,
+				'light'   => null,
 			),
 			$args
 		);
@@ -317,7 +320,7 @@ final class WPOPT_Background_Job {
 			}
 		}
 		if ( function_exists( 'as_enqueue_async_action' ) && function_exists( 'as_schedule_single_action' ) ) {
-			if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( self::HOOK, $args, 'wpoptimizing' ) ) {
+			if ( self::is_queued( self::HOOK, $args ) ) {
 				return;
 			}
 			if ( $delay > 0 ) {
@@ -333,6 +336,30 @@ final class WPOPT_Background_Job {
 		if ( 0 === $delay && ! wp_doing_cron() && ( ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON ) && function_exists( 'spawn_cron' ) ) {
 			spawn_cron( time() );
 		}
+	}
+
+	/**
+	 * Whether Action Scheduler already has this slice waiting. Only PENDING counts:
+	 * as_has_scheduled_action() counts the RUNNING one too, which is the slice asking, so no slice
+	 * ever queued the next one and, with WooCommerce, each waited for the watchdog, five to ten
+	 * minutes later (artprojectgroup.es, 24/12/2026).
+	 *
+	 * @since 0.1.8
+	 * @param string $hook Hook.
+	 * @param array  $args Arguments.
+	 * @return bool
+	 */
+	public static function is_queued( $hook, array $args = array() ) {
+		return function_exists( 'as_get_scheduled_actions' ) && (bool) as_get_scheduled_actions(
+			array(
+				'hook'     => (string) $hook,
+				'args'     => $args,
+				'group'    => 'wpoptimizing',
+				'status'   => 'pending',
+				'per_page' => 1,
+			),
+			'ids'
+		);
 	}
 
 	/**
@@ -428,7 +455,8 @@ final class WPOPT_Background_Job {
 		self::arm_watchdog();
 
 		// The server is busy: wait, and go on once it is under the limit again.
-		$pct = self::load_pct();
+		$light = is_callable( $cfg['light'] ) && call_user_func( $cfg['light'], $job );
+		$pct   = $light ? null : self::load_pct();
 		if ( null !== $pct && WPOPT_General_Cleanup::load_blocks( $pct, WPOPT_General_Cleanup::max_load(), 'waiting' === $job['status'] ) ) {
 			$job['status']    = 'waiting';
 			$job['heartbeat'] = time();
@@ -464,6 +492,7 @@ final class WPOPT_Background_Job {
 			self::put( $type, $job );
 		}
 
+		$next  = null;
 		$until = microtime( true ) + self::budget( $type );
 		$done  = (bool) call_user_func_array( $cfg['step'], array( &$job, $until ) );
 
@@ -485,7 +514,7 @@ final class WPOPT_Background_Job {
 			self::close( $type, $job, 'done' );
 		} else {
 			self::put( $type, $job );
-			self::enqueue( $type, 'waiting' === $job['status'] ? MINUTE_IN_SECONDS : 0 );
+			$next = 'waiting' === $job['status'] ? MINUTE_IN_SECONDS : 0;
 		}
 		if ( $switched ) {
 			restore_previous_locale();
@@ -494,6 +523,10 @@ final class WPOPT_Background_Job {
 			wp_set_current_user( $prev_user );
 		}
 		delete_transient( $lock );
+		if ( null !== $next ) {
+			// After letting go of the lock: a worker that took the next slice before would drop it.
+			self::enqueue( $type, $next );
+		}
 	}
 
 	/**
