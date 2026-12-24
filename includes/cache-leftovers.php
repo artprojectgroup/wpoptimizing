@@ -86,7 +86,7 @@ function wpoptimizing_cache_leftover_blocks( $contents, array $catalog ) {
 			$name = trim( substr( $line, 8 ) );
 			// A version after the name counts as the same marker: WP Rocket writes
 			// «# BEGIN WP Rocket v3.9.2» and closes with a bare «# END WP Rocket» (seen on
-			// Mundotoro, 07/11/2026, where the block was missed).
+			// a news site, 07/11/2026, where the block was missed).
 			$versioned = 0 === strpos( $name, $def['marker'] . ' v' ) && 1 === preg_match( '/^v[0-9][0-9.]*$/', substr( $name, strlen( $def['marker'] ) + 1 ) );
 			if ( $name !== $def['marker'] && ! $versioned && ! ( $def['prefix'] && 0 === strpos( $name, $def['marker'] ) ) ) {
 				continue;

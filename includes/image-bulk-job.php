@@ -7,7 +7,7 @@
  * images, each one walking the whole uploads folder from the start to find the next ones. On a
  * library of tens of thousands of images every request walked further than the one before, until
  * one hit the host's time limit; the loop had no retry, so it stopped there, and closing the tab
- * stopped it too (FACTOORIA, 02/12/2026). An image that always failed was never written down
+ * stopped it too (a shop, 02/12/2026). An image that always failed was never written down
  * either, so it stayed first in line, and a batch made only of those ended the run as «done».
  *
  * HOW. The button only starts the job. The server works on it in slices of a few seconds, the way

@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
  * The engine may already be loaded from ANOTHER path: a clone (staging, a migration) whose
  * advanced-cache.php still points at the original site's plugin. Requiring ours on top of it
  * redeclared wpopt_pc_default_config() and took the whole clone down before the admin could
- * repair anything (staging.emiliocalvo.es, 23/10/2026). With the other copy loaded we keep it
+ * repair anything (a staging site, 23/10/2026). With the other copy loaded we keep it
  * for this request, and wpoptimizing_maybe_refresh_page_cache_dropin() rewrites the drop-in.
  */
 if ( ! function_exists( 'wpopt_pc_default_config' ) ) {
@@ -368,7 +368,7 @@ add_action( 'wpoptimizing_settings_imported', 'wpoptimizing_page_cache_after_imp
  *
  * Saving any of them left every cached page as it was: minify, delay JavaScript, critical CSS,
  * the preloads or the unloaded assets changed on screen and visitors kept getting the old pages
- * until each copy expired (emiliocalvo.es, 09/11/2026).
+ * until each copy expired (a real site, 09/11/2026).
  *
  * @return string[]
  */
@@ -933,7 +933,7 @@ function wpoptimizing_page_cache_allowed_hosts() {
 		$hosts[] = ( 0 === strpos( $host, 'www.' ) ) ? substr( $host, 4 ) : 'www.' . $host;
 	}
 	// A domain per language (WPML, Polylang): the same WordPress answers on each, and a host left
-	// out of this list is never cached — emiliocalvo.com, the English side of emiliocalvo.es,
+	// out of this list is never cached — example.com, the English side of example.es,
 	// went to PHP on every visit (09/11/2026). The purges already reach those domains.
 	foreach ( wpoptimizing_page_cache_language_domains() as $host ) {
 		$hosts[] = $host;
@@ -1091,7 +1091,7 @@ function wpoptimizing_page_cache_coexistence() {
 		wpoptimizing_load_lib( 'includes/host-cache.php' );
 	}
 	// An empty file (WP Rocket leaves a 0-byte advanced-cache.php when it is deactivated, seen on
-	// Mundotoro 07/11/2026) does nothing and belongs to nobody: it is not a drop-in to protect.
+	// a news site 07/11/2026) does nothing and belongs to nobody: it is not a drop-in to protect.
 	$foreign_dropin = file_exists( WPOPT_ADVCACHE_DEST ) && ! wpoptimizing_page_cache_is_ours( WPOPT_ADVCACHE_DEST )
 		&& '' !== trim( (string) file_get_contents( WPOPT_ADVCACHE_DEST ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 	$caches         = array();
@@ -1336,7 +1336,7 @@ function wpoptimizing_page_cache_uninstall() {
 		$restored = wpoptimizing_page_cache_remove_dropin();
 	}
 	// Off (above) before the last purge, and the preload emptied after it: a purge of an active
-	// cache queues every page for rebuilding, and Mundotoro was left with 430 pages queued for a
+	// cache queues every page for rebuilding, and a news site was left with 430 pages queued for a
 	// cache that no longer existed (07/11/2026).
 	wpoptimizing_page_cache_clear();
 	if ( function_exists( 'wpoptimizing_pc_preload_reset' ) ) {

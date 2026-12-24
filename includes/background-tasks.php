@@ -7,7 +7,7 @@
  * analysis run by the schedule, the bulk image optimization (outside its own screen), the page
  * cache preload, the PageSpeed queue, the rebuild of large tables, the scheduled cleanup and the
  * critical CSS waiting to be regenerated ran with nothing on screen, or with a line of text in
- * their own section: on dev26.mundotoro.com several were running and none could be seen
+ * their own section: on a staging site several were running and none could be seen
  * (03/12/2026). Each process kept its own markup, too.
  *
  * HOW. One provider per process reads its own state and says, in the same shape, what it is, how
@@ -315,7 +315,7 @@ function wpoptimizing_tasks_from_images( $move ) {
 	// phpcs:enable WordPress.Security.NonceVerification.Recommended
 	$done = (int) ( $view['done'] ?? 0 );
 	// The total is the estimate taken at the start, and the walk counts every file it meets, so
-	// it can pass it long before the end (Mundotoro, 25,706 of 25,706 at 100 % and still going).
+	// it can pass it long before the end (a news site, 25,706 of 25,706 at 100 % and still going).
 	// Past it, the count says nothing: the bar follows the folders, as the media screen does.
 	$over   = $total > 0 && $done >= $total;
 	$detail = '';

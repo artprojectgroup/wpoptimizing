@@ -5,7 +5,7 @@
  *
  * WHY. Long processes were loops in the browser (one AJAX request per batch) or one long request.
  * Either way they died with the tab, with a request that hit the host's time limit, or with an item
- * that took PHP down, and nothing picked them up again (FACTOORIA, 02/12/2026, images first). They
+ * that took PHP down, and nothing picked them up again (a shop, 02/12/2026, images first). They
  * also ignored the server's load, which the automatic cleanup already respected.
  *
  * HOW. Same model as the analysis (scan-engine.php) and the bulk image job:

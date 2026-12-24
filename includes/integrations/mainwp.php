@@ -213,7 +213,7 @@ function wpoptimizing_mainwp_status() {
 		'orphans'           => (int) $snap['results']['orphan'],
 		'last_scan'         => $snap['last_scan'] > 0 ? (int) $snap['last_scan'] : null,
 		// Queued counts as running, as «scan» itself judges it: right after «Analyze», the row said
-		// nothing was running while a second «Analyze» was refused (WP Total Updater, 01/12/2026).
+		// nothing was running while a second «Analyze» was refused (a very large site, 01/12/2026).
 		'scan_running'      => (bool) $snap['scan_in_progress'] || ( function_exists( 'wpoptimizing_scan_event_pending' ) && wpoptimizing_scan_event_pending() ),
 		'last_cleanup'      => $last_run > 0 ? array(
 			'time'    => $last_run,

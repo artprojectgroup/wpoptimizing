@@ -2,7 +2,7 @@
 /**
  * WordPress core tables whose id column has lost its AUTO_INCREMENT.
  *
- * On the WP Total Updater site (27/10/2026) postmeta, termmeta, terms, term_taxonomy
+ * On a very large site (27/10/2026) postmeta, termmeta, terms, term_taxonomy
  * and users had lost it at some point before April 2024, probably in a migration that copied
  * the tables without their attributes. Nothing looked wrong until an insert without an id went
  * in as 0 and the next one collided with it: the plugin update failed with «The installation

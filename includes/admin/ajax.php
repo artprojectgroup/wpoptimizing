@@ -755,7 +755,7 @@ add_action( 'wp_ajax_wpoptimizing_quick_cleanup', 'wpoptimizing_ajax_quick_clean
  * AJAX: one step of «Run general cleanup now», behind its progress bar.
  *
  * The button used to run one request of two minutes and leave the rest to WP-Cron, which on
- * the WP Total Updater site (DISABLE_WP_CRON, a system cron every few minutes) meant
+ * a very large site (DISABLE_WP_CRON, a system cron every few minutes) meant
  * a page that said «done» with millions of rows still there (28/10/2026). Now the screen drives
  * the passes itself, short ones, until nothing is left; if the page is closed, the passes
  * scheduled by WPOPT_General_Cleanup::RESUME_OPTION carry on from where it stopped. A step that

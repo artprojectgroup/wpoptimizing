@@ -1385,7 +1385,7 @@ trait WPOptimizing_Performance_Trait {
 	 * «Enable now» only ever asked to install, so with Redis Object Cache's object-cache.php or
 	 * Query Monitor's db.php in place it answered «WPOptimizing will not overwrite it» and nothing
 	 * happened, also after choosing ours in Settings > Compatibility; and a working Redis showed
-	 * as a missing cache (the WP Total Updater site, 27/10/2026). When the slot can be
+	 * as a missing cache (a very large site, 27/10/2026). When the slot can be
 	 * taken, the button replaces it, keeping the original, after the same warning as the Cache
 	 * tab. When it cannot and another persistent cache is working, the lever is done.
 	 *

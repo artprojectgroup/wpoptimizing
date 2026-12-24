@@ -331,7 +331,7 @@ trait WPOptimizing_Table_Data_Trait {
 	 * WordPress only looks for a plugin header one level under plugins/, so a package uploaded
 	 * as it came from the marketplace (plugins/<download-name>/Plugin/<plugin>/<plugin>.php)
 	 * never loads and never shows in the plugin list, and the folder is all the scan has to
-	 * name it by: on emiliocalvo.es (17/10/2026) "sigdbe1ce2…mwpdl02Fbulk2Fcodecanyon-7119279-…"
+	 * name it by: on a real site (17/10/2026) "sigdbe1ce2…mwpdl02Fbulk2Fcodecanyon-7119279-…"
 	 * for WooCommerce Dynamic Pricing & Discounts. Its own header says what it is.
 	 *
 	 * @param string      $slug Folder under wp-content/plugins.

@@ -267,7 +267,7 @@ class WPOPT_Impact_Cleaner {
 	 * Deleting someone else's option is not owning it. Pure.
 	 *
 	 * MCP Content Manager calls delete_option( 'fusion_dynamic_css_ids' ) to flush Avada's CSS
-	 * cache, and the code scan listed it next to Avada as an owner of the option (emiliocalvo.es,
+	 * cache, and the code scan listed it next to Avada as an owner of the option (a real site,
 	 * 16/10/2026). When some extension creates or writes a key, the ones that only delete it are
 	 * dropped. When deleting is all anybody does — an uninstall.php clearing its own options —
 	 * it stays, because then it is the only evidence there is.
@@ -1953,11 +1953,9 @@ class WPOPT_Impact_Cleaner {
 		if ( function_exists( 'wpoptimizing_db_live_stats' ) ) {
 			wpoptimizing_db_live_stats();
 		}
-		$map = array();
-		// Aliased: MySQL 8 names the column TABLE_NAME however the query spells it, so reading
-		// 'table_name' found nothing and every table showed 0 B in the results.
+		$map  = array();
 		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			'SELECT TABLE_NAME AS tname, (DATA_LENGTH + INDEX_LENGTH) AS size_bytes FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()',
+			'SELECT table_name, (data_length + index_length) AS size_bytes FROM information_schema.TABLES WHERE table_schema = DATABASE()',
 			ARRAY_A
 		);
 		if ( ! is_array( $rows ) || empty( $rows ) ) {
@@ -1967,7 +1965,7 @@ class WPOPT_Impact_Cleaner {
 			return $map;
 		}
 		foreach ( $rows as $row ) {
-			$table = (string) ( $row['tname'] ?? $row['Name'] ?? '' );
+			$table = (string) ( $row['table_name'] ?? $row['Name'] ?? '' );
 			if ( '' === $table ) {
 				continue;
 			}

@@ -1875,7 +1875,7 @@ function apg_wpopt_rtmap_clave_de( $slug, $tipo, $clave ) {
  * El mapa y su índice se leen enteros en las peticiones que capturan (escritorio, REST y
  * cualquier POST del front, checkout incluido). En un sitio real pesan 3,6 MB y 316 KB, pero
  * nada impedía que un fichero crecido por un fallo nuestro, o dañado, se cargara entero en cada
- * una de esas peticiones: el 11/11/2026 una caída por memoria en comefruta.es registró 15
+ * una de esas peticiones: el 11/11/2026 una caída por memoria en una tienda registró 15
  * fatales en la lectura del índice. No eran la causa (fue un fichero de idioma), pero este
  * código no debe poder ser nunca el que agota la memoria. Por encima del techo: el índice se da
  * por no válido y se rehace desde el mapa; el mapa no se toca y esa petición no captura.
@@ -2491,7 +2491,7 @@ function apg_wpopt_rtmap_slug_from_file( $file ) {
  * plugins/query-monitor/, and PHP reports the link's target: every database write on a site
  * with Query Monitor active went through that file before reaching the `query` filter, so the
  * SQL-level capture attributed Avada's options, `cron`, `rewrite_rules` and `active_plugins`
- * to Query Monitor as CERTAIN (emiliocalvo.es, 16/10/2026: 62 options). Both spellings of each
+ * to Query Monitor as CERTAIN (a real site, 16/10/2026: 62 options). Both spellings of each
  * drop-in, the link and its target, are skipped.
  *
  * @return array<string,true>

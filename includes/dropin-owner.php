@@ -4,7 +4,7 @@
  *
  * WordPress loads one object-cache.php, one db.php and one advanced-cache.php. When another plugin
  * already put one there, WPOptimizing used to say "another plugin" and stop: no name, and no way
- * forward even when the file was a leftover of a plugin uninstalled long ago (emiliocalvo.es,
+ * forward even when the file was a leftover of a plugin uninstalled long ago (a real site,
  * 14/10/2026). This names the owner, says whether it is still active, and lets WPOptimizing take
  * the slot when that is safe — keeping a copy of the original and putting it back when ours is
  * switched off.
@@ -185,7 +185,7 @@ function wpoptimizing_dropin_can_replace( $kind, array $owner, array $active_cac
 	}
 	// Unless the person chose ours over it in Settings > Compatibility: then «Enable now» kept
 	// answering that the file belonged to Redis Object Cache, and nothing else happened
-	// (the WP Total Updater site, 27/10/2026). The original is still kept and put back.
+	// (a very large site, 27/10/2026). The original is still kept and put back.
 	$elegido = function_exists( 'wpoptimizing_compat_overrides' ) && isset( wpoptimizing_compat_overrides()['object_cache'] );
 	if ( 'object' === $kind && true === $owner['active'] && ! $elegido ) {
 		return array(

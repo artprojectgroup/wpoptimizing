@@ -199,7 +199,7 @@ function wpoptimizing_ccss_always_keep_selector( $selector ) {
 	// The document's own roots, and the custom properties almost always declared on them: the
 	// bare root only. «^(html|body)\b» kept any selector that STARTED with one of them, whatever
 	// followed: «html:not(.x) #main», «body.layout-boxed-mode #wrapper»… On an Avada front page
-	// that alone kept tens of kilobytes the page could not use (emiliocalvo.es, 09/11/2026).
+	// that alone kept tens of kilobytes the page could not use (a real site, 09/11/2026).
 	return 1 === preg_match( '/^(?::root|html|body|\*)(?:::?(?:before|after))?$/', $selector );
 }
 
@@ -903,7 +903,7 @@ function wpoptimizing_ccss_drop_empty_rules( $css ) {
  * Relative url()s of a stylesheet, made absolute from the sheet's own address. Pure.
  *
  * Inlined in the page, «url(fonts/brand.woff)» resolves against the page, not against the
- * folder of the sheet it came from: on emiliocalvo.es the critical CSS asked for four fonts at the
+ * folder of the sheet it came from: on a real site the critical CSS asked for four fonts at the
  * root of the site, all 404, which cost PageSpeed's best-practices points and the fonts
  * themselves (09/11/2026). Absolute URLs, root-relative paths, data: URIs and fragments are left
  * alone.
@@ -964,7 +964,7 @@ function wpoptimizing_ccss_lean_html( $html ) {
  * Without a browser there is no fold to measure, so it is approximated by position: the head
  * and the start of the body, after dropping what paints nothing (scripts, styles, SVG, templates,
  * comments). On an Avada front page the header and the slider end 10 KB into that body and
- * #main starts at 11 KB (emiliocalvo.es, 09/11/2026); the default 24 KB leaves room for long
+ * #main starts at 11 KB (a real site, 09/11/2026); the default 24 KB leaves room for long
  * menus. What lies further down gets its rules from the full stylesheets, which keep loading
  * asynchronously and arrive before anybody scrolls there.
  *
@@ -995,7 +995,7 @@ function wpoptimizing_ccss_fold_html( $html, $bytes = 24000 ) {
  *
  * The fold is a position in the HTML, and a fixed or sticky element ignores it: a cookie banner
  * printed at the end of the body is painted over the first screen. Without its «position: fixed»
- * the banner sat in the flow while its stylesheet loaded: on emiliocalvo.es Complianz moved it to
+ * the banner sat in the flow while its stylesheet loaded: on a real site Complianz moved it to
  * the top of <body>, it pushed the page 733 px down and everything jumped back, a CLS of 0.244.
  * And the rule alone was not enough: the floating share button then showed its hidden panel and an
  * 800 px ChatGPT icon until its sheet arrived (10/11/2026). So it is the element's whole subtree

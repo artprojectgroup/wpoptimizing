@@ -1187,7 +1187,7 @@ function wpoptimizing_importer_match_lists() {
  *
  * WP Rocket, LiteSpeed and others read these lists as regular expressions. Copied as they were,
  * «/jquery-?[0-9.](.*)(.min)?.js» matched nothing here, so a site that kept jQuery from being
- * deferred had it deferred after the import (seen on Mundotoro's WP Rocket, 07/11/2026). An
+ * deferred had it deferred after the import (seen on a news site's WP Rocket, 07/11/2026). An
  * exclusion becomes its literal start («/jquery-»), which excludes at least what it did; an
  * entry of an «also do this» list that is a real expression is left out.
  *

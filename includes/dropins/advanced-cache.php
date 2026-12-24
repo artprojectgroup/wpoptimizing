@@ -48,7 +48,7 @@ $wpopt_pc_home        = '%%WPOPT_PC_HOME%%';
 
 // A copy of this file that runs from another wp-content is a clone (staging, a migration)
 // still pointing at the original install: its engine is the other site's, and loading it made
-// the plugin of the clone die redeclaring wpopt_pc_default_config() (staging.emiliocalvo.es,
+// the plugin of the clone die redeclaring wpopt_pc_default_config() (a staging site,
 // 23/10/2026). The clone renders uncached until the plugin rewrites this file with its own paths.
 if ( '' !== $wpopt_pc_home && __DIR__ !== $wpopt_pc_home ) {
 	return;

@@ -2197,7 +2197,7 @@ trait WPOptimizing_Backups_Trait {
 
 			// Action Scheduler actions: store every action row for this hook. Their log rows are
 			// trace lines deleted without a copy, as in the general cleanup: a hundred per action,
-			// they turned a backup into gigabytes (the WP Total Updater site, 27/10/2026).
+			// they turned a backup into gigabytes (a very large site, 27/10/2026).
 			if ( 'action_scheduler' === $tipo ) {
 				$as_actions = $wpdb->prefix . 'actionscheduler_actions';
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery

@@ -876,7 +876,7 @@ trait WPOptimizing_Data_Ops_Trait {
 							if ( (string) $log_tbl === $as_logs ) {
 								$as_in = implode( ',', $as_ids ); // Already integer-cast above.
 								// In slices: one DELETE over millions of log rows outlived the web request
-								// (the WP Total Updater site, 28/10/2026).
+								// (a very large site, 28/10/2026).
 								do {
 									$as_sliced = $wpdb->query( "DELETE FROM `{$as_logs}` WHERE action_id IN ({$as_in}) LIMIT 5000" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- AS table name + integer-only ID list; identifiers cannot be bound via prepare().
 								} while ( 5000 === $as_sliced );

@@ -1322,7 +1322,7 @@ class WPOPT_Admin_UI {
 		 * EL ANÁLISIS SÓLO DONDE SE ENSEÑA. Leer, descifrar y atribuir el análisis entero (las
 		 * capas remotas, el mapa de ejecución, cada fila, las consultas sobre los meta) costaba
 		 * unos 3,5 s por carga en un sitio grande, y se hacía en TODAS las pestañas: también en
-		 * Documentación o Caché, que no lo usan (Mundotoro, 06/11/2026: 5–6,5 s cada pestaña
+		 * Documentación o Caché, que no lo usan (un sitio de noticias, 06/11/2026: 5–6,5 s cada pestaña
 		 * frente a 1,8 s del escritorio). Fuera de las pestañas de revisión basta con el número
 		 * de «Por identificar» del menú, que se guarda cada vez que se calcula de verdad.
 		 */

@@ -703,7 +703,7 @@ function wpoptimizing_scan_defer_step( $delay = 0 ) {
 	if ( function_exists( 'as_schedule_single_action' ) ) {
 		// One re-check at a time, as wp_next_scheduled() does below. Without it, a scan started
 		// while an automatic one was waiting for the off-peak window added a second chain that
-		// never died: each waiting step scheduled its own successor (emiliocalvo.es, 09/11/2026,
+		// never died: each waiting step scheduled its own successor (a real site, 09/11/2026,
 		// two steps every 15 minutes). Only PENDING counts: the step running this is in progress
 		// and must still schedule the next one.
 		if ( function_exists( 'as_get_scheduled_actions' ) && as_get_scheduled_actions(
@@ -816,7 +816,7 @@ function wpoptimizing_scan_run_step() {
 			$state['heartbeat'] = time();
 			// A wait is not a death: without this the watchdog saw 3 silent minutes, counted a
 			// retry on every admin poll and failed a scan that was only waiting for the night
-			// (emiliocalvo.es, 08/12/2026: four «retries» by 11:00).
+			// (a real site, 08/12/2026: four «retries» by 11:00).
 			$state['retries']   = 0;
 			$state['wait_until'] = time() + max( 60, (int) apply_filters( 'wpoptimizing_scan_defer_seconds', 15 * MINUTE_IN_SECONDS ) );
 			update_option( 'wpoptimizing_scan_state', $state, false );

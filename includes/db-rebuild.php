@@ -2,7 +2,7 @@
 /**
  * Tables too big to rebuild from a click, rebuilt by WP-Cron instead.
  *
- * «Optimize all» on the WP Total Updater site (28/10/2026) refused three tables of
+ * «Optimize all» on a very large site (28/10/2026) refused three tables of
  * 4.5 GB, 1.7 GB and 635 MB and told the customer to run «wp db query "OPTIMIZE TABLE …"» on the
  * server. Most customers cannot, and those three had almost nothing to give back: rebuilding
  * them would have taken minutes and gigabytes of temporary disk to recover nothing.
@@ -10,7 +10,7 @@
  * The free space is estimated, not read. DATA_FREE only counts whole free extents: a local
  * 134 MB table with 90% of its rows deleted reported 5 MB free and shrank to 16 MB once rebuilt.
  * So the live rows are measured instead (a sample of their real length times the row count)
- * and compared with what the table takes. On wptotalupdater that gave 1.0 GB of rows for a
+ * and compared with what the table takes. On a very large site that gave 1.0 GB of rows for a
  * 833 MB table and 3.9 GB for a 4.5 GB one: nothing to recover, as the rebuild would have shown.
  *
  * So a big table is first weighed (decided with Emilio, 28/10/2026). With little free space it

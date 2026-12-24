@@ -80,7 +80,7 @@ function wpoptimizing_shared_libraries() {
 		),
 		/*
 		 * El instalador de OTGS va dentro de WPML, WooCommerce Multilingual y el resto de
-		 * productos de OneTheme/Toolset, y existe también como plugin suelto. En emiliocalvo.es
+		 * productos de OneTheme/Toolset, y existe también como plugin suelto. En un sitio real
 		 * (23/10/2026) `otgs_installer_products_urls` salía como huérfana SEGURA del plugin suelto,
 		 * ya borrado, mientras WPML la volvía a escribir tras cada borrado. Las claves salen de
 		 * las constantes y literales de vendor/otgs/installer: PRODUCTS_CONFIG_KEY,

@@ -177,7 +177,7 @@ trait WPOptimizing_Cache_Trait {
 		if ( ! $can['ok'] ) {
 			echo '<p>' . esc_html( $this->dropin_refusal_text( $kind, $can['reason'], '' !== $name ? $name : $file ) ) . '</p>';
 			// The way out of «use its cache or deactivate it first»: bring its settings over before
-			// switching (seen on Mundotoro with WP Rocket, 07/11/2026).
+			// switching (seen on a news site with WP Rocket, 07/11/2026).
 			if ( 'active_cache' === $can['reason'] && function_exists( 'wpoptimizing_importer_detected' ) && array() !== wpoptimizing_importer_detected() ) {
 				$imp_url = add_query_arg( array( 'page' => 'wpoptimizing-settings' ), admin_url( 'admin.php' ) ) . '#wpopt-set-importer';
 				echo '<p><a href="' . esc_url( $imp_url ) . '">' . esc_html__( 'Import from another plugin', 'wpoptimizing' ) . ' →</a></p>';

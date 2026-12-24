@@ -126,7 +126,7 @@ function wpoptimizing_attribution_shield( $tipo, $value, array $slugs = array() 
  * Query Monitor, LudicrousDB, HyperDB, W3 Total Cache's database cache and the SQLite
  * integration install a db.php whose code lives in their own folder, so the runtime map's
  * SQL-level capture saw them on the stack of EVERY write and recorded them as the certain owner
- * (emiliocalvo.es, 16/10/2026: Avada's fusion_options, cron, rewrite_rules and 59 more given to
+ * (a real site, 16/10/2026: Avada's fusion_options, cron, rewrite_rules and 59 more given to
  * Query Monitor). The mu-plugin no longer does it and purges its map once; this catches the
  * same rows wherever an older scan or map still carries them. Keys with the plugin's own prefix
  * stay theirs.

@@ -672,7 +672,7 @@ trait WPOptimizing_Remote_Maps_Trait {
 				// When that plugin is not here but one whose slug starts the same way is, the
 				// folder is far more likely to be the installed one's: uploads/mainwp is written
 				// by MainWP Child, and the name pointed it at MainWP Dashboard, absent, which made
-				// it an orphan offered for deletion (emiliocalvo.es, 09/11/2026). A guess, then,
+				// it an orphan offered for deletion (a real site, 09/11/2026). A guess, then,
 				// not a verdict: weak, so it waits in Pending.
 				$guess = $this->resolve_remote_fs_extension( $rel );
 				if ( '' !== (string) ( $guess['slug'] ?? '' ) && self::fs_name_guess_is_ambiguous( explode( '|', (string) $guess['slug'] ), $this->installed_extension_slugs() ) ) {

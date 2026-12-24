@@ -1272,7 +1272,7 @@ function wpopt_pc_cron_spawn( $sidecar ) {
  * before it has passed it on, and closing right after the write lost every call — the log never
  * showed it (found on limpio.local, 09/11/2026). A fixed 10 ms, as spawn_cron() waits, was not
  * enough behind Plesk's nginx → Apache → PHP-FPM: nginx logged the call as 499 (client gone) and
- * WordPress never ran it (Mundotoro, 09/11/2026). So it waits for the first byte of the answer,
+ * WordPress never ran it (a news site, 09/11/2026). So it waits for the first byte of the answer,
  * which wp-cron.php sends at once (it finishes its own request before running the tasks), with
  * $linger only as the limit when something is wrong. The visitor's answer has gone out already:
  * on PHP-FPM the triggering hit measured 8–40 ms, the same as any other.
@@ -1332,7 +1332,7 @@ function wpopt_pc_cron_send( array $req, $budget = 0.15, $linger = 0.5 ) {
 		// Read until the answer's first bytes really arrive. Waiting only for the socket to be
 		// readable was not enough over TLS 1.3: the server's session tickets, sent right after
 		// the handshake, make it readable at once, the wait ended, the connection closed and
-		// Plesk's nginx logged 499 again (Mundotoro, 09/11/2026). fread() returns only
+		// Plesk's nginx logged 499 again (a news site, 09/11/2026). fread() returns only
 		// application data, so an empty read means «not yet».
 		$until = microtime( true ) + (float) $linger;
 		while ( wpopt_pc_cron_wait( $fp, $until, true ) ) {

@@ -70,7 +70,7 @@ class WPOPT_General_Cleanup {
 	 * Where a cleanup cut short by its time budget keeps what it still has to do.
 	 *
 	 * Until 28/10/2026 a manual run that hit its two minutes simply stopped, and a scheduled one
-	 * tried again at most three times. On the WP Total Updater site, with 16 million
+	 * tried again at most three times. On a very large site, with 16 million
 	 * Action Scheduler log rows, that meant clicking the button a hundred times — and a customer
 	 * cannot be told to do that, nor to empty a table over SSH they may not have. Now a run that
 	 * stops at its budget leaves here the tasks it did not finish and schedules the next pass,
@@ -3660,7 +3660,7 @@ class WPOPT_General_Cleanup {
 	 * Log rows older than the cutoff, by ranges of their primary key, whatever their action.
 	 *
 	 * Through the action_id index, one slice of 5,000 took three to four seconds on
-	 * the WP Total Updater site: about 1,200 rows a second, so its 16 million rows would
+	 * a very large site: about 1,200 rows a second, so its 16 million rows would
 	 * have taken more than a hundred runs (28/10/2026). An action's log rows are spread over the
 	 * whole table, and every one is a random read. Rows in a primary-key range sit together, and
 	 * the same deletion ran 2.7 times faster on a test table that fitted in memory.
@@ -3743,7 +3743,7 @@ class WPOPT_General_Cleanup {
 			$in = implode( ',', $ids ); // absint-only, safe to inline.
 			// Their logs are deleted without a copy. They are trace lines («action started»,
 			// «action complete») Action Scheduler runs without, and they can be a hundred per
-			// action: 27 million rows on the WP Total Updater site (27/10/2026), which would
+			// action: 27 million rows on a very large site (27/10/2026), which would
 			// have meant a 4–5 GB backup of nothing anyone restores. The screen says so before the
 			// run, and the report counts them.
 			//
