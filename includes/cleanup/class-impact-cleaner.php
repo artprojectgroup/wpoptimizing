@@ -1953,9 +1953,11 @@ class WPOPT_Impact_Cleaner {
 		if ( function_exists( 'wpoptimizing_db_live_stats' ) ) {
 			wpoptimizing_db_live_stats();
 		}
-		$map  = array();
+		$map = array();
+		// Aliased: MySQL 8 names the column TABLE_NAME however the query spells it, so reading
+		// 'table_name' found nothing and every table showed 0 B in the results.
 		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			'SELECT table_name, (data_length + index_length) AS size_bytes FROM information_schema.TABLES WHERE table_schema = DATABASE()',
+			'SELECT TABLE_NAME AS tname, (DATA_LENGTH + INDEX_LENGTH) AS size_bytes FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE()',
 			ARRAY_A
 		);
 		if ( ! is_array( $rows ) || empty( $rows ) ) {
@@ -1965,7 +1967,7 @@ class WPOPT_Impact_Cleaner {
 			return $map;
 		}
 		foreach ( $rows as $row ) {
-			$table = (string) ( $row['table_name'] ?? $row['Name'] ?? '' );
+			$table = (string) ( $row['tname'] ?? $row['Name'] ?? '' );
 			if ( '' === $table ) {
 				continue;
 			}
