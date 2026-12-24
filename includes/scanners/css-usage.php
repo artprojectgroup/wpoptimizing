@@ -633,11 +633,17 @@ function wpoptimizing_ccss_drop_marked_blocks( $css ) {
  * A declaration whose value does not close its quotes or brackets is not touched: it may hold a
  * «;» inside, and then where it ends is not known; its name counts as used.
  *
+ * The page's own markup reads them too: Avada writes the size and family of every title in its
+ * style attribute («font-size:var(--awb-typography1-font-size)»), so a property only read there
+ * was dropped and the h1 of wpoptimizing.com painted at 16 px instead of 70 until the stylesheets
+ * arrived (24/12/2026).
+ *
  * @since 0.1.0
- * @param string $css Reduced stylesheet.
+ * @param string $css  Reduced stylesheet.
+ * @param string $page Markup whose var() uses count as well.
  * @return string
  */
-function wpoptimizing_ccss_prune_custom_properties( $css ) {
+function wpoptimizing_ccss_prune_custom_properties( $css, $page = '' ) {
 	$css = (string) $css;
 	if ( false === strpos( $css, '--' ) ) {
 		return $css;
@@ -657,7 +663,7 @@ function wpoptimizing_ccss_prune_custom_properties( $css ) {
 		$defs[ $d[2] ][] = $value;
 	}
 	$outside = (string) preg_replace( $pattern, '$1', $css );
-	if ( preg_match_all( '/var\(\s*(--[A-Za-z0-9_-]+)/', $outside, $m ) ) {
+	if ( preg_match_all( '/var\(\s*(--[A-Za-z0-9_-]+)/', $outside . "\n" . (string) $page, $m ) ) {
 		foreach ( $m[1] as $name ) {
 			$used[ $name ] = true;
 		}
@@ -1200,18 +1206,58 @@ function wpoptimizing_ccss_pinned_hidden( $body ) {
 }
 
 /**
+ * Markup with the classes the page's own inline scripts add while it is being parsed. Pure.
+ *
+ * An inline script runs before the first paint, so what it adds is part of it, and the crawler
+ * never sees it. Avada collapses its menu that way: without the «.collapse-enabled» rules the
+ * whole menu painted open in several rows, and then faded away for 300 ms when the stylesheets
+ * arrived (wpoptimizing.com, 24/12/2026). Only literal names, from scripts that are not delayed.
+ *
+ * @since 0.1.3
+ * @param string $html The whole page as served.
+ * @return string An empty element with those classes, or '' when there are none.
+ */
+function wpoptimizing_ccss_inline_script_markup( $html ) {
+	if ( ! preg_match_all( '#<script\b([^>]*)>(.*?)</script>#is', (string) $html, $scripts, PREG_SET_ORDER ) ) {
+		return '';
+	}
+	$classes = array();
+	foreach ( $scripts as $script ) {
+		if ( preg_match( '/\bsrc\s*=/i', $script[1] ) ) {
+			continue;
+		}
+		if ( preg_match( '/\btype\s*=\s*["\']?([^"\'\s>]+)/i', $script[1], $type ) && ! in_array( strtolower( $type[1] ), array( 'text/javascript', 'application/javascript' ), true ) ) {
+			continue;
+		}
+		if ( ! preg_match_all( '/\bclassList\.add\(([^()]*)\)/', $script[2], $calls ) ) {
+			continue;
+		}
+		foreach ( $calls[1] as $arguments ) {
+			if ( preg_match_all( '/(["\'])(-?[A-Za-z_][A-Za-z0-9_-]*)\1/', $arguments, $names ) ) {
+				foreach ( $names[2] as $name ) {
+					$classes[ $name ] = true;
+				}
+			}
+		}
+	}
+	return $classes ? '<div class="' . implode( ' ', array_keys( $classes ) ) . '"></div>' : '';
+}
+
+/**
  * The whole extraction for one document. Pure.
  *
  * @since 0.1.0
  * @param string $css  Concatenated stylesheets.
- * @param string $html Rendered page.
+ * @param string $html Markup of the first screen.
+ * @param string $page The whole page as served, for the custom properties its style attributes
+ *                     and inline styles read. Empty: only those of $html.
  * @return string
  */
-function wpoptimizing_ccss_extract( $css, $html ) {
+function wpoptimizing_ccss_extract( $css, $html, $page = '' ) {
 	$tokens  = wpoptimizing_ccss_document_tokens( $html );
 	$reduced = wpoptimizing_ccss_reduce( $css, $tokens );
 	$reduced = wpoptimizing_ccss_prune_keyframes( $reduced );
-	$reduced = wpoptimizing_ccss_prune_custom_properties( $reduced );
+	$reduced = wpoptimizing_ccss_prune_custom_properties( $reduced, $html . "\n" . $page );
 	return trim( wpoptimizing_ccss_prune_font_faces( $reduced ) );
 }
 /**
