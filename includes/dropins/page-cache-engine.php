@@ -1383,7 +1383,21 @@ function wpopt_pc_buffer_phase_ok( $phase ) {
 }
 
 /**
- * Did this response emit a Set-Cookie header? Pure.
+ * Cookies that say nothing about the visitor's page, so setting one does not stop it from being
+ * stored. Only names whose code has been read: both are sent to every visitor and read back only
+ * on the admin screen that creates a booking or an appointment by hand, to preselect the
+ * currency (WooCommerce Multilingual for Bookings, WooCommerce Appointments for its own). With
+ * them, no page but the home page of a shop was ever stored (26/12/2026).
+ *
+ * @since 0.1.12
+ * @return string[]
+ */
+function wpopt_pc_harmless_cookies() {
+	return array( '_wcml_appointment_currency', '_wcml_booking_currency' );
+}
+
+/**
+ * Did this response emit a Set-Cookie header that ties it to a visitor? Pure.
  *
  * @since 0.1.0
  * @param array $headers Output of headers_list().
@@ -1391,7 +1405,8 @@ function wpopt_pc_buffer_phase_ok( $phase ) {
  */
 function wpopt_pc_response_sets_cookie( $headers ) {
 	foreach ( (array) $headers as $header ) {
-		if ( 0 === stripos( (string) $header, 'set-cookie:' ) ) {
+		if ( 0 === stripos( (string) $header, 'set-cookie:' )
+			&& ! in_array( trim( (string) strstr( substr( (string) $header, 11 ), '=', true ) ), wpopt_pc_harmless_cookies(), true ) ) {
 			return true;
 		}
 	}

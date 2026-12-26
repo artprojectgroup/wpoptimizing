@@ -103,6 +103,34 @@ function wpoptimizing_plugin_action_links( $links ) {
 }
 
 /**
+ * On the Plugins screen, every inactive plugin leads to its uninstall together with its data.
+ *
+ * @since 0.1.12
+ * @param string[] $links Row links.
+ * @param string   $file  Plugin file.
+ * @return string[]
+ */
+function wpoptimizing_uninstall_with_data_link( $links, $file ) {
+	if ( ! isset( $links['delete'] ) || ! current_user_can( wpoptimizing_cap() ) ) {
+		return $links; // WordPress offers no delete here: active, or not allowed.
+	}
+	$slug                     = false !== strpos( $file, '/' ) ? explode( '/', $file, 2 )[0] : basename( $file, '.php' );
+	$url                      = add_query_arg(
+		array(
+			'page'            => 'wpoptimizing',
+			'tab'             => 'inactive',
+			'isec'            => 'proj',
+			's'               => rawurlencode( $slug ),
+			'wpopt_with_data' => 1,
+		),
+		admin_url( 'admin.php' )
+	);
+	$links['wpopt-uninstall'] = '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Delete with its data', 'wpoptimizing' ) . '</a>';
+	return $links;
+}
+add_filter( 'plugin_action_links', 'wpoptimizing_uninstall_with_data_link', 20, 2 );
+
+/**
  * Plugin activation hook.
  *
  * On a network-wide multisite activation, set up every existing subsite so each

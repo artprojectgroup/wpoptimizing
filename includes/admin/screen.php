@@ -965,6 +965,12 @@ function wpoptimizing_render_page() {
 		) . '</p></div>';
 	}
 
+	// Why the last analysis did not finish, until another one is asked for.
+	$wpopt_fail_msg = wpoptimizing_scan_recently_failed() ? (string) get_option( 'wpoptimizing_scan_failed_msg', '' ) : '';
+	if ( '' !== $wpopt_fail_msg ) {
+		echo '<div class="notice notice-error inline wpopt-notice"><p><strong>' . esc_html__( 'The last analysis did not finish.', 'wpoptimizing' ) . '</strong> ' . esc_html( $wpopt_fail_msg ) . '</p></div>';
+	}
+
 	// Overview status cards — the at-a-glance dashboard, only on the main landing
 	// (general tab), not on the standalone Settings page.
 	// Shown on every in-app tab (General, Orphans, Inactive, Active, Backups…) so
@@ -1700,6 +1706,23 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	echo '<div class="wpopt-wizard-step" data-step="' . (int) ++$wiz_n . '">';
 	echo '<h3 class="wpopt-wizard-step-title">' . esc_html__( 'Performance', 'wpoptimizing' ) . '</h3>';
 	echo '<p class="wpopt-wizard-step-lead">' . esc_html__( 'Safe, reversible speed-ups. Sensible defaults are pre-selected; uncheck anything you would rather skip.', 'wpoptimizing' ) . '</p>';
+	// Page cache and browser side, with the values of wizard-defaults.php.
+	echo '<div class="wpopt-wizard-panel">';
+	echo '<label class="wpopt-toggle wpopt-toggle--block">';
+	echo '<input type="checkbox" id="wpopt-wizard-pagecache" class="wpopt-toggle-input" checked />';
+	echo '<span class="wpopt-toggle-track" aria-hidden="true"><span class="wpopt-toggle-knob"></span></span>';
+	echo '<span class="wpopt-toggle-label"><strong>' . esc_html__( 'Enable the page cache (recommended).', 'wpoptimizing' ) . '</strong> '
+		. esc_html__( 'Visitors get each page already made, without waiting for WordPress. It is cleared by itself when the content changes, and is not switched on if another plugin or your hosting already does this.', 'wpoptimizing' )
+		. '</span></label>';
+	echo '</div>';
+	echo '<div class="wpopt-wizard-panel">';
+	echo '<label class="wpopt-toggle wpopt-toggle--block">';
+	echo '<input type="checkbox" id="wpopt-wizard-browser" class="wpopt-toggle-input" checked />';
+	echo '<span class="wpopt-toggle-track" aria-hidden="true"><span class="wpopt-toggle-knob"></span></span>';
+	echo '<span class="wpopt-toggle-label"><strong>' . esc_html__( 'Speed up pages in the browser (recommended).', 'wpoptimizing' ) . '</strong> '
+		. esc_html__( 'Minifies CSS and JavaScript and loads images, videos and backgrounds as they come near. Check your key pages afterwards; everything can be changed in Speed › Page & browser.', 'wpoptimizing' );
+	echo '</span></label>';
+	echo '</div>';
 	// Object cache opt-in — on by default (native), installed when the first
 	// analysis starts. Only offered when no drop-in is present yet.
 	if ( ! defined( 'WPOPT_DROPIN_DEST' ) || ! file_exists( WPOPT_DROPIN_DEST ) ) {
@@ -1785,6 +1808,11 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 			'resize_uploads' => false,
 			'serve_nextgen'  => true,
 		);
+	// A site that has never saved its image settings starts with both on.
+	if ( false === get_option( 'wpoptimizing_image_settings' ) ) {
+		$wiz_img['resize_uploads'] = true;
+		$wiz_img['lossless']       = true;
+	}
 	// Serve next-gen on the front-end (default on).
 	echo '<div class="wpopt-wizard-panel">';
 	echo '<label class="wpopt-toggle wpopt-toggle--block">';
@@ -1876,12 +1904,18 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	var ps=document.getElementById("wpopt-wizard-preset");
 	var cc=document.getElementById("wpopt-wizard-cache");
 	var dd=document.getElementById("wpopt-wizard-dedup");
+	var pc=document.getElementById("wpopt-wizard-pagecache");
+	var br=document.getElementById("wpopt-wizard-browser");
+	var dy=document.getElementById("wpopt-wizard-daily");
 	var sa=document.getElementById("wpopt-wizard-assets");
 	var saa=document.getElementById("wpopt-wizard-assets-auto");
 	var extra=[];
 	if(ps&&ps.value){extra.push("wpopt_wizard_profile="+encodeURIComponent(ps.value));}
 	if(cc&&cc.checked){extra.push("wpopt_wizard_cache=1");}
 	if(dd&&dd.checked){extra.push("wpopt_wizard_dedup=1");}
+	if(pc&&pc.checked){extra.push("wpopt_wizard_pagecache=1");}
+	if(br&&br.checked){extra.push("wpopt_wizard_browser=1");}
+	if(dy&&dy.checked){extra.push("wpopt_wizard_daily=1");}
 	if(sa&&sa.checked){extra.push("wpopt_wizard_assets=1");}
 	if(saa&&saa.checked){extra.push("wpopt_wizard_assets_auto=1");}
 	var gf=document.getElementById("wpopt-wizard-gfonts");
@@ -2002,6 +2036,17 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 			}
 		}
 	}
+	// Page cache and browser side: over the profile's values, under the import's.
+	$wiz_todo = array();
+	foreach ( array(
+		'page_cache' => 'wpopt_wizard_pagecache',
+		'browser'    => 'wpopt_wizard_browser',
+	) as $wiz_group => $wiz_param ) {
+		if ( isset( $q[ $wiz_param ] ) && '1' === sanitize_text_field( $q[ $wiz_param ] ) && ( 'page_cache' !== $wiz_group || ! wpoptimizing_page_cache_unsupported() ) ) {
+			wpoptimizing_wizard_defaults_save( $wiz_group );
+			$wiz_todo[ $wiz_group ] = 1;
+		}
+	}
 	// Independent advanced tweaks picked in the wizard (those not part of any
 	// profile). Merge them on top of whatever the profile enabled; restricted to
 	// the unprofiled set, so this param can never toggle anything else.
@@ -2025,10 +2070,14 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 		// Merged over what is saved: the wizard only asks about some settings, and writing just
 		// those dropped the rest (on-upload conversion, per-format quality, exclusions).
 		$wiz_prev = get_option( 'wpoptimizing_image_settings', array() );
+		$wiz_prev = is_array( $wiz_prev ) ? $wiz_prev : array();
+		if ( isset( $q['wpopt_wizard_img_serve'] ) ) {
+			$wiz_prev['serve_nextgen_page'] = 1; // Backgrounds and theme images too.
+		}
 		update_option(
 			'wpoptimizing_image_settings',
 			array_merge(
-				is_array( $wiz_prev ) ? $wiz_prev : array(),
+				$wiz_prev,
 				array(
 					'quality'        => max( 40, min( 100, $wiz_iq ) ),
 					'max_width'      => max( 0, min( 20000, $wiz_iw ) ),
@@ -2072,6 +2121,11 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 			}
 		}
 		update_option( 'wpoptimizing_notification_email', implode( ', ', $wiz_emails ), false );
+	}
+
+	// Switched on by wpoptimizing_wizard_finish() on the next load, or by the network's wizard.
+	if ( $wiz_todo ) {
+		update_option( WPOPTIMIZING_WIZARD_FINISH_OPTION, $wiz_todo, false );
 	}
 
 	// Import from other plugins (and deactivate them): last, so what is imported

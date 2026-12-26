@@ -94,6 +94,11 @@ function wpoptimizing_namespace_learn( array $pairs, $table_prefix = '', $min = 
 			continue;
 		}
 		arsort( $slugs );
+		// One owner with almost all of them is the owner: a single stray key made every
+		// `updraft_*` option belong to two backup plugins (a shop, 26/12/2026).
+		if ( reset( $slugs ) >= 0.8 * array_sum( $slugs ) ) {
+			$slugs = array_slice( $slugs, 0, 1, true );
+		}
 		$out[ $token ] = implode( '|', array_keys( $slugs ) );
 	}
 	return $out;

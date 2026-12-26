@@ -423,6 +423,7 @@ function wpoptimizing_scan_do_stage( $key, $reason = 'manual' ) {
 
 	switch ( $key ) {
 		case 'prepare':
+			wpoptimizing_scan_require_disk();
 			wpoptimizing_scan_progress_update( $pct, __( 'Preparing scan…', 'wpoptimizing' ) );
 			if ( class_exists( 'WPOPT_Runtime_Evidence' ) ) {
 				WPOPT_Runtime_Evidence::reset();
@@ -466,6 +467,7 @@ function wpoptimizing_scan_do_stage( $key, $reason = 'manual' ) {
 			return wpoptimizing_scan_code_stage( $key, new WPOPT_Code_Scanner( get_theme_root(), 'theme' ) );
 
 		case 'impact_db':
+			wpoptimizing_scan_require_disk(); // The code stages have just written several MB.
 			wpoptimizing_scan_progress_update( $pct, __( 'Analyzing database records…', 'wpoptimizing' ) );
 			( new WPOPT_Impact_Cleaner() )->run();
 			break;
@@ -478,6 +480,7 @@ function wpoptimizing_scan_do_stage( $key, $reason = 'manual' ) {
 			break;
 
 		case 'fs_orphans':
+			wpoptimizing_scan_require_disk();
 			// CIRCUIT BREAKER: the file-orphan pass is the heaviest stage and, on some hosts
 			// (huge plugin trees, low memory/time limits), it can hard-fatal the worker before
 			// finishing — which would block the WHOLE analysis at this stage. We count how many
@@ -585,6 +588,19 @@ function wpoptimizing_scan_do_stage( $key, $reason = 'manual' ) {
 			break;
 	}
 	return true;
+}
+
+/**
+ * Stop the scan when the disk takes no more data, before it replaces good results with cut ones.
+ *
+ * @since 0.1.12
+ * @return void
+ * @throws RuntimeException When there is no room (wpoptimizing_scan_run_step() turns it into a failed scan).
+ */
+function wpoptimizing_scan_require_disk() {
+	if ( ! wpoptimizing_disk_accepts( WPOPT_DIR, 2097152 ) ) {
+		throw new RuntimeException( __( 'There is no space left to save the results: the disk is full or the hosting account has used up its quota. The previous results have been kept.', 'wpoptimizing' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Escaped where it is printed.
+	}
 }
 
 /**
@@ -817,7 +833,7 @@ function wpoptimizing_scan_run_step() {
 			// A wait is not a death: without this the watchdog saw 3 silent minutes, counted a
 			// retry on every admin poll and failed a scan that was only waiting for the night
 			// (a real site, 08/12/2026: four «retries» by 11:00).
-			$state['retries']   = 0;
+			$state['retries']    = 0;
 			$state['wait_until'] = time() + max( 60, (int) apply_filters( 'wpoptimizing_scan_defer_seconds', 15 * MINUTE_IN_SECONDS ) );
 			update_option( 'wpoptimizing_scan_state', $state, false );
 			wpoptimizing_scan_defer_step();
@@ -950,6 +966,7 @@ function wpoptimizing_scan_fail( $msg = '' ) {
 	delete_transient( 'wpoptimizing_scan_progress' );
 	delete_transient( 'wpoptimizing_scan_step_lock' );
 	update_option( 'wpoptimizing_scan_failed_at', time(), false );
+	update_option( 'wpoptimizing_scan_failed_msg', 'stalled' === $msg ? '' : substr( (string) $msg, 0, 400 ), false );
 	if ( '' !== (string) $msg && function_exists( 'wpoptimizing_audit_log' ) ) {
 		wpoptimizing_audit_log( 'scan_failed', array( 'error' => substr( (string) $msg, 0, 200 ) ) );
 	}

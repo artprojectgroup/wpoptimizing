@@ -212,6 +212,7 @@ class WPOPT_Media_Analysis_Job extends WPOPT_Media_Analyzer {
 
 		if ( ! $this->load() ) {
 			$this->start();
+			$this->save(); // From the first step on, a death leaves something to count and resume.
 		}
 		if ( 'done' === $this->state['phase'] ) {
 			return true;
@@ -404,6 +405,7 @@ class WPOPT_Media_Analysis_Job extends WPOPT_Media_Analyzer {
 	 * cursor they belong to.
 	 *
 	 * @return void
+	 * @throws RuntimeException When it cannot be written: without it the job would start over forever.
 	 */
 	protected function save() {
 		if ( ! is_dir( $this->dir ) ) {
@@ -415,12 +417,9 @@ class WPOPT_Media_Analysis_Job extends WPOPT_Media_Analyzer {
 			$this->state['sizes'][ $key ] = $this->file_size( $file );
 		}
 		$path = $this->dir . '/state.json';
-		$tmp  = wpoptimizing_atomic_tmp_path( $path );
-		if ( false !== file_put_contents( $tmp, wp_json_encode( $this->state ) ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-			// phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged
-			if ( ! @rename( $tmp, $path ) ) {
-				wp_delete_file( $tmp );
-			}
+		$why  = wpoptimizing_atomic_put( $path, (string) wp_json_encode( $this->state ) );
+		if ( '' !== $why ) {
+			throw new RuntimeException( 'disk' === $why ? esc_html__( 'No space left: the disk is full or the hosting account has used up its quota.', 'wpoptimizing' ) : esc_html__( 'The progress of the media analysis could not be saved to disk.', 'wpoptimizing' ) );
 		}
 	}
 

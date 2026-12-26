@@ -100,6 +100,22 @@ function wpoptimizing_write_cache_config_sidecar() {
 }
 
 /**
+ * Give the object cache a new salt: whatever its backend holds under the old one is never read again.
+ *
+ * Run at the end of the request that installs the drop-in. That request does not use it, so what it
+ * saves afterwards only reaches the database, while any visit in between fills the new cache with
+ * the options as they were a moment earlier: on a network the wizard left the page cache off and
+ * itself unanswered (26/12/2026). It covers what a store kept from another time, too.
+ *
+ * @since 0.1.12
+ * @return bool
+ */
+function wpoptimizing_cache_new_salt() {
+	update_option( 'wpoptimizing_cache_salt', substr( md5( wp_generate_password( 24, false ) . ABSPATH ), 0, 12 ), false );
+	return wpoptimizing_write_cache_config_sidecar();
+}
+
+/**
  * Write a PHP file that a drop-in include()s on every request: temp file + rename, then OPcache
  * told about it.
  *

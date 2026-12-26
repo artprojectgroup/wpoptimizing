@@ -172,7 +172,9 @@ class WPOPT_FS_Orphans {
 		// directory and overwrites the destination in one step, so a reader never
 		// sees a missing or partially written file (copy()+delete left a window
 		// where the destination did not exist).
-		if ( file_exists( $this->csv_tmp_path ) ) {
+		if ( ! wpoptimizing_csv_complete( $this->csv_tmp_path ) ) {
+			wp_delete_file( $this->csv_tmp_path ); // Cut by a full disk: the previous list stays.
+		} else {
 			rename( $this->csv_tmp_path, WPOPT_CSV_SCAN_FS ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rename, WordPress.WP.AlternativeFunctions.rename_rename
 		}
 	}

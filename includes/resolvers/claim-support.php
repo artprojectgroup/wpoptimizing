@@ -156,3 +156,79 @@ function wpoptimizing_claim_is_corroborated( $clave, array $hermanas ) {
 	}
 	return false;
 }
+
+/**
+ * The extension a key names, among some slugs: the longest one written in it as whole words.
+ *
+ * Dashes and underscores count as the same separator. `mainwp_child_nossl` names `mainwp-child`
+ * and not `mainwp`, and the name of a platform that others carry as a surname
+ * (`pinterest_for_woocommerce`) only counts at the start of the key or as a folder of its own.
+ * a shop (26/12/2026): 303 options of MainWP Child given to MainWP, and Pinterest's, Mailjet's
+ * and Booking System's given to WooCommerce.
+ *
+ * @param string   $clave Key.
+ * @param string[] $slugs Candidate slugs.
+ * @return string The slug as given, or ''.
+ */
+function wpoptimizing_claim_slug_in_key( $clave, array $slugs ) {
+	$k     = '_' . preg_replace( '/[^a-z0-9\/]+/', '_', strtolower( (string) $clave ) ) . '_';
+	$k     = (string) preg_replace( '/^_+(?:site_transient_timeout_|site_transient_|transient_timeout_|transient_)?_*/', '_', $k );
+	$mejor = '';
+	$largo = 0;
+	foreach ( $slugs as $slug ) {
+		$s = trim( (string) preg_replace( '/[^a-z0-9]+/', '_', strtolower( (string) $slug ) ), '_' );
+		$n = strlen( $s );
+		if ( $n < 3 || $n <= $largo ) {
+			continue;
+		}
+		$pos = strpos( $k, $s );
+		while ( false !== $pos && ( ctype_alnum( $k[ $pos - 1 ] ) || ctype_alnum( $k[ $pos + $n ] ) ) ) {
+			$pos = strpos( $k, $s, $pos + 1 );
+		}
+		if ( false === $pos ) {
+			continue;
+		}
+		if ( 1 !== $pos && '/' !== $k[ $pos + $n ] && in_array( $s, array( 'woocommerce', 'wordpress', 'elementor', 'jetpack' ), true ) ) {
+			continue;
+		}
+		$mejor = (string) $slug;
+		$largo = $n;
+	}
+	return $mejor;
+}
+
+/**
+ * Does what the assistant said about an extension that is NOT installed hold up?
+ *
+ * Its «certain» means one single extension of the corpus writes that exact name in its code,
+ * and that is not ownership: WooCommerce builds `_date_completed` at runtime, so the only one
+ * spelling it out was an importer, and generic names (`debug_mode`, `facebook_config`) belong to
+ * whoever was read. Those rows went straight to Orphans under a plugin nobody ever installed
+ * (two shops, 26/12/2026). It holds when the key carries the name of the
+ * extension, or when the site keeps other keys of it: a family with the same prefix, or five.
+ *
+ * @param string   $slug     Owner given.
+ * @param string   $clave    Key.
+ * @param string[] $hermanas Every key of this site given to the same owner.
+ * @param string   $tipo     Kind of record.
+ * @return bool
+ */
+function wpoptimizing_claim_absent_owner_holds( $slug, $clave, array $hermanas, $tipo = '' ) {
+	$plataforma = class_exists( 'WPOPT_WP_Core_Registry' ) ? (string) WPOPT_WP_Core_Registry::known_platform_meta_owner( $tipo, $clave ) : '';
+	if ( '' !== $plataforma && $plataforma !== (string) $slug ) {
+		return false;
+	}
+	$razon = wpoptimizing_claim_namespace_reason( $slug, $clave );
+	// `cart` or `google` in a slug name nobody.
+	$comun = 0 === strpos( $razon, 'tramo:' ) && function_exists( 'wpoptimizing_namespace_generic_tokens' ) && in_array( substr( $razon, 6 ), wpoptimizing_namespace_generic_tokens(), true );
+	if ( ( '' !== $razon && ! $comun ) || count( $hermanas ) >= 5 ) {
+		return true;
+	}
+	$palabras = array_filter( preg_split( '/[^a-z0-9]+/', strtolower( (string) $clave ) ) );
+	foreach ( wpoptimizing_claim_tokens( $slug ) as $tramo ) {
+		if ( strlen( $tramo ) >= 5 && ! in_array( $tramo, array( 'woocommerce', 'wordpress' ), true ) && in_array( $tramo, $palabras, true ) ) {
+			return true;
+		}
+	}
+	return wpoptimizing_claim_is_corroborated( ltrim( (string) $clave, '_' ), array_map( static fn( $h ) => ltrim( (string) $h, '_' ), $hermanas ) );
+}

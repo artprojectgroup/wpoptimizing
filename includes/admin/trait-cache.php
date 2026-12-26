@@ -411,6 +411,12 @@ trait WPOptimizing_Cache_Trait {
 		// Write config first so the drop-in picks the right backend on first load.
 		$this->write_cache_config_sidecar();
 
+		// A store left from another time (a copied site, a drop-in removed by hand) would come back
+		// with its old options.
+		if ( ! file_exists( $dest ) ) {
+			$this->delete_object_cache_store();
+		}
+
 		// Copy into wp-content/object-cache.php via a temp file and rename(). A plain copy is
 		// not atomic: a request arriving mid-write loads a TRUNCATED drop-in, and a truncated
 		// drop-in is a fatal during bootstrap — before any of this plugin's recovery paths
@@ -435,10 +441,39 @@ trait WPOptimizing_Cache_Trait {
 		if ( function_exists( 'opcache_invalidate' ) ) {
 			@opcache_invalidate( $dest, true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 		}
+		$blog_id = get_current_blog_id();
+		add_action(
+			'shutdown',
+			static function () use ( $blog_id ) {
+				$switched = is_multisite() && get_current_blog_id() !== $blog_id;
+				if ( $switched ) {
+					switch_to_blog( $blog_id );
+				}
+				wpoptimizing_cache_new_salt();
+				if ( $switched ) {
+					restore_current_blog();
+				}
+			},
+			PHP_INT_MAX
+		);
 		if ( function_exists( 'wpoptimizing_audit_log' ) ) {
 			wpoptimizing_audit_log( 'cache_dropin_install', array( 'backend' => $this->get_cache_settings()['backend'] ) );
 		}
 		$this->cache_flash( __( 'Persistent object cache enabled.', 'wpoptimizing' ), 'updated' );
+	}
+
+	/**
+	 * Delete the SQLite store of the object cache.
+	 *
+	 * @return void
+	 */
+	protected function delete_object_cache_store() {
+		$dir = defined( 'WPOPT_CACHE_DIR' ) ? WPOPT_CACHE_DIR : WP_CONTENT_DIR . '/cache';
+		foreach ( array( '', '-wal', '-shm' ) as $suffix ) {
+			if ( file_exists( $dir . '/wpopt-object-cache.sqlite' . $suffix ) ) {
+				wp_delete_file( $dir . '/wpopt-object-cache.sqlite' . $suffix );
+			}
+		}
 	}
 
 	/**
@@ -472,12 +507,7 @@ trait WPOptimizing_Cache_Trait {
 		if ( file_exists( $cfg ) ) {
 			wp_delete_file( $cfg );
 		}
-		$cache_dir = defined( 'WPOPT_CACHE_DIR' ) ? WPOPT_CACHE_DIR : WP_CONTENT_DIR . '/cache';
-		foreach ( array( '/wpopt-object-cache.sqlite', '/wpopt-object-cache.sqlite-wal', '/wpopt-object-cache.sqlite-shm' ) as $f ) {
-			if ( file_exists( $cache_dir . $f ) ) {
-				wp_delete_file( $cache_dir . $f );
-			}
-		}
+		$this->delete_object_cache_store();
 		if ( function_exists( 'wpoptimizing_audit_log' ) ) {
 			wpoptimizing_audit_log( 'cache_dropin_uninstall', array() );
 		}

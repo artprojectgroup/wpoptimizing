@@ -297,6 +297,23 @@ function wpoptimizing_attr_suggest_auto_match( $value, $type = '' ) {
 }
 
 /**
+ * Every name the assistant gave to an owner on this site.
+ *
+ * @param string $slug Owner.
+ * @return string[]
+ */
+function wpoptimizing_attr_suggest_auto_siblings( $slug ) {
+	$slug = strtolower( (string) $slug );
+	$out  = array();
+	foreach ( wpoptimizing_attr_suggest_auto_store() as $name => $e ) {
+		if ( strtolower( (string) ( $e['slug'] ?? '' ) ) === $slug ) {
+			$out[] = (string) $name;
+		}
+	}
+	return $out;
+}
+
+/**
  * Every extension the shared runtime map saw registering these names.
  *
  * The gateway names the owner of a key, and that is not the same as nobody else using it:

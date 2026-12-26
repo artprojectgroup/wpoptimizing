@@ -59,6 +59,65 @@ function wpoptimizing_atomic_tmp_path( $path ) {
 }
 
 /**
+ * Does the disk take new data here? Writes a probe and deletes it.
+ *
+ * disk_free_space() answers for the server's disk, not for the hosting account's quota: a shop
+ * had 79 GB free and could not write one more byte (26/12/2026).
+ *
+ * @since 0.1.12
+ * @param string $dir   Folder.
+ * @param int    $bytes Size of the probe.
+ * @return bool
+ */
+function wpoptimizing_disk_accepts( $dir, $bytes = 1048576 ) {
+	$dir = rtrim( (string) $dir, '/' );
+	if ( '' === $dir || ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) ) {
+		return false;
+	}
+	$bytes = max( 1, (int) $bytes );
+	$probe = $dir . '/.wpopt-disk.tmp.' . uniqid( '', true );
+	$wrote = @file_put_contents( $probe, str_repeat( '0', $bytes ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.PHP.NoSilencedErrors.Discouraged -- A refusal is the answer being looked for.
+	if ( file_exists( $probe ) ) {
+		wp_delete_file( $probe );
+	}
+	return $bytes === $wrote;
+}
+
+/**
+ * Write a file whole and swap it in, or leave the previous one and no leftovers.
+ *
+ * @since 0.1.12
+ * @param string $path Destination.
+ * @param string $data Contents.
+ * @return string '' when done; 'disk' when there is no room; 'write' for any other failure.
+ */
+function wpoptimizing_atomic_put( $path, $data ) {
+	$tmp = wpoptimizing_atomic_tmp_path( $path );
+	// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents, WordPress.WP.AlternativeFunctions.rename_rename, WordPress.PHP.NoSilencedErrors.Discouraged
+	if ( strlen( (string) $data ) === @file_put_contents( $tmp, (string) $data ) && @rename( $tmp, $path ) ) {
+		return '';
+	}
+	if ( file_exists( $tmp ) ) {
+		wp_delete_file( $tmp );
+	}
+	$dir = dirname( (string) $path );
+	return is_dir( $dir ) && wp_is_writable( $dir ) && ! wpoptimizing_disk_accepts( $dir, max( 65536, strlen( (string) $data ) ) ) ? 'disk' : 'write';
+}
+
+/**
+ * Was this CSV written to the end? A full disk cuts it: empty, or with half a last row.
+ *
+ * @since 0.1.12
+ * @param string $path CSV just written.
+ * @return bool
+ */
+function wpoptimizing_csv_complete( $path ) {
+	clearstatcache( true, (string) $path );
+	$size = is_file( $path ) ? (int) filesize( $path ) : 0;
+	return $size > 0 && "\n" === file_get_contents( $path, false, null, $size - 1, 1 ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- One byte of our own file.
+}
+
+/**
  * Write a DB-scan result CSV (shared header) through a temp file and swap it in.
  *
  * The extension-attribution scan and the empty-values scan write the same CSV shape to the
@@ -69,7 +128,8 @@ function wpoptimizing_atomic_tmp_path( $path ) {
  * @param string $path Destination CSV.
  * @param array  $rows Rows: type, value, suggested_status, project_status, project_origins,
  *                     project_slugs, size_bytes, count_rows, confianza.
- * @return bool Whether the file was swapped in.
+ * @return bool Whether the file was swapped in. When it could not be written whole, the previous
+ *              one stays: an empty list in its place read as «nothing found».
  */
 function wpoptimizing_write_db_scan_csv( $path, $rows ) {
 	$tmp_path = wpoptimizing_atomic_tmp_path( $path );
@@ -80,10 +140,14 @@ function wpoptimizing_write_db_scan_csv( $path, $rows ) {
 	if ( false === $fh ) {
 		return false;
 	}
-	fputcsv( $fh, array( 'type', 'value', 'suggested_status', 'project_status', 'project_origins', 'project_slugs', 'size_bytes', 'count_rows', 'confianza' ), ',', '"', '\\' );
+	$ok = false !== fputcsv( $fh, array( 'type', 'value', 'suggested_status', 'project_status', 'project_origins', 'project_slugs', 'size_bytes', 'count_rows', 'confianza' ), ',', '"', '\\' );
 	foreach ( (array) $rows as $item ) {
-		fputcsv( $fh, $item, ',', '"', '\\' );
+		$ok = $ok && false !== fputcsv( $fh, $item, ',', '"', '\\' );
 	}
 	fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-	return file_exists( $tmp_path ) && rename( $tmp_path, $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rename, WordPress.WP.AlternativeFunctions.rename_rename
+	if ( ! $ok || ! wpoptimizing_csv_complete( $tmp_path ) ) {
+		wp_delete_file( $tmp_path );
+		return false;
+	}
+	return rename( $tmp_path, $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rename, WordPress.WP.AlternativeFunctions.rename_rename
 }

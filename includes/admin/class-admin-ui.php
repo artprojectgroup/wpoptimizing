@@ -471,6 +471,7 @@ class WPOPT_Admin_UI {
 					'autoload_aggressive',
 					array(
 						'count' => (int) $res['deactivated'],
+						'bytes' => (int) $res['bytes'],
 						'items' => array_slice( $res['names'], 0, 50 ),
 					)
 				);
@@ -483,6 +484,11 @@ class WPOPT_Admin_UI {
 						/* translators: %d: number of options whose autoload was turned off. */
 						_n( 'Autoload turned off for %d non-essential option (reversible).', 'Autoload turned off for %d non-essential options (reversible).', (int) $res['deactivated'], 'wpoptimizing' ),
 						(int) $res['deactivated']
+					) . ' ' . sprintf(
+						/* translators: 1: size taken out of autoload, 2: size still loaded on every request. */
+						__( '%1$s less on every request; %2$s still load because WordPress, your theme or your active plugins use them.', 'wpoptimizing' ),
+						size_format( (int) $res['bytes'], 1 ) ?: '0 B',
+						size_format( (int) $res['left'], 1 ) ?: '0 B'
 					),
 					'type' => 'success',
 				),
@@ -627,16 +633,17 @@ class WPOPT_Admin_UI {
 			$did_action = true;
 		}
 
-		// 3) Uninstall inactive plugins/themes.
+		// 3) Uninstall inactive plugins/themes. Not sanitize_key(): a folder in capitals (LayerSlider)
+		// matched nothing. uninstall_projects() only takes names that are installed.
 		$plugins = array();
 		$themes  = array();
 		if ( ! empty( $_REQUEST['uninstall_plugins'] ) && is_array( $_REQUEST['uninstall_plugins'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$plugins = array_map( 'sanitize_key', wp_unslash( $_REQUEST['uninstall_plugins'] ) );
+			$plugins = array_map( 'sanitize_text_field', wp_unslash( $_REQUEST['uninstall_plugins'] ) );
 		}
 		if ( ! empty( $_REQUEST['uninstall_themes'] ) && is_array( $_REQUEST['uninstall_themes'] ) ) {
 			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
-			$themes = array_map( 'sanitize_key', wp_unslash( $_REQUEST['uninstall_themes'] ) );
+			$themes = array_map( 'sanitize_text_field', wp_unslash( $_REQUEST['uninstall_themes'] ) );
 		}
 		$cascade = ! empty( $_REQUEST['cascade_associated'] );
 		// Lite uninstalls one leftover extension at a time; in bulk it is Pro (23/10/2026).
@@ -1105,8 +1112,8 @@ class WPOPT_Admin_UI {
 			$capas    = isset( $r['layers'] ) && is_array( $r['layers'] ) ? $r['layers'] : array();
 			$fallidas = array();
 			foreach ( $capas as $capa => $resultado ) {
-				if ( 'ok' === $resultado ) {
-					continue;
+				if ( 'ok' === $resultado || 'unchanged' === $resultado ) {
+					continue; // Unchanged: the copy here is the current one.
 				}
 				$motivo     = function_exists( 'wpoptimizing_kb_download_reason_label' )
 					? wpoptimizing_kb_download_reason_label( $resultado )
@@ -1168,7 +1175,7 @@ class WPOPT_Admin_UI {
 				array(
 					'code' => 'wpoptimizing_kb_sync',
 					'msg'  => $msg,
-					'type' => 'updated',
+					'type' => $fallidas ? 'warning' : 'updated',
 				),
 				60
 			);
@@ -3564,8 +3571,10 @@ class WPOPT_Admin_UI {
 		// nothing to suppress, and no contract for a future caller to break.
 		if ( $cascade ) {
 			// Off by default: uninstalling is already irreversible for the plugin files, and the
-			// associated data is a second, separate decision the user has to make on purpose.
-			echo '<p><label><input type="checkbox" name="cascade_associated" value="1"> '
+			// associated data is a second, separate decision the user has to make on purpose. The
+			// link of the Plugins screen is that decision (wpoptimizing_uninstall_with_data_link()).
+			// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only ticks a box.
+			echo '<p><label><input type="checkbox" name="cascade_associated" value="1"' . checked( isset( $_GET['wpopt_with_data'] ), true, false ) . '> '
 				. esc_html__( 'When uninstalling, also remove any unnecessary files or data associated with the selected plugins or themes.', 'wpoptimizing' )
 				. '</label></p>';
 		}

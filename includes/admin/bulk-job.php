@@ -120,8 +120,10 @@ function wpoptimizing_bulk_next_batch( array $items, $pos, $scope, $max = 0 ) {
 }
 
 /**
- * Keep the full list a screen shows, for its «Process all». Written only when it changed, so
- * drawing the screen again costs a hash.
+ * Keep the full list a screen shows, for its «Process all». Written only when it changed or is
+ * gone. The list itself is what is looked for: a separate mark outlived it when the object cache
+ * dropped the big entry and kept the small one, and then every try answered «This list is no
+ * longer available», reload after reload, for twelve hours.
  *
  * @param string   $scope  Scope.
  * @param string[] $values Identifiers.
@@ -130,7 +132,7 @@ function wpoptimizing_bulk_next_batch( array $items, $pos, $scope, $max = 0 ) {
 function wpoptimizing_bulk_list_store( $scope, array $values ) {
 	$values = array_values( array_map( 'strval', $values ) );
 	$token  = substr( md5( get_current_user_id() . '|' . $scope . '|' . md5( implode( "\n", $values ) ) ), 0, 20 );
-	if ( ! get_transient( 'wpoptimizing_bulklist_m_' . $token ) ) {
+	if ( null === wpoptimizing_bulk_list_load( $token, $scope ) ) {
 		$packed = function_exists( 'gzcompress' ) ? 'z' . base64_encode( (string) gzcompress( (string) wp_json_encode( $values ), 6 ) ) : 'j' . wp_json_encode( $values ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode -- Binary-safe storage of our own list, not obfuscation.
 		set_transient(
 			'wpoptimizing_bulklist_' . $token,
@@ -141,7 +143,6 @@ function wpoptimizing_bulk_list_store( $scope, array $values ) {
 			),
 			12 * HOUR_IN_SECONDS
 		);
-		set_transient( 'wpoptimizing_bulklist_m_' . $token, 1, 12 * HOUR_IN_SECONDS );
 	}
 	return $token;
 }

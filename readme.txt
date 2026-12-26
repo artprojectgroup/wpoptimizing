@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.11
+Stable tag: 0.1.12
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,17 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.1.12 =
+* Welcome wizard: it now also sets up the page cache, the CSS and JavaScript minification, and images and videos that load as they come near.
+* Page cache: the currency cookie of WooCommerce Multilingual for bookings and appointments no longer keeps every page out of the cache.
+* Analysis: with the disk or the hosting quota full it stops, says so and keeps the previous results, instead of replacing them with an empty list.
+* Knowledge base: the notice counts the layers that were already up to date and says when one could not be saved for lack of space.
+* Autoload: «Disable all non-essential» also covers old copies of the settings of themes and plugins and options nothing reads, and says how much weight it took out and how much is left.
+* Attribution: a plugin that is not installed is only named as owner when the key carries its name or the site keeps more of its records; the keys of WooCommerce, Yoast SEO, WPML or MainWP Child are no longer given to others.
+* Lists: extensions that are not installed show their name and not their slug right after the analysis.
+* Uninstalling with its data: it also deletes the records of what was still active at the last analysis, and the Plugins screen has a direct link, «Delete with its data».
+* Object cache: turning it on always starts it empty; what a visit saved meanwhile, or a store left from another time, brought back old options.
 
 = 0.1.11 =
 * MainWP: an analysis that was cut short no longer stops a new one from being started from the Dashboard.

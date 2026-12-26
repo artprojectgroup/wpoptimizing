@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.11
+Stable tag: 0.1.12
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,18 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.12
+
+- Asistente de bienvenida: ahora también deja configuradas la caché de página, la minificación de CSS y JavaScript y la carga de imágenes y vídeos al acercarse a ellos.
+- Caché de página: la cookie de moneda de WooCommerce Multilingual para reservas y citas ya no deja todas las páginas fuera de la caché.
+- Análisis: con el disco o la cuota del alojamiento llenos se detiene, lo dice y conserva los resultados anteriores, en vez de sustituirlos por una lista vacía.
+- Base de conocimiento: el aviso cuenta las capas que ya estaban al día y dice cuándo una no se ha podido guardar por falta de espacio.
+- Autoload: «Desactivar todo lo no esencial» incluye también las copias antiguas de los ajustes de temas y plugins y las opciones que nadie lee, y dice cuánto peso ha quitado y cuánto queda.
+- Atribución: un plugin que no está instalado sólo se nombra como dueño si la clave lleva su nombre o el sitio guarda más registros suyos; las claves de WooCommerce, Yoast SEO, WPML o MainWP Child ya no se dan a otros.
+- Listados: las extensiones que no están instaladas enseñan su nombre y no su slug nada más terminar el análisis.
+- Desinstalar con sus datos: borra también los registros de lo que seguía activo en el último análisis, y la pantalla de Plugins tiene un enlace directo, «Borrar con sus datos».
+- Caché de objetos: al activarla empieza siempre vacía; lo que guardaba una visita mientras tanto, o un almacén de otra vez, devolvía opciones antiguas.
 
 ### 0.1.11
 

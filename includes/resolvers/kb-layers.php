@@ -94,7 +94,7 @@ const WPOPTIMIZING_KB_DOWNLOAD_LOG = 'wpoptimizing_kb_download_log';
  *
  * @param string $key     Clave de la capa.
  * @param string $outcome Código: 'ok' | 'no-consent' | 'no-key' | 'network' | 'http-<código>'
- *                        | 'empty' | 'html' | 'write'.
+ *                        | 'empty' | 'html' | 'disk' | 'write'.
  * @return void
  */
 function wpoptimizing_kb_download_record( $key, $outcome ) {
@@ -173,6 +173,7 @@ function wpoptimizing_kb_download_reason_label( $outcome ) {
 		'network'    => __( 'the server could not be reached', 'wpoptimizing' ),
 		'empty'      => __( 'the server sent an empty file', 'wpoptimizing' ),
 		'html'       => __( 'the server sent a web page instead of data', 'wpoptimizing' ),
+		'disk'       => __( 'no space left: the disk is full or the hosting account has used up its quota', 'wpoptimizing' ),
 		'write'      => __( 'the file could not be written to disk', 'wpoptimizing' ),
 	);
 	if ( isset( $fijos[ $outcome ] ) ) {

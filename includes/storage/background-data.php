@@ -409,6 +409,61 @@ function wpoptimizing_ext_names_backfill_from_kb() {
 }
 
 /**
+ * Fill now, without network, the names the cache does not have for some keys.
+ *
+ * The names came from the background queue, twenty at a time: after an analysis with eighty
+ * absent owners the Extension column was all slugs for hours, and on a site whose cron waits for
+ * visits, for days (two shops, 26/12/2026). The layer is on disk and one pass
+ * answers them all. What it does not know is marked with the layer it was looked up in, so the
+ * file is not read again until a newer one arrives, and is still asked to wordpress.org.
+ *
+ * @param string[]             $claves   Cache keys (`slug`, `theme:slug`).
+ * @param array<string,string> $de_la_base slug => name carried by the shared base.
+ * @return int Names filled.
+ */
+function wpoptimizing_ext_names_from_layer( array $claves, array $de_la_base = array() ) {
+	$capa  = wpoptimizing_kb_names_path();
+	$mtime = '' !== $capa ? (int) @filemtime( $capa ) : 0; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+	$cache = (array) get_option( 'wpoptimizing_ext_names', array() );
+	$pedir = array();
+	foreach ( array_unique( array_map( 'strtolower', array_map( 'strval', $claves ) ) ) as $k ) {
+		$e = $cache[ $k ] ?? null;
+		if ( ! wpoptimizing_ext_slug_askable( preg_replace( '/^theme:/', '', $k ) )
+			|| ( null !== $e && ! wpoptimizing_ext_name_stale( $e ) )
+			|| ( is_array( $e ) && isset( $e['capa'] ) && (int) $e['capa'] === $mtime ) ) {
+			continue;
+		}
+		$pedir[] = $k;
+	}
+	if ( empty( $pedir ) ) {
+		return 0;
+	}
+	$hallados = $mtime > 0 ? wpoptimizing_kb_names_lookup( $pedir ) : array();
+	$base     = array_change_key_case( $de_la_base );
+	foreach ( $pedir as $k ) {
+		$nombre = (string) ( $hallados[ $k ] ?? '' );
+		if ( '' === $nombre ) {
+			$nombre = wpoptimizing_plain_name( (string) ( $base[ preg_replace( '/^theme:/', '', $k ) ] ?? '' ) );
+		}
+		$cache[ $k ] = array(
+			'name'     => $nombre,
+			'installs' => 0,
+			'ts'       => 0,
+			'error'    => false,
+			'capa'     => $mtime,
+		);
+	}
+	update_option( 'wpoptimizing_ext_names', $cache, false );
+	// Still queued: wordpress.org adds the active installs, which sort several owners.
+	if ( ! isset( $GLOBALS['wpopt_ext_name_buf'] ) ) {
+		$GLOBALS['wpopt_ext_name_buf'] = array();
+		add_action( 'shutdown', 'wpoptimizing_ext_name_flush', 0 );
+	}
+	$GLOBALS['wpopt_ext_name_buf'] += array_fill_keys( $pedir, true );
+	return count( $hallados );
+}
+
+/**
  * Backfill once per `nombres` layer on disk, whenever it is newer than the last backfill.
  *
  * Tied only to the download, the backfill never ran where the layer had arrived before the
@@ -533,7 +588,7 @@ function wpoptimizing_resolve_ext_names() {
 		}
 		$hechos[] = $slug;
 		$slug     = strtolower( trim( (string) $slug ) );
-		if ( ! wpoptimizing_ext_slug_askable( preg_replace( '/^theme:/', '', $slug ) ) || ( array_key_exists( $slug, $cache ) && ! wpoptimizing_ext_name_stale( $cache[ $slug ] ) ) ) {
+		if ( ! wpoptimizing_ext_slug_askable( preg_replace( '/^theme:/', '', $slug ) ) || ( array_key_exists( $slug, $cache ) && ! isset( $cache[ $slug ]['capa'] ) && ! wpoptimizing_ext_name_stale( $cache[ $slug ] ) ) ) {
 			continue;
 		}
 		$name     = '';
@@ -607,6 +662,13 @@ function wpoptimizing_resolve_ext_names() {
 		foreach ( wpoptimizing_kb_names_lookup( $faltan ) as $k => $n ) {
 			$nuevos[ $k ]['name']  = $n;
 			$nuevos[ $k ]['error'] = false;
+		}
+		// And the one the cache already had (the shared base names some the layer does not).
+		foreach ( $faltan as $k ) {
+			if ( '' === $nuevos[ $k ]['name'] && is_array( $cache[ $k ] ?? null ) && '' !== (string) ( $cache[ $k ]['name'] ?? '' ) ) {
+				$nuevos[ $k ]['name']  = (string) $cache[ $k ]['name'];
+				$nuevos[ $k ]['error'] = false;
+			}
 		}
 	}
 

@@ -116,7 +116,7 @@ trait WPOptimizing_Remote_Maps_Trait {
 						}
 					}
 
-					$val_key = strtolower( $value );
+					$val_key = '' !== $value ? self::remote_type_family( $type ) . '::' . strtolower( $value ) : '';
 					if ( '' !== $val_key ) {
 						if ( ! isset( $this->remote_db_value_map[ $val_key ] ) ) {
 							$this->remote_db_value_map[ $val_key ] = array(
@@ -361,19 +361,39 @@ trait WPOptimizing_Remote_Maps_Trait {
 			);
 		}
 
-		$key = $type . '::' . $val;
-		if ( isset( $this->remote_db_map[ $key ] ) ) {
-			$pairs = (array) ( $this->remote_db_map[ $key ]['pairs'] ?? array() );
+		$pairs = $this->remote_db_pairs( $type, $val );
+		if ( ! empty( $pairs ) ) {
 			return $this->remote_pairs_to_pipe_values( $pairs );
 		}
 
-		if ( isset( $this->remote_db_value_map[ $val ] ) ) {
-			$pairs = (array) ( $this->remote_db_value_map[ $val ]['pairs'] ?? array() );
-			if ( ! empty( $pairs ) ) {
-				return $this->remote_pairs_to_pipe_values( $pairs );
-			}
+		$slug = wpoptimizing_claim_slug_in_key( $val, array_keys( (array) $this->remote_slug_index ) );
+		if ( '' !== $slug ) {
+			return array(
+				'slug'   => $slug,
+				'origin' => (string) array_key_first( (array) $this->remote_slug_index[ $slug ] ),
+			);
 		}
 
+		return array(
+			'slug'   => '',
+			'origin' => '',
+		);
+	}
+
+	/**
+	 * Who the shared base says a key belongs to: same type, then a type of the same family, then
+	 * the code scan of the files.
+	 *
+	 * @param string $type Row type, lowercase.
+	 * @param string $val  Key, lowercase.
+	 * @return array Owner pairs.
+	 */
+	protected function remote_db_pairs( $type, $val ) {
+		foreach ( array( $this->remote_db_map[ $type . '::' . $val ] ?? null, $this->remote_db_value_map[ self::remote_type_family( $type ) . '::' . $val ] ?? null ) as $hit ) {
+			if ( ! empty( $hit['pairs'] ) ) {
+				return (array) $hit['pairs'];
+			}
+		}
 		$type_map = array(
 			'post_type'     => array( 'custom_type', 'post_type' ),
 			'taxonomy'      => array( 'taxonomy' ),
@@ -383,66 +403,42 @@ trait WPOptimizing_Remote_Maps_Trait {
 			'delete_option' => array( 'option' ),
 			'table'         => array( 'table' ),
 			'post_meta'     => array( 'post_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'user_meta' => array( 'user_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'term_meta' => array( 'term_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-				'meta_key'  => array( 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'user_meta'     => array( 'user_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'term_meta'     => array( 'term_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_key'      => array( 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			'shortcode'     => array( 'shortcode' ),
 		);
-		if ( isset( $type_map[ $type ] ) ) {
-			foreach ( $type_map[ $type ] as $remote_type ) {
-				$key = $remote_type . '::' . $val;
-				if ( isset( $this->remote_files_value_map[ $key ] ) ) {
-					$pairs = (array) ( $this->remote_files_value_map[ $key ]['pairs'] ?? array() );
-					return $this->remote_pairs_to_pipe_values( $pairs );
-				}
+		foreach ( $type_map[ $type ] ?? array() as $remote_type ) {
+			$hit = $this->remote_files_value_map[ $remote_type . '::' . $val ] ?? null;
+			if ( ! empty( $hit['pairs'] ) ) {
+				return (array) $hit['pairs'];
 			}
 		}
+		return array();
+	}
 
-		if ( ! empty( $this->remote_slug_index ) ) {
-			$hits = array();
-			foreach ( $this->remote_slug_index as $slug => $origins_set ) {
-				if ( '' !== $slug && ( 0 === strpos( $val, $slug ) || false !== strpos( $val, $slug . '_' ) ) ) {
-					$hits[] = array(
-						'slug'   => (string) $slug,
-						'origin' => is_array( $origins_set ) && ! empty( $origins_set ) ? (string) array_key_first( $origins_set ) : '',
-					);
-				}
-			}
-			if ( ! empty( $hits ) ) {
-				return $this->remote_pairs_to_pipe_values( $hits );
-			}
+	/**
+	 * The kind of storage a type of the shared base talks about.
+	 *
+	 * A value is only looked up across types that name the same thing (`option` and
+	 * `register_setting`, `post_meta` and `post_meta_update`): without it, the rewrite tag `tag`
+	 * gave an owner to any meta key called `tag`.
+	 *
+	 * @param string $type Type.
+	 * @return string
+	 */
+	protected static function remote_type_family( $type ) {
+		$type = strtolower( trim( (string) $type ) );
+		if ( false !== strpos( $type, 'meta' ) ) {
+			return 'meta';
 		}
-
-		if ( ! empty( $this->remote_slug_name_map ) ) {
-			$hits = array();
-			foreach ( $this->remote_slug_name_map as $slug => $name ) {
-				$slug_l = strtolower( $slug );
-				$name_l = strtolower( $name );
-				if ( '' !== $slug_l && false !== strpos( $val, $slug_l ) ) {
-					$origins_set = $this->remote_slug_index[ $slug ] ?? array();
-					$hits[]      = array(
-						'slug'   => (string) $slug,
-						'origin' => is_array( $origins_set ) && ! empty( $origins_set ) ? (string) array_key_first( $origins_set ) : '',
-					);
-					continue;
-				}
-				if ( '' !== $name_l && strlen( $name_l ) >= 4 && false !== strpos( $val, $name_l ) ) {
-					$origins_set = $this->remote_slug_index[ $slug ] ?? array();
-					$hits[]      = array(
-						'slug'   => (string) $slug,
-						'origin' => is_array( $origins_set ) && ! empty( $origins_set ) ? (string) array_key_first( $origins_set ) : '',
-					);
-				}
-			}
-			if ( ! empty( $hits ) ) {
-				return $this->remote_pairs_to_pipe_values( $hits );
-			}
+		if ( false !== strpos( $type, 'transient' ) || false !== strpos( $type, 'option' ) || in_array( $type, array( 'register_setting', 'autoload' ), true ) ) {
+			return 'option';
 		}
-
-		return array(
-			'slug'   => '',
-			'origin' => '',
-		);
+		if ( 0 === strpos( $type, 'cron' ) || 0 === strpos( $type, 'as_' ) || 'action_scheduler' === $type ) {
+			return 'cron';
+		}
+		return 'custom_type' === $type ? 'post_type' : $type;
 	}
 
 	/**
@@ -587,60 +583,18 @@ trait WPOptimizing_Remote_Maps_Trait {
 			if ( '' !== $slugs || '' === $type || '' === $val ) {
 				continue;
 			}
-			$val_key = strtolower( $val );
-			$key     = $type . '::' . $val_key;
-			if ( isset( $this->remote_db_map[ $key ] ) ) {
-				$pairs                  = (array) ( $this->remote_db_map[ $key ]['pairs'] ?? array() );
-				$projects               = $this->remote_pairs_to_pipe_values( $pairs );
-				$row['project_slugs']   = $projects['slug'];
-				$row['project_origins'] = $projects['origin'];
+			$pairs = $this->remote_db_pairs( $type, strtolower( $val ) );
+			if ( empty( $pairs ) && 'table' === $type && 0 !== stripos( $val, $prefix ) ) {
+				$pairs = (array) ( $this->remote_db_map[ 'table::' . strtolower( $prefix . $val ) ]['pairs'] ?? array() );
+			}
+			if ( empty( $pairs ) ) {
 				continue;
 			}
-
-			if ( 'table' === $type && 0 !== strpos( $val_key, strtolower( $prefix ) ) ) {
-				$prefixed = strtolower( $prefix . $val );
-				$key      = $type . '::' . $prefixed;
-				if ( isset( $this->remote_db_map[ $key ] ) ) {
-					$pairs                  = (array) ( $this->remote_db_map[ $key ]['pairs'] ?? array() );
-					$projects               = $this->remote_pairs_to_pipe_values( $pairs );
-					$row['project_slugs']   = $projects['slug'];
-					$row['project_origins'] = $projects['origin'];
-					continue;
-				}
-			}
-
-			if ( isset( $this->remote_db_value_map[ $val_key ] ) ) {
-				$pairs = (array) ( $this->remote_db_value_map[ $val_key ]['pairs'] ?? array() );
-				if ( ! empty( $pairs ) ) {
-					$projects               = $this->remote_pairs_to_pipe_values( $pairs );
-					$row['project_slugs']   = $projects['slug'];
-					$row['project_origins'] = $projects['origin'];
-				}
-			}
-
-			if ( '' === (string) ( $row['project_slugs'] ?? '' ) && ! empty( $this->remote_files_value_map ) ) {
-				$type_map = array(
-					'post_type'     => array( 'custom_type', 'post_type' ),
-					'taxonomy'      => array( 'taxonomy' ),
-					'role'          => array( 'role' ),
-					'option'        => array( 'option' ),
-					'update_option' => array( 'option' ),
-					'delete_option' => array( 'option' ),
-					'table'         => array( 'table' ),
-				);
-				if ( isset( $type_map[ $type ] ) ) {
-					foreach ( $type_map[ $type ] as $remote_type ) {
-						$key = $remote_type . '::' . $val_key;
-						if ( isset( $this->remote_files_value_map[ $key ] ) ) {
-							$pairs                  = (array) ( $this->remote_files_value_map[ $key ]['pairs'] ?? array() );
-							$projects               = $this->remote_pairs_to_pipe_values( $pairs );
-							$row['project_slugs']   = $projects['slug'];
-							$row['project_origins'] = $projects['origin'];
-							break;
-						}
-					}
-				}
-			}
+			$projects               = $this->remote_pairs_to_pipe_values( $pairs );
+			$row['project_slugs']   = $projects['slug'];
+			$row['project_origins'] = $projects['origin'];
+			// Said here: left empty, the row was later taken for a live capture and shown as «Sure».
+			$row['confianza'] = $this->remote_confidence_tier( $this->resolve_remote_db_confidence( $type, $val ) );
 		}
 		unset( $row );
 		return $rows;
@@ -861,6 +815,9 @@ trait WPOptimizing_Remote_Maps_Trait {
 						$is_inactive = true;
 					}
 				}
+				if ( $is_active || $is_inactive ) {
+					$row = $this->keep_installed_owners( $row, $installed_slugs_index );
+				}
 				if ( $is_active ) {
 					$row['project_status'] = 'active';
 					$this->ensure_attributed_row_confidence( $row, $resolver, $tipo, $value );
@@ -993,7 +950,60 @@ trait WPOptimizing_Remote_Maps_Trait {
 		unset( $row );
 		$rows = $this->attribute_by_live_registry( $rows, $type_to_tipo, $active_slugs_index, $installed_slugs_index );
 		$rows = $this->attribute_language_variants( $rows, $type_to_tipo, $resolver, $active_slugs_index, $installed_slugs_index );
-		return self::share_owner_class( $this->attribute_by_learned_namespace( $rows, $active_slugs_index, $installed_slugs_index ) );
+		$rows = $this->attribute_by_learned_namespace( $rows, $active_slugs_index, $installed_slugs_index );
+		$this->names_from_layer( $rows, $installed_slugs_index );
+		return self::share_owner_class( $rows );
+	}
+
+	/**
+	 * A row several extensions claim keeps the ones installed here, when there is any.
+	 *
+	 * @param array $row             Row.
+	 * @param array $installed_index Installed aliases.
+	 * @return array
+	 */
+	protected function keep_installed_owners( array $row, array $installed_index ) {
+		$slugs = array_values( array_filter( array_map( 'trim', explode( '|', (string) ( $row['project_slugs'] ?? '' ) ) ) ) );
+		if ( count( $slugs ) < 2 ) {
+			return $row;
+		}
+		$aqui = array();
+		foreach ( $slugs as $s ) {
+			$hit = $installed_index[ strtolower( $s ) ] ?? null;
+			if ( is_array( $hit ) ) {
+				$aqui[ (string) $hit['slug'] ] = (string) $hit['origin'];
+			}
+		}
+		if ( $aqui && count( $aqui ) < count( $slugs ) ) {
+			$row['project_slugs']   = implode( '|', array_keys( $aqui ) );
+			$row['project_origins'] = implode( '|', $aqui );
+		}
+		return $row;
+	}
+
+	/**
+	 * Names of every owner that is not installed, read now from the `nombres` layer in one pass.
+	 *
+	 * @param array $rows            Rows.
+	 * @param array $installed_index Installed aliases.
+	 * @return void
+	 */
+	protected function names_from_layer( array $rows, array $installed_index ) {
+		if ( ! function_exists( 'wpoptimizing_ext_names_from_layer' ) ) {
+			return;
+		}
+		$claves = array();
+		foreach ( $rows as $row ) {
+			$origenes = explode( '|', strtolower( (string) ( $row['project_origins'] ?? '' ) ) );
+			foreach ( explode( '|', strtolower( (string) ( $row['project_slugs'] ?? '' ) ) ) as $i => $s ) {
+				$s      = trim( $s );
+				$origen = $origenes[ $i ] ?? $origenes[0];
+				if ( '' !== $s && ! isset( $installed_index[ $s ] ) && ! in_array( $origen, array( 'core', 'library' ), true ) ) {
+					$claves[ 'theme' === $origen ? 'theme:' . $s : $s ] = true;
+				}
+			}
+		}
+		wpoptimizing_ext_names_from_layer( array_keys( $claves ), (array) $this->remote_slug_name_map );
 	}
 
 	/**
@@ -1204,16 +1214,24 @@ trait WPOptimizing_Remote_Maps_Trait {
 		if ( null === $auto ) {
 			return false;
 		}
+		$cls = $this->classify_installed_status( $auto['slug'], $active_index, $installed_index );
+		if ( 'orphan' === $cls['status'] ) {
+			if ( $this->keep_if_another_installed_uses_it( $row, $auto, $active_index, $installed_index ) ) {
+				return true;
+			}
+			// An extension that is not here needs more than a single match: the row stays in Pending,
+			// where the assistant still suggests it (resolvers/claim-support.php).
+			if ( ! wpoptimizing_claim_absent_owner_holds( $auto['slug'], $value, wpoptimizing_attr_suggest_auto_siblings( $auto['slug'] ), (string) ( $row['type'] ?? '' ) ) ) {
+				return false;
+			}
+		}
 		$row['project_slugs']   = $auto['slug'];
 		$row['project_origins'] = $auto['tipo'];
 		$row['confianza']       = 'strong';
-		$cls                    = $this->classify_installed_status( $auto['slug'], $active_index, $installed_index );
 		$row['project_status']  = $cls['status'];
 		if ( 'orphan' !== $cls['status'] && '' !== $cls['slug'] ) {
 			$row['project_slugs']   = $cls['slug'];
 			$row['project_origins'] = '' !== $cls['origin'] ? $cls['origin'] : $auto['tipo'];
-		} else {
-			$this->keep_if_another_installed_uses_it( $row, $auto, $active_index, $installed_index );
 		}
 		return true;
 	}
@@ -1304,6 +1322,9 @@ trait WPOptimizing_Remote_Maps_Trait {
 		if ( wpoptimizing_confidence_rank( (string) ( $row['confianza'] ?? '' ) ) >= wpoptimizing_confidence_rank( 'strong' ) ) {
 			return false;
 		}
+		if ( 'orphan' === $cls['status'] && ! wpoptimizing_claim_absent_owner_holds( $auto['slug'], $value, wpoptimizing_attr_suggest_auto_siblings( $auto['slug'] ), (string) ( $row['type'] ?? '' ) ) ) {
+			return false; // The same match read twice, not two sources.
+		}
 		$row['confianza']      = 'strong';
 		$row['project_status'] = $this->classify_installed_status( $propios[0], $active_index, $installed_index )['status'];
 		return true;
@@ -1324,9 +1345,10 @@ trait WPOptimizing_Remote_Maps_Trait {
 			return $rows;
 		}
 		global $wpdb;
-		$tp    = isset( $wpdb->prefix ) ? (string) $wpdb->prefix : '';
-		$pairs = array();
-		$medio = wpoptimizing_confidence_rank( 'medium' );
+		$tp     = isset( $wpdb->prefix ) ? (string) $wpdb->prefix : '';
+		$pairs  = array();
+		$flojos = array();
+		$medio  = wpoptimizing_confidence_rank( 'medium' );
 		foreach ( $rows as $r ) {
 			$slugs = (string) ( $r['project_slugs'] ?? '' );
 			$st    = (string) ( $r['project_status'] ?? '' );
@@ -1344,19 +1366,42 @@ trait WPOptimizing_Remote_Maps_Trait {
 				&& false === strpos( $value, '_children' ) ) {
 				$pairs[] = array( $value, $slugs );
 			}
+			if ( '' !== $slugs && 'weak' === (string) ( $r['confianza'] ?? '' ) && 'active' === $st && false === strpos( $value, '_children' ) ) {
+				$flojos[] = array( $value, $slugs );
+			}
 		}
 		$learned = wpoptimizing_namespace_learn( $pairs, $tp );
+		// Weak owners teach only where nothing better does, with five keys and a single name:
+		// what the shared base read in the code of an installed extension.
+		foreach ( wpoptimizing_namespace_learn( $flojos, $tp, 5 ) as $token => $owners ) {
+			if ( ! isset( $learned[ $token ] ) && false === strpos( $owners, '|' ) ) {
+				$learned[ $token ] = $owners;
+			}
+		}
 		$aliases = array_keys( $installed_index );
 		foreach ( $rows as &$row ) {
-			if ( '' !== trim( (string) ( $row['project_slugs'] ?? '' ) ) ) {
-				continue;
+			$actual = trim( (string) ( $row['project_slugs'] ?? '' ) );
+			if ( '' !== $actual ) {
+				$propio = $this->installed_owner_over_absent( $row, $actual, $active_index, $installed_index );
+				if ( null === $propio ) {
+					continue; // Its owner is here, a person said so, or the key carries its name.
+				}
+				if ( '' !== $propio ) {
+					$cls                    = $this->classify_installed_status( $propio, $active_index, $installed_index );
+					$row['project_slugs']   = $cls['slug'];
+					$row['project_origins'] = '' !== $cls['origin'] ? $cls['origin'] : 'plugin';
+					$row['project_status']  = $cls['status'];
+					$row['confianza']       = 'heuristic';
+					continue;
+				}
 			}
 			$token = wpoptimizing_namespace_token( (string) ( $row['value'] ?? '' ), $tp );
 			if ( '' === $token ) {
 				continue;
 			}
 			$owners = $learned[ $token ] ?? wpoptimizing_namespace_slug_by_name( $token, $aliases );
-			if ( '' === $owners ) {
+			// WooCommerce's settings API names the options of every gateway `woocommerce_…`.
+			if ( '' === $owners || ( '' !== $actual && 'woocommerce' === $token ) ) {
 				continue;
 			}
 			$cls = $this->classify_installed_status( $owners, $active_index, $installed_index );
@@ -1380,6 +1425,39 @@ trait WPOptimizing_Remote_Maps_Trait {
 		}
 		unset( $row );
 		return $rows;
+	}
+
+	/**
+	 * Can an installed extension answer better than the absent owner a row carries?
+	 *
+	 * A key in the namespace of an extension that IS here is in use, whoever the shared base saw
+	 * writing it: `itsec-storage` is Kadence Security's and not WP Time Capsule's. The row only
+	 * moves to «Estimated», so it never becomes deletable by this.
+	 *
+	 * @param array  $row             Row.
+	 * @param string $slugs           Its owners.
+	 * @param array  $active_index    Active aliases.
+	 * @param array  $installed_index Installed aliases.
+	 * @return string|null null: keep the owner; a slug: this installed one; '': ask the namespace.
+	 */
+	protected function installed_owner_over_absent( array $row, $slugs, array $active_index, array $installed_index ) {
+		if ( 'manual' === (string) ( $row['confianza'] ?? '' )
+			|| in_array( (string) ( $row['project_origins'] ?? '' ), array( 'core', 'library' ), true )
+			|| 'orphan' !== $this->classify_installed_status( $slugs, $active_index, $installed_index )['status'] ) {
+			return null;
+		}
+		$clave  = (string) ( $row['value'] ?? '' );
+		$propio = wpoptimizing_claim_slug_in_key( $clave, array_keys( $installed_index ) );
+		$ajeno  = wpoptimizing_claim_slug_in_key( $clave, explode( '|', $slugs ) );
+		if ( '' !== $propio && 'woocommerce' !== $propio && strlen( $propio ) > strlen( $ajeno ) ) {
+			return $propio;
+		}
+		foreach ( explode( '|', $slugs ) as $s ) {
+			if ( '' !== wpoptimizing_claim_namespace_reason( $s, $clave ) ) {
+				return null;
+			}
+		}
+		return '';
 	}
 
 	/**

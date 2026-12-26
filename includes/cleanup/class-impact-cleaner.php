@@ -1506,6 +1506,17 @@ class WPOPT_Impact_Cleaner {
 				}
 			}
 		}
+		// Several names in one key: the one it really spells out, when it can be told.
+		$todos = $active_slugs + $inactive_slugs;
+		if ( count( $todos ) > 1 && function_exists( 'wpoptimizing_claim_slug_in_key' ) ) {
+			$uno = wpoptimizing_claim_slug_in_key( $value, array_map( 'strval', array_keys( $todos ) ) );
+			if ( '' !== $uno ) {
+				$active_slugs   = array_intersect_key( $active_slugs, array( $uno => true ) );
+				$inactive_slugs = array_intersect_key( $inactive_slugs, array( $uno => true ) );
+				$active_orig    = array_intersect_key( $active_orig, array( $uno => true ) );
+				$inactive_orig  = array_intersect_key( $inactive_orig, array( $uno => true ) );
+			}
+		}
 		if ( ! empty( $active_slugs ) ) {
 			return array(
 				'status'  => 'active',

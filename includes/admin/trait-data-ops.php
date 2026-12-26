@@ -1822,10 +1822,12 @@ trait WPOptimizing_Data_Ops_Trait {
 	/**
 	 * Remove selected DB items from the orphans CSV.
 	 *
-	 * @param string[] $items List like "type::value".
+	 * @param string[]    $items    List like "type::value".
+	 * @param string|null $csv_path List to change; the main one by default.
+	 * @param string      $mark     Status to write on them instead of removing them.
 	 * @return void
 	 */
-	protected function prune_orphans_db_csv( array $items, $csv_path = null ) {
+	protected function prune_orphans_db_csv( array $items, $csv_path = null, $mark = '' ) {
 		$csv_path = ( null === $csv_path ) ? WPOPT_CSV_SCAN_DB : $csv_path;
 		if ( empty( $items ) || ! file_exists( $csv_path ) ) {
 			return;
@@ -1870,7 +1872,12 @@ trait WPOptimizing_Data_Ops_Trait {
 			$type  = $this->normalize_db_type( (string) ( $row[ $ti ] ?? '' ) );
 			$value = (string) ( $row[ $vi ] ?? '' );
 			if ( '' !== $type && isset( $set[ $type . '::' . $value ] ) ) {
-				continue;
+				if ( '' === $mark ) {
+					continue;
+				}
+				if ( isset( $hmap['project_status'] ) ) {
+					$row[ $hmap['project_status'] ] = $mark;
+				}
 			}
 			fputcsv( $out, $row, ',', '"', '\\' );
 		}
@@ -1898,6 +1905,10 @@ trait WPOptimizing_Data_Ops_Trait {
 		if ( ! file_exists( $tmp ) ) {
 			return;
 		}
+		if ( ! wpoptimizing_csv_complete( $tmp ) ) {
+			wp_delete_file( $tmp ); // Cut by a full disk: the current list stays.
+			return;
+		}
 		if ( function_exists( 'wpoptimizing_scan_encrypt_file' ) ) {
 			wpoptimizing_scan_encrypt_file( $tmp ); // atomic itself (.enc.tmp + rename).
 		}
@@ -1908,9 +1919,10 @@ trait WPOptimizing_Data_Ops_Trait {
 	 * Remove selected FS items from the orphans CSV.
 	 *
 	 * @param string[] $paths List like "type::relative_path".
+	 * @param string   $mark  Status to write on them instead of removing them.
 	 * @return void
 	 */
-	protected function prune_orphans_fs_csv( array $paths ) {
+	protected function prune_orphans_fs_csv( array $paths, $mark = '' ) {
 		if ( empty( $paths ) || ! file_exists( WPOPT_CSV_SCAN_FS ) ) {
 			return;
 		}
@@ -1941,6 +1953,7 @@ trait WPOptimizing_Data_Ops_Trait {
 		if ( is_array( $header ) ) {
 			fputcsv( $out, $header, ',', '"', '\\' );
 		}
+		$status_col = is_array( $header ) ? array_search( 'project_status', $header, true ) : false;
 		while ( ( $row = fgetcsv( $in, 0, ',', '"', '\\' ) ) !== false ) {
 			if ( ! is_array( $row ) || count( $row ) < 2 ) {
 				continue;
@@ -1948,7 +1961,12 @@ trait WPOptimizing_Data_Ops_Trait {
 			$type = strtolower( (string) $row[0] );
 			$rel  = (string) $row[1];
 			if ( isset( $set[ $type . '::' . $rel ] ) ) {
-				continue;
+				if ( '' === $mark ) {
+					continue;
+				}
+				if ( false !== $status_col ) {
+					$row[ $status_col ] = $mark;
+				}
 			}
 			fputcsv( $out, $row, ',', '"', '\\' );
 		}
@@ -2071,6 +2089,7 @@ trait WPOptimizing_Data_Ops_Trait {
 		if ( ! current_user_can( 'delete_themes' ) ) {
 			$themes = array();
 		}
+		$themes = array_values( array_intersect( $themes, array_map( 'strval', array_keys( wp_get_themes() ) ) ) );
 
 		// Plugins
 		if ( ! empty( $plugins ) ) {
@@ -2242,18 +2261,21 @@ trait WPOptimizing_Data_Ops_Trait {
 		}
 
 		// EN rows read from normalized CSV files.
-		$db_rows = $this->read_orphans_db();
+		$db_rows = $this->overlay_runtime_attributions( $this->read_orphans_db() );
 		$fs_rows = $this->read_orphans_fs();
 
 		$still_there = function ( $origin, $slug ) {
 			return $this->project_still_on_disk( $origin, $slug );
 		};
-		// Filter: only rows marked as INACTIVE, whose every owner is gone.
+		// Only rows whose every owner is gone and whose owner is sure enough to delete by. What the
+		// analysis wrote down is not asked: whoever deactivates and uninstalls without analysing
+		// again has the rows still marked as active, and kept them all.
 		$eligible = static function ( $r ) use ( $plugin_slugs, $theme_slugs, $still_there ) {
-			if ( 'inactive' !== ( $r['project_status'] ?? $r['proyecto_estado'] ?? '' ) ) {
-				return false;
+			$level = (string) ( $r['confianza'] ?? '' );
+			if ( isset( $r['relative_path'] ) && '' === $level ) {
+				$level = 'medium'; // Same reading as resolve_effective_row_status().
 			}
-			return wpoptimizing_cascade_row_eligible(
+			return wpoptimizing_confidence_allows_deletion( $level ) && wpoptimizing_cascade_row_eligible(
 				(string) ( $r['project_origins'] ?? $r['proyecto_origenes'] ?? '' ),
 				(string) ( $r['project_slugs'] ?? $r['proyecto_slugs'] ?? '' ),
 				$plugin_slugs,
@@ -2280,6 +2302,9 @@ trait WPOptimizing_Data_Ops_Trait {
 		if ( empty( $db_ids ) && empty( $fs_ids ) ) {
 			return;
 		}
+		// Their owner has just gone: the list says so, or the delete would refuse them as in use.
+		$this->prune_orphans_db_csv( $db_ids, null, 'orphan' );
+		$this->prune_orphans_fs_csv( $fs_ids, 'orphan' );
 		// In the background, records then files, under one backup: an extension that left
 		// hundreds of thousands of rows used to be deleted inside the request of the button.
 		$job = function_exists( 'wpoptimizing_bulk_launch_internal' )

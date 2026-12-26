@@ -94,6 +94,8 @@ function wpoptimizing_settings_export_denylist() {
 		'wpoptimizing_scan_state',
 		'wpoptimizing_scan_started_at',
 		'wpoptimizing_scan_failed_at',
+		'wpoptimizing_scan_failed_msg',
+		'wpoptimizing_wizard_finish',
 		'wpoptimizing_scan_scheduled_reason',
 		'wpoptimizing_last_scan',
 		'wpoptimizing_last_scan_reason',

@@ -1,6 +1,6 @@
 <?php
 /**
- * WPOPT_PAGE_CACHE v21
+ * WPOPT_PAGE_CACHE v22
  *
  * WPOptimizing page-cache drop-in. This is a TEMPLATE: the plugin fills the
  * %%PLACEHOLDER%% strings with real paths when it installs it to
@@ -422,6 +422,11 @@ ob_start(
 		}
 		if ( ! headers_sent() ) {
 			header( 'X-WPOpt-Cache: ' . ( $keep ? 'MISS' : 'BYPASS' ) );
+		}
+		// A page being stored only carries harmless cookies (wpopt_pc_harmless_cookies()): they go,
+		// so that no cache in front refuses the page because of them.
+		if ( $keep && ! headers_sent() ) {
+			header_remove( 'Set-Cookie' );
 		}
 		// HTML at Cloudflare's edge: the same verdict tells the edge whether it may keep the page.
 		if ( '' !== $store['cf'] && ! headers_sent() ) {

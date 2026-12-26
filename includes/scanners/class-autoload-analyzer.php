@@ -324,7 +324,7 @@ function wpoptimizing_autoload_scan_attributions() {
 		fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 		return $out;
 	}
-	$delim = wpoptimizing_csv_delimiter( $first );
+	$delim  = wpoptimizing_csv_delimiter( $first );
 	$header = str_getcsv( $first, $delim, '"', '\\' );
 	$hmap   = $header ? array_flip( array_map( 'strtolower', array_map( 'trim', $header ) ) ) : array();
 	$ti     = $hmap['type'] ?? null;
@@ -960,27 +960,55 @@ function wpoptimizing_autoload_smart_deactivate() {
 }
 
 /**
+ * Is this option an old copy of another one? Pure.
+ *
+ * Themes and plugins keep the past versions of their settings as options of their own, all
+ * autoloaded: Jupiter had 1.2 MB of them on a shop (Jupiter_options_en_revision_1635162894,
+ * Jupiter_options_backup…). They are read when somebody restores one, never on a visit. With a
+ * timestamp the name is enough; without it, the option it copies must be there.
+ *
+ * @since 0.1.12
+ * @param string              $name  Option name.
+ * @param array<string,mixed> $names Every autoloaded option name, as keys.
+ * @return bool
+ */
+function wpoptimizing_autoload_is_copy( $name, array $names ) {
+	if ( ! preg_match( '/^(.+?)[_-](?:revision|backup|bak)([_-]\d{9,})?$/i', (string) $name, $m ) ) {
+		return false;
+	}
+	return ! empty( $m[2] ) || isset( $names[ $m[1] ] );
+}
+
+/**
  * Aggressive (but safe) deactivation: turn off autoload for EVERY option that is not
  * core and not owned by an installed extension — including the heuristic "unknown
- * prefix" ones — so the per-request payload actually drops. Options the shared KB
+ * prefix" ones — plus what an installed one autoloads for nothing: old copies of its settings
+ * (wpoptimizing_autoload_is_copy()) and options measured as never read. Options the shared KB
  * shows are widely read are already excluded (classification protected them), so a
  * legitimate-but-unrecognised option is not touched. Still non-destructive and fully
  * reversible: the option keeps its data and is simply fetched on demand when needed.
  *
- * @return array{deactivated:int,names:string[]}
+ * @return array{deactivated:int,names:string[],bytes:int,left:int} Bytes taken out, and still loaded.
  */
 function wpoptimizing_autoload_deactivate_nonessential() {
 	$data    = wpoptimizing_analyze_autoload_full( 0 );
+	$names   = array_flip( array_column( $data['options'], 'name' ) );
 	$targets = array();
+	$bytes   = 0;
 	foreach ( $data['options'] as $o ) {
-		if ( ! empty( $o['orphan'] ) ) {
+		$copy = 'wordpress-core' !== $o['component'] && wpoptimizing_autoload_is_copy( $o['name'], $names );
+		if ( ! empty( $o['orphan'] ) || ! empty( $o['unread'] ) || $copy ) {
 			$targets[] = $o['name'];
+			$bytes    += (int) $o['size'];
 		}
 	}
 	$count = $targets ? wpoptimizing_autoload_disable( $targets ) : 0;
+	$bytes = $count ? $bytes : 0;
 	return array(
 		'deactivated' => $count,
 		'names'       => $targets,
+		'bytes'       => $bytes,
+		'left'        => max( 0, (int) $data['size'] - $bytes ),
 	);
 }
 

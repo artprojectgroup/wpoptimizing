@@ -373,6 +373,8 @@ class WPOPT_WP_Core_Registry {
 		'_wp_attachment_metadata'               => true,
 		'_wp_attachment_image_alt'              => true,
 		'_wp_attached_file'                     => true,
+		'_wp_attachment_backup_sizes'           => true,
+		'_wp_trash_meta_comments_status'        => true,
 		'_wp_old_slug'                          => true,
 		'_wp_old_date'                          => true,
 		'_thumbnail_id'                         => true,
@@ -390,6 +392,7 @@ class WPOPT_WP_Core_Registry {
 		'_wp_suggested_privacy_policy_content'  => true,
 		// User meta.
 		'session_tokens'                        => true,
+		'_application_passwords'                => true,
 		'wp_capabilities'                       => true,
 		'wp_user_level'                         => true,
 		'dismissed_wp_pointers'                 => true,
@@ -733,12 +736,106 @@ class WPOPT_WP_Core_Registry {
 			'_recorded_coupon_usage_counts' => true,
 			'_download_permissions_granted' => true,
 			'_order_stock_reduced'          => true,
+			// The rest of WC_Order_Data_Store_CPT, WC_Customer_Data_Store and WC_Coupon_Data_Store_CPT
+			// $internal_meta_keys. WooCommerce builds these names at runtime ("_{$type}_{$prop}"), so a
+			// reader of code only finds them written out in add-ons (a shop, 26/12/2026).
+			'_billing_first_name'           => true,
+			'_billing_last_name'            => true,
+			'_billing_company'              => true,
+			'_billing_address_1'            => true,
+			'_billing_address_2'            => true,
+			'_billing_city'                 => true,
+			'_billing_state'                => true,
+			'_billing_postcode'             => true,
+			'_billing_country'              => true,
+			'_billing_email'                => true,
+			'_billing_phone'                => true,
+			'_shipping_first_name'          => true,
+			'_shipping_last_name'           => true,
+			'_shipping_company'             => true,
+			'_shipping_address_1'           => true,
+			'_shipping_address_2'           => true,
+			'_shipping_city'                => true,
+			'_shipping_state'               => true,
+			'_shipping_postcode'            => true,
+			'_shipping_country'             => true,
+			'_shipping_phone'               => true,
+			'_completed_date'               => true,
+			'_paid_date'                    => true,
+			'_order_version'                => true,
+			'_date_completed'               => true,
+			'_date_paid'                    => true,
+			'_payment_tokens'               => true,
+			'_billing_address_index'        => true,
+			'_shipping_address_index'       => true,
+			'_new_order_email_sent'         => true,
+			'_cogs_total_value'             => true,
+			'_global_unique_id'             => true,
+			// Customer (user meta).
+			'billing_first_name'            => true,
+			'billing_last_name'             => true,
+			'billing_company'               => true,
+			'billing_address_1'             => true,
+			'billing_address_2'             => true,
+			'billing_city'                  => true,
+			'billing_state'                 => true,
+			'billing_postcode'              => true,
+			'billing_country'               => true,
+			'billing_email'                 => true,
+			'billing_phone'                 => true,
+			'shipping_first_name'           => true,
+			'shipping_last_name'            => true,
+			'shipping_company'              => true,
+			'shipping_address_1'            => true,
+			'shipping_address_2'            => true,
+			'shipping_city'                 => true,
+			'shipping_state'                => true,
+			'shipping_postcode'             => true,
+			'shipping_country'              => true,
+			'shipping_phone'                => true,
+			'paying_customer'               => true,
+			'_order_count'                  => true,
+			'_money_spent'                  => true,
+			'_last_order'                   => true,
+			'_woocommerce_tracks_anon_id'   => true,
+			// Coupon.
+			'discount_type'                 => true,
+			'coupon_amount'                 => true,
+			'expiry_date'                   => true,
+			'date_expires'                  => true,
+			'usage_count'                   => true,
+			'individual_use'                => true,
+			'product_ids'                   => true,
+			'exclude_product_ids'           => true,
+			'usage_limit'                   => true,
+			'usage_limit_per_user'          => true,
+			'limit_usage_to_x_items'        => true,
+			'free_shipping'                 => true,
+			'product_categories'            => true,
+			'exclude_product_categories'    => true,
+			'exclude_sale_items'            => true,
+			'minimum_amount'                => true,
+			'maximum_amount'                => true,
+			'customer_email'                => true,
+			'_used_by'                      => true,
+			'_used_by_email'                => true,
 		),
 		// WPML: the translator's language pairs, user meta "{$wpdb->prefix}language_pairs"
 		// (sitepress-multilingual-cms/inc/wpml-api.php). Written here with wp_, see with_wp_prefix().
 		'sitepress-multilingual-cms' => array(
 			'wp_language_pairs' => true,
 		),
+	);
+
+	/**
+	 * Meta key prefixes a platform completes at runtime, so no code spells the whole key out.
+	 *
+	 * @var array<string,string>
+	 */
+	protected static $platform_meta_prefixes = array(
+		'_wc_order_attribution_' => 'woocommerce',
+		'_wc_gla_'               => 'google-listings-and-ads',
+		'_yoast_wpseo_'          => 'wordpress-seo',
 	);
 
 	/**
@@ -755,7 +852,10 @@ class WPOPT_WP_Core_Registry {
 	 * @var array<string,array<string,true>>
 	 */
 	protected static $platform_tables = array(
-		'woocommerce' => array(
+		'code-snippets' => array(
+			'snippets' => true, // «Snippets», another plugin, writes the bare name in its code.
+		),
+		'woocommerce'   => array(
 			'wc_download_log'                              => true,
 			'wc_product_download_directories'              => true,
 			'wc_product_meta_lookup'                       => true,
@@ -855,6 +955,11 @@ class WPOPT_WP_Core_Registry {
 				return (string) $slug;
 			}
 		}
+		foreach ( self::$platform_meta_prefixes as $prefix => $slug ) {
+			if ( 0 === strpos( $clave, $prefix ) ) {
+				return $slug;
+			}
+		}
 		return '';
 	}
 
@@ -943,5 +1048,4 @@ class WPOPT_WP_Core_Registry {
 	public static function get_core_tables() {
 		return self::$tables;
 	}
-
 }

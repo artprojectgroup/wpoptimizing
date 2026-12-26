@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.1.11
+ * Version:     0.1.12
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.1.11' );
+	define( 'WPOPTIMIZING_VERSION', '0.1.12' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -267,7 +267,7 @@ if ( ! defined( 'WPOPT_ADVCACHE_VERSION' ) ) {
 	// v19: folder named after the allowed host, only HTML stored as a page, cap on query variants.
 	// v20: logged-in visitors' own copies, per session (Pro).
 	// v21: bypass causes sampled.
-	define( 'WPOPT_ADVCACHE_VERSION', '21' );
+	define( 'WPOPT_ADVCACHE_VERSION', '22' );
 }
 // Bump in lockstep with the "WPOPT_OBJECT_CACHE vN" signature in the drop-in
 // template so installed sites are offered an update when the drop-in changes.
@@ -490,6 +490,7 @@ function wpoptimizing_demote_autoloaded_options() {
 			'wpoptimizing_scan_state',
 			'wpoptimizing_scan_started_at',
 			'wpoptimizing_scan_failed_at',
+			'wpoptimizing_scan_failed_msg',
 			'wpoptimizing_scan_scheduled_reason',
 			'wpoptimizing_scan_offpeak_start',
 			'wpoptimizing_scan_offpeak_end',
@@ -989,6 +990,7 @@ function wpoptimizing_load_engine() {
 	require_once __DIR__ . '/includes/image-nextgen-rewrite.php';          // WebP/AVIF answered by the server: the uploads .htaccess block, off by default.
 	require_once __DIR__ . '/includes/cache-leftovers.php';
 	require_once __DIR__ . '/includes/importers/importer.php';
+	require_once __DIR__ . '/includes/wizard-defaults.php';
 	require_once __DIR__ . '/includes/scanners/css-usage.php';             // Used-CSS extractor (pure).
 	require_once __DIR__ . '/includes/scanners/scan.php';
 	require_once __DIR__ . '/includes/scan-engine.php'; // The staged-scan worker itself.
@@ -1573,13 +1575,9 @@ function wpoptimizing_download_kb_file( $filename, $dest, $force = false ) {
 		wpoptimizing_kb_download_note( $key, 'unsigned' );
 		return false;
 	}
-	$tmp = $dest . '.tmp.' . wp_generate_password( 6, false, false );
-	if ( false === file_put_contents( $tmp, $body ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_put_contents
-		wpoptimizing_kb_download_note( $key, 'write' );
-		return false;
-	}
-	$movido = rename( $tmp, $dest ); // phpcs:ignore WordPress.WP.AlternativeFunctions.rename_rename
-	wpoptimizing_kb_download_note( $key, $movido ? 'ok' : 'write' );
+	$fallo  = wpoptimizing_atomic_put( $dest, $body );
+	$movido = '' === $fallo;
+	wpoptimizing_kb_download_note( $key, $movido ? 'ok' : $fallo );
 	if ( $movido ) {
 		// An older gateway sends no ETag: then nothing is kept, and the next request is plain.
 		$etag = trim( (string) wp_remote_retrieve_header( $resp, 'etag' ) );
