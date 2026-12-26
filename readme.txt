@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.13
+Stable tag: 0.1.14
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.1.14 =
+* Lists: a deletion asked for while another one is still working now waits its turn and starts by itself, instead of being refused.
+* Lists: deleting a few records no longer waits for the server to be less busy.
+* Lists: when the server's answer gets lost, the screen checks whether the task did start before saying it could not.
+* Knowledge base: when the server cuts the sync short, it resumes by itself a few minutes later with what was missing.
 
 = 0.1.13 =
 * Background tasks: with a persistent object cache, a task could end as finished without having processed anything.

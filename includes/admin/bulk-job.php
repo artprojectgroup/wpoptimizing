@@ -268,6 +268,18 @@ function wpoptimizing_bulk_job_poison( array &$job, $item ) {
 }
 
 /**
+ * Whether a list job is small enough to go ahead on a busy server: one batch of records. Five
+ * options waited minutes for the CPU to calm down, and everything asked for next waited behind
+ * them (a shop, 26/12/2026). Files, tables and images still wait. Pure.
+ *
+ * @param array $job Job.
+ * @return bool
+ */
+function wpoptimizing_bulk_job_is_light( array $job ) {
+	return in_array( (string) ( $job['scope'] ?? '' ), array( 'db', 'db_vetted', 'empty', 'autoload', 'cron', 'trust_unused' ), true ) && (int) ( $job['total'] ?? 0 ) <= 50;
+}
+
+/**
  * Close the list job. Done: the last batch already wrote the summary. Stopped: say what was done.
  *
  * @param array  $job Job.
@@ -314,6 +326,7 @@ WPOPT_Background_Job::register(
 		'step'    => 'wpoptimizing_bulk_job_step',
 		'poison'  => 'wpoptimizing_bulk_job_poison',
 		'finish'  => 'wpoptimizing_bulk_job_finish',
+		'light'   => 'wpoptimizing_bulk_job_is_light',
 		'as_user' => true,
 		// One OPTIMIZE or ALTER of a big table runs for minutes without a word: its lock is not a dead worker's.
 		'stale'   => 30 * MINUTE_IN_SECONDS,
@@ -404,7 +417,7 @@ function wpoptimizing_ajax_bulk_job_launch() {
 		wp_send_json_error( array( 'message' => 'empty' ), 400 );
 	}
 
-	$job = WPOPT_Background_Job::launch(
+	$job = WPOPT_Background_Job::launch_or_queue(
 		WPOPT_BULK_JOB,
 		array(
 			'scope'       => $scope,

@@ -42,6 +42,7 @@ function wpoptimizing_uninstall_cron_hooks() {
 		'wpoptimizing_local3p_fetch',
 		'wpoptimizing_history_prune',
 		'wpoptimizing_kb_sync_cron',
+		'wpoptimizing_kb_sync_retry',
 		'wpoptimizing_license_heartbeat',
 		'wpoptimizing_licencia_reintento',
 		'wpoptimizing_page_cache_gc',

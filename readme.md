@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.13
+Stable tag: 0.1.14
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.14
+
+- Listas: un borrado pedido mientras otro sigue en marcha espera su turno y empieza solo, en vez de rechazarse.
+- Listas: borrar unos pocos registros ya no espera a que el servidor esté menos ocupado.
+- Listas: si la respuesta del servidor se pierde, la pantalla comprueba si la tarea empezó antes de decir que no pudo iniciarse.
+- Base de conocimiento: si el servidor corta la sincronización, se reanuda sola a los pocos minutos con lo que faltaba.
 
 ### 0.1.13
 

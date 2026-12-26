@@ -341,10 +341,17 @@ function wpoptimizing_kb_sync_spread() {
  * Uploads are consent-gated; downloads are consent-gated too (reciprocal sharing), so an
  * install that shares nothing does nothing here and costs nothing.
  *
+ * THE WEB SERVER MAY KILL THIS PROCESS HALFWAY, WITH NO ERROR ANYWHERE. Seen on a LiteSpeed host:
+ * twice in a row it died right after the uploads, one layer short, and left the lock behind. So a
+ * second go is booked BEFORE the work starts and cancelled at the end: only a run that never got
+ * there leaves it standing. That second go skips the uploads and only fetches what is missing.
+ *
+ * @param int $attempt 1 for a normal run; higher when an earlier run was cut short.
  * @return array{uploaded:bool,layers:array<string,bool>}
  */
-function wpoptimizing_kb_sync_run() {
-	$out = array(
+function wpoptimizing_kb_sync_run( $attempt = 1 ) {
+	$attempt = max( 1, (int) $attempt );
+	$out     = array(
 		'uploaded' => false,
 		'layers'   => array(),
 	);
@@ -354,9 +361,22 @@ function wpoptimizing_kb_sync_run() {
 	if ( get_transient( 'wpoptimizing_kb_sync_lock' ) ) {
 		return $out;
 	}
-	set_transient( 'wpoptimizing_kb_sync_lock', 1, 10 * MINUTE_IN_SECONDS );
+	set_transient( 'wpoptimizing_kb_sync_lock', 1, 5 * MINUTE_IN_SECONDS );
 
-	if ( function_exists( 'wpoptimizing_has_share_consent' ) && wpoptimizing_has_share_consent() ) {
+	// Whoever asked for this cron run has already hung up: that must not stop it.
+	if ( function_exists( 'ignore_user_abort' ) ) {
+		ignore_user_abort( true );
+	}
+	if ( function_exists( 'set_time_limit' ) ) {
+		set_time_limit( 300 ); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- Several MB both ways, in the background.
+	}
+
+	$retry = array( $attempt + 1 );
+	if ( $attempt < 3 ) {
+		wp_schedule_single_event( time() + 6 * MINUTE_IN_SECONDS, 'wpoptimizing_kb_sync_retry', $retry );
+	}
+
+	if ( 1 === $attempt && function_exists( 'wpoptimizing_has_share_consent' ) && wpoptimizing_has_share_consent() ) {
 		// The contribution files were rebuilt by the scan's code stages, so they go up as they
 		// are: re-running the code scan here would repeat minutes of work for nothing.
 		if ( function_exists( 'wpoptimizing_upload_unified_files' ) ) {
@@ -366,12 +386,16 @@ function wpoptimizing_kb_sync_run() {
 		if ( function_exists( 'wpoptimizing_upload_autoload_dataset' ) ) {
 			wpoptimizing_upload_autoload_dataset();
 		}
+		// The downloads get the whole of the lock, however long the uploads took.
+		set_transient( 'wpoptimizing_kb_sync_lock', 1, 5 * MINUTE_IN_SECONDS );
 	}
 
 	$out['layers'] = wpoptimizing_refresh_kb_layers();
 	wpoptimizing_kb_forget_memos();
 
+	wp_clear_scheduled_hook( 'wpoptimizing_kb_sync_retry', $retry );
 	delete_transient( 'wpoptimizing_kb_sync_lock' );
 	return $out;
 }
 add_action( 'wpoptimizing_kb_sync_cron', 'wpoptimizing_kb_sync_run' );
+add_action( 'wpoptimizing_kb_sync_retry', 'wpoptimizing_kb_sync_run' );

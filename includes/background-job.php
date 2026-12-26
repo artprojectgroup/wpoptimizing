@@ -47,6 +47,12 @@ final class WPOPT_Background_Job {
 	/** Prefix of each job's item list (not autoloaded). */
 	const ITEMS = 'wpoptimizing_bgjob_items_';
 
+	/** Prefix of the jobs of a type waiting for the one under way (not autoloaded). */
+	const QUEUE = 'wpoptimizing_bgjob_queue_';
+
+	/** Most jobs of a type that may wait. */
+	const QUEUE_MAX = 20;
+
 	/** Prefix of each job's lock (transient holding the slice's start time). */
 	const LOCK = 'wpoptimizing_bgjob_lock_';
 
@@ -202,7 +208,7 @@ final class WPOPT_Background_Job {
 			array(
 				'type'      => (string) $type,
 				'status'    => 'running',
-				'user'      => get_current_user_id(),
+				'user'      => (int) ( $data['user'] ?? get_current_user_id() ),
 				'started'   => time(),
 				'heartbeat' => time(),
 				'finished'  => 0,
@@ -217,6 +223,92 @@ final class WPOPT_Background_Job {
 	}
 
 	/**
+	 * Launch a list job, or leave it waiting for the one of its type under way.
+	 *
+	 * Refusing it made people wait on the screen between one deletion and the next, and a job
+	 * waiting for the CPU could hold the door for minutes (a shop, 26/12/2026). The same list
+	 * asked for twice (the answer to the first try got lost) is not queued again.
+	 *
+	 * @since 0.1.14
+	 * @param string $type  Type.
+	 * @param array  $data  What the type needs to know.
+	 * @param array  $items The list it works through.
+	 * @return array|WP_Error The job under way.
+	 */
+	public static function launch_or_queue( $type, array $data, array $items ) {
+		$items  = array_values( $items );
+		$active = self::get( $type );
+		if ( ! self::is_active( $active ) ) {
+			return self::launch( $type, $data, $items );
+		}
+		$same  = static function ( array $a, array $list ) use ( $data, $items ) {
+			return $list === $items && ( $a['scope'] ?? '' ) === ( $data['scope'] ?? '' ) && ! empty( $a['destructive'] ) === ! empty( $data['destructive'] );
+		};
+		$queue = self::queue( $type );
+		if ( 'stopping' !== $active['status'] && $same( $active, self::items( $type ) ) ) {
+			return $active;
+		}
+		foreach ( $queue as $entry ) {
+			if ( $same( $entry['data'], $entry['items'] ) ) {
+				return $active;
+			}
+		}
+		if ( count( $queue ) >= self::QUEUE_MAX ) {
+			return self::launch( $type, $data, $items ); // Says that one is still working.
+		}
+		$data['user'] = get_current_user_id();
+		$queue[]      = array(
+			'data'  => $data,
+			'items' => $items,
+		);
+		update_option( self::QUEUE . $type, $queue, false );
+		// The one under way may have ended while this one was being written down.
+		if ( ! self::is_active( self::get( $type ) ) ) {
+			self::launch_next( $type );
+		}
+		return (array) self::get( $type );
+	}
+
+	/**
+	 * The jobs of a type that wait for the one under way.
+	 *
+	 * @param string $type Type.
+	 * @return array<int,array{data:array,items:array}>
+	 */
+	public static function queue( $type ) {
+		$queue = get_option( self::QUEUE . $type, array() );
+		return is_array( $queue ) ? array_values( $queue ) : array();
+	}
+
+	/**
+	 * Launch the first job that waits, if none is under way.
+	 *
+	 * @param string $type Type.
+	 * @return bool Whether one was launched.
+	 */
+	private static function launch_next( $type ) {
+		$queue = self::queue( $type );
+		if ( empty( $queue ) || self::is_active( self::get( $type ) ) ) {
+			return false;
+		}
+		$next = array_shift( $queue );
+		update_option( self::QUEUE . $type, $queue, false ); // Emptied, never deleted: a deleted option can come back from a stale cache.
+		return ! is_wp_error( self::launch( $type, $next['data'], $next['items'] ) );
+	}
+
+	/**
+	 * Forget the jobs that wait: whoever stops the one under way wants no more of it.
+	 *
+	 * @param string $type Type.
+	 * @return void
+	 */
+	private static function clear_queue( $type ) {
+		if ( self::queue( $type ) ) {
+			update_option( self::QUEUE . $type, array(), false );
+		}
+	}
+
+	/**
 	 * Stop a job where it is. What it did stays done; the type closes it ('finish' with 'stopped').
 	 *
 	 * @param string $type Type.
@@ -227,6 +319,7 @@ final class WPOPT_Background_Job {
 		if ( ! self::is_active( $job ) ) {
 			return;
 		}
+		self::clear_queue( $type );
 		self::unschedule( $type );
 		$held  = get_transient( self::LOCK . $type );
 		$stale = (int) ( self::$types[ $type ]['stale'] ?? 150 );
@@ -539,6 +632,8 @@ final class WPOPT_Background_Job {
 		if ( null !== $next ) {
 			// After letting go of the lock: a worker that took the next slice before would drop it.
 			self::enqueue( $type, $next );
+		} else {
+			self::launch_next( $type );
 		}
 	}
 
@@ -585,6 +680,7 @@ final class WPOPT_Background_Job {
 		foreach ( array_keys( self::$types ) as $type ) {
 			$job = self::get( $type );
 			if ( ! self::is_active( $job ) ) {
+				$any = self::launch_next( $type ) || $any;
 				continue;
 			}
 			$any = true;
@@ -655,6 +751,11 @@ final class WPOPT_Background_Job {
 		// polls every three seconds, and stepping it from here every 30 seconds put the work back
 		// on a busy server from the very page that was watching it wait.
 		$quiet = 'waiting' === ( $job['status'] ?? '' ) ? 2 * MINUTE_IN_SECONDS : 30;
+		// Not one slice yet: Action Scheduler may take a minute to look at its queue, and somebody is
+		// watching a bar at zero.
+		if ( 'running' === ( $job['status'] ?? '' ) && (int) $job['heartbeat'] <= (int) ( $job['started'] ?? 0 ) ) {
+			$quiet = 5;
+		}
 		if ( self::has_type( $type ) && self::is_active( $job ) && time() - (int) $job['heartbeat'] > $quiet ) {
 			$held = get_transient( self::LOCK . $type );
 			if ( ! $held || self::lock_is_stale( $held, time(), (int) self::$types[ $type ]['stale'] ) ) {
@@ -676,7 +777,9 @@ final class WPOPT_Background_Job {
 		if ( ! self::has_type( $type ) ) {
 			wp_send_json_error( array( 'message' => 'unknown' ), 400 );
 		}
-		wp_send_json_success( self::poll( $type ) );
+		$view           = self::poll( $type );
+		$view['queued'] = count( self::queue( $type ) );
+		wp_send_json_success( $view );
 	}
 
 	/**

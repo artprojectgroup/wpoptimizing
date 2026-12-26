@@ -3432,7 +3432,7 @@ class WPOPT_Admin_UI {
 			if(!label){return;}
 			if(d.status==="waiting"){label.textContent=fmt(S.wait,(d.load||0)+"%");return;}
 			if(d.status==="stopping"){label.textContent=S.stopping;return;}
-			label.textContent=d.label?(d.label+"… ("+wpoptNum(done)+"/"+wpoptNum(total)+")"):fmt(S.running,wpoptNum(done),wpoptNum(total));}
+			label.textContent=(d.label?(d.label+"… ("+wpoptNum(done)+"/"+wpoptNum(total)+")"):fmt(S.running,wpoptNum(done),wpoptNum(total)))+(d.queued?" +"+wpoptNum(d.queued):"");}
 		function wrapUp(d){if(closed){return;}closed=true;if(label){label.textContent=(d.status==="done")?fmt(S.doneMsg,wpoptNum(d.total)):S.stopped;}if(d.status==="done"&&fill){fill.style.width="100%";}setTimeout(function(){window.location.reload();},800);}
 		function tick(){
 			post({action:"wpoptimizing_bgjob_status",nonce:S.bgnonce,type:"bulk"})
@@ -3450,7 +3450,10 @@ class WPOPT_Admin_UI {
 		post(data).then(function(r){
 			if(!r||!r.success){var m=(r&&r.data&&(r.data.detail||r.data.message))||S.failStart;window.alert(m);setBtns(false);return;}
 			follow(pb);
-		}).catch(function(){window.alert(S.failStart);setBtns(false);});
+		}).catch(function(){
+			// The answer got lost, not necessarily the job: ask before saying it did not start.
+			post({action:"wpoptimizing_bgjob_status",nonce:S.bgnonce,type:"bulk"}).then(function(r){var st=r&&r.success&&r.data?r.data.status:"";if(st==="running"||st==="waiting"||st==="stopping"){follow(pb);}else{throw new Error("none");}}).catch(function(){window.alert(S.failStart);setBtns(false);});
+		});
 	}
 	// A job already under way (the page was reloaded, or opened again): show it.
 	if(S.active&&!document.querySelector(".wpopt-bgjob[data-type=bulk]")){var go=function(){follow(document.querySelector(".wpoptimizing-scan-overlay[id^=wpopt-bulk-pb-]"));};if(document.readyState!=="loading"){go();}else{document.addEventListener("DOMContentLoaded",go);}}
