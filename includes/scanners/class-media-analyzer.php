@@ -1482,29 +1482,46 @@ class WPOPT_Media_Analyzer {
 		} elseif ( '' !== $text && ( '{' === $text[0] || '[' === $text[0] ) ) {
 			$data = json_decode( $text, true );
 		}
-		$out = array();
 		if ( is_array( $data ) || is_object( $data ) ) {
-			self::collect_numbers( $data, $out, 0 );
-		} elseif ( preg_match_all( '/\d{1,10}/', $value, $m ) ) {
-			$out = array_map( 'intval', $m[0] );
+			$out  = array();
+			$seen = array();
+			// No value holds more elements than bytes: past that, it is going round in circles.
+			$left = strlen( $text );
+			if ( self::collect_numbers( $data, $out, 0, $seen, $left ) ) {
+				return array_keys( $out );
+			}
 		}
-		return array_values( array_unique( $out ) );
+		return preg_match_all( '/\d{1,10}/', $value, $m ) ? array_values( array_unique( array_map( 'intval', $m[0] ) ) ) : array();
 	}
 
 	/**
 	 * Walk decoded data for numbers_in_value(). Pure.
 	 *
+	 * Serialized objects can point at each other (r:2;). Followed every time, two objects with
+	 * two links each doubled the work at every level down to the 64th: 119 bytes used up 512 MB
+	 * and killed the analysis at the media stage (a shop, 26/12/2026). Each object is
+	 * read once; arrays have no identity to remember, so $left bounds the ones that repeat.
+	 *
 	 * @since 0.1.0
-	 * @param array|object $data  Decoded value.
-	 * @param int[]        $out   Numbers found (added to).
-	 * @param int          $depth Nesting level.
-	 * @return void
+	 * @param array|object   $data  Decoded value.
+	 * @param array<int,true> $out  Numbers found, as keys (added to).
+	 * @param int            $depth Nesting level.
+	 * @param array<int,true> $seen Objects already read, by spl_object_id().
+	 * @param int            $left  Elements that may still be read.
+	 * @return bool False when it could not be read whole: the caller reads the text instead.
 	 */
-	private static function collect_numbers( $data, array &$out, $depth ) {
-		$data = (array) $data;
-		if ( $depth > 64 ) {
-			return;
+	private static function collect_numbers( $data, array &$out, $depth, array &$seen, &$left ) {
+		if ( is_object( $data ) ) {
+			$object = spl_object_id( $data );
+			if ( isset( $seen[ $object ] ) ) {
+				return true;
+			}
+			$seen[ $object ] = true;
 		}
+		if ( $depth > 64 ) {
+			return false;
+		}
+		$data     = (array) $data;
 		$position = 0;
 		$is_list  = true;
 		foreach ( $data as $k => $unused ) {
@@ -1514,21 +1531,27 @@ class WPOPT_Media_Analyzer {
 			}
 		}
 		foreach ( $data as $k => $v ) {
+			if ( --$left < 0 ) {
+				return false;
+			}
 			if ( ! $is_list && is_int( $k ) ) {
-				$out[] = $k;
+				$out[ $k ] = true;
 			}
 			if ( is_array( $v ) || is_object( $v ) ) {
-				self::collect_numbers( $v, $out, $depth + 1 );
+				if ( ! self::collect_numbers( $v, $out, $depth + 1, $seen, $left ) ) {
+					return false;
+				}
 			} elseif ( is_int( $v ) ) {
-				$out[] = $v;
+				$out[ $v ] = true;
 			} elseif ( is_float( $v ) && floor( $v ) === $v && $v < 1e10 ) {
-				$out[] = (int) $v;
+				$out[ (int) $v ] = true;
 			} elseif ( is_string( $v ) && '' !== $v ) {
 				foreach ( self::numbers_in_value( $v ) as $n ) {
-					$out[] = $n;
+					$out[ $n ] = true;
 				}
 			}
 		}
+		return true;
 	}
 
 	/**

@@ -1276,7 +1276,8 @@ else :
 			echo '</div>';
 		}
 		if ( is_array( $undo ) && ! empty( $undo['when'] ) ) {
-			$label = wpoptimizing_importer_sources()[ (string) ( $undo['source'] ?? '' ) ]['label'] ?? (string) ( $undo['source'] ?? '' );
+			// 'source': an import made before 0.1.10, from a single plugin.
+			$label = wpoptimizing_importer_labels( (array) ( $undo['sources'] ?? ( $undo['source'] ?? '' ) ) );
 			echo '<p><button type="submit" name="wpopt_importer_undo" value="1" class="button">' . esc_html(
 				sprintf(
 					/* translators: 1: plugin name, 2: date. */
@@ -1330,27 +1331,29 @@ else :
 			return;
 		}
 		$this->rearm_after_settings_import( $res['import']['applied'] );
-		$flash( 'updated', wpoptimizing_importer_migrate_message( $id, $res ) );
+		$flash( 'updated', wpoptimizing_importer_migrate_message( $res ) );
 	}
 
 	/**
-	 * The welcome wizard's import: the whole move from a source (wpoptimizing_importer_migrate()).
+	 * The welcome wizard's import: the whole move from the plugins ticked, all of them as one import
+	 * (wpoptimizing_importer_migrate()).
 	 * Applied when the analysis starts, after the wizard's own choices, so what was imported wins
 	 * over the defaults of its other steps. «Undo the import» in Settings restores the settings.
 	 *
-	 * @param string $id Source id.
+	 * @param string[] $ids Source ids.
 	 * @return array{type:string,msg:string,deactivated:bool} A notice for the page ('' msg: nothing to say).
 	 */
-	public function wizard_import_from( $id ) {
-		$sources = wpoptimizing_importer_sources();
-		if ( ! isset( $sources[ $id ] ) ) {
+	public function wizard_import_from( array $ids ) {
+		$ids = array_intersect_key( wpoptimizing_importer_sources(), array_flip( array_map( 'sanitize_key', array_filter( $ids, 'is_string' ) ) ) );
+		$ids = array_keys( wpoptimizing_importer_active_first( $ids ) );
+		if ( ! $ids ) {
 			return array(
 				'type'        => 'error',
 				'msg'         => '',
 				'deactivated' => false,
 			);
 		}
-		$res = wpoptimizing_importer_migrate( $id, $this->can_manage_dropin() );
+		$res = wpoptimizing_importer_migrate( $ids, $this->can_manage_dropin() );
 		if ( ! $res['import']['ok'] ) {
 			return array(
 				'type'        => 'warning',
@@ -1361,8 +1364,8 @@ else :
 		$this->rearm_after_settings_import( $res['import']['applied'] );
 		return array(
 			'type'        => 'updated',
-			'msg'         => wpoptimizing_importer_migrate_message( $id, $res ),
-			'deactivated' => (bool) $res['off']['done'],
+			'msg'         => wpoptimizing_importer_migrate_message( $res ),
+			'deactivated' => in_array( true, array_column( $res['off'], 'done' ), true ),
 		);
 	}
 

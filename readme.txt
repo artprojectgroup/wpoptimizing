@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.1.10 =
+* Welcome wizard: import from several plugins at once, for example WP Rocket, Perfmatters and Redis Object Cache; their settings are combined and a single «Undo» puts yours back as they were.
+* Welcome wizard: the plugins it imports from no longer go on loading when it also switches the object cache on, and its notice is always shown.
+* Media: a stored setting with objects that point at each other (WPML notices, for example) no longer uses up the memory and interrupts the analysis.
+* Analysis: starting it again after an interrupted one no longer reloads the page over and over, and if it is interrupted the message stays on screen.
 
 = 0.1.9 =
 * No changes in this version of the plugin: only the number, to match the full version.

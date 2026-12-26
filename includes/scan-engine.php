@@ -956,6 +956,37 @@ function wpoptimizing_scan_fail( $msg = '' ) {
 }
 
 /**
+ * Start an analysis the user asked for: queue it and flag that someone is watching, so the
+ * progress overlay drives it from its own polls. The one path for every "Analyze now" — the
+ * link and the in-page button.
+ *
+ * @return void
+ */
+function wpoptimizing_start_manual_scan() {
+	// The retry a failure waits for: see wpoptimizing_scan_recently_failed().
+	delete_option( 'wpoptimizing_scan_failed_at' );
+	wpoptimizing_schedule_scan( 'manual' );
+	set_transient( 'wpoptimizing_scan_pending_ui', 1, 5 * MINUTE_IN_SECONDS );
+	set_transient( 'wpoptimizing_scan_pending_since', time(), 5 * MINUTE_IN_SECONDS );
+}
+
+/**
+ * Whether the last analysis failed and nobody has asked for another since
+ * (wpoptimizing_start_manual_scan() and wpoptimizing_run_full_scan() clear the mark).
+ *
+ * Asking for another has to clear it at once: with the old mark still there, the pump did not
+ * start the new analysis and every status poll answered «failed, done», so the page reloaded
+ * over and over until the server's cron ran the queued event.
+ *
+ * @since 0.1.10
+ * @return bool
+ */
+function wpoptimizing_scan_recently_failed() {
+	$failed_at = (int) get_option( 'wpoptimizing_scan_failed_at', 0 );
+	return $failed_at > 0 && $failed_at >= (int) get_option( 'wpoptimizing_scan_started_at', 0 );
+}
+
+/**
  * Watchdog: if the in-progress scan looks stalled (its worker died mid-stage),
  * re-enqueue the current idempotent stage a few times, then give up and fail.
  * Called from the status poll so recovery happens while the user is watching.
@@ -1027,11 +1058,10 @@ function wpoptimizing_scan_pump() {
 		$since      = (int) get_transient( 'wpoptimizing_scan_pending_since' );
 		$scheduled  = wpoptimizing_scan_event_pending();
 		$started_at = (int) get_option( 'wpoptimizing_scan_started_at', 0 );
-		$failed_at  = (int) get_option( 'wpoptimizing_scan_failed_at', 0 );
 		$last_scan  = (int) get_option( 'wpoptimizing_last_scan', 0 );
 		// Never auto-restart a scan that just failed: the failure is terminal until the
 		// user retries, otherwise a failing stage would loop on every poll.
-		$recently_failed = ( $failed_at > 0 && $failed_at >= $started_at );
+		$recently_failed = wpoptimizing_scan_recently_failed();
 		// Already completed for this pending request: a scan finished at or after the
 		// request was made, so there is nothing to start — just let the status report
 		// done. Prevents the manual scan running several times in a row.

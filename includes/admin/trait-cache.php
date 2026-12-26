@@ -416,6 +416,9 @@ trait WPOptimizing_Cache_Trait {
 		// drop-in is a fatal during bootstrap — before any of this plugin's recovery paths
 		// exist. The auto-refresh routines already used the atomic helper; the first install,
 		// where the file does not exist yet and the window is widest, did not.
+		// The flush below is armed first as well: a request that starts on the new drop-in before
+		// this one ends would otherwise store the options without it, and it would never run.
+		update_option( 'wpoptimizing_cache_recache_once', 1, true );
 		$ok = function_exists( 'wpoptimizing_atomic_install_file' )
 			? wpoptimizing_atomic_install_file( $src, $dest )
 			: false;

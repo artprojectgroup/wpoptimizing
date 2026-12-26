@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.9
+Stable tag: 0.1.10
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.10
+
+- Asistente de bienvenida: se puede importar de varios plugins a la vez, por ejemplo WP Rocket, Perfmatters y Redis Object Cache; sus ajustes se combinan y un solo «Deshacer» deja los tuyos como estaban.
+- Asistente de bienvenida: los plugins de los que importa ya no siguen cargándose cuando además enciende la caché de objetos, y su aviso se muestra siempre.
+- Medios: un ajuste guardado con objetos que se apuntan entre sí (los avisos de WPML, por ejemplo) ya no agota la memoria ni interrumpe el análisis.
+- Análisis: volver a lanzarlo tras una interrupción ya no recarga la página una y otra vez, y si se interrumpe el aviso se queda en pantalla.
 
 ### 0.1.9
 

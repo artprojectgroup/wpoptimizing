@@ -253,6 +253,175 @@ function wpoptimizing_importer_importable() {
 }
 
 /**
+ * Sources with something to bring over, the ones whose plugin is active first: that is the order
+ * they are offered in, and the one that decides when two of them give the same setting a
+ * different value (what the site runs today beats what an old plugin left behind).
+ *
+ * @param array      $found   wpoptimizing_importer_importable().
+ * @param array|null $plugins get_plugins() (null: read it).
+ * @return array<string,array{label:string,plan:array,active:bool}>
+ */
+function wpoptimizing_importer_active_first( array $found, $plugins = null ) {
+	$on  = array();
+	$off = array();
+	foreach ( $found as $id => $src ) {
+		$src['active'] = 'inactive' !== wpoptimizing_importer_deactivation( $id, $plugins )['scope'];
+		if ( $src['active'] ) {
+			$on[ $id ] = $src;
+		} else {
+			$off[ $id ] = $src;
+		}
+	}
+	return $on + $off;
+}
+
+/**
+ * The sources ticked from the start: every one whose plugin is active (WP Rocket and Redis Object
+ * Cache work side by side, for instance); with none active, the first one. Pure.
+ *
+ * @param array $sorted wpoptimizing_importer_active_first().
+ * @return string[] Source ids.
+ */
+function wpoptimizing_importer_default_ids( array $sorted ) {
+	$ids = array();
+	foreach ( $sorted as $id => $src ) {
+		if ( ! empty( $src['active'] ) ) {
+			$ids[] = (string) $id;
+		}
+	}
+	return $ids ? $ids : array_slice( array_map( 'strval', array_keys( $sorted ) ), 0, 1 );
+}
+
+/**
+ * Several plans as one, so importing from several plugins is ONE import with one «Undo». Pure.
+ *
+ * Importing them one after another would be wrong: a plugin with an option switched off would
+ * switch off what the previous one had on, and each list of exclusions would replace the last.
+ * Two plugins working side by side add up, so here:
+ *  - a switch stays on when either had it on;
+ *  - lists (exclusions, rules) are added together;
+ *  - any other value comes from the first plan that sets it, unless it says nothing (empty,
+ *    «default», «never»…) and a later one does;
+ *  - a feature one plugin has off does not bring its details over when another has it on;
+ *  - the CDN, and the object cache connection, come whole from one plugin: half of each would
+ *    point nowhere;
+ *  - cleanup tasks without a schedule are not added to those of a plugin that has one: they would
+ *    start deleting on their own.
+ *
+ * @param array<string,array{changes:array,notes:array}> $plans By source id, most important first.
+ * @return array{changes:array,notes:array}
+ */
+function wpoptimizing_importer_merge_plans( array $plans ) {
+	if ( count( $plans ) < 2 ) {
+		return $plans ? reset( $plans ) : array(
+			'changes' => array(),
+			'notes'   => array(),
+		);
+	}
+	$weak    = static function ( $v ) {
+		return in_array( $v, array( '', null, 'default', 'never', 'manual', 'none', array() ), true );
+	};
+	$cleanup = array( 'wpoptimizing_general_cleanup_settings', 'wpoptimizing_general_cleanup_schedule', 'wpoptimizing_gc_task_schedules' );
+	$group   = static function ( array $c ) use ( $cleanup ) {
+		$opt = (string) $c['option'];
+		if ( in_array( $opt, $cleanup, true ) ) {
+			return 'cleanup';
+		}
+		if ( 'wpoptimizing_cache_settings' === $opt ) {
+			return 0 === strpos( (string) $c['key'], 'heartbeat_' ) ? 'heartbeat' : 'object_cache';
+		}
+		return $opt;
+	};
+
+	// How each plugin has each feature: 0 on, 1 it does not say, 2 off.
+	$state = array();
+	foreach ( $plans as $id => $plan ) {
+		foreach ( $plan['changes'] as $c ) {
+			$g = $group( $c );
+			if ( ! isset( $state[ $g ][ $id ] ) ) {
+				$state[ $g ][ $id ] = 'cleanup' === $g ? 2 : 1;
+			}
+			if ( 'wpoptimizing_general_cleanup_schedule' === $c['option'] ) {
+				$state[ $g ][ $id ] = $weak( $c['value'] ) ? 2 : 0;
+			} elseif ( 'cleanup' !== $g && 'enabled' === $c['key'] ) {
+				$state[ $g ][ $id ] = empty( $c['value'] ) ? 2 : 0;
+			} elseif ( 'object_cache' === $g && 'backend' === $c['key'] && ! $weak( $c['value'] ) ) {
+				$state[ $g ][ $id ] = 0;
+			}
+		}
+	}
+
+	$all   = array();
+	$notes = array();
+	foreach ( $plans as $id => $plan ) {
+		foreach ( $plan['changes'] as $c ) {
+			$g    = $group( $c );
+			$mine = $state[ $g ][ $id ];
+			$best = min( $state[ $g ] );
+			if ( 2 === $mine && 0 === $best ) {
+				continue;
+			}
+			if ( in_array( $g, array( 'wpoptimizing_cdn', 'object_cache' ), true ) && array_search( $best, $state[ $g ], true ) !== $id ) {
+				continue;
+			}
+			$all[ $c['option'] . '.' . $c['key'] ][ $mine ][] = $c;
+		}
+		foreach ( $plan['notes'] as $note ) {
+			$notes[ (string) ( $note['text'] ?? '' ) ] = $note;
+		}
+	}
+
+	$changes = array();
+	foreach ( $all as $target => $by_state ) {
+		ksort( $by_state );
+		$list = array_merge( ...array_values( $by_state ) );
+		$won  = array_shift( $list );
+		foreach ( $list as $c ) {
+			$a = $won['value'];
+			$b = $c['value'];
+			if ( is_bool( $a ) || is_bool( $b ) || 'wpoptimizing_general_cleanup_settings' === $won['option'] ) {
+				if ( empty( $a ) && ! empty( $b ) ) {
+					$won = $c;
+				}
+			} elseif ( is_array( $a ) && is_array( $b ) && array_values( $a ) === $a && array_values( $b ) === $b ) {
+				foreach ( $b as $item ) {
+					if ( ! in_array( $item, $won['value'], true ) ) {
+						$won['value'][] = $item;
+					}
+				}
+			} elseif ( $weak( $a ) && ! $weak( $b ) ) {
+				$won = $c;
+			}
+		}
+		$changes[ $target ] = $won;
+	}
+	// One plugin cleaned the revisions and the other did not: they are cleaned.
+	if ( ! empty( $changes['wpoptimizing_general_cleanup_settings.revisions']['value'] )
+		&& 'never' === ( $changes['wpoptimizing_gc_task_schedules.revisions']['value'] ?? '' ) ) {
+		unset( $changes['wpoptimizing_gc_task_schedules.revisions'] );
+	}
+	return array(
+		'changes' => array_values( $changes ),
+		'notes'   => array_values( $notes ),
+	);
+}
+
+/**
+ * Names of several sources as one text («WP Rocket and Redis Object Cache»).
+ *
+ * @param string[] $ids Source ids.
+ * @return string
+ */
+function wpoptimizing_importer_labels( array $ids ) {
+	$sources = wpoptimizing_importer_sources();
+	$labels  = array();
+	foreach ( $ids as $id ) {
+		$labels[] = (string) ( $sources[ (string) $id ]['label'] ?? $id );
+	}
+	return count( $labels ) > 1 ? wp_sprintf( '%l', $labels ) : implode( '', $labels );
+}
+
+/**
  * A planned value as the summary shows it, in the unit of the WPOptimizing setting it goes to.
  * Pure but for translations.
  *
@@ -606,15 +775,17 @@ function wpoptimizing_importer_deactivate( $id ) {
 }
 
 /**
- * What to tell after deactivating a source's plugin.
+ * What to tell after deactivating the plugins of one or several sources.
  *
- * @param string $id Source id.
+ * @param string[] $ids Source ids.
  * @return string
  */
-function wpoptimizing_importer_deactivated_message( $id ) {
-	$label = (string) ( wpoptimizing_importer_sources()[ (string) $id ]['label'] ?? $id );
-	/* translators: %s: plugin name. */
-	return sprintf( __( '%s has been deactivated (not deleted): you can switch it on again from Plugins.', 'wpoptimizing' ), $label );
+function wpoptimizing_importer_deactivated_message( array $ids ) {
+	return sprintf(
+		/* translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»). */
+		_n( '%s has been deactivated (not deleted): you can switch it on again from Plugins.', '%s have been deactivated (not deleted): you can switch them on again from Plugins.', count( $ids ), 'wpoptimizing' ),
+		wpoptimizing_importer_labels( $ids )
+	);
 }
 
 /**
@@ -639,8 +810,8 @@ function wpoptimizing_importer_serves_pages( $id ) {
 }
 
 /**
- * Move from a source in one go (02/12/2026: «pulsar importar y que haga todo»): import its
- * settings, deactivate its plugin, and leave for the next load the rest — taking out what it
+ * Move from one or several sources in one go (02/12/2026: «pulsar importar y que haga todo»):
+ * import their settings, deactivate their plugins, and leave for the next load the rest — taking out what it
  * left behind and switching our page cache on when it was serving the pages.
  *
  * WHY IN TWO LOADS. In the request that deactivates it the plugin is still loaded: its
@@ -649,34 +820,37 @@ function wpoptimizing_importer_serves_pages( $id ) {
  * cache would refuse to start next to it. Every caller ends in a redirect, and the page it lands
  * on runs wpoptimizing_importer_finish() on admin_init.
  *
- * @param string    $id                Source id.
+ * @param string|string[] $ids         Source id, or several.
  * @param bool|null $can_manage_dropin Whether the person may change what the whole network shares
  *                                     (.htaccess, wp-config.php, the drop-ins). Without it the
  *                                     second half is not left pending.
- * @param bool      $deactivate        Deactivate its plugin (false when a caller does it once for
+ * @param bool      $deactivate        Deactivate the plugins (false when a caller does it once for
  *                                     a whole network).
- * @return array{import:array,serves_pages:bool,off:array{done:bool,scope:string},pending:bool}
+ * @return array{import:array,off:array<string,array{done:bool,scope:string}>,pending:bool} off: by
+ *         source id, only those something was imported from.
  */
-function wpoptimizing_importer_migrate( $id, $can_manage_dropin = null, $deactivate = true ) {
-	$serves = wpoptimizing_importer_serves_pages( $id );
-	$import = wpoptimizing_importer_apply( $id, $can_manage_dropin );
-	$off    = array(
-		'done'  => false,
-		'scope' => 'inactive',
-	);
-	if ( $import['ok'] && $deactivate ) {
-		$off = wpoptimizing_importer_deactivate( $id );
+function wpoptimizing_importer_migrate( $ids, $can_manage_dropin = null, $deactivate = true ) {
+	$serves = array();
+	foreach ( (array) $ids as $id ) {
+		$serves[ (string) $id ] = wpoptimizing_importer_serves_pages( $id );
 	}
+	$import  = wpoptimizing_importer_apply( $ids, $can_manage_dropin );
+	$off     = array();
 	$pending = false;
-	if ( $import['ok'] && false !== $can_manage_dropin && ( $off['done'] || 'inactive' === $off['scope'] ) ) {
-		wpoptimizing_importer_finish_later( $id, $serves, wpoptimizing_importer_cache_dir_paths( $id ) );
-		$pending = true;
+	foreach ( $import['ok'] ? $import['sources'] : array() as $id ) {
+		$off[ $id ] = $deactivate ? wpoptimizing_importer_deactivate( $id ) : array(
+			'done'  => false,
+			'scope' => 'inactive',
+		);
+		if ( false !== $can_manage_dropin && ( $off[ $id ]['done'] || 'inactive' === $off[ $id ]['scope'] ) ) {
+			wpoptimizing_importer_finish_later( $id, $serves[ $id ], wpoptimizing_importer_cache_dir_paths( $id ) );
+			$pending = true;
+		}
 	}
 	return array(
-		'import'       => $import,
-		'serves_pages' => $serves,
-		'off'          => $off,
-		'pending'      => $pending,
+		'import'  => $import,
+		'off'     => $off,
+		'pending' => $pending,
 	);
 }
 
@@ -988,24 +1162,27 @@ function wpoptimizing_importer_dirs_continue( array $left, $since ) {
 /**
  * What the importer tells after a migration, without the second half (which adds its own).
  *
- * @param string $id  Source id.
- * @param array  $res wpoptimizing_importer_migrate().
+ * @param array $res wpoptimizing_importer_migrate().
  * @return string
  */
-function wpoptimizing_importer_migrate_message( $id, array $res ) {
-	$label = (string) ( wpoptimizing_importer_sources()[ (string) $id ]['label'] ?? $id );
-	/* translators: %s: plugin name. */
-	$msg = sprintf( __( 'Settings imported from %s. You can undo the import in Settings.', 'wpoptimizing' ), $label );
-	if ( $res['off']['done'] ) {
-		$msg .= ' ' . wpoptimizing_importer_deactivated_message( $id );
-	} elseif ( 'denied' === $res['off']['scope'] ) {
-		$msg .= ' ' . sprintf(
-			/* translators: %s: plugin name. */
-			__( '%s was not deactivated: only a network administrator can do it, because it is active for the whole network.', 'wpoptimizing' ),
-			$label
-		);
+function wpoptimizing_importer_migrate_message( array $res ) {
+	/* translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»). */
+	$msg    = sprintf( __( 'Settings imported from %s. You can undo the import in Settings.', 'wpoptimizing' ), wpoptimizing_importer_labels( $res['import']['sources'] ) );
+	$scopes = array_column( $res['off'], 'scope' );
+	$done   = array_keys( wp_list_filter( $res['off'], array( 'done' => true ) ) );
+	if ( $done ) {
+		$msg .= ' ' . wpoptimizing_importer_deactivated_message( $done );
 	}
-	if ( ! $res['pending'] && ( $res['off']['done'] || 'inactive' === $res['off']['scope'] ) ) {
+	foreach ( $res['off'] as $id => $off ) {
+		if ( 'denied' === $off['scope'] ) {
+			$msg .= ' ' . sprintf(
+				/* translators: %s: plugin name. */
+				__( '%s was not deactivated: only a network administrator can do it, because it is active for the whole network.', 'wpoptimizing' ),
+				wpoptimizing_importer_labels( array( $id ) )
+			);
+		}
+	}
+	if ( ! $res['pending'] && ( $done || in_array( 'inactive', $scopes, true ) ) ) {
 		$msg .= ' ' . __( 'What it left in .htaccess, wp-config.php or wp-content, and switching the WPOptimizing page cache on, are for whoever manages the network: Speed › Cache.', 'wpoptimizing' );
 	}
 	return $msg;
@@ -1132,7 +1309,7 @@ function wpoptimizing_importer_finish() {
 		set_site_transient( 'wpoptimizing_importer_said', implode( ' ', $said ), 120 );
 		return;
 	}
-	$flash        = get_transient( 'wpoptimizing_flash' );
+	$flash        = function_exists( 'wpoptimizing_flash_get' ) ? wpoptimizing_flash_get() : get_transient( 'wpoptimizing_flash' );
 	$flash        = is_array( $flash ) ? $flash : array(
 		'code' => 'wpoptimizing_importer_finish',
 		'msg'  => '',
@@ -1673,27 +1850,39 @@ function wpoptimizing_importer_payload( array $changes, array $current ) {
 }
 
 /**
- * Import a source: keep the current configuration for «Undo», then apply.
+ * Import one or several sources: keep the current configuration for «Undo», then apply their
+ * plans as one (wpoptimizing_importer_merge_plans()).
  *
- * @param string    $id                Source id.
+ * @param string|string[] $ids         Source id, or several, most important first.
  * @param bool|null $can_manage_dropin Whether the person may configure what the whole network
  *                                     shares (see wpoptimizing_import_settings_payload()).
- * @return array{ok:bool,error:string,applied:string[],skipped:string[],notes:array,source:string}
+ * @return array{ok:bool,error:string,applied:string[],skipped:string[],notes:array,sources:string[]}
+ *         sources: those that had something to bring over.
  */
-function wpoptimizing_importer_apply( $id, $can_manage_dropin = null ) {
-	$out  = array(
+function wpoptimizing_importer_apply( $ids, $can_manage_dropin = null ) {
+	$out   = array(
 		'ok'      => false,
 		'error'   => '',
 		'applied' => array(),
 		'skipped' => array(),
 		'notes'   => array(),
-		'source'  => (string) $id,
+		'sources' => array(),
 	);
-	$plan = wpoptimizing_importer_plan( $id );
-	if ( null === $plan ) {
+	$plans = array();
+	foreach ( array_unique( array_map( 'strval', (array) $ids ) ) as $id ) {
+		$plan = wpoptimizing_importer_plan( $id );
+		if ( null !== $plan ) {
+			$plans[ $id ] = $plan;
+			if ( ! empty( $plan['changes'] ) ) {
+				$out['sources'][] = $id;
+			}
+		}
+	}
+	if ( empty( $plans ) ) {
 		$out['error'] = 'nothing';
 		return $out;
 	}
+	$plan         = wpoptimizing_importer_merge_plans( $plans );
 	$out['notes'] = $plan['notes'];
 	if ( empty( $plan['changes'] ) ) {
 		$out['error'] = 'empty';
@@ -1713,7 +1902,7 @@ function wpoptimizing_importer_apply( $id, $can_manage_dropin = null ) {
 		update_option(
 			WPOPTIMIZING_IMPORTER_UNDO_OPTION,
 			array(
-				'source'  => (string) $id,
+				'sources' => $out['sources'],
 				'when'    => time(),
 				'payload' => wpoptimizing_export_settings_payload(),
 				'created' => array_keys( $created ),
@@ -1730,7 +1919,7 @@ function wpoptimizing_importer_apply( $id, $can_manage_dropin = null ) {
 		wpoptimizing_audit_log(
 			'settings_imported_from',
 			array(
-				'source'  => (string) $id,
+				'source'  => implode( ', ', $out['sources'] ),
 				'applied' => $out['applied'],
 			)
 		);

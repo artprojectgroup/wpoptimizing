@@ -70,8 +70,7 @@ function wpoptimizing_ajax_scan_status() {
 	$since      = (int) get_transient( 'wpoptimizing_scan_pending_since' );
 	$pending    = (bool) get_transient( 'wpoptimizing_scan_pending_ui' );
 	$started_at = (int) get_option( 'wpoptimizing_scan_started_at', 0 );
-	$failed_at  = (int) get_option( 'wpoptimizing_scan_failed_at', 0 );
-	$failed     = ( $failed_at > 0 && $failed_at >= $started_at );
+	$failed     = wpoptimizing_scan_recently_failed();
 	$done       = false;
 
 	// "In progress" = the lock is held OR the staged-scan cursor still exists. This

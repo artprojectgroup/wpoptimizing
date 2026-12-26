@@ -439,11 +439,13 @@ class WPOPT_Media_Analysis_Job extends WPOPT_Media_Analyzer {
 		}
 		$this->state['failures']       = (int) ( $this->state['failures'] ?? 0 ) + 1;
 		$this->state['index']['batch'] = max( 25, (int) floor( (int) $this->state['index']['batch'] / 2 ) );
-		if ( $this->state['failures'] < self::MAX_FAILURES ) {
-			return;
+		if ( $this->state['failures'] >= self::MAX_FAILURES ) {
+			$this->state['failures'] = 0;
+			$this->skip_current();
 		}
-		$this->state['failures'] = 0;
-		$this->skip_current();
+		// Saved before working again: kept only in memory, the count died with the next request,
+		// never got to three and the piece was never skipped (a shop, 26/12/2026).
+		$this->save();
 	}
 
 	/**

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.1.9
+ * Version:     0.1.10
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.1.9' );
+	define( 'WPOPTIMIZING_VERSION', '0.1.10' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -2254,20 +2254,6 @@ function wpoptimizing_schedule_scan( $reason = 'manual' ) {
 			);
 		}
 	}
-}
-
-
-/**
- * Start an analysis the user asked for: queue it and flag that someone is watching, so the
- * progress overlay drives it from its own polls. The one path for every "Analyze now" — the
- * link and the in-page button.
- *
- * @return void
- */
-function wpoptimizing_start_manual_scan() {
-	wpoptimizing_schedule_scan( 'manual' );
-	set_transient( 'wpoptimizing_scan_pending_ui', 1, 5 * MINUTE_IN_SECONDS );
-	set_transient( 'wpoptimizing_scan_pending_since', time(), 5 * MINUTE_IN_SECONDS );
 }
 
 

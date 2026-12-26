@@ -789,6 +789,30 @@ function wpoptimizing_handle_page_get_actions() {
 	}
 }
 
+/**
+ * The notice left for the next page.
+ *
+ * The request that installs an object cache still runs without it and leaves the notice in the
+ * options table, where WordPress no longer looks for a transient once the cache is on.
+ *
+ * @since 0.1.10
+ * @return array|false
+ */
+function wpoptimizing_flash_get() {
+	$flash = get_transient( 'wpoptimizing_flash' );
+	if ( false !== $flash || ! wp_using_ext_object_cache() ) {
+		return $flash;
+	}
+	$flash = get_option( '_transient_wpoptimizing_flash' );
+	if ( false === $flash ) {
+		return false;
+	}
+	$until = (int) get_option( '_transient_timeout_wpoptimizing_flash' );
+	delete_option( '_transient_wpoptimizing_flash' );
+	delete_option( '_transient_timeout_wpoptimizing_flash' );
+	return $until > time() ? $flash : false;
+}
+
 function wpoptimizing_render_page() {
 	// Capability gate for the entire screen.
 	if ( ! current_user_can( wpoptimizing_cap() ) ) {
@@ -851,7 +875,7 @@ function wpoptimizing_render_page() {
 	// 2) Stash any flash (transient) set by a previous request so the UI can render it
 	// INSIDE the section/tab where the action happened (clearer than a single notice
 	// dumped at the top of the page). PRG pattern still prevents re-processing on refresh.
-	$flash = get_transient( 'wpoptimizing_flash' );
+	$flash = wpoptimizing_flash_get();
 	if ( is_array( $flash ) && ! empty( $flash['code'] ) && isset( $flash['msg'], $flash['type'] ) ) {
 		$ui->set_pending_flash( $flash );
 		delete_transient( 'wpoptimizing_flash' );
@@ -1010,7 +1034,7 @@ function wpoptimizing_render_page() {
 	 * queued, the start is repeated: it queues nothing new (wpoptimizing_schedule_scan() sees the
 	 * queued event) and writes the flags again, now where they will be read.
 	 */
-	if ( ! $scan_pending && isset( $_GET['wpopt_scan_started'] ) && wpoptimizing_scan_event_pending() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only re-shows the progress of an analysis that is already queued.
+	if ( ! $scan_pending && isset( $_GET['wpopt_scan_started'] ) && wpoptimizing_scan_event_pending() && ! wpoptimizing_scan_recently_failed() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only re-shows the progress of an analysis that is already queued.
 		wpoptimizing_start_manual_scan();
 		$scan_pending = true;
 	}
@@ -1063,6 +1087,8 @@ function poll(){
 			if(pctEl)pctEl.textContent=pct+"%%";
 			if(lblEl&&p.label){var base=String(p.label).replace(/[.…\s]+$/,"");lblEl.textContent=base;if(base){var dts=document.createElement("span");dts.className="wpopt-dots";dts.setAttribute("aria-hidden","true");dts.innerHTML="<i>.</i><i>.</i><i>.</i>";lblEl.appendChild(dts);}}
 			if(etaEl)etaEl.textContent=p.eta>0?fmtEta(p.eta):"";
+			// A failure stays on screen: reloading hid the message the moment it appeared.
+			if(r.data.failed){clearInterval(timer);timer=null;starting=false;return;}
 			// Never under the open wizard: the reload would lose what is being chosen. Once it is
 			// closed, the next poll reloads.
 			var wz=document.getElementById("wpopt-wizard-overlay");
@@ -1591,19 +1617,21 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 			) . '</li>';
 		}
 		echo '</ul>';
-		echo '<label><input type="radio" name="wpopt-wizard-import" value="network" checked /> <strong>' . esc_html__( 'Move each site from the plugin it has', 'wpoptimizing' ) . '</strong></label>';
+		echo '<label><input type="radio" name="wpopt-wizard-import" value="network" checked /> <strong>' . esc_html__( 'Move each site from the plugins it has', 'wpoptimizing' ) . '</strong></label>';
 		echo '</div>';
 		echo '<div class="wpopt-wizard-panel"><label><input type="radio" name="wpopt-wizard-import" value="" /> ' . esc_html__( 'Do not import anything', 'wpoptimizing' ) . '</label></div>';
 		echo '</div>'; // step (Import, network)
 	} elseif ( $wiz_import ) {
 		echo '<div class="wpopt-wizard-step" data-step="' . (int) ++$wiz_n . '">';
 		echo '<h3 class="wpopt-wizard-step-title">' . esc_html__( 'Import your current settings', 'wpoptimizing' ) . '</h3>';
-		echo '<p class="wpopt-wizard-step-lead">' . esc_html__( 'Another cache or performance plugin left its settings on this site. WPOptimizing can do the whole move: bring over what has an equivalent here, deactivate the plugin without deleting it, remove what it left in .htaccess, wp-config.php and wp-content (backing each file up first) and, if it was serving your pages, switch the WPOptimizing page cache on in its place. It is done when the analysis starts, after the choices of the next steps, so what you bring over wins over their defaults. Passwords and API keys are never copied, and you can undo the settings in Settings.', 'wpoptimizing' ) . '</p>';
-		$wiz_first = true;
+		echo '<p class="wpopt-wizard-step-lead">' . esc_html__( 'Other cache or performance plugins left their settings on this site. WPOptimizing can do the whole move: bring over what has an equivalent here, deactivate each plugin without deleting it, remove what it left in .htaccess, wp-config.php and wp-content (backing each file up first) and, if it was serving your pages, switch the WPOptimizing page cache on in its place. It is done when the analysis starts, after the choices of the next steps, so what you bring over wins over their defaults. Passwords and API keys are never copied, and you can undo the settings in Settings.', 'wpoptimizing' ) . '</p>';
+		echo '<p class="wpopt-wizard-step-lead">' . esc_html__( 'Tick every plugin you want to import from, or leave them all unticked to import nothing. If two of them have the same setting, what either had switched on stays on, their exclusions are added together, and any other value comes from the first one in this list.', 'wpoptimizing' ) . '</p>';
+		$wiz_import = wpoptimizing_importer_active_first( $wiz_import );
+		$wiz_ticked = wpoptimizing_importer_default_ids( $wiz_import );
 		foreach ( $wiz_import as $wiz_src_id => $wiz_src ) {
 			$wiz_off = wpoptimizing_importer_deactivation( $wiz_src_id );
 			echo '<div class="wpopt-wizard-panel">';
-			echo '<label><input type="radio" name="wpopt-wizard-import" value="' . esc_attr( $wiz_src_id ) . '"' . checked( $wiz_first, true, false ) . ' /> <strong>' . esc_html(
+			echo '<label><input type="checkbox" name="wpopt-wizard-import" value="' . esc_attr( $wiz_src_id ) . '"' . checked( in_array( (string) $wiz_src_id, $wiz_ticked, true ), true, false ) . ' /> <strong>' . esc_html(
 				sprintf(
 					/* translators: %s: plugin name. */
 					__( 'Import from %s', 'wpoptimizing' ),
@@ -1621,9 +1649,7 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 				) . '</p>';
 			}
 			echo '</div>';
-			$wiz_first = false;
 		}
-		echo '<div class="wpopt-wizard-panel"><label><input type="radio" name="wpopt-wizard-import" value="" /> ' . esc_html__( 'Do not import anything', 'wpoptimizing' ) . '</label></div>';
 		echo '</div>'; // step (Import)
 	}
 
@@ -1874,8 +1900,8 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	if(ne&&ne.value){extra.push("wpopt_wizard_notif_email="+encodeURIComponent(ne.value));}
 	var tw=document.querySelectorAll(".wpopt-wizard-tweak");
 	for(var ti=0;ti<tw.length;ti++){if(tw[ti].checked){extra.push("wpopt_wizard_tweaks[]="+encodeURIComponent(tw[ti].getAttribute("data-wpopt-tweak")));}}
-	var imp=document.querySelector("input[name=\"wpopt-wizard-import\"]:checked");
-	if(imp&&imp.value){extra.push("wpopt_wizard_import="+encodeURIComponent(imp.value));}
+	var imp=document.querySelectorAll("input[name=\"wpopt-wizard-import\"]:checked");
+	for(var ii=0;ii<imp.length;ii++){if(imp[ii].value){extra.push((net?"wpopt_wizard_import=":"wpopt_wizard_import[]=")+encodeURIComponent(imp[ii].value));}}
 	var iqv=document.getElementById("wpopt-wizard-img-quality");
 	var iwv=document.getElementById("wpopt-wizard-img-maxw");
 	var ihv=document.getElementById("wpopt-wizard-img-maxh");
@@ -1991,24 +2017,6 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 			);
 		}
 	}
-	// The wizard offers the object cache and query deduplication, both on by
-	// default; install whichever the user kept checked.
-	$wiz_cache = isset( $q['wpopt_wizard_cache'] ) && '1' === sanitize_text_field( $q['wpopt_wizard_cache'] );
-	$wiz_dedup = isset( $q['wpopt_wizard_dedup'] ) && '1' === sanitize_text_field( $q['wpopt_wizard_dedup'] );
-	if ( $opts['dropins'] && ( $wiz_cache || $wiz_dedup ) ) {
-		if ( ! class_exists( 'WPOPT_Admin_UI' ) && function_exists( 'wpoptimizing_load_engine' ) ) {
-			wpoptimizing_load_engine();
-		}
-		if ( class_exists( 'WPOPT_Admin_UI' ) ) {
-			$wiz_ui = new WPOPT_Admin_UI();
-			if ( $wiz_cache ) {
-				$wiz_ui->wizard_install_object_cache();
-			}
-			if ( $wiz_dedup ) {
-				$wiz_ui->wizard_install_db_dropin();
-			}
-		}
-	}
 	// Image-optimization settings chosen in the wizard's Images step.
 	if ( isset( $q['wpopt_wizard_img'] ) ) {
 		$wiz_iq = isset( $q['wpopt_wizard_img_quality'] ) ? absint( $q['wpopt_wizard_img_quality'] ) : 82;
@@ -2066,28 +2074,49 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 		update_option( 'wpoptimizing_notification_email', implode( ', ', $wiz_emails ), false );
 	}
 
-	// Import from another plugin (and, if asked, deactivate it): last, so what is imported
+	// Import from other plugins (and deactivate them): last, so what is imported
 	// wins over the defaults of the wizard's other steps (see WPOPT_Admin_UI::wizard_import_from()).
+	$wiz_notice = null;
 	if ( $opts['import'] && isset( $q['wpopt_wizard_import'] ) && function_exists( 'wpoptimizing_importer_sources' ) ) {
-		$wiz_import_id = sanitize_key( $q['wpopt_wizard_import'] );
-		if ( '' !== $wiz_import_id && isset( wpoptimizing_importer_sources()[ $wiz_import_id ] ) ) {
+		$wiz_import_ids = array_filter( (array) $q['wpopt_wizard_import'], 'is_string' );
+		if ( array_intersect( $wiz_import_ids, array_keys( wpoptimizing_importer_sources() ) ) ) {
 			if ( ! class_exists( 'WPOPT_Admin_UI' ) && function_exists( 'wpoptimizing_load_engine' ) ) {
 				wpoptimizing_load_engine();
 			}
 			if ( class_exists( 'WPOPT_Admin_UI' ) ) {
-				$wiz_imported = ( new WPOPT_Admin_UI() )->wizard_import_from( $wiz_import_id );
+				$wiz_imported = ( new WPOPT_Admin_UI() )->wizard_import_from( $wiz_import_ids );
 				if ( '' !== $wiz_imported['msg'] ) {
-					set_transient(
-						'wpoptimizing_flash',
-						array(
-							'code' => 'wpoptimizing_wizard_import',
-							'msg'  => $wiz_imported['msg'],
-							'type' => $wiz_imported['type'],
-						),
-						120
+					$wiz_notice = array(
+						'code' => 'wpoptimizing_wizard_import',
+						'msg'  => $wiz_imported['msg'],
+						'type' => $wiz_imported['type'],
 					);
 				}
 			}
 		}
+	}
+	// The wizard offers the object cache and query deduplication, both on by
+	// default; install whichever the user kept checked. LAST, once everything above is saved:
+	// this request still runs without the new object cache, so it cannot correct what another
+	// one (WP-Cron, a visit) stores in it meanwhile. Installed first, it kept the old list of
+	// active plugins and the ones just imported and deactivated went on loading.
+	$wiz_cache = isset( $q['wpopt_wizard_cache'] ) && '1' === sanitize_text_field( $q['wpopt_wizard_cache'] );
+	$wiz_dedup = isset( $q['wpopt_wizard_dedup'] ) && '1' === sanitize_text_field( $q['wpopt_wizard_dedup'] );
+	if ( $opts['dropins'] && ( $wiz_cache || $wiz_dedup ) ) {
+		if ( ! class_exists( 'WPOPT_Admin_UI' ) && function_exists( 'wpoptimizing_load_engine' ) ) {
+			wpoptimizing_load_engine();
+		}
+		if ( class_exists( 'WPOPT_Admin_UI' ) ) {
+			$wiz_ui = new WPOPT_Admin_UI();
+			if ( $wiz_cache ) {
+				$wiz_ui->wizard_install_object_cache();
+			}
+			if ( $wiz_dedup ) {
+				$wiz_ui->wizard_install_db_dropin();
+			}
+		}
+	}
+	if ( $wiz_notice ) {
+		set_transient( 'wpoptimizing_flash', $wiz_notice, 120 ); // Over the ones of the drop-ins: it says more.
 	}
 }
