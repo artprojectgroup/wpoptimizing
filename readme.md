@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.10
+Stable tag: 0.1.11
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,10 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.11
+
+- MainWP: un análisis que se quedó a medias ya no impide lanzar otro desde el panel.
 
 ### 0.1.10
 

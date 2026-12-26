@@ -370,7 +370,8 @@ function wpoptimizing_mainwp_do_scan() {
 	$state = function_exists( 'wpoptimizing_scan_state' ) ? wpoptimizing_scan_state() : get_option( 'wpoptimizing_scan_state', null );
 	if ( is_array( $state ) && isset( $state['index'] ) && function_exists( 'wpoptimizing_scan_enqueue_step' ) ) {
 		if ( function_exists( 'wpoptimizing_scan_reason_is_requested' ) && ! wpoptimizing_scan_reason_is_requested( isset( $state['reason'] ) ? $state['reason'] : '' ) ) {
-			$state['reason'] = 'mainwp';
+			$state['reason']    = 'mainwp';
+			$state['heartbeat'] = time(); // It may have been waiting, in silence, for 15 minutes.
 			update_option( 'wpoptimizing_scan_state', $state, false );
 			// The waiting scan left its next step up to 15 minutes ahead, and only one step is
 			// queued at a time: take that one out so the next step runs now.
@@ -381,7 +382,12 @@ function wpoptimizing_mainwp_do_scan() {
 			wpoptimizing_scan_enqueue_step();
 			return wpoptimizing_mainwp_reply( true, 'ok', array( 'scheduled' => true ), __( 'Analysis queued.', 'wpoptimizing' ) );
 		}
-		return wpoptimizing_mainwp_reply( false, 'already_running', null, __( 'An analysis is already running or queued.', 'wpoptimizing' ) );
+		// Only while it beats. One whose worker died stays there until somebody opens the plugin's
+		// screen, and counted as running it refused every analysis from the Dashboard, for good
+		// (a shop, 26/12/2026). The new one starts over it: see wpoptimizing_run_full_scan().
+		if ( ! function_exists( 'wpoptimizing_scan_in_progress' ) || wpoptimizing_scan_in_progress( $state, time(), (int) apply_filters( 'wpoptimizing_scan_step_timeout', 180 ) ) ) {
+			return wpoptimizing_mainwp_reply( false, 'already_running', null, __( 'An analysis is already running or queued.', 'wpoptimizing' ) );
+		}
 	}
 	if ( get_transient( 'wpoptimizing_scan_lock' ) || ( function_exists( 'wpoptimizing_scan_event_pending' ) && wpoptimizing_scan_event_pending() ) ) {
 		return wpoptimizing_mainwp_reply( false, 'already_running', null, __( 'An analysis is already running or queued.', 'wpoptimizing' ) );
