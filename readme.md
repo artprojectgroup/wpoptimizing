@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.12
+Stable tag: 0.1.13
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,11 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.13
+
+- Tareas en segundo plano: con una caché de objetos persistente, una tarea podía acabar como terminada sin haber procesado nada.
+- Base de conocimiento: tras un disco lleno, las capas que no se pudieron guardar se vuelven a pedir en minutos, no al cabo de una hora.
 
 ### 0.1.12
 

@@ -142,11 +142,24 @@ final class WPOPT_Background_Job {
 	/**
 	 * The job's item list (what a list-driven job works through).
 	 *
+	 * The list is deleted and created again with each job, and with a persistent object cache
+	 * another process can write back a "this option does not exist" from before: the worker then got
+	 * an empty list and the job ended as done without touching anything (a shop, 26/12/2026). So a
+	 * list that is not as long as the job says is read from the database itself.
+	 *
 	 * @param string $type Type.
 	 * @return array
 	 */
 	public static function items( $type ) {
-		return (array) get_option( self::ITEMS . $type, array() );
+		$items = (array) get_option( self::ITEMS . $type, array() );
+		$job   = self::get( $type );
+		if ( null === $job || count( $items ) === (int) ( $job['total'] ?? 0 ) ) {
+			return $items;
+		}
+		global $wpdb;
+		$raw    = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", self::ITEMS . $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The cached copy is the one in doubt.
+		$stored = null === $raw ? null : maybe_unserialize( $raw );
+		return is_array( $stored ) ? $stored : $items;
 	}
 
 	/**

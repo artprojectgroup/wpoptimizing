@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.12
+Stable tag: 0.1.13
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,10 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.1.13 =
+* Background tasks: with a persistent object cache, a task could end as finished without having processed anything.
+* Knowledge base: after a full disk, the layers that could not be saved are requested again within minutes, not an hour later.
 
 = 0.1.12 =
 * Welcome wizard: it now also sets up the page cache, the CSS and JavaScript minification, and images and videos that load as they come near.

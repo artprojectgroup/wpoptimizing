@@ -141,7 +141,8 @@ function wpoptimizing_kb_download_outcome( $key ) {
  * Sí cuando se trajo (o se confirmó igual) hace menos del intervalo mínimo. Y TAMBIÉN durante
  * una hora tras un fallo de red o del gateway: sin esto, una descarga fallida se reintentaba en
  * cada carga del panel —hasta 3 intentos de 20 s por capa, síncronos— mientras el gateway
- * siguiera caído. «Sin consentimiento» o «sin clave» no son fallos: no hacen esperar. Quien
+ * siguiera caído. «Sin consentimiento» o «sin clave» no son fallos: no hacen esperar. Un disco lleno
+ * espera sólo cinco minutos: al liberar espacio, la capa llega enseguida. Quien
  * llama sólo pregunta si hay copia en disco; sin ella no hay con qué seguir.
  *
  * @param string $key Clave de la capa.
@@ -153,7 +154,7 @@ function wpoptimizing_kb_download_can_wait( $key ) {
 	if ( in_array( $last['result'], array( 'ok', 'unchanged' ), true ) ) {
 		return $age < wpoptimizing_kb_download_min_interval();
 	}
-	return ! in_array( $last['result'], array( '', 'no-consent', 'no-key' ), true ) && $age < HOUR_IN_SECONDS;
+	return ! in_array( $last['result'], array( '', 'no-consent', 'no-key' ), true ) && $age < ( in_array( $last['result'], array( 'disk', 'write' ), true ) ? 5 * MINUTE_IN_SECONDS : HOUR_IN_SECONDS );
 }
 
 /**

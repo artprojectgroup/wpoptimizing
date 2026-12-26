@@ -212,6 +212,10 @@ function wpoptimizing_bulk_job_step( array &$job, $until ) {
 	}
 	$items = WPOPT_Background_Job::items( WPOPT_BULK_JOB );
 	$total = count( $items );
+	if ( 0 === $total && (int) ( $job['total'] ?? 0 ) > 0 ) {
+		$job['failed'] = (int) $job['total']; // The list is gone: say so, never "done" over nothing.
+		return true;
+	}
 	$scope = (string) $job['scope'];
 	$ui    = new WPOPT_Admin_UI();
 	$check = microtime( true );
