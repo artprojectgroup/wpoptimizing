@@ -2141,7 +2141,12 @@ function wpoptimizing_page_cache_after_plugin_deactivated( $plugin ) {
 	// written again, whole.
 	if ( '' !== $now && false === strpos( $now, wpoptimizing_wpconfig_managed_block( $name, $body ) ) ) {
 		wpoptimizing_wpconfig_apply_block( $name, $body, false );
-		wpoptimizing_wpconfig_apply_block( $name, $body, true );
+		$wp = wpoptimizing_wpconfig_apply_block( $name, $body, true );
+		// As on installing: a define( 'WP_CACHE' ) of another plugin now comes after ours and PHP
+		// would warn on every visit (a shop, 27/12/2026).
+		if ( ! empty( $wp['ok'] ) && function_exists( 'wpoptimizing_cache_leftovers_fix_wp_cache' ) ) {
+			wpoptimizing_cache_leftovers_fix_wp_cache();
+		}
 	}
 }
 add_action( 'deactivated_plugin', 'wpoptimizing_page_cache_after_plugin_deactivated', 20 );

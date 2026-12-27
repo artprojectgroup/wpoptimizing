@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,9 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.2.3 =
+* wp-config.php: deactivating another plugin no longer leaves a second WP_CACHE line that made PHP warn on every visit.
 
 = 0.2.2 =
 * Uninstalling plugins and themes: the page no longer reloads when a background task ends just as you confirm, which left them installed without a word.

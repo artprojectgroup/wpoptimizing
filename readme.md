@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.2.2
+Stable tag: 0.2.3
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,10 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.2.3
+
+- wp-config.php: desactivar otro plugin ya no deja una segunda línea WP_CACHE que hacía avisar a PHP en cada visita.
 
 ### 0.2.2
 
