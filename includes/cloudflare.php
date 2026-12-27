@@ -361,6 +361,80 @@ function wpoptimizing_cf_purge_everything() {
 }
 
 /**
+ * Does Cloudflare keep this site's pages? Asked to Cloudflare itself, as a visitor: the home page
+ * and the latest post, because a cache rule of the site's own (or APO) keeps them without us.
+ *
+ * Only a DYNAMIC on every answer means «no». Anything else, or an answer that did not come through
+ * Cloudflare (a server that resolves its own domain to itself), counts as «yes».
+ *
+ * @since 0.3.0
+ * @return bool
+ */
+function wpoptimizing_cf_keeps_pages() {
+	if ( wpoptimizing_cf_active( WPOPTIMIZING_CF_BIT_EDGE ) ) {
+		return true;
+	}
+	$urls = array( home_url( '/' ) );
+	$last = get_posts(
+		array(
+			'numberposts' => 1,
+			'fields'      => 'ids',
+		)
+	);
+	if ( ! empty( $last ) ) {
+		$urls[] = (string) get_permalink( (int) $last[0] );
+	}
+	foreach ( $urls as $url ) {
+		$answer = wp_remote_get(
+			$url,
+			array(
+				'timeout'             => 5,
+				'redirection'         => 0,
+				'limit_response_size' => 1024,
+				'user-agent'          => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36 WPOptimizing-check',
+			)
+		);
+		if ( is_wp_error( $answer ) || 'DYNAMIC' !== strtoupper( trim( (string) wp_remote_retrieve_header( $answer, 'cf-cache-status' ) ) ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
+/**
+ * Purge what a change of the site makes stale at Cloudflare.
+ *
+ * The whole zone only when Cloudflare keeps pages. When it does not, that purge emptied nothing
+ * but images, fonts, CSS and JS, which carry their version in the address: every plugin update
+ * left the next visitor asking the server for all of them (wpoptimizing.com, 27/12/2026: 139 of
+ * 141 files, five minutes before a PageSpeed run with timeouts). Then only the home page and the
+ * text files go.
+ *
+ * @since 0.3.0
+ * @return bool True when Cloudflare confirmed the purge.
+ */
+function wpoptimizing_cf_purge_pages() {
+	if ( ! wpoptimizing_cf_configured() ) {
+		return false;
+	}
+	if ( wpoptimizing_cf_keeps_pages() ) {
+		return wpoptimizing_cf_purge_everything();
+	}
+	return wpoptimizing_cf_purge_urls( array( home_url( '/' ), home_url( '/llms.txt' ), home_url( '/llms-full.txt' ), home_url( '/robots.txt' ) ) );
+}
+
+/**
+ * The purge of the shared cache flush. A scheduled cleanup changes the database, not the files;
+ * someone who presses «Clear all caches» gets exactly that.
+ *
+ * @since 0.3.0
+ * @return bool True when Cloudflare confirmed the purge.
+ */
+function wpoptimizing_cf_purge_shared() {
+	return wp_doing_cron() ? wpoptimizing_cf_purge_pages() : wpoptimizing_cf_purge_everything();
+}
+
+/**
  * Our page cache was emptied whole (a theme switch, a menu or widget change, a plugin update…):
  * the copies at Cloudflare's edge are just as stale. Those full purges call the page cache
  * directly, not the shared flush, so until now nothing told Cloudflare. Queued, and sent once at
@@ -460,7 +534,7 @@ function wpoptimizing_cf_flush_network() {
 		if ( '' !== $zone && empty( $zones[ $zone ] ) ) {
 			$zones[ $zone ]                               = true;
 			$GLOBALS['wpoptimizing_cf_purged_everything'] = false;
-			wpoptimizing_cf_purge_everything();
+			wpoptimizing_cf_purge_pages();
 		}
 		restore_current_blog();
 	}
@@ -476,7 +550,7 @@ function wpoptimizing_cf_flush_network() {
 function wpoptimizing_cf_flush_everything() {
 	$GLOBALS['wpoptimizing_cf_everything_queued'] = false;
 	if ( empty( $GLOBALS['wpoptimizing_cf_purged_everything'] ) ) {
-		wpoptimizing_cf_purge_everything();
+		wpoptimizing_cf_purge_pages();
 	}
 }
 
@@ -569,7 +643,7 @@ function wpoptimizing_cf_register_detected( $found ) {
 		'type'    => 'cdn',
 		'purge'   => array(
 			'kind' => 'function',
-			'name' => 'wpoptimizing_cf_purge_everything',
+			'name' => 'wpoptimizing_cf_purge_shared',
 		),
 		'managed' => false,
 	);

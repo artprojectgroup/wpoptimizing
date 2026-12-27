@@ -270,6 +270,18 @@ function wpoptimizing_uninstall_delete_generated_images( $data_dir ) {
 }
 
 /**
+ * Take our blocks out of the site's .htaccess. Pure on the contents.
+ *
+ * @since 0.3.0
+ * @param string $contents File contents.
+ * @return string
+ */
+function wpoptimizing_uninstall_strip_root_blocks( $contents ) {
+	$out = preg_replace( '/# BEGIN WPOptimizing (Page Cache|Browser Cache)\b.*?# END WPOptimizing \1(?:\R\R?|$)/s', '', (string) $contents );
+	return null === $out ? (string) $contents : $out;
+}
+
+/**
  * Take our WebP/AVIF block out of the uploads .htaccess. Pure on the contents.
  *
  * Once the plugin is gone its copies are deleted too, and the rules (which only answer with a
@@ -519,13 +531,12 @@ function wpoptimizing_uninstall_purge_global() {
 		}
 	}
 
-	// The rules that served cached pages without PHP (Pro's page-cache-static.php), by their
-	// marker: the cache folder they point at is gone above, and a site that went from Pro to
-	// Lite has no code left to take them out.
+	// Our blocks of the site's .htaccess, by their marker: the cache folder the page rules point at
+	// is gone above, and a site that went from Pro to Lite has no code left to take them out.
 	$htaccess = wpoptimizing_home_dir() . '.htaccess';
 	if ( is_file( $htaccess ) && is_readable( $htaccess ) ) {
 		$old = (string) file_get_contents( $htaccess ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
-		$new = (string) preg_replace( '/# BEGIN WPOptimizing Page Cache.*?# END WPOptimizing Page Cache\R(\R)?/s', '', $old );
+		$new = wpoptimizing_uninstall_strip_root_blocks( $old );
 		if ( $new !== $old ) {
 			wpoptimizing_file_unlocked(
 				$htaccess,

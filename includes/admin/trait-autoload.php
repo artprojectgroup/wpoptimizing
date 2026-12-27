@@ -259,7 +259,7 @@ trait WPOptimizing_Autoload_Trait {
 			__( 'WPOptimizing measures how often each non-autoloaded option is actually read on each request. Options read on most requests but not autoloaded are real candidates for autoloading — no guessing.', 'wpoptimizing' ),
 			array(
 				'icon' => 'lightbulb',
-				'doc'  => 'wpopt-doc-autoload',
+				'doc'  => 'wpopt-doc-autoload-candidates',
 			)
 		);
 

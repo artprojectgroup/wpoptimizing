@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.4
+Stable tag: 0.3.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.3.0 =
+* Browser cache in .htaccess: llms.txt and llms-full.txt carry their lifetime when they are files on disk, and sites that already had the rules get the new ones by themselves.
+* Cloudflare: updating a plugin or changing a menu no longer empties images, fonts, CSS and JS from Cloudflare when it does not keep the pages.
+* The filters no longer show through the progress window on sites with themes such as JNews.
+* The help of every screen, the native Help tab and the Documentation tab explain the section you are looking at, and no longer the one of another section.
 
 = 0.2.4 =
 * Networks: uninstalling a plugin or theme with its data also deletes what it left on every other site, each one with its own backup.

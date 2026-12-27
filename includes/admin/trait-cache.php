@@ -866,7 +866,7 @@ trait WPOptimizing_Cache_Trait {
 			__( 'If your site is behind Cloudflare, WPOptimizing purges its cache too: everything when it flushes the other caches, and only the affected pages when content changes. It needs the zone ID and an API token.', 'wpoptimizing' ),
 			array(
 				'icon' => 'networking',
-				'doc'  => 'wpopt-doc-cache',
+				'doc'  => 'wpopt-doc-cloudflare',
 			)
 		);
 		$this->render_cloudflare_help();
@@ -1396,7 +1396,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'A persistent object cache stores the results of expensive database queries in memory (or on disk). It uses your server cache (Redis or Memcached) when available, APCu if you choose it, and a self-contained SQLite store otherwise.', 'wpoptimizing' ),
 				array(
 					'icon' => 'database',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-object-cache',
 				)
 			);
 
@@ -1537,7 +1537,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'A page cache serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress.', 'wpoptimizing' ),
 				array(
 					'icon' => 'admin-page',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-page-cache',
 				)
 			);
 			$pc_note = __( 'The page cache is not available on a multisite network.', 'wpoptimizing' );
@@ -1559,7 +1559,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'Serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress — the single biggest speed win. Opt-in and off by default: logged-in users, carts, checkout, admin, feeds and any dynamic request are never cached, and the cache is purged automatically whenever content changes.', 'wpoptimizing' ),
 				array(
 					'icon' => 'admin-page',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-page-cache',
 				)
 			);
 
@@ -1680,7 +1680,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'The caches outside WordPress: the ones your host or CDN keeps in front of the site, and the copies of your files that visitors’ browsers keep.', 'wpoptimizing' ),
 				array(
 					'icon' => 'admin-site-alt3',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-browser-cache',
 				)
 			);
 			// --- Caches in front of the site (server / CDN), read from the response headers ---
@@ -1794,7 +1794,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'Hit/miss ratio, query metrics and the most-duplicated queries, aggregated per day over the last 30 days.', 'wpoptimizing' ),
 				array(
 					'icon' => 'chart-bar',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-cache-analytics',
 				)
 			);
 			if ( ! $an['has'] ) {
@@ -1962,7 +1962,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'Installs a db.php drop-in that returns the cached result of identical read queries within the same request (admin and front end), so the same query never hits MySQL twice. Any write clears it immediately, so results are never stale.', 'wpoptimizing' ),
 				array(
 					'icon' => 'filter',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-query-dedup',
 				)
 			);
 
@@ -2021,7 +2021,7 @@ trait WPOptimizing_Cache_Trait {
 				__( 'Choose the cache backend (and the Redis/Memcached connection), plus safe admin-side optimizations.', 'wpoptimizing' ),
 				array(
 					'icon' => 'forms',
-					'doc'  => 'wpopt-doc-cache',
+					'doc'  => 'wpopt-doc-cache-settings',
 				)
 			);
 			echo '<form method="post" action="' . esc_url( $base_url ) . '" class="wpopt-cache-form">';

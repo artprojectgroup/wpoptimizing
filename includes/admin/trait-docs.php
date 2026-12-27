@@ -26,21 +26,7 @@ trait WPOptimizing_Docs_Trait {
 			array( 'icon' => 'editor-help' )
 		);
 
-		// Groups: key => [ label, section-keys[] ].
-		$groups = array(
-			'performance' => array(
-				'label'    => __( 'Performance', 'wpoptimizing' ),
-				'sections' => array( 'wpopt-doc-cache', 'wpopt-doc-performance', 'wpopt-doc-pagespeed', 'wpopt-doc-frontend', 'wpopt-doc-tweaks', 'wpopt-doc-image', 'wpopt-doc-assets', 'wpopt-doc-autoload', 'wpopt-doc-tables', 'wpopt-doc-cron' ),
-			),
-			'cleanup'     => array(
-				'label'    => __( 'Cleanup', 'wpoptimizing' ),
-				'sections' => array( 'wpopt-doc-general', 'wpopt-doc-media', 'wpopt-doc-pending', 'wpopt-doc-empty', 'wpopt-doc-manual-attrib', 'wpopt-doc-attr-assist', 'wpopt-doc-orphans', 'wpopt-doc-inactive', 'wpopt-doc-active' ),
-			),
-			'tools'       => array(
-				'label'    => __( 'Tools & data', 'wpoptimizing' ),
-				'sections' => array( 'wpopt-doc-history', 'wpopt-doc-activity', 'wpopt-doc-backups', 'wpopt-doc-settings', 'wpopt-doc-webhooks', 'wpopt-doc-mainwp', 'wpopt-doc-dataset' ),
-			),
-		);
+		$groups = $this->get_doc_groups();
 
 		$dsec = isset( $_GET['dsec'] ) ? sanitize_key( wp_unslash( $_GET['dsec'] ) ) : 'performance'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ( ! array_key_exists( $dsec, $groups ) ) {
@@ -79,7 +65,8 @@ trait WPOptimizing_Docs_Trait {
 			echo '<div id="' . esc_attr( $anchor ) . '" class="wpopt-doc-section">';
 			$this->render_subsection_header( $s['title'], '', isset( $s['icon'] ) ? (string) $s['icon'] : '' );
 			echo '<div class="wpopt-doc-body">';
-			echo wp_kses_post( $s['body'] );
+			// The same words as its «?» first, then the detail.
+			echo wp_kses_post( $this->doc_help_html( $s ) . $s['body'] );
 			echo '</div>';
 			echo '</div>';
 		}
@@ -109,9 +96,43 @@ trait WPOptimizing_Docs_Trait {
 	}
 
 	/**
+	 * Groups of the Documentation tab: key => label and the anchors of its sections. doc_link()
+	 * reads it too, so «More info» always opens the group that has the section.
+	 *
+	 * @return array<string,array{label:string,sections:string[]}>
+	 */
+	protected function get_doc_groups() {
+		return array(
+			'performance' => array(
+				'label'    => __( 'Performance', 'wpoptimizing' ),
+				'sections' => array( 'wpopt-doc-attention', 'wpopt-doc-performance', 'wpopt-doc-server', 'wpopt-doc-bfcache', 'wpopt-doc-deep-analysis', 'wpopt-doc-pagespeed', 'wpopt-doc-pagespeed-key', 'wpopt-doc-cache', 'wpopt-doc-object-cache', 'wpopt-doc-page-cache', 'wpopt-doc-cache-hits', 'wpopt-doc-browser-cache', 'wpopt-doc-cloudflare', 'wpopt-doc-query-dedup', 'wpopt-doc-cache-analytics', 'wpopt-doc-cache-settings', 'wpopt-doc-css-js', 'wpopt-doc-minify', 'wpopt-doc-delay-js', 'wpopt-doc-critical-css', 'wpopt-doc-unused-css', 'wpopt-doc-plugin-rules', 'wpopt-doc-frontend', 'wpopt-doc-tweaks', 'wpopt-doc-image', 'wpopt-doc-image-heaviest', 'wpopt-doc-image-settings', 'wpopt-doc-assets', 'wpopt-doc-autoload', 'wpopt-doc-autoload-candidates', 'wpopt-doc-tables', 'wpopt-doc-cron', 'wpopt-doc-tasks' ),
+			),
+			'cleanup'     => array(
+				'label'    => __( 'Cleanup', 'wpoptimizing' ),
+				'sections' => array( 'wpopt-doc-general', 'wpopt-doc-cleanup-run', 'wpopt-doc-cleanup-logs', 'wpopt-doc-content-types', 'wpopt-doc-media', 'wpopt-doc-media-trash', 'wpopt-doc-media-audit', 'wpopt-doc-pending', 'wpopt-doc-empty', 'wpopt-doc-manual-attrib', 'wpopt-doc-attr-assist', 'wpopt-doc-orphans', 'wpopt-doc-inactive', 'wpopt-doc-active', 'wpopt-doc-confidence', 'wpopt-doc-deleting' ),
+			),
+			'tools'       => array(
+				'label'    => __( 'Tools & data', 'wpoptimizing' ),
+				'sections' => array( 'wpopt-doc-history', 'wpopt-doc-activity', 'wpopt-doc-backups', 'wpopt-doc-settings', 'wpopt-doc-license', 'wpopt-doc-retention', 'wpopt-doc-profile', 'wpopt-doc-cleanup-options', 'wpopt-doc-compat', 'wpopt-doc-portability', 'wpopt-doc-importer', 'wpopt-doc-network', 'wpopt-doc-webhooks', 'wpopt-doc-mainwp', 'wpopt-doc-dataset', 'wpopt-doc-languages' ),
+			),
+		);
+	}
+
+	/**
+	 * The help of a section whose words are those of the native Help tab ('help'), or ''.
+	 *
+	 * @param array $section Section of get_doc_sections().
+	 * @return string Escaped HTML.
+	 */
+	protected function doc_help_html( array $section ) {
+		return empty( $section['help'] ) ? '' : WPOptimizing_Help::excerpt( ...$section['help'] );
+	}
+
+	/**
 	 * Return the ordered list of documentation sections.
 	 * Keys are the anchor IDs (without leading #).
 	 * Each value: [ 'title', 'icon', 'summary' (1-3 sentences, shown in modal),
+	 *               'help' (instead of a summary: arguments of WPOptimizing_Help::excerpt()),
 	 *               'body' (multi-paragraph kses HTML, shown in docs tab) ].
 	 *
 	 * @return array<string,array{title:string,icon:string,summary:string,body:string}>
@@ -155,7 +176,7 @@ trait WPOptimizing_Docs_Trait {
 
 			// ── Performance ──────────────────────────────────────────────────
 
-			'wpopt-doc-performance'   => array(
+			'wpopt-doc-performance'         => array(
 				'title'   => __( 'Performance assistant', 'wpoptimizing' ),
 				'icon'    => 'performance',
 				'summary' => __( 'A guided view of your server response time (TTFB) with one-click fixes. It rates the server share of TTFB, scores it into the Optimization health, and walks you through the levers that lower it — applying the ones WPOptimizing can do itself and explaining the ones it cannot.', 'wpoptimizing' ),
@@ -165,38 +186,135 @@ trait WPOptimizing_Docs_Trait {
 					. '',
 			),
 
-			'wpopt-doc-pagespeed'     => array(
+			'wpopt-doc-server'              => array(
+				'title' => __( 'Server response time', 'wpoptimizing' ),
+				'icon'  => 'hourglass',
+				'help'  => array( 'performance', 'performance', array( __( 'Server', 'wpoptimizing' ) ) ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-bfcache'             => array(
+				'title' => __( 'Back/forward cache', 'wpoptimizing' ),
+				'icon'  => 'undo',
+				'help'  => array( 'performance', 'performance', array( __( 'Back/forward cache', 'wpoptimizing' ) ) ),
+				'body'  => '',
+			),
+
+
+			'wpopt-doc-attention'           => array(
+				'title' => __( 'Needs attention', 'wpoptimizing' ),
+				'icon'  => 'warning',
+				'help'  => array( 'home', 'home', array( __( 'Needs attention', 'wpoptimizing' ) ) ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-pagespeed'           => array(
 				'title'   => 'PageSpeed Insights',
 				'icon'    => 'chart-line',
 				'summary' => __( 'Measures your pages with Google PageSpeed, on demand or automatically, in performance, accessibility, best practices and SEO, and says what fails and which setting fixes it. Only the public address of each page is sent, and only to Google.', 'wpoptimizing' ),
-				'modal'   => self::psi_key_steps_html(),
 				'body'    => '<p>' . esc_html__( 'PageSpeed Insights is Google’s own measurement of how fast your site loads. WPOptimizing asks for it on demand — one outbound HTTPS request carrying only the public URL of your home page — and shows the performance score plus the Core Web Vitals (LCP, INP, CLS, FCP, TBT and Speed Index). Nothing is installed, changed or stored on your site beyond the last result.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'Lab metrics come from a simulated load and are always available. Field data (what real visitors experienced over the last 28 days) is only included when Google has enough traffic for your site, which is why it can be missing on smaller sites. Test both mobile and desktop: mobile is the stricter of the two and the one Google ranks on.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'The API key is optional. Without one Google applies a shared, anonymous quota that is enough for occasional tests; if you test often you will eventually see a quota error. A free key raises that limit, costs nothing and needs no payment method.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'Automatic measurement tests every kind of page of the site (home, a post, a page, a product, the shop, a category) on mobile and desktop, in the four categories: performance, accessibility, best practices and SEO. It runs in the background, one test a minute, every day or every week. Each failing check is listed with who fixes it: WPOptimizing, with a link to the setting; the theme or page builder; the server; a third-party service; the content or the SEO plugin; or, for accessibility, the markup of the site, with the elements affected.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'What is sent: only the public address of each page, the device, the categories and the language, to Google\'s PageSpeed Insights API, plus your API key if you saved one. Without a key only the home page is measured, because the keyless quota is shared by every site in the world and often runs out.', 'wpoptimizing' ) . '</p>'
-					. self::psi_key_steps_html(),
+					. '',
 			),
 
-			'wpopt-doc-cache'         => array(
-				'title'   => __( 'Cache', 'wpoptimizing' ),
-				'icon'    => 'cloud',
-				'summary' => __( 'Installs a persistent object cache drop-in that stores expensive database queries in memory (Redis, Memcached, APCu or built-in SQLite). Query deduplication collapses repeated identical queries within a single request. Heartbeat control reduces admin-side server load.', 'wpoptimizing' ),
-				'body'    => '<p>' . esc_html__( 'WPOptimizing installs a drop-in file (wp-content/object-cache.php) that intercepts WordPress object cache calls and routes them to the fastest available backend. Redis and Memcached are used when the server offers them; APCu works well on single-server hosts; the built-in SQLite store is the automatic fallback that requires zero configuration.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Query deduplication (db.php drop-in) intercepts wpdb calls and returns a cached result when the same query string is executed more than once in the same HTTP request. This is particularly effective on complex pages that call get_post(), get_terms() or get_user() for the same IDs from many different code paths.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Login-safe by design: WordPress stores user session tokens inside the user_meta cache group, so under heavy concurrent traffic a persistent cache can occasionally overwrite a freshly issued login token and log users out. WPOptimizing keeps the user_meta group out of the persistent store by default and reads it fresh on every request, so sessions stay reliable. Sites on a low-contention backend can opt back in from the cache config file.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Heartbeat control lets you set the WordPress admin heartbeat to Default, Slow (every 60 s) or Off outside the editor, where autosave and edit locks keep working. Slowing it or turning it off noticeably lowers PHP and database load during active admin sessions.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Server TTFB and what to do about it: the Cache analytics show the server share of TTFB (the time WordPress takes to start sending the page, not the visitor network). WPOptimizing rates it (good / improvable / high), folds it into the Optimization health score, and gives prioritized actions. The advice is context-aware: if the object cache is off it suggests enabling it; if autoload is heavy it points you there; and — crucially — when the database, cache and autoload are already optimal it tells you honestly that the bottleneck is the server itself (PHP version, OPcache, hosting resources or a heavy theme/plugin), which the plugin cannot fix.', 'wpoptimizing' ) . '</p>'
-					// The basic page cache is in both editions (24/11/2026).
-					. '<p>' . esc_html__( 'Page cache (opt-in, off by default): WPOptimizing can also serve a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress — the biggest speed win. It stays disabled until you enable it in the Cache tab, and it never caches logged-in users, carts, checkout, admin, feeds, search, REST/AJAX or requests with a non-tracking query string; the cache is purged automatically whenever content changes. Leave it off and WPOptimizing only caches database queries and objects, which can never serve a stale page or break a nonce.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Coexistence with host and plugin caches: WPOptimizing refuses to enable its own page cache alongside a third-party one (WP Rocket, LiteSpeed, W3 Total Cache…) or a host page cache, and it never overwrites another plugin’s advanced-cache.php. It detects them and purges their page cache automatically after a cleanup, and from the toolbar “Clear all caches”, so a database cleanup never leaves stale pages. The Cache tab lists the page caches it detected; a wpoptimizing_flush_all action lets hosts without a known API hook their own purge.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Browser cache and compression (Apache): from the Cache tab WPOptimizing can add a managed block to your .htaccess that sets far-future Expires/Cache-Control headers for static files (images, CSS, JS, fonts) and enables on-the-fly compression (Brotli when the server offers it, otherwise gzip). Returning visitors then reuse files from their own browser instead of re-downloading them, and every text response travels compressed. The block is written between clearly marked WPOptimizing markers, a timestamped backup of .htaccess is kept, and disabling it removes exactly that block and nothing else. It is skipped when the server is not Apache or when another plugin already manages these headers.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html( $txt['cache_minify'] ) . '</p>'
+			'wpopt-doc-pagespeed-key'       => array(
+				'title' => __( 'PageSpeed API key (optional)', 'wpoptimizing' ),
+				'icon'  => 'admin-network',
+				'modal' => self::psi_key_steps_html(),
+				'body'  => self::psi_key_steps_html(),
+			),
+
+			'wpopt-doc-cache'               => array(
+				'title' => __( 'Cache', 'wpoptimizing' ),
+				'icon'  => 'cloud',
+				'help'  => array( 'cache', 'cache', array( 0 ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Coexistence with host and plugin caches: WPOptimizing refuses to enable its own page cache alongside a third-party one (WP Rocket, LiteSpeed, W3 Total Cache…) or a host page cache, and it never overwrites another plugin’s advanced-cache.php. It detects them and purges their page cache automatically after a cleanup, and from the toolbar “Clear all caches”, so a database cleanup never leaves stale pages. The Cache tab lists the page caches it detected; a wpoptimizing_flush_all action lets hosts without a known API hook their own purge.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-object-cache'        => array(
+				'title' => __( 'Object cache', 'wpoptimizing' ),
+				'icon'  => 'database',
+				'help'  => array( 'cache', 'cache', array( __( 'Object cache', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'WPOptimizing installs a drop-in file (wp-content/object-cache.php) that intercepts WordPress object cache calls and routes them to the fastest available backend. Redis and Memcached are used when the server offers them; APCu works well on single-server hosts; the built-in SQLite store is the automatic fallback that requires zero configuration.', 'wpoptimizing' ) . '</p>'
+					. '<p>' . esc_html__( 'Login-safe by design: WordPress stores user session tokens inside the user_meta cache group, so under heavy concurrent traffic a persistent cache can occasionally overwrite a freshly issued login token and log users out. WPOptimizing keeps the user_meta group out of the persistent store by default and reads it fresh on every request, so sessions stay reliable. Sites on a low-contention backend can opt back in from the cache config file.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-page-cache'          => array(
+				'title' => __( 'Page cache', 'wpoptimizing' ),
+				'icon'  => 'admin-page',
+				'help'  => array( 'cache', 'cache', array( __( 'Page cache', 'wpoptimizing' ), __( 'Preload', 'wpoptimizing' ), __( 'Serve straight from the web server', 'wpoptimizing' ), __( 'Logged-in users', 'wpoptimizing' ), __( 'Custom exclusions', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Page cache (opt-in, off by default): WPOptimizing can also serve a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress — the biggest speed win. It stays disabled until you enable it in the Cache tab, and it never caches logged-in users, carts, checkout, admin, feeds, search, REST/AJAX or requests with a non-tracking query string; the cache is purged automatically whenever content changes. Leave it off and WPOptimizing only caches database queries and objects, which can never serve a stale page or break a nonce.', 'wpoptimizing' ) . '</p>',
+			),
+
+
+			'wpopt-doc-browser-cache'       => array(
+				'title' => __( 'Browser & server', 'wpoptimizing' ),
+				'icon'  => 'admin-site-alt3',
+				'help'  => array( 'cache', 'browser' ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Browser cache and compression (Apache): from the Cache tab WPOptimizing can add a managed block to your .htaccess that sets far-future Expires/Cache-Control headers for static files (images, CSS, JS, fonts) and enables on-the-fly compression (Brotli when the server offers it, otherwise gzip). Returning visitors then reuse files from their own browser instead of re-downloading them, and every text response travels compressed. The block is written between clearly marked WPOptimizing markers, a timestamped backup of .htaccess is kept, and disabling it removes exactly that block and nothing else. It is skipped when the server is not Apache or when another plugin already manages these headers.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-cloudflare'          => array(
+				'title' => 'Cloudflare',
+				'icon'  => 'networking',
+				'help'  => array( 'cache', 'cloudflare' ),
+				'body'  => ''
 					. '<p>' . esc_html__( 'Cloudflare: if the site is behind Cloudflare, WPOptimizing also purges its cache — everything when it flushes the other caches, and only the affected pages when content changes. It needs the zone ID and an API token with the Zone › Cache Purge › Purge permission; “How to get them” in the Cache tab shows the steps. The Global API Key is refused, because it opens the whole account. A token for “All zones” can be reused on every site of the account, and it can only purge.', 'wpoptimizing' ) . '</p>'
 					. '',
 			),
 
-			'wpopt-doc-autoload'      => array(
+			'wpopt-doc-query-dedup'         => array(
+				'title' => __( 'Query deduplication', 'wpoptimizing' ),
+				'icon'  => 'filter',
+				'help'  => array( 'cache', 'cache', array( __( 'Query deduplication', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Query deduplication (db.php drop-in) intercepts wpdb calls and returns a cached result when the same query string is executed more than once in the same HTTP request. This is particularly effective on complex pages that call get_post(), get_terms() or get_user() for the same IDs from many different code paths.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-cache-analytics'     => array(
+				'title' => __( 'Cache analytics', 'wpoptimizing' ),
+				'icon'  => 'chart-bar',
+				'help'  => array( 'cache', 'cache', array( __( 'Analytics', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Server TTFB and what to do about it: the Cache analytics show the server share of TTFB (the time WordPress takes to start sending the page, not the visitor network). WPOptimizing rates it (good / improvable / high), folds it into the Optimization health score, and gives prioritized actions. The advice is context-aware: if the object cache is off it suggests enabling it; if autoload is heavy it points you there; and — crucially — when the database, cache and autoload are already optimal it tells you honestly that the bottleneck is the server itself (PHP version, OPcache, hosting resources or a heavy theme/plugin), which the plugin cannot fix.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-cache-settings'      => array(
+				'title' => __( 'Cache settings', 'wpoptimizing' ),
+				'icon'  => 'forms',
+				'help'  => array( 'cache', 'cache', array( __( 'Settings', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Heartbeat control lets you set the WordPress admin heartbeat to Default, Slow (every 60 s) or Off outside the editor, where autosave and edit locks keep working. Slowing it or turning it off noticeably lowers PHP and database load during active admin sessions.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-css-js'              => array(
+				'title' => __( 'CSS & JavaScript', 'wpoptimizing' ),
+				'icon'  => 'editor-code',
+				'help'  => array( 'frontend', 'minify', array( 0 ) ),
+				'body'  => ''
+					. '',
+			),
+
+			'wpopt-doc-minify'              => array(
+				'title' => __( 'Minification', 'wpoptimizing' ),
+				'icon'  => 'editor-code',
+				'help'  => array( 'frontend', 'minify', array( __( 'Minification', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html( $txt['cache_minify'] ) . '</p>',
+			),
+
+
+
+
+
+			'wpopt-doc-autoload'            => array(
 				'title'   => __( 'Autoload', 'wpoptimizing' ),
 				'icon'    => 'database-view',
 				'summary' => __( 'Autoloaded options are loaded from the database on every single page request. This tab lists them sorted by size so you can disable autoload for options that are not needed on every request, reducing the upfront database cost on every page.', 'wpoptimizing' ),
@@ -208,7 +326,14 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Tip: a healthy site keeps total autoload weight below about 800 KB. Sites above 1 MB will see a measurable latency improvement after a cleanup.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-tables'        => array(
+			'wpopt-doc-autoload-candidates' => array(
+				'title' => __( 'Could be autoloaded', 'wpoptimizing' ),
+				'icon'  => 'database',
+				'help'  => array( 'autoload', 'autoload', array( __( 'Could be autoloaded', 'wpoptimizing' ) ) ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-tables'              => array(
 				'title'   => __( 'Tables', 'wpoptimizing' ),
 				'icon'    => 'editor-table',
 				'summary' => __( 'Lists every database table with its engine, row count, data size and recoverable overhead. Optimizing a table reclaims fragmented space. Tables still using the legacy MyISAM engine are highlighted for conversion to InnoDB.', 'wpoptimizing' ),
@@ -220,7 +345,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'After each scan WPOptimizing records the size and row count of every table and compares them with the previous scan. When a table grows abnormally between scans — both by a meaningful amount and by a large percentage — it is flagged at the top of this tab (and in the performance report). This is how you catch a runaway log table, a transient/cache table that never clears, or a stuck background job before it bloats the database. A brand-new table is reported as new, never as a warning.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-cron'          => array(
+			'wpopt-doc-cron'                => array(
 				'title'   => __( 'Cron jobs', 'wpoptimizing' ),
 				'icon'    => 'clock',
 				'summary' => __( 'Shows all WordPress scheduled events with their hook, next run time and recurrence. Orphaned events — hooks whose callback function no longer exists, usually left by uninstalled plugins — are flagged so you can remove them safely.', 'wpoptimizing' ),
@@ -230,8 +355,15 @@ trait WPOptimizing_Docs_Trait {
 						. '<p>' . esc_html__( 'The WP-Cron trigger panel at the top of the tab controls how cron fires. By default WordPress runs it on visitor page loads, which adds latency to random requests and can miss tasks on low-traffic sites. Disabling WP-Cron writes the DISABLE_WP_CRON constant into wp-config.php (a protected backup copy is kept in the plugin\'s data folder) and shows the exact crontab line to add so a real server cron drives wp-cron.php on a fixed schedule. If wp-config.php is not writable, the panel shows the snippet to add by hand. The change is fully reversible from the same panel.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-frontend'      => array(
-				'title'   => __( 'Front-end performance', 'wpoptimizing' ),
+			'wpopt-doc-tasks'               => array(
+				'title' => __( 'Background tasks', 'wpoptimizing' ),
+				'icon'  => 'update',
+				'help'  => array( 'tasks', 'tasks' ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-frontend'            => array(
+				'title'   => __( 'Loading & delivery', 'wpoptimizing' ),
 				'icon'    => 'editor-code',
 				'summary' => $txt['fe_summary'],
 				'body'    => '<p>' . esc_html__( 'Speculative loading uses the browser Speculation Rules API to load the next page before the visitor clicks. In Conservative mode the next page is prefetched when a link is clicked; in Eager mode it is prerendered on hover, so navigation can feel instant. The admin, the login page, URLs with a query string, and WooCommerce cart/checkout/account pages are excluded automatically, as are links marked rel="nofollow" or with the class no-prerender / no-prefetch.', 'wpoptimizing' ) . '</p>'
@@ -242,7 +374,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'You do not have to configure these by hand: each cleanup profile (applied from Settings or the welcome wizard) already enables sensible front-end defaults, so choosing a profile sets them up for you. You can override any of them anytime under Speed › Page & browser › Loading & delivery.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-tweaks'        => array(
+			'wpopt-doc-tweaks'              => array(
 				'title'   => __( 'Core tweaks', 'wpoptimizing' ),
 				'icon'    => 'admin-customizer',
 				'summary' => __( 'Optional toggles in Settings that disable WordPress features you may not use (emojis, the version meta, RSD/WLW links, jQuery Migrate, oEmbed extras, REST API head links and more), trimming front-end weight and head noise. All are off by default and reversible.', 'wpoptimizing' ),
@@ -252,35 +384,68 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'You do not have to enable these one by one: each cleanup profile (applied from Settings or the welcome wizard) already turns on a sensible set — all the Safe tweaks for every profile, plus selected Moderate ones for the blog and aggressive presets.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-image'         => array(
+			'wpopt-doc-image'               => array(
 				'title'   => __( 'Image optimization', 'wpoptimizing' ),
 				'icon'    => 'format-image',
 				'summary' => $txt['img_summary'],
 				'body'    => '<p>' . esc_html__( 'The analysis is free and read-only: it walks /uploads and reports the total image weight, a breakdown by format, how many images are large (≥ 300 KB), how many exceed your max dimensions, and how many lack a WebP/AVIF copy, with an estimate of the space a conversion could save. It never changes a file.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html( $txt['img_heaviest'] ) . '</p>'
 					. '<p>' . esc_html__( 'Front-end serving wraps each image in a <picture> element with the AVIF and WebP copies as sources and the original as the fallback. The browser picks the first format it supports; browsers that support neither receive the untouched JPEG/PNG. A source is only added when its copy actually exists on disk, so serving is always safe.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html( $txt['img_compat'] ) . '</p>'
-					. '<p>' . esc_html( $txt['img_settings'] ) . '</p>',
+					. '<p>' . esc_html( $txt['img_compat'] ) . '</p>',
+			),
+
+			'wpopt-doc-image-heaviest'      => array(
+				'title'   => __( 'Heaviest images', 'wpoptimizing' ),
+				'icon'    => 'images-alt2',
+				'summary' => $txt['img_heaviest'],
+				'body'    => '<p>' . esc_html( $txt['img_heaviest'] ) . '</p>',
+			),
+
+			'wpopt-doc-image-settings'      => array(
+				'title'   => __( 'Image settings', 'wpoptimizing' ),
+				'icon'    => 'admin-generic',
+				'summary' => $txt['img_settings'],
+				'body'    => '<p>' . esc_html( $txt['img_settings'] ) . '</p>',
 			),
 
 
 			// ── Cleanup ───────────────────────────────────────────────────────
 
-			'wpopt-doc-general'       => array(
+			'wpopt-doc-general'             => array(
 				'title'   => __( 'General cleanup', 'wpoptimizing' ),
 				'icon'    => 'admin-tools',
 				'summary' => $txt['gen_summary'],
 				'body'    => '<p>' . esc_html__( 'Over time WordPress accumulates records that are no longer needed for the site to function: every draft save creates a revision, every failed publish leaves an auto-draft, deleted content sits in the trash, spam fills the comments table, and transients created by plugins often expire but are never purged. General Cleanup removes all of these in one pass.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'Quick Profiles apply a recommended set of tasks in a single click. Every profile enables the basic tasks (auto-drafts, trash, spam, expired transients and table optimization); Safe, Blog and Membership add nothing riskier, WooCommerce adds orphaned elements, Action Scheduler, WooCommerce sessions and orphaned variations, and Agency (maximum) adds unapproved comments, duplicate metadata, orphaned elements, Action Scheduler and unused tags. No profile deletes all transients.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'The Dry Run option shows a count of what would be removed without deleting anything — useful for auditing before your first cleanup. After a real run, a detailed HTML log is saved and accessible from the history list so you can review exactly what was deleted.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html( $txt['gen_backup'] ) . '</p>'
 					. '<p>' . esc_html__( 'Per-post protection: open any post in the editor (block or classic) and tick "Keep all revisions" to exclude that single post from revision cleanup — useful for legal pages or contracts where the full edit history matters. WPOptimizing also honors the keep_revisions custom field used by "Optimize Database after Deleting Revisions", so you can migrate from that plugin without reconfiguring anything.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'The "By content type" sub-tab is a read-only diagnostic that shows where your database weight concentrates, grouped by post type: live entries, revisions, auto-drafts and attached metadata rows. Revisions and auto-drafts are attributed to their real type (revisions through their parent post), so you can see at a glance which content types carry the most overhead before deciding what to clean.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'Toolbar shortcuts: the WPOptimizing menu in the top admin bar runs a general cleanup or a full analysis in one click from any screen, on desktop and mobile alike.', 'wpoptimizing' ) . '</p>'
 					. '<p>' . esc_html__( 'Very large databases: the analysis runs asynchronously in stages, so it never blocks the browser or times out a request. On installs with tens of millions of rows, WPOptimizing automatically switches the heaviest counts to fast approximate queries and caps the per-query time, so some figures (like per-type metadata totals) may be shown as approximate or omitted to protect the live site.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-media'         => array(
+			'wpopt-doc-cleanup-run'         => array(
+				'title' => __( 'Run cleanup', 'wpoptimizing' ),
+				'icon'  => 'controls-play',
+				'help'  => array( 'general', 'general', array( __( 'Preview (dry run)', 'wpoptimizing' ), __( 'Run general cleanup now', 'wpoptimizing' ), __( 'Active settings', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'The Dry Run option shows a count of what would be removed without deleting anything — useful for auditing before your first cleanup. After a real run, a detailed HTML log is saved and accessible from the history list so you can review exactly what was deleted.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-cleanup-logs'        => array(
+				'title' => __( 'Logs', 'wpoptimizing' ),
+				'icon'  => 'media-text',
+				'help'  => array( 'general', 'general', array( __( 'Logs', 'wpoptimizing' ) ) ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-content-types'       => array(
+				'title' => __( 'Content by type', 'wpoptimizing' ),
+				'icon'  => 'chart-pie',
+				'help'  => array( 'general', 'general', array( __( 'By content type', 'wpoptimizing' ) ) ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'The "By content type" sub-tab is a read-only diagnostic that shows where your database weight concentrates, grouped by post type: live entries, revisions, auto-drafts and attached metadata rows. Revisions and auto-drafts are attributed to their real type (revisions through their parent post), so you can see at a glance which content types carry the most overhead before deciding what to clean.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-media'               => array(
 				'title'   => __( 'Media', 'wpoptimizing' ),
 				'icon'    => 'admin-media',
 				'summary' => $txt['media_summary'],
@@ -291,7 +456,15 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html( $txt['media_entries'] ) . '</p>',
 			),
 
-			'wpopt-doc-pending'       => array(
+			'wpopt-doc-media-trash'         => array(
+				'title' => __( 'Trash', 'wpoptimizing' ),
+				'icon'  => 'trash',
+				'help'  => array( 'media', 'media', array( __( 'Trash', 'wpoptimizing' ) ) ),
+				'body'  => '',
+			),
+
+
+			'wpopt-doc-pending'             => array(
 				'title'   => __( 'To identify', 'wpoptimizing' ),
 				'icon'    => 'flag',
 				'summary' => __( 'Records and files that could not be attributed to any known plugin or theme. They may belong to a custom plugin not yet in the manifest, or to bespoke code. Review them manually before taking any action.', 'wpoptimizing' ),
@@ -302,7 +475,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'The dataset grows with each contribution. Items still to identify today may be automatically attributed after the next dataset update.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-empty'         => array(
+			'wpopt-doc-empty'               => array(
 				'title'   => __( 'Empty records', 'wpoptimizing' ),
 				'icon'    => 'marker',
 				'summary' => __( 'Every database record whose stored value is empty, with a Status column telling you whether each one is To identify, Orphan, Inactive or In use. A convenient way to clear leftover keys that hold nothing.', 'wpoptimizing' ),
@@ -312,7 +485,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Empty-row deletion is backup-first and removes only the empty rows for a key, never the non-empty ones that share the same name — so it is fully restorable from the Backups tab.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-manual-attrib' => array(
+			'wpopt-doc-manual-attrib'       => array(
 				'title'   => __( 'Manual attribution', 'wpoptimizing' ),
 				'icon'    => 'admin-users',
 				'summary' => __( 'Manually tell WPOptimizing who owns items it could not attribute. Matched items leave “To identify” and move to Orphan or Inactive depending on whether the owner is installed.', 'wpoptimizing' ),
@@ -324,7 +497,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'With your consent (the shared-dataset setting), each rule is also sent — batched and off-request, never blocking the page — to the shared knowledge base, where it is verified before being promoted. Your manual hints improve automatic attribution for everyone over time.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-attr-assist'   => array(
+			'wpopt-doc-attr-assist'         => array(
 				'title'   => __( 'Attribution assistant', 'wpoptimizing' ),
 				'icon'    => 'lightbulb',
 				'summary' => __( 'Ask the shared knowledge base to suggest the owner of database records still to identify. After each analysis the sure ones are applied on their own; you confirm the rest, and nothing is ever deleted automatically.', 'wpoptimizing' ),
@@ -333,7 +506,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Only the Sure verdicts are applied on their own: after each analysis, in the background, the records still to identify are asked about, and the Sure answers become Likely attributions — below anything this site saw itself, never manual rules, and they never delete anything. Everything else waits for you. A record attributed to a plugin that is not installed becomes an orphan like any other, deleted only when you choose to and with a backup first. The assistant is opt-in: it requires the shared-dataset setting to be on, since it relies on the same anonymous knowledge base you contribute to.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-orphans'       => array(
+			'wpopt-doc-orphans'             => array(
 				'title'   => __( 'Orphans', 'wpoptimizing' ),
 				'icon'    => 'editor-unlink',
 				'summary' => __( 'Records and files confirmed as belonging to plugins or themes that are no longer installed. The manifest attributes them with high certainty, so nothing on the site uses them. Delete them unless you plan to reinstall that extension and want to keep its settings; orphan deletions are backed up automatically beforehand.', 'wpoptimizing' ),
@@ -343,7 +516,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Protected items: you can mark any database element as protected so it is never deleted, even by a "delete all" action, regardless of how the attribution heuristics classify it. Click the shield icon next to an item in the To identify, Orphans, Inactive or Empty lists to protect it (the shield turns green) or click it again to unprotect. The shield is not shown under In use: those records belong to currently-active extensions and are never a deletion target, so there is nothing to protect them from. To protect (or unprotect) many at once, tick the rows and use the single "Protect selected" button: it unprotects when every ticked row is already protected, and protects otherwise (leaving any already-protected rows untouched). This is a hard safety net for the rare case where an item is misattributed. Developers can protect items programmatically by returning false from the wpoptimizing_can_delete_item filter.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-inactive'      => array(
+			'wpopt-doc-inactive'            => array(
 				'title'   => __( 'Inactive', 'wpoptimizing' ),
 				'icon'    => 'hidden',
 				'summary' => __( 'Database records and files belonging to plugins or themes that are installed but currently inactive. These items are not needed while the extension is off, but may be required again if it is reactivated. The Plugins & Themes sub-tab lets you uninstall inactive extensions directly.', 'wpoptimizing' ),
@@ -352,7 +525,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Caution: deactivating a plugin does not remove its data. Uninstalling it may, depending on whether the plugin\'s author implemented an uninstall routine. WPOptimizing\'s cascade-delete fills that gap for items it can attribute, but it cannot know about data a plugin stores in non-standard locations.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-active'        => array(
+			'wpopt-doc-active'              => array(
 				'title'   => __( 'Active', 'wpoptimizing' ),
 				'icon'    => 'yes-alt',
 				'summary' => __( 'Read-only view of records and files attributed to currently active plugins or themes. No deletion is allowed here. It is an audit view so you can see what active extensions are storing and how much space they use.', 'wpoptimizing' ),
@@ -361,9 +534,23 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Each item carries its confidence level (Manual, Sure, Likely, Possible, Doubtful, Estimated or Undetermined), which says how its owner was established: from your own rule, captured live, read from the code or the shared dataset, or guessed from a prefix. Here it matters only for correcting a wrong owner or protecting a record, since nothing in this list is deleted.', 'wpoptimizing' ) . '</p>',
 			),
 
+			'wpopt-doc-confidence'          => array(
+				'title' => __( 'Confidence levels', 'wpoptimizing' ),
+				'icon'  => 'shield',
+				'help'  => array( 'review', 'confidence' ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-deleting'            => array(
+				'title' => __( 'Deleting and uninstalling', 'wpoptimizing' ),
+				'icon'  => 'trash',
+				'help'  => array( 'review', 'delete' ),
+				'body'  => '',
+			),
+
 			// ── Tools & data ──────────────────────────────────────────────────
 
-			'wpopt-doc-history'       => array(
+			'wpopt-doc-history'             => array(
 				'title'   => __( 'History', 'wpoptimizing' ),
 				'icon'    => 'chart-area',
 				'summary' => __( 'Tracks your site\'s database size, autoload weight, table overhead and other metrics over time. A snapshot is recorded automatically after every scan and cleanup so you can measure the impact of each action.', 'wpoptimizing' ),
@@ -374,7 +561,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Browse the timeline with the event and date filters, per-page and search — the same controls as the other tables. You decide how long snapshots are kept with the "Keep timeline data" control below the timeline (Forever, 3 months by default, 6 months or 1 year); older ones are pruned automatically each day, while the pinned baseline is always kept.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-activity'      => array(
+			'wpopt-doc-activity'            => array(
 				'title'   => __( 'Activity log', 'wpoptimizing' ),
 				'icon'    => 'list-view',
 				'summary' => __( 'A change journal for the whole site: what other plugins and themes add or remove over time — tables, options, post/user meta keys, scheduled events and top-level files — each dated and attributed when possible.', 'wpoptimizing' ),
@@ -383,7 +570,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Each entry shows the date, whether the item was added or removed, its type, its name, and the responsible extension (or Unknown for background changes). Filter by type or change and search by name, with the same controls as the other tables. The journal is capped and kept out of autoload, so it never weighs on the site; you can clear it at any time and tracking continues from the current baseline.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-backups'       => array(
+			'wpopt-doc-backups'             => array(
 				'title'   => __( 'Backups', 'wpoptimizing' ),
 				'icon'    => 'backup',
 				'summary' => $txt['backups_summary'],
@@ -393,19 +580,64 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html__( 'Clean uninstall: by default, deleting the plugin from the Plugins screen removes every trace it created — all settings and transients, scheduled tasks, the object-cache and database drop-ins, the runtime mu-plugin, every backup and scan file, and the WebP/AVIF copies it generated. Your already-optimized images are kept (only the extra next-gen copies and the backups are removed; originals are not restored). You can turn this off in Settings if you plan to reinstall and want to keep your configuration and backups. Note that deactivating the plugin never deletes anything — only deleting it does.', 'wpoptimizing' ) . '</p>',
 			),
 
-			'wpopt-doc-settings'      => array(
+			'wpopt-doc-settings'            => array(
 				'title'   => __( 'Settings', 'wpoptimizing' ),
 				'icon'    => 'admin-settings',
 				'summary' => $txt['settings_summary'],
-				'body'    => '<p>' . esc_html__( 'Quick Profiles are the fastest way to configure WPOptimizing for your site type. Each profile bundles a curated set of cleanup rules together with the appropriate performance settings: Safe, Blog and Membership stick to the basic tasks; WooCommerce adds the store-specific ones (sessions, orphaned variations, Action Scheduler); Agency (maximum) adds duplicate metadata and unused tags as well.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html__( 'Applying a profile also configures the Cache tab automatically: the appropriate cache backend is installed, query deduplication is enabled or disabled based on the profile\'s recommendation, and the heartbeat rate is set. You can override any of these from the Cache tab after applying a profile.', 'wpoptimizing' ) . '</p>'
+				'body'    => '<p>' . esc_html( $txt['settings_summary'] ) . '</p>',
+			),
+
+			'wpopt-doc-retention'           => array(
+				'title' => __( 'Backups and notifications', 'wpoptimizing' ),
+				'icon'  => 'backup',
+				'help'  => array( 'settings', 'general' ),
+				'body'  => ''
 					. '<p>' . esc_html__( 'Backup retention: set a maximum number of backup entries, a maximum age in days and a maximum total size. Entries beyond the count or age limit are pruned automatically; when a new backup would cross the size limit, the action stops instead of filling the disk. The minimum retention is 1 entry and 1 day — WPOptimizing always keeps at least the most recent backup.', 'wpoptimizing' ) . '</p>'
-					. '<p>' . esc_html( $txt['settings_notify'] ) . '</p>'
-					. '<p>' . esc_html( $txt['settings_export'] ) . '</p>',
+					. '<p>' . esc_html( $txt['settings_notify'] ) . '</p>',
 			),
 
 
-			'wpopt-doc-mainwp'        => array(
+			'wpopt-doc-profile'             => array(
+				'title' => __( 'Quick profile', 'wpoptimizing' ),
+				'icon'  => 'clipboard',
+				'help'  => array( 'settings', 'profile' ),
+				'body'  => ''
+					. '<p>' . esc_html__( 'Quick Profiles are the fastest way to configure WPOptimizing for your site type. Each profile bundles a curated set of cleanup rules together with the appropriate performance settings: Safe, Blog and Membership stick to the basic tasks; WooCommerce adds the store-specific ones (sessions, orphaned variations, Action Scheduler); Agency (maximum) adds duplicate metadata and unused tags as well.', 'wpoptimizing' ) . '</p>'
+					. '<p>' . esc_html__( 'Applying a profile also configures the Cache tab automatically: the appropriate cache backend is installed, query deduplication is enabled or disabled based on the profile\'s recommendation, and the heartbeat rate is set. You can override any of these from the Cache tab after applying a profile.', 'wpoptimizing' ) . '</p>',
+			),
+
+			'wpopt-doc-cleanup-options'     => array(
+				'title' => __( 'General cleanup options', 'wpoptimizing' ),
+				'icon'  => 'admin-generic',
+				'help'  => array( 'settings', 'cleanup' ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-compat'              => array(
+				'title' => __( 'Compatibility with other plugins', 'wpoptimizing' ),
+				'icon'  => 'admin-links',
+				'help'  => array( 'settings', 'compat' ),
+				'body'  => '',
+			),
+
+			'wpopt-doc-portability'         => array(
+				'title' => __( 'Import / export settings', 'wpoptimizing' ),
+				'icon'  => 'migrate',
+				'help'  => array( 'settings', 'portable' ),
+				'body'  => ''
+					. '<p>' . esc_html( $txt['settings_export'] ) . '</p>',
+			),
+
+			'wpopt-doc-importer'            => array(
+				'title'   => __( 'Import from another plugin', 'wpoptimizing' ),
+				'icon'    => 'migrate',
+				'summary' => $this->importer_intro(),
+				'body'    => '<p>' . esc_html( $this->importer_intro() ) . '</p>',
+			),
+
+
+
+			'wpopt-doc-mainwp'              => array(
 				'title'   => __( 'MainWP', 'wpoptimizing' ),
 				'icon'    => 'networking',
 				'summary' => $txt['mainwp_summary'],
@@ -416,7 +648,7 @@ trait WPOptimizing_Docs_Trait {
 					. '',
 			),
 
-			'wpopt-doc-dataset'       => array(
+			'wpopt-doc-dataset'             => array(
 				'title'   => __( 'Shared dataset', 'wpoptimizing' ),
 				'icon'    => 'share',
 				'summary' => __( 'WPOptimizing uses a community manifest that maps plugin and theme slugs to their known database tables, options and files. The more sites that contribute their scan results, the more accurate attribution becomes for everyone.', 'wpoptimizing' ),
@@ -425,7 +657,7 @@ trait WPOptimizing_Docs_Trait {
 					. '<p>' . esc_html( $txt['dataset_optout'] ) . '</p>',
 			),
 
-			'wpopt-doc-languages'     => array(
+			'wpopt-doc-languages'           => array(
 				'title'   => __( 'Languages and custom translations', 'wpoptimizing' ),
 				'icon'    => 'translation',
 				'summary' => __( 'English plus eight complete translations. If you want to change a string, put your catalogue in wp-content/languages/plugins/ — never inside the plugin folder, where an update would delete it and where it would not be read.', 'wpoptimizing' ),

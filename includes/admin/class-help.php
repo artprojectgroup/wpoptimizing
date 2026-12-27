@@ -146,13 +146,15 @@ class WPOptimizing_Help {
 		// Only the plugin's help on its own screens.
 		$screen->remove_help_tabs();
 
-		$view = self::current_view();
+		$view    = self::current_view();
+		$current = self::current_panel( $view );
 		foreach ( self::get_panels( $view ) as $id => $panel ) {
 			$screen->add_help_tab(
 				array(
-					'id'      => 'wpoptimizing_help_' . $id,
-					'title'   => $panel['title'],
-					'content' => self::render( $panel, $view . '.' . $id ),
+					'id'       => 'wpoptimizing_help_' . $id,
+					'title'    => $panel['title'],
+					'content'  => self::render( $panel, $view . '.' . $id ),
+					'priority' => $id === $current ? 5 : 10,
 				)
 			);
 		}
@@ -193,6 +195,33 @@ class WPOptimizing_Help {
 	}
 
 	/**
+	 * Panel that explains the section on screen, so the Help tab opens by it.
+	 *
+	 * @since 0.3.0
+	 * @param string $view Screen, from current_view().
+	 * @return string Panel id, '' for the first one.
+	 */
+	private static function current_panel( $view ) {
+		$map = array(
+			'cache'    => array(
+				'csec',
+				array(
+					'cloudflare' => 'cloudflare',
+					'browser'    => 'browser',
+				),
+			),
+			'frontend' => array( 'fsec', array( 'loading' => 'loading' ) ),
+			'media'    => array( 'msec', array_fill_keys( array( 'optimize', 'heavy', 'imgset', 'folders' ), 'images' ) + array_fill_keys( array( 'audit', 'renamed' ), 'audit' ) ),
+		);
+		if ( ! isset( $map[ $view ] ) ) {
+			return '';
+		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only chooses which help to show first.
+		$section = isset( $_GET[ $map[ $view ][0] ] ) ? sanitize_key( wp_unslash( $_GET[ $map[ $view ][0] ] ) ) : '';
+		return $map[ $view ][1][ $section ] ?? '';
+	}
+
+	/**
 	 * Outputs a panel: its lead paragraphs, a list of term => explanation and the link to its
 	 * article of the knowledge base.
 	 *
@@ -220,6 +249,25 @@ class WPOptimizing_Help {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * Part of a panel, for the «?» next to a section title and the Documentation tab: the same
+	 * words as the native Help tab, so the two never tell different things.
+	 *
+	 * @since 0.3.0
+	 * @param string $view  Screen, as in current_view().
+	 * @param string $panel Panel of that screen.
+	 * @param array  $terms Items to keep (a term, or 0 for the first paragraph); empty = all.
+	 * @return string Escaped HTML, '' when this edition has none of it.
+	 */
+	public static function excerpt( $view, $panel, array $terms = array() ) {
+		$panels = self::get_panels( $view );
+		$items  = isset( $panels[ $panel ]['items'] ) ? (array) $panels[ $panel ]['items'] : array();
+		if ( ! empty( $terms ) ) {
+			$items = array_intersect_key( $items, array_flip( $terms ) );
+		}
+		return self::render( array( 'items' => $items ) );
 	}
 
 	/**

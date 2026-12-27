@@ -2831,7 +2831,7 @@ class WPOPT_Admin_UI {
 			'',
 			array(
 				'icon' => 'warning',
-				'doc'  => 'wpopt-doc-general',
+				'doc'  => 'wpopt-doc-attention',
 			)
 		);
 		echo '<div class="wpopt-attention-grid">';
@@ -2936,31 +2936,14 @@ class WPOPT_Admin_UI {
 	 * @return string Pre-escaped HTML string (safe to echo directly).
 	 */
 	protected function doc_link( $anchor ) {
-		// Resolve the group key for the ?dsec= deep-link URL.
-		static $anchor_group_map = null;
-		if ( null === $anchor_group_map ) {
-			$anchor_group_map = array(
-				'wpopt-doc-cache'         => 'performance',
-				'wpopt-doc-pagespeed'     => 'performance',
-				'wpopt-doc-tweaks'        => 'performance',
-				'wpopt-doc-autoload'      => 'performance',
-				'wpopt-doc-tables'        => 'performance',
-				'wpopt-doc-cron'          => 'performance',
-				'wpopt-doc-general'       => 'cleanup',
-				'wpopt-doc-media'         => 'cleanup',
-				'wpopt-doc-pending'       => 'cleanup',
-				'wpopt-doc-manual-attrib' => 'cleanup',
-				'wpopt-doc-orphans'       => 'cleanup',
-				'wpopt-doc-inactive'      => 'cleanup',
-				'wpopt-doc-active'        => 'cleanup',
-				'wpopt-doc-history'       => 'tools',
-				'wpopt-doc-backups'       => 'tools',
-				'wpopt-doc-settings'      => 'tools',
-				'wpopt-doc-webhooks'      => 'tools',
-				'wpopt-doc-dataset'       => 'tools',
-			);
+		// The group that has the section, for the ?dsec= of the link.
+		$dsec = 'performance';
+		foreach ( $this->get_doc_groups() as $key => $group ) {
+			if ( in_array( $anchor, $group['sections'], true ) ) {
+				$dsec = $key;
+				break;
+			}
 		}
-		$dsec = isset( $anchor_group_map[ $anchor ] ) ? $anchor_group_map[ $anchor ] : 'performance';
 
 		// Sin escapar aquí: se escapa al imprimir, como sus tres atributos hermanos.
 		// Escapar al asignar es la costumbre que hace que años después nadie sepa, en el
@@ -2982,10 +2965,9 @@ class WPOPT_Admin_UI {
 		if ( isset( $sections[ $anchor ] ) ) {
 			$title   = $sections[ $anchor ]['title'];
 			$summary = $sections[ $anchor ]['summary'] ?? '';
-			// Optional rich body: sections whose help is a procedure (links, ordered steps)
-			// ship pre-escaped, kses-filtered HTML the modal renders instead of the plain
-			// summary. Everything else keeps the text-only path.
-			$rich = isset( $sections[ $anchor ]['modal'] ) ? wp_kses_post( (string) $sections[ $anchor ]['modal'] ) : '';
+			// HTML the modal shows instead of the plain summary: steps with links ('modal'), or the
+			// words of the native Help tab ('help'). Everything else stays text only.
+			$rich = wp_kses_post( isset( $sections[ $anchor ]['modal'] ) ? (string) $sections[ $anchor ]['modal'] : $this->doc_help_html( $sections[ $anchor ] ) );
 		}
 
 		return '<button type="button" class="wpopt-doc-help-btn" '

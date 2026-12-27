@@ -172,7 +172,7 @@ trait WPOptimizing_Media_Trait {
 			$heavy_desc,
 			array(
 				'icon' => 'images-alt2',
-				'doc'  => 'wpopt-doc-image',
+				'doc'  => 'wpopt-doc-image-heaviest',
 			)
 		);
 
@@ -365,7 +365,7 @@ trait WPOptimizing_Media_Trait {
 			__( 'How images are compressed and resized, what happens when one is uploaded, which sizes WordPress generates and how the WebP/AVIF copies reach the visitor. Lazy loading and the size attributes of the images on the page are in Page & browser › Loading & delivery.', 'wpoptimizing' ),
 			array(
 				'icon' => 'admin-generic',
-				'doc'  => 'wpopt-doc-image',
+				'doc'  => 'wpopt-doc-image-settings',
 			)
 		);
 		if ( ! function_exists( 'wpoptimizing_image_settings' ) && is_file( dirname( __DIR__ ) . '/scanners/image-optim.php' ) ) {
@@ -919,7 +919,7 @@ trait WPOptimizing_Media_Trait {
 			$trash_desc,
 			array(
 				'icon' => 'trash',
-				'doc'  => 'wpopt-doc-backups',
+				'doc'  => 'wpopt-doc-media-trash',
 			)
 		);
 

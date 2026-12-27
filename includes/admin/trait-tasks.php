@@ -25,7 +25,7 @@ trait WPOptimizing_Tasks_Trait {
 			__( 'What WPOptimizing is doing on its own right now: analyses, image optimization, cache preload, measurements, table rebuilds, cleanups and the rest of its long processes. They run in the background, so you can close the page; each one can be followed in its own screen and stopped from here.', 'wpoptimizing' ),
 			array(
 				'icon' => 'update',
-				'doc'  => 'wpopt-doc-cron',
+				'doc'  => 'wpopt-doc-tasks',
 			)
 		);
 		$tasks = function_exists( 'wpoptimizing_background_tasks' ) ? wpoptimizing_background_tasks() : array();

@@ -452,7 +452,7 @@ body.desktop-mode-chromeless .wpoptimizing-admin > h1 {
 
 /* Progress overlay (centered card over a dimmed page) — shared by the analysis
    and every async bulk action so they look identical. */
-.wpoptimizing-scan-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.75); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+.wpoptimizing-scan-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.75); z-index: 100200; display: flex; align-items: center; justify-content: center; }
 /* Initial hidden state (JS reveals via inline display:flex). Self-contained so the
    full-screen overlay never flashes if it renders outside the .wpoptimizing-admin wrapper. */
 .wpoptimizing-scan-overlay.wpopt-hidden { display: none; }
@@ -981,6 +981,9 @@ body.desktop-mode-chromeless .wpoptimizing-admin > h1 {
    dead. This sheet only loads on the plugin's screens, so the bare selector touches nothing else.
    Not dropdownParent: inside the scrolling overlay Select2 4.0 places the list off by the scroll. */
 .select2-container.select2-container--open { z-index: 100100; }
+/* The closed box is part of the page. JNews gives every .select2-container z-index 100000, and the
+   filters were painted over the progress window (a magazine, 27/12/2026). */
+.wpoptimizing-admin .select2-container:not(.select2-container--open) { z-index: auto; }
 .wpoptimizing-admin .wpopt-wizard-overlay .wpopt-wizard { max-width: 960px; margin: 0 auto; }
 .wpoptimizing-admin .wpopt-wizard { position: relative; background: var(--wpopt-surface, #fff); border: 1px solid var(--wpopt-border, #c3c4c7); border-radius: 4px; padding: 28px 32px; margin-bottom: 24px; }
 .wpoptimizing-admin .wpopt-wizard-dismiss { position: absolute; top: 12px; right: 12px; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; border: 0; background: transparent; color: var(--wpopt-muted-2, #50575e); cursor: pointer; border-radius: 4px; }

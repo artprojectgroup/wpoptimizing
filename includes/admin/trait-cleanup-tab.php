@@ -1109,7 +1109,7 @@ trait WPOptimizing_Cleanup_Tab_Trait {
 				__( 'Run the cleanup now with your current settings. The cards below show the cumulative totals across all runs and your active configuration.', 'wpoptimizing' ),
 				array(
 					'icon' => 'controls-play',
-					'doc'  => 'wpopt-doc-general',
+					'doc'  => 'wpopt-doc-cleanup-run',
 				)
 			);
 
@@ -1317,7 +1317,7 @@ trait WPOptimizing_Cleanup_Tab_Trait {
 				__( 'Review the last cleanup run and the history of saved reports — view them on screen or download them.', 'wpoptimizing' ),
 				array(
 					'icon' => 'media-text',
-					'doc'  => 'wpopt-doc-general',
+					'doc'  => 'wpopt-doc-cleanup-logs',
 				)
 			);
 
@@ -1543,7 +1543,7 @@ trait WPOptimizing_Cleanup_Tab_Trait {
 				__( 'Where your database weight sits, grouped by post type: live entries, revisions, auto-drafts and attached metadata rows. Read-only — nothing is deleted here.', 'wpoptimizing' ),
 				array(
 					'icon' => 'chart-pie',
-					'doc'  => 'wpopt-doc-general',
+					'doc'  => 'wpopt-doc-content-types',
 				)
 			);
 

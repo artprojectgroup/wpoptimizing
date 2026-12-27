@@ -83,12 +83,19 @@ trait WPOptimizing_Performance_Trait {
 
 		// Retraso de JS y CSS crítico no viajan en Lite.
 		$cssjs_desc = __( 'What the visitor’s browser downloads and runs: minified copies of your own CSS and JavaScript.', 'wpoptimizing' );
+		// One header for the whole family; the «?» explains the section open below it.
+		$cssjs_docs = array(
+			'delay'    => 'wpopt-doc-delay-js',
+			'critical' => 'wpopt-doc-critical-css',
+			'unused'   => 'wpopt-doc-unused-css',
+			'plugins'  => 'wpopt-doc-plugin-rules',
+		);
 		$this->render_section_header(
 			__( 'CSS & JavaScript', 'wpoptimizing' ),
 			$cssjs_desc,
 			array(
 				'icon' => 'editor-code',
-				'doc'  => 'wpopt-doc-performance',
+				'doc'  => $cssjs_docs[ $fsec ] ?? 'wpopt-doc-minify',
 			)
 		);
 		$this->render_asset_optimize_panel();
@@ -150,7 +157,7 @@ trait WPOptimizing_Performance_Trait {
 				__( 'What WordPress spends before it starts sending the page. The levers WPOptimizing can apply come first; the ones that need server access follow as guidance.', 'wpoptimizing' ),
 				array(
 					'icon' => 'hourglass',
-					'doc'  => 'wpopt-doc-performance',
+					'doc'  => 'wpopt-doc-server',
 				)
 			);
 			$this->render_perf_levers();
@@ -533,7 +540,7 @@ trait WPOptimizing_Performance_Trait {
 			__( 'When a visitor goes back or forward, the browser can show the page again instantly from memory, with no request to your server. Some code prevents it, and then the page loads from scratch. This check reads your home page and the scripts of your site it loads.', 'wpoptimizing' ),
 			array(
 				'icon' => 'undo',
-				'doc'  => 'wpopt-doc-performance',
+				'doc'  => 'wpopt-doc-bfcache',
 			)
 		);
 		$report = get_option( WPOPTIMIZING_BFCACHE_OPTION, array() );
@@ -720,7 +727,7 @@ trait WPOptimizing_Performance_Trait {
 		echo '<input type="hidden" name="' . esc_attr( $this->nonce_field ) . '" value="' . esc_attr( $nonce ) . '" />';
 		echo '<input type="hidden" name="tab" value="performance" />';
 		// How to get one is in the help window behind the «?» (the same steps, only once).
-		echo '<p><label for="wpopt_psi_key"><strong>' . esc_html__( 'PageSpeed API key (optional)', 'wpoptimizing' ) . '</strong></label> ' . $this->doc_link( 'wpopt-doc-pagespeed' ) . '<br />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- doc_link() returns pre-escaped markup.
+		echo '<p><label for="wpopt_psi_key"><strong>' . esc_html__( 'PageSpeed API key (optional)', 'wpoptimizing' ) . '</strong></label> ' . $this->doc_link( 'wpopt-doc-pagespeed-key' ) . '<br />'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- doc_link() returns pre-escaped markup.
 		// type=password: it is a quota-bearing credential, so it should not sit in plain
 		// sight on a shared screen. autocomplete=new-password stops browsers and password
 		// managers from treating it as a login field.

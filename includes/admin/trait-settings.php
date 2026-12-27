@@ -355,12 +355,13 @@ else :
 		// Pro opens the form with the licence; Lite has none, so the same block is just Backups.
 		$first_head = __( 'Backups', 'wpoptimizing' );
 		$first_icon = 'backup';
+		$first_doc  = 'wpopt-doc-retention';
 
 		$this->render_section_header(
 			$first_head,
 			array(
 				'icon'   => $first_icon,
-				'doc'    => 'wpopt-doc-settings',
+				'doc'    => $first_doc,
 				'anchor' => 'wpopt-set-license',
 			)
 		);
@@ -425,7 +426,7 @@ else :
 				__( 'Quick profile', 'wpoptimizing' ),
 				array(
 					'icon'   => 'clipboard',
-					'doc'    => 'wpopt-doc-settings',
+					'doc'    => 'wpopt-doc-profile',
 					'anchor' => 'wpopt-set-profile',
 				)
 			);
@@ -486,7 +487,7 @@ else :
 			__( 'General cleanup options', 'wpoptimizing' ),
 			array(
 				'icon'   => 'admin-generic',
-				'doc'    => 'wpopt-doc-settings',
+				'doc'    => 'wpopt-doc-cleanup-options',
 				'anchor' => 'wpopt-set-cleanup',
 			)
 		);
@@ -1032,6 +1033,7 @@ else :
 			__( 'Compatibility with other plugins', 'wpoptimizing' ),
 			array(
 				'icon'   => 'admin-links',
+				'doc'    => 'wpopt-doc-compat',
 				'anchor' => 'wpopt-set-compat',
 			)
 		);
@@ -1187,7 +1189,7 @@ else :
 			__( 'Import / export settings', 'wpoptimizing' ),
 			array(
 				'icon'   => 'migrate',
-				'doc'    => 'wpopt-doc-settings',
+				'doc'    => 'wpopt-doc-portability',
 				'anchor' => 'wpopt-set-portability',
 			)
 		);
@@ -1241,6 +1243,17 @@ else :
 	}
 
 	/**
+	 * What «Import from another plugin» does: the same words on its screen, in its «?» and in
+	 * the Documentation tab.
+	 *
+	 * @since 0.3.0
+	 * @return string
+	 */
+	protected function importer_intro() {
+		return __( 'Moving from another cache or performance plugin? One click does the whole move: WPOptimizing brings over the settings it left on this site that have an equivalent here, deactivates it (without deleting it), removes what it left in .htaccess, wp-config.php and wp-content (backing each file up first) and, if it was serving your pages, switches the WPOptimizing page cache on in its place. Passwords, license and API keys are never copied.', 'wpoptimizing' );
+	}
+
+	/**
 	 * Import from another cache or performance plugin: what each one found here would change,
 	 * with its notes, and the button that does it. Its own form, like the JSON import.
 	 *
@@ -1254,11 +1267,11 @@ else :
 			__( 'Import from another plugin', 'wpoptimizing' ),
 			array(
 				'icon'   => 'migrate',
-				'doc'    => 'wpopt-doc-settings',
+				'doc'    => 'wpopt-doc-importer',
 				'anchor' => 'wpopt-set-importer',
 			)
 		);
-		echo '<p class="description wpopt-desc-tight">' . esc_html__( 'Moving from another cache or performance plugin? One click does the whole move: WPOptimizing brings over the settings it left on this site that have an equivalent here, deactivates it (without deleting it), removes what it left in .htaccess, wp-config.php and wp-content (backing each file up first) and, if it was serving your pages, switches the WPOptimizing page cache on in its place. Passwords, license and API keys are never copied.', 'wpoptimizing' ) . '</p>';
+		echo '<p class="description wpopt-desc-tight">' . esc_html( $this->importer_intro() ) . '</p>';
 
 		$undo  = get_option( WPOPTIMIZING_IMPORTER_UNDO_OPTION );
 		$found = wpoptimizing_importer_detected();

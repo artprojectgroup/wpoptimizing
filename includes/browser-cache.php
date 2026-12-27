@@ -79,9 +79,45 @@ function wpoptimizing_browser_cache_rules() {
 		'    Header append Cache-Control "public"',
 		'    Header unset Pragma',
 		'  </FilesMatch>',
+		// llms.txt as a file on disk (Native AEO Pack writes one): the web server answers it without
+		// WordPress, so without the lifetime the page cache gives its own. Same one as there.
+		'  <FilesMatch "^llms(-full)?\.txt$">',
+		'    Header set Cache-Control "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"',
+		'  </FilesMatch>',
 		'</IfModule>',
 	);
 }
+
+/**
+ * Bring a block written by an older version up to date.
+ *
+ * It was only ever written by its button, so a rule added later never reached the sites that had
+ * it on (wpoptimizing.com, 27/12/2026). Once per change of the rules, on an admin page of someone
+ * who may write .htaccess.
+ *
+ * @since 0.3.0
+ * @return void
+ */
+function wpoptimizing_browser_cache_refresh() {
+	if ( wp_doing_ajax() || ! wpoptimizing_user_can_manage_dropin() ) {
+		return;
+	}
+	$hash = md5( implode( "\n", wpoptimizing_browser_cache_rules() ) );
+	// One .htaccess for the whole network: the network's option, so each site does not rewrite it.
+	if ( get_site_option( 'wpoptimizing_browser_cache_rules' ) === $hash ) {
+		return;
+	}
+	// First: a write that fails is not tried again on every page.
+	if ( is_multisite() ) {
+		update_site_option( 'wpoptimizing_browser_cache_rules', $hash );
+	} else {
+		update_option( 'wpoptimizing_browser_cache_rules', $hash, false );
+	}
+	if ( wpoptimizing_browser_cache_active() ) {
+		wpoptimizing_browser_cache_apply( true );
+	}
+}
+add_action( 'admin_init', 'wpoptimizing_browser_cache_refresh', 30 );
 
 /**
  * Absolute path to the site's .htaccess (home path).

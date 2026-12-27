@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.2.4
+Stable tag: 0.3.0
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.3.0
+
+- Caché del navegador en .htaccess: llms.txt y llms-full.txt llevan su caducidad cuando son archivos en disco, y los sitios que ya tenían las reglas reciben las nuevas solos.
+- Cloudflare: actualizar un plugin o cambiar un menú ya no vacía las imágenes, las fuentes, el CSS y el JS de Cloudflare cuando éste no guarda las páginas.
+- Los filtros ya no se ven por encima de la ventana de progreso en sitios con temas como JNews.
+- La ayuda de cada pantalla, la pestaña Ayuda y la pestaña Documentación explican la sección que estás viendo, y ya no la de otra.
 
 ### 0.2.4
 
