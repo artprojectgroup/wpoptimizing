@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.14
+Stable tag: 0.1.15
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,11 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.1.15
+
+- Una lista de scripts y estilos dañada por un disco lleno ya no impide que el sitio contribuya a la base de conocimiento, y la lista deja de crecer con cada análisis.
+- Base de conocimiento: una sincronización cortada por el servidor ya no se queda a medias si su segundo intento llega demasiado pronto.
 
 ### 0.1.14
 

@@ -442,6 +442,7 @@ function wpoptimizing_scan_do_stage( $key, $reason = 'manual' ) {
 					wp_delete_file( $f );
 				}
 			}
+			wpoptimizing_assets_registry_reset_static( WPOPT_CSV_ASSETS );
 			// Nor is the place an earlier scan's code stage stopped at.
 			delete_option( 'wpoptimizing_scan_code_cursor' );
 			// The media job of an earlier scan is not this one's to resume.

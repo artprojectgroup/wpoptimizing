@@ -359,6 +359,12 @@ function wpoptimizing_kb_sync_run( $attempt = 1 ) {
 	// A scan finishing while a sync is already running must not start a second one: both would
 	// upload the same files and fight over the same downloads.
 	if ( get_transient( 'wpoptimizing_kb_sync_lock' ) ) {
+		// The lock is renewed after the uploads, so a second go can find the one a dead run left
+		// behind: it waits for it to run out instead of being lost. If that run is still alive, it
+		// cancels this one when it ends.
+		if ( $attempt > 1 ) {
+			wp_schedule_single_event( time() + 6 * MINUTE_IN_SECONDS, 'wpoptimizing_kb_sync_retry', array( $attempt ) );
+		}
 		return $out;
 	}
 	set_transient( 'wpoptimizing_kb_sync_lock', 1, 5 * MINUTE_IN_SECONDS );

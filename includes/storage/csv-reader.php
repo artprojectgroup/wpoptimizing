@@ -249,3 +249,56 @@ function wpoptimizing_csv_delimiter( $line ) {
 	arsort( $counts );
 	return (string) array_key_first( $counts );
 }
+
+/**
+ * The asset registry without the rows nobody can read, nor the repeated ones.
+ *
+ * Scans and sampled visits only APPEND to it, and one bad row costs the whole file: a disk that
+ * fills up cuts a row short, the next one lands on the same line, and the gateway refuses an
+ * upload with a row that is not seven cells (a shop, 26/12/2026: rejected on every sync since
+ * the disk filled up). Read line by line, so a quote left open spoils its own line and no other.
+ *
+ * @since 0.1.15
+ * @param string $csv         Registry contents, header included.
+ * @param bool   $drop_static Leave out the rows the code scan is about to write again.
+ * @return string Clean contents with their header; '' when there is no row left.
+ */
+function wpoptimizing_assets_registry_clean( $csv, $drop_static = false ) {
+	$rows  = array();
+	$lines = preg_split( '/\r\n|\n|\r/', (string) $csv );
+	foreach ( is_array( $lines ) ? $lines : array() as $line ) {
+		// The last cell is always one of these two words, unquoted: a cut row does not end in it.
+		if ( ! preg_match( '/^(?:script|style),.*,(static|runtime)$/', $line, $m ) || ( $drop_static && 'static' === $m[1] ) ) {
+			continue;
+		}
+		if ( 7 === count( str_getcsv( $line, ',', '"', '\\' ) ) ) {
+			$rows[ $line ] = true;
+		}
+	}
+	return $rows ? "kind,handle,owner_type,owner_slug,src_rel,deps,source\n" . implode( "\n", array_keys( $rows ) ) . "\n" : '';
+}
+
+/**
+ * Tidy the asset registry on disk before a scan adds its rows again.
+ *
+ * What the visits measured (path and dependencies) stays: the code scan cannot rebuild it.
+ *
+ * @since 0.1.15
+ * @param string $path Registry file.
+ * @return void
+ */
+function wpoptimizing_assets_registry_reset_static( $path ) {
+	clearstatcache( true, (string) $path );
+	if ( ! is_file( $path ) ) {
+		return;
+	}
+	$clean = '';
+	if ( filesize( $path ) <= 8 * MB_IN_BYTES ) { // The gateway takes no more than that: past it, start again.
+		$clean = wpoptimizing_assets_registry_clean( (string) file_get_contents( $path ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Our own local file.
+	}
+	if ( '' === $clean ) {
+		wp_delete_file( $path );
+		return;
+	}
+	wpoptimizing_atomic_put( $path, $clean );
+}
