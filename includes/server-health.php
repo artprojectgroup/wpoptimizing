@@ -106,7 +106,8 @@ function wpoptimizing_mysql_table_cache_want( $current, $tables, $connections, $
 /**
  * Findings from MySQL/MariaDB global variables and status. Pure.
  *
- * @param array $vars       SHOW GLOBAL VARIABLES (name => value), names lower-cased.
+ * @param array $vars       SHOW GLOBAL VARIABLES (name => value), names lower-cased, plus what
+ *                          wpoptimizing_mysql_snapshot() adds: tables, log_tables, server_memory.
  * @param array $status     SHOW GLOBAL STATUS (name => value), names lower-cased.
  * @param int   $innodb_size Data + indexes of this database's InnoDB tables, in bytes.
  * @return array<int,array{code:string,severity:string,data:array}>
@@ -116,13 +117,21 @@ function wpoptimizing_mysql_findings( array $vars, array $status, $innodb_size )
 	$pool   = (float) ( $vars['innodb_buffer_pool_size'] ?? 0 );
 	$uptime = (int) ( $status['uptime'] ?? 0 );
 
-	if ( $pool > 0 && (float) $innodb_size > $pool ) {
+	// Data larger than the pool is no problem by itself: what matters is how often a read has to
+	// go to the disk. Under 1 % the tables in use do fit. Without counters, or before an hour of
+	// them, it is only worth a look (a very large site, 27/12/2026: 12 GB of data, 11.6 of them logs).
+	$asked   = (float) ( $status['innodb_buffer_pool_read_requests'] ?? 0 );
+	$from_hd = (float) ( $status['innodb_buffer_pool_reads'] ?? 0 );
+	$known   = $uptime >= 3600 && $asked >= 100000;
+	if ( $pool > 0 && (float) $innodb_size > $pool && ( ! $known || $from_hd / $asked > 0.01 ) ) {
 		$out[] = array(
 			'code'     => 'mysql_pool_small',
-			'severity' => 'high',
+			'severity' => $known ? 'high' : 'low',
 			'data'     => array(
-				'pool' => (int) $pool,
-				'data' => (int) $innodb_size,
+				'pool'   => (int) $pool,
+				'data'   => (int) $innodb_size,
+				'logs'   => (array) ( $vars['log_tables'] ?? array() ),
+				'memory' => (int) ( $vars['server_memory'] ?? 0 ),
 			),
 		);
 	}
@@ -241,6 +250,77 @@ function wpoptimizing_redis_info() {
 }
 
 /**
+ * The tables that only keep a record of what happened, when they are more than half of the data:
+ * then the answer is to keep fewer months of them, not more memory. Pure.
+ *
+ * @since 0.3.2
+ * @param array $rows  Largest tables: name, bytes.
+ * @param int   $total Bytes of all the tables.
+ * @return array<string,int> Name => bytes, largest first, at most five. Empty when they are not.
+ */
+function wpoptimizing_mysql_log_tables( array $rows, $total ) {
+	$logs = array();
+	foreach ( $rows as $row ) {
+		$row  = array_change_key_case( (array) $row );
+		$name = (string) ( $row['name'] ?? '' );
+		if ( 1 === preg_match( '/(^|_)(logs?|logmeta|activity|history|heartbeat)(_|$)/i', $name ) ) {
+			$logs[ $name ] = (int) ( $row['bytes'] ?? 0 );
+		}
+	}
+	arsort( $logs );
+	return $total > 0 && array_sum( $logs ) > $total / 2 ? array_slice( $logs, 0, 5, true ) : array();
+}
+
+/**
+ * The server's memory, when PHP can read it and the database runs on the same machine.
+ *
+ * @since 0.3.2
+ * @param string $db_host DB_HOST.
+ * @return int Bytes, 0 when it cannot be known.
+ */
+function wpoptimizing_server_memory( $db_host ) {
+	if ( 1 !== preg_match( '#^(localhost|127\.0\.0\.1|\[?::1\]?)?(:|$)#i', (string) $db_host ) ) {
+		return 0;
+	}
+	// open_basedir often closes /proc: then there is no answer, and no warning either.
+	$info = @is_readable( '/proc/meminfo' ) ? (string) @file_get_contents( '/proc/meminfo' ) : ''; // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- A local kernel file; its absence is an answer.
+	return wpoptimizing_server_memory_parse( $info );
+}
+
+/**
+ * MemTotal of /proc/meminfo, in bytes. Pure.
+ *
+ * @since 0.3.2
+ * @param string $info Contents.
+ * @return int
+ */
+function wpoptimizing_server_memory_parse( $info ) {
+	return preg_match( '/^MemTotal:\s+(\d+)\s*kB/mi', (string) $info, $m ) ? (int) $m[1] * 1024 : 0;
+}
+
+/**
+ * The buffer pool to ask for, in whole 128 MB steps. Pure.
+ *
+ * Never the size of the data without looking at the machine: it asked for 16 GB on a server with
+ * 3.8 (a very large site, 27/12/2026). At most a quarter of its memory, because PHP and the web
+ * server live there too; when the memory cannot be known, twice the current pool, one step at a
+ * time. Log tables do not count: nobody reads them on a visit.
+ *
+ * @since 0.3.2
+ * @param array $d Finding data: pool, data, logs, memory.
+ * @return int Bytes, 0 when there is no room to raise it.
+ */
+function wpoptimizing_mysql_pool_want( array $d ) {
+	$chunk  = 134217728;
+	$pool   = (float) ( $d['pool'] ?? 0 );
+	$memory = (float) ( $d['memory'] ?? 0 );
+	$data   = max( 0, (float) ( $d['data'] ?? 0 ) - array_sum( (array) ( $d['logs'] ?? array() ) ) );
+	$cap    = $memory > 0 ? floor( $memory / 4 / $chunk ) * $chunk : ceil( 2 * $pool / $chunk ) * $chunk;
+	$want   = (int) min( ceil( $data * 1.25 / $chunk ) * $chunk, $cap );
+	return $want > $pool ? $want : 0;
+}
+
+/**
  * MySQL figures: the variables and status counters the finder reads, plus this database's
  * InnoDB size. Admin only; read-only queries.
  *
@@ -249,7 +329,7 @@ function wpoptimizing_redis_info() {
 function wpoptimizing_mysql_snapshot() {
 	global $wpdb;
 	$want_vars   = array( 'version', 'innodb_buffer_pool_size', 'max_connections', 'tmp_table_size', 'max_heap_table_size', 'table_open_cache', 'table_definition_cache', 'open_files_limit', 'slow_query_log' );
-	$want_status = array( 'uptime', 'created_tmp_tables', 'created_tmp_disk_tables', 'max_used_connections', 'opened_tables', 'open_tables', 'threads_connected', 'table_open_cache_hits', 'table_open_cache_misses' );
+	$want_status = array( 'uptime', 'created_tmp_tables', 'created_tmp_disk_tables', 'max_used_connections', 'opened_tables', 'open_tables', 'threads_connected', 'table_open_cache_hits', 'table_open_cache_misses', 'innodb_buffer_pool_read_requests', 'innodb_buffer_pool_reads' );
 	$vars        = array();
 	$status      = array();
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- live server counters, read once on an admin screen.
@@ -267,9 +347,11 @@ function wpoptimizing_mysql_snapshot() {
 	}
 	$innodb = (int) $wpdb->get_var( $wpdb->prepare( 'SELECT SUM(data_length + index_length) FROM information_schema.TABLES WHERE table_schema = %s AND engine = %s', DB_NAME, 'InnoDB' ) );
 	// Every table this user can see: what the table cache has to hold, once per connection.
-	$vars['tables'] = (int) $wpdb->get_var( "SELECT COUNT(*) FROM information_schema.TABLES WHERE table_schema NOT IN ('mysql','sys','performance_schema','information_schema')" );
+	$vars['tables']     = (int) $wpdb->get_var( "SELECT COUNT(*) FROM information_schema.TABLES WHERE table_schema NOT IN ('mysql','sys','performance_schema','information_schema')" );
+	$vars['log_tables'] = wpoptimizing_mysql_log_tables( (array) $wpdb->get_results( $wpdb->prepare( 'SELECT table_name AS name, data_length + index_length AS bytes FROM information_schema.TABLES WHERE table_schema = %s AND engine = %s ORDER BY bytes DESC LIMIT 20', DB_NAME, 'InnoDB' ), ARRAY_A ), $innodb );
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-	$window = wpoptimizing_mysql_window( $vars, $status, get_option( 'wpoptimizing_mysql_window', array() ), time() );
+	$vars['server_memory'] = wpoptimizing_server_memory( defined( 'DB_HOST' ) ? (string) DB_HOST : '' );
+	$window                = wpoptimizing_mysql_window( $vars, $status, get_option( 'wpoptimizing_mysql_window', array() ), time() );
 	update_option( 'wpoptimizing_mysql_window', $window['store'], false );
 	return array(
 		'vars'     => $vars,
@@ -277,6 +359,36 @@ function wpoptimizing_mysql_snapshot() {
 		'innodb'   => $innodb,
 		'measured' => $window['measured'],
 	);
+}
+
+/**
+ * What to do about a small buffer pool: keep fewer logs, raise it, or neither.
+ *
+ * @since 0.3.2
+ * @param array $d Finding data: pool, data, logs, memory.
+ * @return string
+ */
+function wpoptimizing_mysql_pool_tip( array $d ) {
+	$tip = array();
+	if ( ! empty( $d['logs'] ) ) {
+		$list = array();
+		foreach ( (array) $d['logs'] as $name => $bytes ) {
+			$list[] = $name . ' (' . size_format( $bytes, 1 ) . ')';
+		}
+		/* translators: %s: list of tables with their sizes. */
+		$tip[] = sprintf( __( 'Most of it is logs: %s. Keep them for less time in the plugin that writes them, instead of giving them memory.', 'wpoptimizing' ), implode( ', ', $list ) );
+	} else {
+		$tip[] = __( 'What does not fit in memory is read from the disk.', 'wpoptimizing' );
+	}
+	if ( wpoptimizing_mysql_pool_want( $d ) > 0 ) {
+		$tip[] = empty( $d['memory'] )
+			? __( 'The memory of the server cannot be seen from here: raise it in steps, checking that there is free memory after each one.', 'wpoptimizing' )
+			: __( 'The value below leaves room for PHP and the web server.', 'wpoptimizing' );
+	} elseif ( ! empty( $d['memory'] ) ) {
+		/* translators: %s: memory of the server. */
+		$tip[] = sprintf( __( 'Do not raise it: the server has %s of memory, and PHP and the web server need the rest.', 'wpoptimizing' ), size_format( $d['memory'], 1 ) );
+	}
+	return implode( ' ', $tip );
 }
 
 /**
@@ -326,8 +438,8 @@ function wpoptimizing_server_finding_text( array $f ) {
 		case 'mysql_pool_small':
 			return array(
 				/* translators: 1: buffer pool size, 2: data size. */
-				'title' => sprintf( __( 'The InnoDB buffer pool (%1$s) is smaller than your data (%2$s)', 'wpoptimizing' ), size_format( $d['pool'] ), size_format( $d['data'] ) ),
-				'tip'   => __( 'MySQL cannot keep the tables in memory and reads them from disk. Raise innodb_buffer_pool_size to at least the size of your data, or ask your host.', 'wpoptimizing' ),
+				'title' => sprintf( __( 'The InnoDB buffer pool (%1$s) is smaller than your data (%2$s)', 'wpoptimizing' ), size_format( $d['pool'], 1 ), size_format( $d['data'], 1 ) ),
+				'tip'   => wpoptimizing_mysql_pool_tip( $d ),
 			);
 		case 'mysql_tmp_disk':
 			return array(
@@ -439,12 +551,12 @@ function wpoptimizing_server_finding_fix( array $f, $version = '' ) {
 				'live' => array( 'redis-cli INFO stats | grep -E "keyspace_(hits|misses)|expired_keys|evicted_keys"', 'redis-cli INFO commandstats | grep -i flush' ),
 			);
 		case 'mysql_pool_small':
-			// The data and a quarter more, in whole 128 MB chunks (the pool grows in chunks).
-			$chunk = 134217728;
-			$fix   = $mysql( array( 'innodb_buffer_pool_size' => wpoptimizing_server_conf_size( ceil( (float) $d['data'] * 1.25 / $chunk ) * $chunk ) ) );
-			// PHP cannot see the server's memory: the line says the limit.
-			$fix['conf'][1] .= '   # max. ~70% of the RAM';
-			return $fix;
+			$want = wpoptimizing_mysql_pool_want( $d );
+			return $want > 0 ? $mysql( array( 'innodb_buffer_pool_size' => wpoptimizing_server_conf_size( $want ) ) ) : array(
+				'file' => '',
+				'conf' => array(),
+				'live' => array(),
+			);
 		case 'mysql_tmp_disk':
 			// The smaller of the two is the real limit: both to twice that, at least 64 MB and at
 			// most 256 MB (memory per temporary table and per connection). At 256 MB or more, more
@@ -521,12 +633,12 @@ function wpoptimizing_server_conf_bytes( $size ) {
  * @return array{status:array,store:array,measured:string} measured: start|change|mark.
  */
 function wpoptimizing_mysql_window( array $vars, array $status, $mark, $now ) {
-	$keys = array( 'table_open_cache', 'table_definition_cache', 'tmp_table_size', 'max_heap_table_size' );
+	$keys = array( 'table_open_cache', 'table_definition_cache', 'tmp_table_size', 'max_heap_table_size', 'innodb_buffer_pool_size' );
 	$sig  = array();
 	foreach ( $keys as $k ) {
 		$sig[ $k ] = (string) ( $vars[ $k ] ?? '' );
 	}
-	$counters = array( 'opened_tables', 'created_tmp_tables', 'created_tmp_disk_tables', 'table_open_cache_hits', 'table_open_cache_misses' );
+	$counters = array( 'opened_tables', 'created_tmp_tables', 'created_tmp_disk_tables', 'table_open_cache_hits', 'table_open_cache_misses', 'innodb_buffer_pool_read_requests', 'innodb_buffer_pool_reads' );
 	$here     = array(
 		'time'   => (int) $now,
 		'uptime' => (int) ( $status['uptime'] ?? 0 ),

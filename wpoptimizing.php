@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.3.1
+ * Version:     0.3.2
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.3.1' );
+	define( 'WPOPTIMIZING_VERSION', '0.3.2' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -1148,13 +1148,8 @@ function wpoptimizing_ensure_protected_dir() {
 		return false;
 	}
 
-	$htaccess = WPOPT_PROTECTED_DIR . '/.htaccess';
-	if ( ! file_exists( $htaccess ) ) {
-		$rules = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
-			. "<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"
-			. "<IfModule mod_autoindex.c>\nOptions -Indexes\n</IfModule>\n";
-		file_put_contents( $htaccess, $rules, LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-	}
+	require_once __DIR__ . '/includes/private-folder.php';
+	wpoptimizing_private_folder_close( WPOPT_PROTECTED_DIR );
 
 	$index = WPOPT_PROTECTED_DIR . '/index.php';
 	if ( ! file_exists( $index ) ) {

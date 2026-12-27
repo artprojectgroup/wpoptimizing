@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.3.2
+
+- Seguridad: en OpenLiteSpeed, las carpetas privadas del plugin se podían leer desde fuera sabiendo el nombre del archivo; ahora también están cerradas allí.
+- Diagnóstico de la base de datos: la memoria que propone para InnoDB nunca supera la que tiene el servidor, y sólo se marca como importante cuando MySQL lee mucho del disco.
+- Diagnóstico de la base de datos: si la mayor parte de los datos son registros, dice qué tablas son y cuánto ocupan.
+- Caché del navegador en .htaccess: los archivos .txt y .md se envían como UTF-8 y los acentos de llms.txt se ven bien.
 
 ### 0.3.1
 

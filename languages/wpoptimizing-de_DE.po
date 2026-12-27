@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T19:33:41+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: German\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T22:13:10+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: German\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -42,7 +42,7 @@ msgid "Cron event"
 msgstr "Cron-Ereignis"
 
 #: includes/activity-log.php:46 includes/admin/class-admin-list-tables.php:2141
-#: includes/admin/class-admin-ui.php:4580
+#: includes/admin/class-admin-ui.php:4582
 #: includes/admin/trait-cleanup-tab.php:280
 #: includes/admin/trait-performance.php:643
 #: includes/admin/trait-plugin-rules.php:99
@@ -52,7 +52,7 @@ msgid "Plugin"
 msgstr "Plugin"
 
 #: includes/activity-log.php:47 includes/admin/class-admin-list-tables.php:2142
-#: includes/admin/class-admin-ui.php:4589
+#: includes/admin/class-admin-ui.php:4591
 #: includes/admin/trait-cleanup-tab.php:281
 #: includes/admin/trait-performance.php:644
 #: includes/admin/trait-settings.php:234
@@ -90,8 +90,8 @@ msgstr "WPOptimizing"
 msgid "WPOptimizing — performance & cleanup"
 msgstr "WPOptimizing — Leistung & Bereinigung"
 
-#: includes/admin-bar.php:43 includes/admin/class-admin-ui.php:2649
-#: includes/admin/class-admin-ui.php:2775 includes/admin/class-help.php:739
+#: includes/admin-bar.php:43 includes/admin/class-admin-ui.php:2651
+#: includes/admin/class-admin-ui.php:2777 includes/admin/class-help.php:739
 #: includes/admin/screen.php:1205
 msgid "Analyze now"
 msgstr "Jetzt analysieren"
@@ -160,7 +160,7 @@ msgstr "Das kritische CSS aller Vorlagen jetzt neu erzeugen? Das aktuelle bleibt
 msgid "Working…"
 msgstr "Wird ausgeführt…"
 
-#: includes/admin-bar.php:147 includes/admin/trait-cache.php:2714
+#: includes/admin-bar.php:147 includes/admin/trait-cache.php:2716
 #: includes/admin/trait-cleanup-tab.php:1618
 msgid "Failed"
 msgstr "Fehlgeschlagen"
@@ -183,7 +183,7 @@ msgstr "Scan unterbrochen. Bitte versuche es erneut."
 
 #: includes/admin/ajax.php:806 includes/admin/class-help.php:835
 #: includes/admin/network-settings-ui.php:35
-#: includes/admin/trait-cache.php:2197 includes/admin/trait-cache.php:2217
+#: includes/admin/trait-cache.php:2199 includes/admin/trait-cache.php:2219
 #: includes/admin/trait-docs.php:289 includes/admin/trait-docs.php:291
 msgid "Object cache"
 msgstr "Objekt-Cache"
@@ -280,10 +280,10 @@ msgstr "Es läuft im Hintergrund weiter."
 msgid "Save as PDF / Print"
 msgstr "Als PDF speichern / Drucken"
 
-#: includes/admin/chrome.php:283 includes/admin/class-admin-ui.php:3204
-#: includes/admin/class-admin-ui.php:3360
-#: includes/admin/class-admin-ui.php:4289
-#: includes/admin/class-admin-ui.php:4298 includes/admin/trait-cache.php:830
+#: includes/admin/chrome.php:283 includes/admin/class-admin-ui.php:3206
+#: includes/admin/class-admin-ui.php:3362
+#: includes/admin/class-admin-ui.php:4291
+#: includes/admin/class-admin-ui.php:4300 includes/admin/trait-cache.php:830
 msgid "Close"
 msgstr "Schließen"
 
@@ -314,12 +314,12 @@ msgid "Filter"
 msgstr "Filtern"
 
 #: includes/admin/class-admin-list-tables.php:300
-#: includes/admin/class-admin-ui.php:4204
+#: includes/admin/class-admin-ui.php:4206
 msgid "Protected from deletion — click to unprotect"
 msgstr "Vor dem Löschen geschützt – zum Aufheben klicken"
 
 #: includes/admin/class-admin-list-tables.php:301
-#: includes/admin/class-admin-ui.php:4205
+#: includes/admin/class-admin-ui.php:4207
 msgid "Protect from deletion"
 msgstr "Vor dem Löschen schützen"
 
@@ -427,7 +427,7 @@ msgstr[1] "Waisen · Websites %s"
 #: includes/admin/class-admin-list-tables.php:1793
 #: includes/admin/class-admin-list-tables.php:2046
 #: includes/admin/class-admin-list-tables.php:2144
-#: includes/admin/trait-cache.php:3097 includes/admin/trait-settings.php:235
+#: includes/admin/trait-cache.php:3099 includes/admin/trait-settings.php:235
 #: includes/admin/trait-tables.php:183
 #: includes/resolvers/attribution-origins.php:102
 msgid "WordPress core"
@@ -494,7 +494,7 @@ msgid "File to keep (lowest ID)"
 msgstr "Zu behaltende Datei (niedrigste ID)"
 
 #: includes/admin/class-admin-list-tables.php:1023
-#: includes/admin/trait-cache.php:2874
+#: includes/admin/trait-cache.php:2876
 msgid "Duplicates"
 msgstr "Duplikate"
 
@@ -590,8 +590,8 @@ msgstr "Nächste Ausführung"
 
 #: includes/admin/class-admin-list-tables.php:1639
 #: includes/admin/class-admin-list-tables.php:2215
-#: includes/admin/trait-cache.php:2234 includes/admin/trait-cache.php:2397
-#: includes/admin/trait-cache.php:2731 includes/admin/trait-media-audit.php:602
+#: includes/admin/trait-cache.php:2236 includes/admin/trait-cache.php:2399
+#: includes/admin/trait-cache.php:2733 includes/admin/trait-media-audit.php:602
 #: includes/admin/trait-settings.php:204 includes/admin/trait-settings.php:226
 #: includes/cleanup/class-general-cleanup.php:1892
 msgid "Status"
@@ -750,24 +750,24 @@ msgid "Empty records"
 msgstr "Leere Einträge"
 
 #: includes/admin/class-admin-list-tables.php:2249
-#: includes/admin/class-admin-ui.php:2373
-#: includes/admin/class-admin-ui.php:2482 includes/admin/class-help.php:1121
+#: includes/admin/class-admin-ui.php:2375
+#: includes/admin/class-admin-ui.php:2484 includes/admin/class-help.php:1121
 #: includes/admin/trait-tables.php:1006
 msgid "In use"
 msgstr "In Verwendung"
 
 #: includes/admin/class-admin-list-tables.php:2250
-#: includes/admin/class-admin-ui.php:2371
-#: includes/admin/class-admin-ui.php:2480 includes/admin/class-help.php:1119
+#: includes/admin/class-admin-ui.php:2373
+#: includes/admin/class-admin-ui.php:2482 includes/admin/class-help.php:1119
 #: includes/admin/trait-docs.php:673 includes/admin/trait-settings.php:209
 msgid "Inactive"
 msgstr "Inaktiv"
 
 #: includes/admin/class-admin-list-tables.php:2252
-#: includes/admin/class-admin-ui.php:1600
-#: includes/admin/class-admin-ui.php:1601
-#: includes/admin/class-admin-ui.php:2370
-#: includes/admin/class-admin-ui.php:2478 includes/admin/class-help.php:1118
+#: includes/admin/class-admin-ui.php:1602
+#: includes/admin/class-admin-ui.php:1603
+#: includes/admin/class-admin-ui.php:2372
+#: includes/admin/class-admin-ui.php:2480 includes/admin/class-help.php:1118
 #: includes/admin/class-network-dashboard.php:1646
 #: includes/admin/trait-docs.php:618
 msgid "To identify"
@@ -865,297 +865,297 @@ msgid "No option meets the Smart Activation rule (read on at least %1$d%% of the
 msgstr "Keine Option erfüllt die Regel der intelligenten Aktivierung (bei mindestens %1$d%% der gemessenen Anfragen gelesen und höchstens %2$d KB groß). Die %3$d aufgeführten Kandidaten können weiterhin einzeln aktiviert werden."
 
 #. translators: %s: table name.
-#: includes/admin/class-admin-ui.php:805
+#: includes/admin/class-admin-ui.php:807
 #, php-format
 msgid "%s: AUTO_INCREMENT restored."
 msgstr "%s: AUTO_INCREMENT wiederhergestellt."
 
 #. translators: 1: table name, 2: reason.
-#: includes/admin/class-admin-ui.php:807
+#: includes/admin/class-admin-ui.php:809
 #, php-format
 msgid "%1$s was not changed: %2$s."
 msgstr "%1$s wurde nicht geändert: %2$s."
 
-#: includes/admin/class-admin-ui.php:1075
+#: includes/admin/class-admin-ui.php:1077
 msgid "Timeline retention updated."
 msgstr "Aufbewahrung der Zeitleiste aktualisiert."
 
-#: includes/admin/class-admin-ui.php:1127
+#: includes/admin/class-admin-ui.php:1129
 msgid "You do not have permission to change the WP-Cron setting."
 msgstr "Du hast keine Berechtigung, die WP-Cron-Einstellung zu ändern."
 
-#: includes/admin/class-admin-ui.php:1138
+#: includes/admin/class-admin-ui.php:1140
 msgid "wp-config.php could not be located, so WP-Cron was left unchanged."
 msgstr "wp-config.php konnte nicht gefunden werden, daher wurde WP-Cron nicht geändert."
 
-#: includes/admin/class-admin-ui.php:1139
+#: includes/admin/class-admin-ui.php:1141
 msgid "wp-config.php is not writable. Add the constant manually using the snippet shown below."
 msgstr "wp-config.php ist nicht beschreibbar. Füge die Konstante manuell mit dem unten gezeigten Snippet hinzu."
 
-#: includes/admin/class-admin-ui.php:1140
+#: includes/admin/class-admin-ui.php:1142
 msgid "wp-config.php has an unexpected format, so it was left untouched. Add the constant manually."
 msgstr "wp-config.php hat ein unerwartetes Format und wurde daher nicht verändert. Füge die Konstante manuell hinzu."
 
-#: includes/admin/class-admin-ui.php:1141
+#: includes/admin/class-admin-ui.php:1143
 msgid "Could not save wp-config.php. Check file permissions and try again."
 msgstr "wp-config.php konnte nicht gespeichert werden. Prüfe die Dateiberechtigungen und versuche es erneut."
 
-#: includes/admin/class-admin-ui.php:1146
+#: includes/admin/class-admin-ui.php:1148
 msgid "WP-Cron disabled. Now add the system-cron line shown below so scheduled tasks keep running."
 msgstr "WP-Cron deaktiviert. Füge nun die unten gezeigte System-Cron-Zeile hinzu, damit geplante Aufgaben weiterlaufen."
 
-#: includes/admin/class-admin-ui.php:1147
+#: includes/admin/class-admin-ui.php:1149
 msgid "WP-Cron re-enabled — WordPress will run scheduled tasks on page loads again."
 msgstr "WP-Cron wieder aktiviert – WordPress führt geplante Aufgaben wieder bei Seitenaufrufen aus."
 
-#: includes/admin/class-admin-ui.php:1150
+#: includes/admin/class-admin-ui.php:1152
 msgid "WP-Cron was left unchanged."
 msgstr "WP-Cron wurde nicht geändert."
 
-#: includes/admin/class-admin-ui.php:1178
+#: includes/admin/class-admin-ui.php:1180
 msgid "No reclaimable overhead was found — nothing to optimize."
 msgstr "Es wurde kein wiederherstellbarer Overhead gefunden — nichts zu optimieren."
 
 #. translators: %d: number of tables optimized.
-#: includes/admin/class-admin-ui.php:1188
+#: includes/admin/class-admin-ui.php:1190
 #, php-format
 msgid "%d table optimized — overhead reclaimed."
 msgid_plural "%d tables optimized — overhead reclaimed."
 msgstr[0] "%d Tabelle optimiert — Overhead freigegeben."
 msgstr[1] "%d Tabellen optimiert — Overhead freigegeben."
 
-#: includes/admin/class-admin-ui.php:1210
+#: includes/admin/class-admin-ui.php:1212
 msgid "Local Google Fonts removed — the site will use the original Google-hosted fonts again."
 msgstr "Lokale Google Fonts entfernt — die Website verwendet wieder die von Google gehosteten Schriften."
 
-#: includes/admin/class-admin-ui.php:1228
+#: includes/admin/class-admin-ui.php:1230
 msgid "Activity log cleared. Tracking continues from now."
 msgstr "Aktivitätsprotokoll gelöscht. Die Nachverfolgung läuft ab jetzt weiter."
 
-#: includes/admin/class-admin-ui.php:1258
+#: includes/admin/class-admin-ui.php:1260
 msgid "Thank you! Data sharing is now on — your attribution metadata helps everyone, and your site now receives the shared dataset too."
 msgstr "Danke! Die Datenfreigabe ist jetzt aktiv — deine Attributions-Metadaten helfen allen, und deine Website erhält nun ebenfalls den gemeinsamen Datensatz."
 
-#: includes/admin/class-admin-ui.php:1299
+#: includes/admin/class-admin-ui.php:1301
 msgid "nothing to download"
 msgstr "nichts herunterzuladen"
 
 #. translators: %d: number of knowledge-base layers downloaded.
-#: includes/admin/class-admin-ui.php:1303
+#: includes/admin/class-admin-ui.php:1305
 #, php-format
 msgid "all %d layers"
 msgstr "alle %d Ebenen"
 
 #. translators: 1: layers downloaded, 2: total layers, 3: list of layers that did not arrive, with the reason.
-#: includes/admin/class-admin-ui.php:1309
+#: includes/admin/class-admin-ui.php:1311
 #, php-format
 msgid "%1$d of %2$d layers. Did not arrive — %3$s"
 msgstr "%1$d von %2$d Ebenen. Nicht angekommen: %3$s"
 
-#: includes/admin/class-admin-ui.php:1316
+#: includes/admin/class-admin-ui.php:1318
 msgid "Data sharing is off, so nothing was uploaded."
 msgstr "Die Datenfreigabe ist aus, es wurde also nichts hochgeladen."
 
 #. translators: %s: download result.
-#: includes/admin/class-admin-ui.php:1319
+#: includes/admin/class-admin-ui.php:1321
 #, php-format
 msgid "Download: %s."
 msgstr "Download: %s."
 
-#: includes/admin/class-admin-ui.php:1324
+#: includes/admin/class-admin-ui.php:1326
 msgid "database"
 msgstr "Datenbank"
 
-#: includes/admin/class-admin-ui.php:1325 includes/admin/trait-backups.php:520
+#: includes/admin/class-admin-ui.php:1327 includes/admin/trait-backups.php:520
 #: includes/admin/trait-table-data.php:57
 #: includes/admin/trait-table-data.php:77
 msgid "files"
 msgstr "Dateien"
 
-#: includes/admin/class-admin-ui.php:1326
+#: includes/admin/class-admin-ui.php:1328
 msgid "assets"
 msgstr "Ressourcen"
 
-#: includes/admin/class-admin-ui.php:1327
+#: includes/admin/class-admin-ui.php:1329
 msgid "autoload"
 msgstr "autoload"
 
-#: includes/admin/class-admin-ui.php:1332
+#: includes/admin/class-admin-ui.php:1334
 msgid "paused after repeated failures"
 msgstr "nach wiederholten Fehlern pausiert"
 
-#: includes/admin/class-admin-ui.php:1333
+#: includes/admin/class-admin-ui.php:1335
 msgid "daily limit reached, it goes out tomorrow"
 msgstr "Tageslimit erreicht; wird morgen gesendet"
 
 #. translators: 1: per-layer upload result, 2: download result.
-#: includes/admin/class-admin-ui.php:1342
+#: includes/admin/class-admin-ui.php:1344
 #, php-format
 msgid "Shared dataset synced. Upload — %1$s. Download: %2$s."
 msgstr "Geteilter Datensatz synchronisiert. Upload — %1$s. Download: %2$s."
 
-#: includes/admin/class-admin-ui.php:1343
+#: includes/admin/class-admin-ui.php:1345
 msgid "nothing to send"
 msgstr "nichts zu senden"
 
-#: includes/admin/class-admin-ui.php:1406
+#: includes/admin/class-admin-ui.php:1408
 msgid "Cleanup profile applied."
 msgstr "Bereinigungsprofil angewendet."
 
-#: includes/admin/class-admin-ui.php:1406 includes/integrations/mainwp.php:525
+#: includes/admin/class-admin-ui.php:1408 includes/integrations/mainwp.php:525
 msgid "Unknown cleanup profile."
 msgstr "Unbekanntes Bereinigungsprofil."
 
-#: includes/admin/class-admin-ui.php:1486
+#: includes/admin/class-admin-ui.php:1488
 msgid "You do not have sufficient permissions."
 msgstr "Du hast nicht genügend Berechtigungen."
 
 #. translators: %d: row limit
-#: includes/admin/class-admin-ui.php:1611
+#: includes/admin/class-admin-ui.php:1613
 #, php-format
 msgid "<strong>Large installation:</strong> Results are limited to %d rows to prevent memory exhaustion. To raise the limit, add this line to wp-config.php:"
 msgstr "<strong>Große Installation:</strong> Die Ergebnisse sind auf %d Zeilen begrenzt, damit der Speicher nicht ausgeht. Um das Limit anzuheben, füge diese Zeile in wp-config.php ein:"
 
-#: includes/admin/class-admin-ui.php:1636
+#: includes/admin/class-admin-ui.php:1638
 msgid "WPOptimizing sections"
 msgstr "WPOptimizing-Bereiche"
 
-#: includes/admin/class-admin-ui.php:1638 includes/admin/trait-settings.php:352
+#: includes/admin/class-admin-ui.php:1640 includes/admin/trait-settings.php:352
 msgid "Menu"
 msgstr "Menü"
 
-#: includes/admin/class-admin-ui.php:1662
-#: includes/admin/class-admin-ui.php:1663 includes/admin/class-help.php:846
+#: includes/admin/class-admin-ui.php:1664
+#: includes/admin/class-admin-ui.php:1665 includes/admin/class-help.php:846
 #: includes/admin/class-help.php:1074 includes/admin/screen.php:746
-#: includes/admin/screen.php:747 includes/admin/trait-cache.php:2210
+#: includes/admin/screen.php:747 includes/admin/trait-cache.php:2212
 #: includes/admin/trait-cleanup-tab.php:1179 includes/admin/trait-docs.php:356
 #: includes/admin/trait-docs.php:737 includes/admin/trait-media.php:1503
-#: includes/admin/trait-settings.php:337 includes/lifecycle.php:95
+#: includes/admin/trait-settings.php:337 includes/lifecycle.php:89
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: includes/admin/class-admin-ui.php:1665
+#: includes/admin/class-admin-ui.php:1667
 msgid "Collapse or expand the menu"
 msgstr "Menü ein- oder ausklappen"
 
-#: includes/admin/class-admin-ui.php:1665
+#: includes/admin/class-admin-ui.php:1667
 msgid "Collapse menu"
 msgstr "Menü einklappen"
 
-#: includes/admin/class-admin-ui.php:1718
-#: includes/admin/class-admin-ui.php:1726
-#: includes/admin/class-admin-ui.php:1905
-#: includes/admin/class-admin-ui.php:1915
-#: includes/admin/class-admin-ui.php:2102
-#: includes/admin/class-admin-ui.php:2111 includes/admin/screen.php:887
+#: includes/admin/class-admin-ui.php:1720
+#: includes/admin/class-admin-ui.php:1728
+#: includes/admin/class-admin-ui.php:1907
+#: includes/admin/class-admin-ui.php:1917
+#: includes/admin/class-admin-ui.php:2104
+#: includes/admin/class-admin-ui.php:2113 includes/admin/screen.php:887
 #: includes/admin/trait-cleanup-tab.php:649
 #: includes/admin/trait-cleanup-tab.php:656
 #: includes/cleanup/class-general-cleanup.php:1886
 msgid "Database"
 msgstr "Datenbank"
 
-#: includes/admin/class-admin-ui.php:1719
-#: includes/admin/class-admin-ui.php:1806
-#: includes/admin/class-admin-ui.php:1906
-#: includes/admin/class-admin-ui.php:1993
-#: includes/admin/class-admin-ui.php:2103
-#: includes/admin/class-admin-ui.php:2186 includes/admin/trait-backups.php:269
+#: includes/admin/class-admin-ui.php:1721
+#: includes/admin/class-admin-ui.php:1808
+#: includes/admin/class-admin-ui.php:1908
+#: includes/admin/class-admin-ui.php:1995
+#: includes/admin/class-admin-ui.php:2105
+#: includes/admin/class-admin-ui.php:2188 includes/admin/trait-backups.php:269
 #: includes/admin/trait-cleanup-tab.php:650
 #: includes/admin/trait-cleanup-tab.php:736
 #: includes/admin/trait-media-audit.php:236
 msgid "Files"
 msgstr "Dateien"
 
-#: includes/admin/class-admin-ui.php:1727
+#: includes/admin/class-admin-ui.php:1729
 msgid "Entries confirmed as belonging to extensions that are no longer installed. Nothing on the site uses them; delete them unless you plan to reinstall that extension and keep its settings (a backup is made first)."
 msgstr "Einträge, die nachweislich zu nicht mehr installierten Erweiterungen gehören. Nichts auf der Website nutzt sie; lösche sie, es sei denn, du willst diese Erweiterung neu installieren und ihre Einstellungen behalten (vorher wird eine Sicherung erstellt)."
 
-#: includes/admin/class-admin-ui.php:1738
-#: includes/admin/class-admin-ui.php:1819
+#: includes/admin/class-admin-ui.php:1740
+#: includes/admin/class-admin-ui.php:1821
 msgid "Nothing was left behind by uninstalled extensions. If you no longer use a plugin or theme, uninstall it from the Inactive tab and re-run the analysis."
 msgstr "Deinstallierte Erweiterungen haben nichts hinterlassen. Wenn du ein Plugin oder Theme nicht mehr nutzt, deinstalliere es im Tab „Inaktiv“ und führe die Analyse erneut aus."
 
-#: includes/admin/class-admin-ui.php:1807
+#: includes/admin/class-admin-ui.php:1809
 msgid "Files and folders confirmed as belonging to extensions that are no longer installed. Nothing on the site uses them; delete them unless you plan to reinstall that extension and keep its data (a backup is made first)."
 msgstr "Dateien und Ordner, die nachweislich zu nicht mehr installierten Erweiterungen gehören. Nichts auf der Website nutzt sie; lösche sie, es sei denn, du willst diese Erweiterung neu installieren und ihre Daten behalten (vorher wird eine Sicherung erstellt)."
 
-#: includes/admin/class-admin-ui.php:1907
-#: includes/admin/class-admin-ui.php:2073
-#: includes/admin/class-admin-ui.php:2104
-#: includes/admin/class-admin-ui.php:2253
+#: includes/admin/class-admin-ui.php:1909
+#: includes/admin/class-admin-ui.php:2075
+#: includes/admin/class-admin-ui.php:2106
+#: includes/admin/class-admin-ui.php:2255
 msgid "Plugins & Themes"
 msgstr "Plugins & Themes"
 
-#: includes/admin/class-admin-ui.php:1916
+#: includes/admin/class-admin-ui.php:1918
 msgid "This section lists options, tables, user roles, data types, and taxonomies that belong to installed but currently inactive plugins or themes. These items are not required for the site to run now, though they may be needed again if those extensions are reactivated."
 msgstr "Dieser Abschnitt listet Optionen, Tabellen, Benutzerrollen, Datentypen und Taxonomien, die zu installierten, aber derzeit inaktiven Plugins oder Themes gehören. Diese Elemente sind für den aktuellen Betrieb der Website nicht erforderlich, könnten aber wieder benötigt werden, wenn diese Erweiterungen reaktiviert werden."
 
-#: includes/admin/class-admin-ui.php:1923
-#: includes/admin/class-admin-ui.php:2001
+#: includes/admin/class-admin-ui.php:1925
+#: includes/admin/class-admin-ui.php:2003
 msgid "You can select or deselect all rows from the header checkbox, or manually mark and unmark the ones you want to keep or remove. Once you have reviewed your selection, click <strong>Delete</strong> to apply the changes."
 msgstr "Du kannst alle Zeilen über das Kontrollkästchen in der Kopfzeile auswählen oder abwählen oder die gewünschten Zeilen manuell markieren bzw. deaktivieren. Nachdem du deine Auswahl überprüft hast, klicke auf <strong>Löschen</strong>, um die Änderungen zu übernehmen."
 
-#: includes/admin/class-admin-ui.php:1931
-#: includes/admin/class-admin-ui.php:2009
+#: includes/admin/class-admin-ui.php:1933
+#: includes/admin/class-admin-ui.php:2011
 msgid "Nothing here belongs to inactive extensions. If you stopped using a plugin or theme, uninstall it from the Plugins & Themes list so WPOptimizing can flag anything it leaves behind."
 msgstr "Hier gehört nichts zu inaktiven Erweiterungen. Wenn du ein Plugin oder Theme nicht mehr nutzt, deinstalliere es in der Liste „Plugins & Themes“, damit WPOptimizing etwaige Überreste markieren kann."
 
-#: includes/admin/class-admin-ui.php:1994
+#: includes/admin/class-admin-ui.php:1996
 msgid "This section lists files and folders that belong to installed but currently inactive plugins or themes. These items are not required for the site to run now, though they may be needed again if those extensions are reactivated."
 msgstr "Dieser Abschnitt listet Dateien und Ordner, die zu installierten, aber derzeit inaktiven Plugins oder Themes gehören. Diese Elemente sind für den aktuellen Betrieb der Website nicht erforderlich, können jedoch wieder benötigt werden, wenn diese Erweiterungen reaktiviert werden."
 
-#: includes/admin/class-admin-ui.php:2074
+#: includes/admin/class-admin-ui.php:2076
 msgid "This section lists installed plugins and themes that are currently inactive. You can select them to uninstall directly and, if you want, check the option to also remove all associated disposable items."
 msgstr "Dieser Abschnitt listet installierte Plugins und Themes, die derzeit inaktiv sind. Du kannst sie auswählen, um sie direkt zu deinstallieren, und wenn du möchtest, die Option aktivieren, um auch alle zugehörigen entbehrlichen Elemente zu entfernen."
 
-#: includes/admin/class-admin-ui.php:2082
+#: includes/admin/class-admin-ui.php:2084
 msgid "No inactive plugins or themes — everything installed is in use. Check Orphans for leftovers from extensions you have already removed."
 msgstr "Keine inaktiven Plugins oder Themes — alles Installierte ist in Gebrauch. Prüfe Verwaiste auf Überreste bereits entfernter Erweiterungen."
 
-#: includes/admin/class-admin-ui.php:2083
-#: includes/admin/class-admin-ui.php:2760 includes/admin/screen.php:892
+#: includes/admin/class-admin-ui.php:2085
+#: includes/admin/class-admin-ui.php:2762 includes/admin/screen.php:892
 msgid "Review orphans"
 msgstr "Verwaiste prüfen"
 
-#: includes/admin/class-admin-ui.php:2112
+#: includes/admin/class-admin-ui.php:2114
 msgid "Records currently associated with active plugins or themes. You cannot delete these, but if one is attributed to the wrong extension you can select it and reassign it to the correct owner below."
 msgstr "Datensätze, die derzeit aktiven Plugins oder Themes zugeordnet sind. Du kannst sie nicht löschen, aber wenn einer der falschen Erweiterung zugeordnet ist, kannst du ihn auswählen und unten dem richtigen Eigentümer neu zuweisen."
 
-#: includes/admin/class-admin-ui.php:2123
+#: includes/admin/class-admin-ui.php:2125
 msgid "This informational view lists database records attributed to your active extensions; it fills in after an analysis runs."
 msgstr "Diese informative Ansicht listet die deinen aktiven Erweiterungen zugeordneten Datenbankeinträge; sie füllt sich nach einer Analyse."
 
-#: includes/admin/class-admin-ui.php:2187
+#: includes/admin/class-admin-ui.php:2189
 msgid "This section lists files and folders currently associated with active plugins or themes. It is informational and does not allow deletion."
 msgstr "Dieser Abschnitt listet Dateien und Ordner auf, die derzeit aktiven Plugins oder Themes zugeordnet sind. Er ist rein informativ und erlaubt kein Löschen."
 
-#: includes/admin/class-admin-ui.php:2198
+#: includes/admin/class-admin-ui.php:2200
 msgid "This informational view lists files attributed to your active extensions; it fills in after an analysis runs."
 msgstr "Diese informative Ansicht listet die deinen aktiven Erweiterungen zugeordneten Dateien; sie füllt sich nach einer Analyse."
 
-#: includes/admin/class-admin-ui.php:2254
+#: includes/admin/class-admin-ui.php:2256
 msgid "This section lists active plugins and themes. You can select items to deactivate."
 msgstr "Dieser Abschnitt listet aktive Plugins und Themes auf. Du kannst Elemente zum Deaktivieren auswählen."
 
-#: includes/admin/class-admin-ui.php:2340
-#: includes/admin/class-admin-ui.php:2444 includes/admin/class-help.php:754
+#: includes/admin/class-admin-ui.php:2342
+#: includes/admin/class-admin-ui.php:2446 includes/admin/class-help.php:754
 msgid "Home"
 msgstr "Start"
 
-#: includes/admin/class-admin-ui.php:2341
+#: includes/admin/class-admin-ui.php:2343
 msgid "Where your site stands and what to do next. Nothing on this page changes your site: each suggestion opens the screen that does it, where you confirm it."
 msgstr "Wo deine Website steht und was als Nächstes zu tun ist. Nichts auf dieser Seite verändert deine Website: Jeder Vorschlag öffnet die Seite, die es erledigt, und dort bestätigst du es."
 
-#: includes/admin/class-admin-ui.php:2352 includes/admin/class-help.php:761
+#: includes/admin/class-admin-ui.php:2354 includes/admin/class-help.php:761
 msgid "What the analysis found"
 msgstr "Was die Analyse gefunden hat"
 
-#: includes/admin/class-admin-ui.php:2353
+#: includes/admin/class-admin-ui.php:2355
 msgid "Records and files the last analysis attributed, by state. Open one to review it."
 msgstr "Einträge und Dateien, die die letzte Analyse zugeordnet hat, nach Status. Öffne einen, um ihn zu prüfen."
 
-#: includes/admin/class-admin-ui.php:2369
-#: includes/admin/class-admin-ui.php:2479 includes/admin/class-help.php:1055
+#: includes/admin/class-admin-ui.php:2371
+#: includes/admin/class-admin-ui.php:2481 includes/admin/class-help.php:1055
 #: includes/admin/class-help.php:1117
 #: includes/admin/class-network-dashboard.php:270
 #: includes/admin/class-network-dashboard.php:288
@@ -1165,101 +1165,101 @@ msgstr "Einträge und Dateien, die die letzte Analyse zugeordnet hat, nach Statu
 msgid "Orphans"
 msgstr "Verwaist"
 
-#: includes/admin/class-admin-ui.php:2369
+#: includes/admin/class-admin-ui.php:2371
 msgid "Left behind by extensions that are no longer installed. Attributed with evidence: you can delete them (a backup is made first)."
 msgstr "Überreste von Erweiterungen, die nicht mehr installiert sind. Mit Belegen zugeordnet: Du kannst sie löschen (vorher wird eine Sicherung erstellt)."
 
-#: includes/admin/class-admin-ui.php:2370
+#: includes/admin/class-admin-ui.php:2372
 msgid "No owner could be identified. They may belong to something still in use: review them one by one before deleting anything."
 msgstr "Es konnte kein Eigentümer ermittelt werden. Sie können zu etwas gehören, das noch verwendet wird: Prüfe sie einzeln, bevor du etwas löschst."
 
-#: includes/admin/class-admin-ui.php:2371
+#: includes/admin/class-admin-ui.php:2373
 msgid "They belong to plugins or themes that are installed but deactivated. Delete them only if you will not use those extensions again."
 msgstr "Sie gehören zu installierten, aber deaktivierten Plugins oder Themes. Lösche sie nur, wenn du diese Erweiterungen nicht mehr verwenden wirst."
 
-#: includes/admin/class-admin-ui.php:2372
-#: includes/admin/class-admin-ui.php:2481 includes/admin/class-help.php:1120
+#: includes/admin/class-admin-ui.php:2374
+#: includes/admin/class-admin-ui.php:2483 includes/admin/class-help.php:1120
 msgid "Empty"
 msgstr "Leer"
 
-#: includes/admin/class-admin-ui.php:2372
+#: includes/admin/class-admin-ui.php:2374
 msgid "Records with no value stored. The Status column says whose they are; those of active extensions or WordPress are read-only."
 msgstr "Einträge ohne gespeicherten Wert. Die Spalte Status zeigt, wem sie gehören; die von aktiven Erweiterungen oder WordPress sind schreibgeschützt."
 
-#: includes/admin/class-admin-ui.php:2373
+#: includes/admin/class-admin-ui.php:2375
 msgid "They belong to active extensions or WordPress. Read-only: fix a wrong owner or protect a record, but nothing is deleted here."
 msgstr "Sie gehören zu aktiven Erweiterungen oder WordPress. Nur lesen: Du kannst einen falschen Eigentümer korrigieren oder einen Eintrag schützen, hier wird aber nichts gelöscht."
 
-#: includes/admin/class-admin-ui.php:2375
+#: includes/admin/class-admin-ui.php:2377
 msgid "Filter the results by state"
 msgstr "Ergebnisse nach Status filtern"
 
-#: includes/admin/class-admin-ui.php:2448
+#: includes/admin/class-admin-ui.php:2450
 msgid "Diagnose"
 msgstr "Diagnose"
 
-#: includes/admin/class-admin-ui.php:2450 includes/admin/class-help.php:776
+#: includes/admin/class-admin-ui.php:2452 includes/admin/class-help.php:776
 #: includes/admin/screen.php:1807 includes/admin/screen.php:2064
-#: includes/admin/trait-cache.php:3074 includes/admin/trait-docs.php:107
+#: includes/admin/trait-cache.php:3076 includes/admin/trait-docs.php:107
 #: includes/admin/trait-performance.php:828
 msgid "Performance"
 msgstr "Performance"
 
-#: includes/admin/class-admin-ui.php:2451 includes/admin/class-help.php:805
+#: includes/admin/class-admin-ui.php:2453 includes/admin/class-help.php:805
 #: includes/admin/trait-docs.php:707
 msgid "History"
 msgstr "Verlauf"
 
-#: includes/admin/class-admin-ui.php:2455
+#: includes/admin/class-admin-ui.php:2457
 msgid "Speed"
 msgstr "Geschwindigkeit"
 
-#: includes/admin/class-admin-ui.php:2457 includes/admin/screen.php:897
-#: includes/admin/trait-cache.php:2162 includes/admin/trait-cache.php:2303
-#: includes/admin/trait-cache.php:2701 includes/admin/trait-docs.php:281
+#: includes/admin/class-admin-ui.php:2459 includes/admin/screen.php:897
+#: includes/admin/trait-cache.php:2164 includes/admin/trait-cache.php:2305
+#: includes/admin/trait-cache.php:2703 includes/admin/trait-docs.php:281
 msgid "Cache"
 msgstr "Cache"
 
-#: includes/admin/class-admin-ui.php:2458
+#: includes/admin/class-admin-ui.php:2460
 msgid "Page & browser"
 msgstr "Seite & Browser"
 
-#: includes/admin/class-admin-ui.php:2459 includes/admin/class-help.php:929
+#: includes/admin/class-admin-ui.php:2461 includes/admin/class-help.php:929
 #: includes/admin/trait-docs.php:525 includes/admin/trait-settings.php:2029
 #: includes/admin/trait-settings.php:2048 includes/frontend-assets.php:1697
 msgid "Smart Assets"
 msgstr "Intelligente Ressourcen"
 
-#: includes/admin/class-admin-ui.php:2460 includes/admin/class-help.php:959
+#: includes/admin/class-admin-ui.php:2462 includes/admin/class-help.php:959
 #: includes/admin/class-network-dashboard.php:1648
 #: includes/admin/screen.php:877 includes/admin/trait-docs.php:418
 msgid "Autoload"
 msgstr "Autoload"
 
-#: includes/admin/class-admin-ui.php:2464
+#: includes/admin/class-admin-ui.php:2466
 msgid "Clean up"
 msgstr "Bereinigen"
 
-#: includes/admin/class-admin-ui.php:2466 includes/admin/class-help.php:980
+#: includes/admin/class-admin-ui.php:2468 includes/admin/class-help.php:980
 #: includes/admin/network-settings-ui.php:48
 #: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:544
 #: includes/background-tasks.php:546
 msgid "General cleanup"
 msgstr "Allgemeine Bereinigung"
 
-#: includes/admin/class-admin-ui.php:2467 includes/admin/class-help.php:1002
+#: includes/admin/class-admin-ui.php:2469 includes/admin/class-help.php:1002
 #: includes/admin/trait-docs.php:437 includes/admin/trait-history.php:432
 #: includes/admin/trait-tables.php:934
 #: includes/importers/source-perfmatters.php:330
 msgid "Tables"
 msgstr "Tabellen"
 
-#: includes/admin/class-admin-ui.php:2468 includes/admin/class-help.php:1025
+#: includes/admin/class-admin-ui.php:2470 includes/admin/class-help.php:1025
 #: includes/admin/trait-cron.php:449 includes/admin/trait-docs.php:449
 msgid "Cron jobs"
 msgstr "Cron-Aufträge"
 
-#: includes/admin/class-admin-ui.php:2469 includes/admin/class-help.php:1051
+#: includes/admin/class-admin-ui.php:2471 includes/admin/class-help.php:1051
 #: includes/admin/class-network-dashboard.php:273
 #: includes/admin/class-network-dashboard.php:291
 #: includes/admin/class-network-dashboard.php:1649
@@ -1267,63 +1267,63 @@ msgstr "Cron-Aufträge"
 msgid "Media"
 msgstr "Medien"
 
-#: includes/admin/class-admin-ui.php:2473
+#: includes/admin/class-admin-ui.php:2475
 msgid "Review the analysis"
 msgstr "Analyse prüfen"
 
-#: includes/admin/class-admin-ui.php:2476 includes/admin/class-help.php:1113
+#: includes/admin/class-admin-ui.php:2478 includes/admin/class-help.php:1113
 msgid "Analysis results"
 msgstr "Analyseergebnisse"
 
-#: includes/admin/class-admin-ui.php:2486
+#: includes/admin/class-admin-ui.php:2488
 msgid "History & recovery"
 msgstr "Verlauf & Wiederherstellung"
 
-#: includes/admin/class-admin-ui.php:2488 includes/admin/class-help.php:1170
+#: includes/admin/class-admin-ui.php:2490 includes/admin/class-help.php:1170
 msgid "Activity"
 msgstr "Aktivität"
 
-#: includes/admin/class-admin-ui.php:2489 includes/admin/class-help.php:1188
+#: includes/admin/class-admin-ui.php:2491 includes/admin/class-help.php:1188
 #: includes/admin/trait-docs.php:459 includes/admin/trait-tasks.php:24
 msgid "Background tasks"
 msgstr "Hintergrundaufgaben"
 
-#: includes/admin/class-admin-ui.php:2490 includes/admin/class-help.php:1208
+#: includes/admin/class-admin-ui.php:2492 includes/admin/class-help.php:1208
 #: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:727
 #: includes/admin/trait-settings.php:365 includes/admin/trait-settings.php:1418
 msgid "Backups"
 msgstr "Sicherungen"
 
-#: includes/admin/class-admin-ui.php:2494
-#: includes/admin/class-admin-ui.php:3185
+#: includes/admin/class-admin-ui.php:2496
+#: includes/admin/class-admin-ui.php:3187
 msgid "Help"
 msgstr "Hilfe"
 
-#: includes/admin/class-admin-ui.php:2496 includes/admin/class-help.php:602
+#: includes/admin/class-admin-ui.php:2498 includes/admin/class-help.php:602
 #: includes/admin/class-help.php:1228 includes/admin/trait-docs.php:24
 msgid "Documentation"
 msgstr "Dokumentation"
 
-#: includes/admin/class-admin-ui.php:2645 includes/admin/screen.php:1232
+#: includes/admin/class-admin-ui.php:2647 includes/admin/screen.php:1232
 msgid "No analysis has been completed yet."
 msgstr "Es wurde noch keine Analyse abgeschlossen."
 
-#: includes/admin/class-admin-ui.php:2659
+#: includes/admin/class-admin-ui.php:2661
 msgid "Please wait while we analyze your ecosystem."
 msgstr "Bitte warten, während wir dein Ökosystem analysieren."
 
-#: includes/admin/class-admin-ui.php:2698
+#: includes/admin/class-admin-ui.php:2700
 msgid "Great news! There is nothing to display in this section."
 msgstr "Gute Neuigkeiten! Es gibt nichts in diesem Bereich anzuzeigen."
 
 #. translators: 1: number of database records, 2: number of files.
-#: includes/admin/class-admin-ui.php:2737
+#: includes/admin/class-admin-ui.php:2739
 #, php-format
 msgid "%1$d in the database and %2$d files, left by uninstalled plugins, can be reviewed and cleaned."
 msgstr "%1$d in der Datenbank und %2$d Dateien, von deinstallierten Plugins hinterlassen, können geprüft und bereinigt werden."
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin-ui.php:2744
+#: includes/admin/class-admin-ui.php:2746
 #, php-format
 msgid "%d file left by an uninstalled plugin can be reviewed and cleaned."
 msgid_plural "%d files left by uninstalled plugins can be reviewed and cleaned."
@@ -1331,205 +1331,205 @@ msgstr[0] "%d Datei, von einem deinstallierten Plugin hinterlassen, kann geprüf
 msgstr[1] "%d Dateien, von deinstallierten Plugins hinterlassen, können geprüft und bereinigt werden."
 
 #. translators: %d: number of orphaned records.
-#: includes/admin/class-admin-ui.php:2750
+#: includes/admin/class-admin-ui.php:2752
 #, php-format
 msgid "%d record left by an uninstalled plugin can be reviewed and cleaned."
 msgid_plural "%d records left by uninstalled plugins can be reviewed and cleaned."
 msgstr[0] "%d Datensatz eines deinstallierten Plugins kann überprüft und bereinigt werden."
 msgstr[1] "%d Datensätze deinstallierter Plugins können überprüft und bereinigt werden."
 
-#: includes/admin/class-admin-ui.php:2757
+#: includes/admin/class-admin-ui.php:2759
 msgid "Orphaned records found"
 msgstr "Verwaiste Einträge gefunden"
 
-#: includes/admin/class-admin-ui.php:2771
+#: includes/admin/class-admin-ui.php:2773
 msgid "Analysis is out of date"
 msgstr "Die Analyse ist veraltet"
 
 #. translators: %s: human-readable time difference, e.g. "3 weeks".
-#: includes/admin/class-admin-ui.php:2773
+#: includes/admin/class-admin-ui.php:2775
 #, php-format
 msgid "Last analyzed %s ago — re-run it to refresh the findings."
 msgstr "Zuletzt vor %s analysiert – führe die Analyse erneut aus, um die Ergebnisse zu aktualisieren."
 
-#: includes/admin/class-admin-ui.php:2785
+#: includes/admin/class-admin-ui.php:2787
 msgid "Autoloaded options are heavy"
 msgstr "Autoload-Optionen sind zu groß"
 
 #. translators: %s: human-readable size, e.g. "1.2 MB".
-#: includes/admin/class-admin-ui.php:2787
+#: includes/admin/class-admin-ui.php:2789
 #, php-format
 msgid "%s of options load on every page request. Review what can be disabled."
 msgstr "%s an Optionen werden bei jeder Seitenanfrage geladen. Prüfe, was deaktiviert werden kann."
 
-#: includes/admin/class-admin-ui.php:2789
+#: includes/admin/class-admin-ui.php:2791
 msgid "Review autoload"
 msgstr "Autoload prüfen"
 
-#: includes/admin/class-admin-ui.php:2806
+#: includes/admin/class-admin-ui.php:2808
 msgid "Reclaimable media space"
 msgstr "Wiedergewinnbarer Medienspeicher"
 
 #. translators: %s: human-readable size, e.g. "12 MB".
-#: includes/admin/class-admin-ui.php:2808
+#: includes/admin/class-admin-ui.php:2810
 #, php-format
 msgid "About %s in duplicate or potentially-unused attachments."
 msgstr "Etwa %s in doppelten oder möglicherweise ungenutzten Anhängen."
 
-#: includes/admin/class-admin-ui.php:2810
+#: includes/admin/class-admin-ui.php:2812
 msgid "Review media"
 msgstr "Medien prüfen"
 
-#: includes/admin/class-admin-ui.php:2825
+#: includes/admin/class-admin-ui.php:2827
 msgid "Orphaned scheduled tasks"
 msgstr "Verwaiste geplante Aufgaben"
 
 #. translators: %d: number of orphaned cron events.
-#: includes/admin/class-admin-ui.php:2828
+#: includes/admin/class-admin-ui.php:2830
 #, php-format
 msgid "%d scheduled event left by an uninstalled plugin."
 msgid_plural "%d scheduled events left by uninstalled plugins."
 msgstr[0] "%d geplantes Ereignis wurde von einem deinstallierten Plugin hinterlassen."
 msgstr[1] "%d geplante Ereignisse wurden von deinstallierten Plugins hinterlassen."
 
-#: includes/admin/class-admin-ui.php:2832
+#: includes/admin/class-admin-ui.php:2834
 msgid "Review cron jobs"
 msgstr "Cron-Aufträge prüfen"
 
-#: includes/admin/class-admin-ui.php:2846
+#: includes/admin/class-admin-ui.php:2848
 msgid "Analytics never receives cookie consent"
 msgstr "Analytics erhält nie die Cookie-Einwilligung"
 
 #. translators: 1: consent banner plugin, e.g. "Complianz"; 2: analytics plugin, e.g. "Google Analytics for WooCommerce".
-#: includes/admin/class-admin-ui.php:2849
+#: includes/admin/class-admin-ui.php:2851
 #, php-format
 msgid "%2$s only learns that visitors accepted cookies in %1$s through the WP Consent API plugin, which is not installed: Google receives every visit as without consent and they do not appear in Realtime."
 msgstr "%2$s erfährt nur über das Plugin WP Consent API, dass Besucher die Cookies in %1$s akzeptiert haben, und es ist nicht installiert: Google erhält jeden Besuch als ohne Einwilligung, und sie erscheinen nicht in Echtzeit."
 
-#: includes/admin/class-admin-ui.php:2861
+#: includes/admin/class-admin-ui.php:2863
 msgid "Install WP Consent API"
 msgstr "WP Consent API installieren"
 
-#: includes/admin/class-admin-ui.php:2903
-#: includes/admin/class-admin-ui.php:3015 includes/maintenance-report.php:102
+#: includes/admin/class-admin-ui.php:2905
+#: includes/admin/class-admin-ui.php:3017 includes/maintenance-report.php:102
 msgid "Excellent"
 msgstr "Ausgezeichnet"
 
-#: includes/admin/class-admin-ui.php:2904
-#: includes/admin/class-admin-ui.php:3016 includes/admin/screen.php:907
-#: includes/admin/trait-cache.php:2778 includes/admin/trait-performance.php:234
+#: includes/admin/class-admin-ui.php:2906
+#: includes/admin/class-admin-ui.php:3018 includes/admin/screen.php:907
+#: includes/admin/trait-cache.php:2780 includes/admin/trait-performance.php:234
 #: includes/admin/trait-performance.php:2450
 #: includes/maintenance-report.php:105
 msgid "Good"
 msgstr "Gut"
 
-#: includes/admin/class-admin-ui.php:2905
-#: includes/admin/class-admin-ui.php:3017 includes/maintenance-report.php:108
+#: includes/admin/class-admin-ui.php:2907
+#: includes/admin/class-admin-ui.php:3019 includes/maintenance-report.php:108
 msgid "Fair"
 msgstr "Ausreichend"
 
-#: includes/admin/class-admin-ui.php:2906
-#: includes/admin/class-admin-ui.php:3018
+#: includes/admin/class-admin-ui.php:2908
+#: includes/admin/class-admin-ui.php:3020
 msgid "Needs work"
 msgstr "Verbesserung nötig"
 
-#: includes/admin/class-admin-ui.php:2912
+#: includes/admin/class-admin-ui.php:2914
 msgid "Reduce autoload weight"
 msgstr "Autoload-Gewicht reduzieren"
 
-#: includes/admin/class-admin-ui.php:2913
+#: includes/admin/class-admin-ui.php:2915
 msgid "Remove orphaned items"
 msgstr "Verwaiste Elemente entfernen"
 
-#: includes/admin/class-admin-ui.php:2914
+#: includes/admin/class-admin-ui.php:2916
 msgid "Reclaim media space"
 msgstr "Medienspeicher freigeben"
 
-#: includes/admin/class-admin-ui.php:2915
+#: includes/admin/class-admin-ui.php:2917
 #: includes/admin/trait-cleanup-tab.php:1194
 #: includes/admin/trait-settings.php:586 includes/importers/importer.php:688
 msgid "Delete expired transients"
 msgstr "Abgelaufene Transients löschen"
 
-#: includes/admin/class-admin-ui.php:2916
+#: includes/admin/class-admin-ui.php:2918
 msgid "Trim the options table"
 msgstr "Optionstabelle verschlanken"
 
 #. translators: %d: 0-100 health score.
-#: includes/admin/class-admin-ui.php:2937
+#: includes/admin/class-admin-ui.php:2939
 #, php-format
 msgid "Optimization health score: %d out of 100"
 msgstr "Optimierungs-Score: %d von 100"
 
-#: includes/admin/class-admin-ui.php:2941 includes/admin/class-help.php:759
+#: includes/admin/class-admin-ui.php:2943 includes/admin/class-help.php:759
 msgid "Optimization health"
 msgstr "Optimierungszustand"
 
-#: includes/admin/class-admin-ui.php:2944 includes/admin/trait-cache.php:2785
+#: includes/admin/class-admin-ui.php:2946 includes/admin/trait-cache.php:2787
 msgid "Server TTFB (avg)"
 msgstr "Server-TTFB (Durchschn.)"
 
-#: includes/admin/class-admin-ui.php:2947
+#: includes/admin/class-admin-ui.php:2949
 msgid "Your site is in great shape. Keep it that way with a periodic analysis."
 msgstr "Deine Website ist in Topform. Halte das mit einer regelmäßigen Analyse so."
 
-#: includes/admin/class-admin-ui.php:2949
+#: includes/admin/class-admin-ui.php:2951
 msgid "Top ways to raise your score:"
 msgstr "Beste Wege, deinen Score zu erhöhen:"
 
-#: includes/admin/class-admin-ui.php:3024
+#: includes/admin/class-admin-ui.php:3026
 msgid "Optimization health — open the dashboard for details"
 msgstr "Optimierungszustand — öffne das Dashboard für Details"
 
-#: includes/admin/class-admin-ui.php:3037 includes/admin/class-help.php:760
+#: includes/admin/class-admin-ui.php:3039 includes/admin/class-help.php:760
 #: includes/admin/trait-docs.php:246 includes/admin/trait-docs.php:248
 #: includes/maintenance-report.php:110
 msgid "Needs attention"
 msgstr "Erfordert Aufmerksamkeit"
 
-#: includes/admin/class-admin-ui.php:3049
+#: includes/admin/class-admin-ui.php:3051
 msgid "Warning:"
 msgstr "Warnung:"
 
-#: includes/admin/class-admin-ui.php:3049
+#: includes/admin/class-admin-ui.php:3051
 msgid "Heads up:"
 msgstr "Hinweis:"
 
-#: includes/admin/class-admin-ui.php:3208
+#: includes/admin/class-admin-ui.php:3210
 msgid "More info"
 msgstr "Mehr Infos"
 
-#: includes/admin/class-admin-ui.php:3359
+#: includes/admin/class-admin-ui.php:3361
 msgid "Unlock this with Pro"
 msgstr "Mit Pro freischalten"
 
-#: includes/admin/class-admin-ui.php:3368
+#: includes/admin/class-admin-ui.php:3370
 msgid "Without an active license, the plugin analyzes everything and shows up to 25 records in each list. Activate your license to act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
 msgstr "Ohne aktive Lizenz analysiert das Plugin alles und zeigt bis zu 25 Einträge in jeder Liste. Aktiviere deine Lizenz, um danach zu handeln: Verwaiste bereinigen, Autoload abschalten, Medien optimieren und mehr. Diese Löschungen werden, wie die allgemeine Bereinigung, vorher gesichert und sind wiederherstellbar."
 
-#: includes/admin/class-admin-ui.php:3374
+#: includes/admin/class-admin-ui.php:3376
 msgid "Upgrade to Pro"
 msgstr "Auf Pro upgraden"
 
-#: includes/admin/class-admin-ui.php:3540 includes/admin/class-help.php:1105
+#: includes/admin/class-admin-ui.php:3542 includes/admin/class-help.php:1105
 #: includes/admin/trait-media-audit.php:497
 #: includes/admin/trait-media-audit.php:617 includes/admin/trait-media.php:1683
 #: includes/admin/trait-media.php:1888 includes/admin/trait-media.php:2108
 msgid "Delete selected"
 msgstr "Ausgewählte löschen"
 
-#: includes/admin/class-admin-ui.php:3543 includes/admin/class-help.php:1108
+#: includes/admin/class-admin-ui.php:3545 includes/admin/class-help.php:1108
 #: includes/admin/trait-media.php:1684 includes/admin/trait-media.php:1889
 #: includes/admin/trait-media.php:2109
 msgid "Delete all"
 msgstr "Alle löschen"
 
-#: includes/admin/class-admin-ui.php:3544
+#: includes/admin/class-admin-ui.php:3546
 msgid "A backup is created before deletion."
 msgstr "Vor dem Löschen wird ein Backup erstellt."
 
 #. translators: %d: number of selected items.
-#: includes/admin/class-admin-ui.php:3546
+#: includes/admin/class-admin-ui.php:3548
 #, php-format
 msgid "Delete the %d selected item? A backup is created first."
 msgid_plural "Delete the %d selected items? A backup is created first."
@@ -1537,237 +1537,237 @@ msgstr[0] "Den ausgewählten Eintrag löschen (%d)? Zuerst wird ein Backup erste
 msgstr[1] "Die %d ausgewählten Einträge löschen? Zuerst wird ein Backup erstellt."
 
 #. translators: %d: number of filtered items.
-#: includes/admin/class-admin-ui.php:3548
+#: includes/admin/class-admin-ui.php:3550
 #, php-format
 msgid "Delete the %d filtered item? A backup is created first."
 msgid_plural "Delete ALL %d filtered items? A backup is created first."
 msgstr[0] "Das gefilterte Element löschen (%d)? Zuerst wird ein Backup erstellt."
 msgstr[1] "ALLE %d gefilterten Elemente löschen? Zuerst wird ein Backup erstellt."
 
-#: includes/admin/class-admin-ui.php:3569
+#: includes/admin/class-admin-ui.php:3571
 msgid "This plugin deletes one item at a time, backing it up first. Pro deletes as many as you select, or all of them at once."
 msgstr "Dieses Plugin löscht Einträge einzeln und sichert sie vorher. Pro löscht so viele, wie du auswählst, oder alle auf einmal."
 
-#: includes/admin/class-admin-ui.php:3609
+#: includes/admin/class-admin-ui.php:3611
 #: includes/admin/trait-cleanup-tab.php:969 includes/admin/trait-media.php:1092
 msgid "WPOptimizing — Working…"
 msgstr "WPOptimizing — Wird ausgeführt…"
 
-#: includes/admin/class-admin-ui.php:3614 includes/admin/class-help.php:1194
+#: includes/admin/class-admin-ui.php:3616 includes/admin/class-help.php:1194
 #: includes/admin/trait-media.php:1098 includes/background-tasks.php:635
 msgid "Stop"
 msgstr "Anhalten"
 
-#: includes/admin/class-admin-ui.php:3622
+#: includes/admin/class-admin-ui.php:3624
 msgid "Also delete the content of orphaned custom post types and the terms of orphaned taxonomies (backed up and restorable)."
 msgstr "Auch den Inhalt verwaister Custom Post Types und die Begriffe verwaister Taxonomien löschen (gesichert und wiederherstellbar)."
 
-#: includes/admin/class-admin-ui.php:3655
-#: includes/admin/class-admin-ui.php:3736
+#: includes/admin/class-admin-ui.php:3657
+#: includes/admin/class-admin-ui.php:3738
 msgid "Select the items to delete"
 msgstr "Wähle die zu löschenden Einträge"
 
 #. translators: 1: the button's label (e.g. «Delete all»), 2: most items one run takes.
-#: includes/admin/class-admin-ui.php:3701
+#: includes/admin/class-admin-ui.php:3703
 #, php-format
 msgid "«%1$s» takes %2$s items per run; repeat to continue."
 msgstr "„%1$s“ verarbeitet %2$s Elemente pro Durchlauf; wiederholen, um fortzufahren."
 
-#: includes/admin/class-admin-ui.php:3734
+#: includes/admin/class-admin-ui.php:3736
 msgid "Select at least one item first."
 msgstr "Wähle zuerst mindestens einen Eintrag aus."
 
-#: includes/admin/class-admin-ui.php:3735
+#: includes/admin/class-admin-ui.php:3737
 msgid "This scan was bounded, so acting on everything is not offered. Tick the items you have checked yourself."
 msgstr "Diese Analyse war begrenzt, daher wird keine Aktion auf alles angeboten. Markiere die Einträge, die du selbst geprüft hast."
 
-#: includes/admin/class-admin-ui.php:3737
+#: includes/admin/class-admin-ui.php:3739
 msgid "This plugin deletes one item at a time. Select just one; Pro deletes as many as you select."
 msgstr "Dieses Plugin löscht Einträge einzeln. Wähle nur einen aus; Pro löscht so viele, wie du auswählst."
 
 #. translators: 1: processed count, 2: total count.
-#: includes/admin/class-admin-ui.php:3739
+#: includes/admin/class-admin-ui.php:3741
 #, php-format
 msgid "Processing %1$s of %2$s…"
 msgstr "Verarbeite %1$s von %2$s…"
 
 #. translators: %s: total processed.
-#: includes/admin/class-admin-ui.php:3741
+#: includes/admin/class-admin-ui.php:3743
 #, php-format
 msgid "Done — %s processed. Reloading…"
 msgstr "Fertig — %s verarbeitet. Wird neu geladen…"
 
-#: includes/admin/class-admin-ui.php:3742
+#: includes/admin/class-admin-ui.php:3744
 msgid "Stopped. Reloading…"
 msgstr "Angehalten. Wird neu geladen…"
 
-#: includes/admin/class-admin-ui.php:3743 includes/background-tasks.php:571
+#: includes/admin/class-admin-ui.php:3745 includes/background-tasks.php:571
 msgid "Stopping after the current batch…"
 msgstr "Wird nach dem aktuellen Stapel angehalten…"
 
-#: includes/admin/class-admin-ui.php:3744
+#: includes/admin/class-admin-ui.php:3746
 msgid "The action could not start."
 msgstr "Die Aktion konnte nicht gestartet werden."
 
 #. translators: %s: server load in percent, e.g. "73%".
 #. translators: %s: CPU load, with its percent sign (for example 72%).
-#: includes/admin/class-admin-ui.php:3746 includes/admin/trait-media.php:1105
+#: includes/admin/class-admin-ui.php:3748 includes/admin/trait-media.php:1105
 #: includes/background-tasks.php:570
 #, php-format
 msgid "The server is busy (CPU at %s): waiting for it to calm down…"
 msgstr "Der Server ist ausgelastet (CPU bei %s): warte, bis er sich beruhigt …"
 
-#: includes/admin/class-admin-ui.php:3747 includes/admin/trait-media.php:1106
+#: includes/admin/class-admin-ui.php:3749 includes/admin/trait-media.php:1106
 msgid "It runs in the background: you can close this page and it will go on."
 msgstr "Es läuft im Hintergrund: Du kannst diese Seite schließen, es geht weiter."
 
-#: includes/admin/class-admin-ui.php:3748
+#: includes/admin/class-admin-ui.php:3750
 msgid "One or more selected items are attributed by heuristic or are unknown — they may belong to an active plugin. Continue?"
 msgstr "Ein oder mehrere ausgewählte Einträge sind heuristisch zugeordnet oder unbekannt — sie könnten zu einem aktiven Plugin gehören. Fortfahren?"
 
 #. translators: %d: number of low-confidence items in the filtered set.
-#: includes/admin/class-admin-ui.php:3750
+#: includes/admin/class-admin-ui.php:3752
 #, php-format
 msgid "%d of the items to process are attributed by heuristic or are unknown — they may belong to an active plugin. Review them, or filter by confidence first. Continue anyway?"
 msgstr "%d der zu verarbeitenden Elemente sind heuristisch zugeordnet oder unbekannt – sie könnten zu einem aktiven Plugin gehören. Prüfe sie oder filtere zuerst nach Vertrauen. Trotzdem fortfahren?"
 
 #. translators: 1: number shown, 2: total found.
-#: includes/admin/class-admin-ui.php:3879
+#: includes/admin/class-admin-ui.php:3881
 #, php-format
 msgid "<strong>Without a license:</strong> showing %1$s of %2$s records found."
 msgstr "<strong>Ohne Lizenz:</strong> %1$s von %2$s gefundenen Einträgen werden angezeigt."
 
 #. translators: %s: number of records found.
-#: includes/admin/class-admin-ui.php:3888
+#: includes/admin/class-admin-ui.php:3890
 #, php-format
 msgid "<strong>Without a license:</strong> all %s records found are shown. Deleting them needs an active license."
 msgstr "<strong>Ohne Lizenz:</strong> Alle %s gefundenen Einträge werden angezeigt. Zum Löschen ist eine aktive Lizenz nötig."
 
-#: includes/admin/class-admin-ui.php:3970
-#: includes/admin/class-admin-ui.php:3973
+#: includes/admin/class-admin-ui.php:3972
+#: includes/admin/class-admin-ui.php:3975
 msgid "Search"
 msgstr "Suchen"
 
-#: includes/admin/class-admin-ui.php:3987
+#: includes/admin/class-admin-ui.php:3989
 msgid "When uninstalling, also remove any unnecessary files or data associated with the selected plugins or themes."
 msgstr "Beim Deinstallieren auch alle unnötigen Dateien oder Daten entfernen, die mit den ausgewählten Plugins oder Themes verbunden sind."
 
-#: includes/admin/class-admin-ui.php:3997
+#: includes/admin/class-admin-ui.php:3999
 msgid "Deleted records are removed from the scan immediately. Low-confidence selections are confirmed first."
 msgstr "Gelöschte Datensätze werden sofort aus dem Scan entfernt. Auswahlen mit geringer Zuverlässigkeit werden zuerst bestätigt."
 
-#: includes/admin/class-admin-ui.php:3999 includes/admin/trait-media.php:1891
+#: includes/admin/class-admin-ui.php:4001 includes/admin/trait-media.php:1891
 msgid "A copy is saved to the Backups tab before deletion."
 msgstr "Vor dem Löschen wird eine Kopie im Backups-Tab gespeichert."
 
-#: includes/admin/class-admin-ui.php:4011
+#: includes/admin/class-admin-ui.php:4013
 #: includes/admin/trait-cleanup-tab.php:295
 msgid "Attribute selected"
 msgstr "Auswahl zuordnen"
 
-#: includes/admin/class-admin-ui.php:4023 includes/admin/class-help.php:1144
+#: includes/admin/class-admin-ui.php:4025 includes/admin/class-help.php:1144
 msgid "Protect selected"
 msgstr "Ausgewählte schützen"
 
-#: includes/admin/class-admin-ui.php:4024
+#: includes/admin/class-admin-ui.php:4026
 msgid "Unprotect selected"
 msgstr "Schutz für Auswahl aufheben"
 
-#: includes/admin/class-admin-ui.php:4032
+#: includes/admin/class-admin-ui.php:4034
 msgid "Select records to reassign a wrong attribution, or to protect them from future cleanups. Active records are never deleted here."
 msgstr "Wähle Datensätze aus, um eine falsche Zuordnung zu korrigieren oder sie vor künftigen Bereinigungen zu schützen. Aktive Datensätze werden hier nie gelöscht."
 
-#: includes/admin/class-admin-ui.php:4037 includes/admin/class-help.php:1213
+#: includes/admin/class-admin-ui.php:4039 includes/admin/class-help.php:1213
 #: includes/admin/trait-backups.php:155
 msgid "Delete"
 msgstr "Löschen"
 
-#: includes/admin/class-admin-ui.php:4042
+#: includes/admin/class-admin-ui.php:4044
 msgid "Select at least one plugin or theme first."
 msgstr "Wähle zuerst mindestens ein Plugin oder Theme aus."
 
-#: includes/admin/class-admin-ui.php:4043
+#: includes/admin/class-admin-ui.php:4045
 msgid "These plugins and themes will be uninstalled: their files are deleted from the server. This cannot be undone from WPOptimizing."
 msgstr "Diese Plugins und Themes werden deinstalliert: Ihre Dateien werden vom Server gelöscht. Dies kann in WPOptimizing nicht rückgängig gemacht werden."
 
-#: includes/admin/class-admin-ui.php:4044
+#: includes/admin/class-admin-ui.php:4046
 msgid "Their data and files found by the analysis will also be deleted (a copy is saved to Backups)."
 msgstr "Ihre von der Analyse gefundenen Daten und Dateien werden ebenfalls gelöscht (eine Kopie wird unter Sicherungen gespeichert)."
 
-#: includes/admin/class-admin-ui.php:4045
+#: includes/admin/class-admin-ui.php:4047
 msgid "These plugins and themes will be deactivated. You can activate them again from the Plugins screen."
 msgstr "Diese Plugins und Themes werden deaktiviert. Du kannst sie über die Plugin-Seite wieder aktivieren."
 
-#: includes/admin/class-admin-ui.php:4070
+#: includes/admin/class-admin-ui.php:4072
 msgid "One or more selected items are attributed by heuristic or are unknown — they may belong to an active plugin. Are you sure you want to delete them?"
 msgstr "Ein oder mehrere ausgewählte Einträge sind heuristisch zugeordnet oder unbekannt — sie könnten zu einem aktiven Plugin gehören. Möchtest du sie wirklich löschen?"
 
-#: includes/admin/class-admin-ui.php:4103
+#: includes/admin/class-admin-ui.php:4105
 msgid "Confidence:"
 msgstr "Konfidenz:"
 
-#: includes/admin/class-admin-ui.php:4267
+#: includes/admin/class-admin-ui.php:4269
 msgid "View its content in the database"
 msgstr "Inhalt in der Datenbank anzeigen"
 
-#: includes/admin/class-admin-ui.php:4297
+#: includes/admin/class-admin-ui.php:4299
 msgid "Full content"
 msgstr "Vollständiger Inhalt"
 
-#: includes/admin/class-admin-ui.php:4352
+#: includes/admin/class-admin-ui.php:4354
 msgid "Query failed."
 msgstr "Abfrage fehlgeschlagen."
 
-#: includes/admin/class-admin-ui.php:4358
+#: includes/admin/class-admin-ui.php:4360
 msgid "No rows found."
 msgstr "Keine Zeilen gefunden."
 
-#: includes/admin/class-admin-ui.php:4371
+#: includes/admin/class-admin-ui.php:4373
 msgid "Click to view the full content"
 msgstr "Zum Anzeigen des vollständigen Inhalts klicken"
 
-#: includes/admin/class-admin-ui.php:4380
+#: includes/admin/class-admin-ui.php:4382
 msgid "Showing first 50 rows."
 msgstr "Zeige erste 50 Zeilen."
 
-#: includes/admin/class-admin-ui.php:4386
+#: includes/admin/class-admin-ui.php:4388
 msgid "Request failed."
 msgstr "Anfrage fehlgeschlagen."
 
-#: includes/admin/class-admin-ui.php:4485 includes/importers/importer.php:664
+#: includes/admin/class-admin-ui.php:4487 includes/importers/importer.php:664
 msgid "Test mode: apply only for logged-in administrators"
 msgstr "Testmodus: nur für angemeldete Administratoren anwenden"
 
-#: includes/admin/class-admin-ui.php:4486
+#: includes/admin/class-admin-ui.php:4488
 msgid "While test mode is on, only you (a logged-in user who can manage WPOptimizing) get the change; visitors get the page as before. Check your key pages, then switch test mode off to apply it to everyone."
 msgstr "Solange der Testmodus aktiv ist, siehst nur du (ein angemeldeter Benutzer, der WPOptimizing verwalten darf) die Änderung; Besucher sehen die Seite wie bisher. Prüfe deine wichtigsten Seiten und schalte den Testmodus dann aus, um die Änderung für alle anzuwenden."
 
-#: includes/admin/class-admin-ui.php:4504
+#: includes/admin/class-admin-ui.php:4506
 msgid "Unsaved changes"
 msgstr "Ungespeicherte Änderungen"
 
-#: includes/admin/class-admin-ui.php:4597
+#: includes/admin/class-admin-ui.php:4599
 msgid "No related active extensions."
 msgstr "Keine zugehörigen aktiven Erweiterungen."
 
-#: includes/admin/class-admin-ui.php:4597
+#: includes/admin/class-admin-ui.php:4599
 msgid "No related inactive extensions."
 msgstr "Keine zugehörigen inaktiven Erweiterungen."
 
-#: includes/admin/class-admin-ui.php:4685
+#: includes/admin/class-admin-ui.php:4687
 msgid "Deactivate selected"
 msgstr "Ausgewählte deaktivieren"
 
-#: includes/admin/class-admin-ui.php:4688 includes/admin/class-help.php:1145
+#: includes/admin/class-admin-ui.php:4690 includes/admin/class-help.php:1145
 msgid "Uninstall selected"
 msgstr "Ausgewählte deinstallieren"
 
-#: includes/admin/class-admin-ui.php:4689
+#: includes/admin/class-admin-ui.php:4691
 msgid "This plugin uninstalls one extension at a time: if you tick several, only the first is uninstalled. Pro uninstalls every one you select."
 msgstr "Dieses Plugin deinstalliert Erweiterungen einzeln: Wenn du mehrere markierst, wird nur die erste deinstalliert. Pro deinstalliert alle, die du auswählst."
 
 #. translators: %d: number of attachments marked as known.
-#: includes/admin/class-admin-ui.php:4841
+#: includes/admin/class-admin-ui.php:4843
 #, php-format
 msgid "%d attachment marked as known; it will no longer appear as unused."
 msgid_plural "%d attachments marked as known; they will no longer appear as unused."
@@ -1775,7 +1775,7 @@ msgstr[0] "%d Anhang als bekannt markiert; er erscheint nicht mehr als unbenutzt
 msgstr[1] "%d Anhänge als bekannt markiert; sie erscheinen nicht mehr als unbenutzt."
 
 #. translators: %d: number of unscheduled events.
-#: includes/admin/class-admin-ui.php:4867
+#: includes/admin/class-admin-ui.php:4869
 #, php-format
 msgid "%d orphaned scheduled event unscheduled."
 msgid_plural "%d orphaned scheduled events unscheduled."
@@ -1783,7 +1783,7 @@ msgstr[0] "%d verwaistes geplantes Ereignis aus dem Zeitplan entfernt."
 msgstr[1] "%d verwaiste geplante Ereignisse aus dem Zeitplan entfernt."
 
 #. translators: %d: number of tables optimized.
-#: includes/admin/class-admin-ui.php:4888
+#: includes/admin/class-admin-ui.php:4890
 #, php-format
 msgid "%d table optimized."
 msgid_plural "%d tables optimized."
@@ -1791,7 +1791,7 @@ msgstr[0] "%d Tabelle optimiert."
 msgstr[1] "%d Tabellen optimiert."
 
 #. translators: 1: number of tables checked, 2: number of them repaired.
-#: includes/admin/class-admin-ui.php:4911
+#: includes/admin/class-admin-ui.php:4913
 #, php-format
 msgid "%1$d table checked, %2$d repaired."
 msgid_plural "%1$d tables checked, %2$d repaired."
@@ -1799,7 +1799,7 @@ msgstr[0] "%1$d Tabelle geprüft, %2$d repariert."
 msgstr[1] "%1$d Tabellen geprüft, %2$d repariert."
 
 #. translators: %d: number of tables converted to InnoDB.
-#: includes/admin/class-admin-ui.php:4932
+#: includes/admin/class-admin-ui.php:4934
 #, php-format
 msgid "%d table converted to InnoDB."
 msgid_plural "%d tables converted to InnoDB."
@@ -1807,29 +1807,29 @@ msgstr[0] "%d Tabelle zu InnoDB konvertiert."
 msgstr[1] "%d Tabellen zu InnoDB konvertiert."
 
 #. translators: 1: recompressed count, 2: WebP copies, 3: AVIF copies.
-#: includes/admin/class-admin-ui.php:4959
+#: includes/admin/class-admin-ui.php:4961
 #, php-format
 msgid "Images optimized: %1$d recompressed/resized, %2$d WebP and %3$d AVIF copies created."
 msgstr "Bilder optimiert: %1$d neu komprimiert/skaliert, %2$d WebP- und %3$d AVIF-Kopien erstellt."
 
-#: includes/admin/class-admin-ui.php:5051
+#: includes/admin/class-admin-ui.php:5053
 msgid "The action was stopped before changing anything."
 msgstr "Die Aktion wurde angehalten, bevor etwas geändert wurde."
 
-#: includes/admin/class-admin-ui.php:5052
+#: includes/admin/class-admin-ui.php:5054
 msgid "The action was stopped part-way. Part of it may have been applied: check the list, and run it again for the rest."
 msgstr "Die Aktion wurde mittendrin angehalten. Ein Teil wurde möglicherweise schon angewendet: Prüfe die Liste und führe sie für den Rest erneut aus."
 
-#: includes/admin/class-admin-ui.php:5055
+#: includes/admin/class-admin-ui.php:5057
 msgid "The action stopped before changing anything. Please try again."
 msgstr "Die Aktion wurde gestoppt, bevor etwas geändert wurde. Bitte versuche es erneut."
 
-#: includes/admin/class-admin-ui.php:5056
+#: includes/admin/class-admin-ui.php:5058
 msgid "The action stopped part-way because a batch failed. Part of it may have been applied: check the list, and run it again for the rest."
 msgstr "Die Aktion wurde mittendrin gestoppt, weil ein Durchgang fehlgeschlagen ist. Ein Teil wurde möglicherweise angewendet: Prüfe die Liste und führe sie für den Rest erneut aus."
 
 #. translators: %s: number of options.
-#: includes/admin/class-admin-ui.php:5099
+#: includes/admin/class-admin-ui.php:5101
 #, php-format
 msgid "Autoload turned off for %s option."
 msgid_plural "Autoload turned off for %s options."
@@ -1837,7 +1837,7 @@ msgstr[0] "Autoload für %s Option deaktiviert."
 msgstr[1] "Autoload für %s Optionen deaktiviert."
 
 #. translators: %s: number of records.
-#: includes/admin/class-admin-ui.php:5102
+#: includes/admin/class-admin-ui.php:5104
 #, php-format
 msgid "%s record deleted."
 msgid_plural "%s records deleted."
@@ -1845,7 +1845,7 @@ msgstr[0] "%s Eintrag gelöscht."
 msgstr[1] "%s Einträge gelöscht."
 
 #. translators: %s: number of records.
-#: includes/admin/class-admin-ui.php:5105
+#: includes/admin/class-admin-ui.php:5107
 #, php-format
 msgid "%s could not be removed and stays in the list."
 msgid_plural "%s could not be removed and stay in the list."
@@ -1853,7 +1853,7 @@ msgstr[0] "%s konnte nicht entfernt werden und bleibt in der Liste."
 msgstr[1] "%s konnten nicht entfernt werden und bleiben in der Liste."
 
 #. translators: %s: number of files and folders.
-#: includes/admin/class-admin-ui.php:5113
+#: includes/admin/class-admin-ui.php:5115
 #, php-format
 msgid "%s file or folder processed."
 msgid_plural "%s files and folders processed."
@@ -1861,39 +1861,39 @@ msgstr[0] "%s Datei oder Ordner verarbeitet."
 msgstr[1] "%s Dateien und Ordner verarbeitet."
 
 #. translators: %s: number of items.
-#: includes/admin/class-admin-ui.php:5117
+#: includes/admin/class-admin-ui.php:5119
 #, php-format
 msgid "%s item processed."
 msgid_plural "%s items processed."
 msgstr[0] "%s Element verarbeitet."
 msgstr[1] "%s Elemente verarbeitet."
 
-#: includes/admin/class-admin-ui.php:5120
+#: includes/admin/class-admin-ui.php:5122
 msgid "The action was stopped part-way."
 msgstr "Die Aktion wurde mittendrin angehalten."
 
-#: includes/admin/class-admin-ui.php:5120
+#: includes/admin/class-admin-ui.php:5122
 msgid "The action stopped part-way because a batch failed."
 msgstr "Die Aktion wurde mittendrin gestoppt, weil ein Durchgang fehlgeschlagen ist."
 
-#: includes/admin/class-admin-ui.php:5121
+#: includes/admin/class-admin-ui.php:5123
 msgid "The rest was not touched; you can run it again."
 msgstr "Der Rest wurde nicht angerührt; du kannst sie erneut ausführen."
 
-#: includes/admin/class-admin-ui.php:5125
+#: includes/admin/class-admin-ui.php:5127
 msgid "You can undo it below, or from the Autoload tab at any time."
 msgstr "Du kannst es unten rückgängig machen oder jederzeit im Tab Autoload."
 
-#: includes/admin/class-admin-ui.php:5126
+#: includes/admin/class-admin-ui.php:5128
 msgid "A backup was made first: you can undo it below, or from Backups at any time."
 msgstr "Vorher wurde eine Sicherung erstellt: Du kannst es unten rückgängig machen oder jederzeit unter Sicherungen."
 
-#: includes/admin/class-admin-ui.php:5157
+#: includes/admin/class-admin-ui.php:5159
 msgid "That action can no longer be undone from here. Its backup, if any, is still in Backups."
 msgstr "Diese Aktion kann hier nicht mehr rückgängig gemacht werden. Ihre Sicherung, falls vorhanden, ist weiterhin unter Sicherungen."
 
 #. translators: %s: number of options.
-#: includes/admin/class-admin-ui.php:5167
+#: includes/admin/class-admin-ui.php:5169
 #, php-format
 msgid "Undone: autoload turned back on for %s option."
 msgid_plural "Undone: autoload turned back on for %s options."
@@ -2022,7 +2022,7 @@ msgstr "Back/Forward-Cache"
 msgid "reads your home page and the scripts of your site it loads, and lists what keeps the browser from restoring it instantly when the visitor goes back: a «Cache-Control: no-store» header, an «unload» listener or a WebSocket, each with the plugin or theme it comes from. Read-only: it changes nothing."
 msgstr "liest deine Startseite und die Skripte deiner Website, die sie lädt, und listet auf, was den Browser daran hindert, sie beim Zurückgehen sofort wiederherzustellen: ein Header «Cache-Control: no-store», ein «unload»-Listener oder ein WebSocket, jeweils mit dem Plugin oder Theme, aus dem er stammt. Nur lesend: ändert nichts."
 
-#: includes/admin/class-help.php:788 includes/admin/trait-cache.php:3074
+#: includes/admin/class-help.php:788 includes/admin/trait-cache.php:3076
 #: includes/admin/trait-docs.php:221 includes/admin/trait-performance.php:189
 msgid "Server"
 msgstr "Server"
@@ -2091,14 +2091,14 @@ msgid "keeps the results of database queries in Redis, Memcached, APCu or a SQLi
 msgstr "speichert die Ergebnisse von Datenbankabfragen in Redis, Memcached, APCu oder einer SQLite-Datei. Beim Aktivieren wird wp-content/object-cache.php geschrieben."
 
 #: includes/admin/class-help.php:836 includes/admin/network-settings-ui.php:52
-#: includes/admin/trait-cache.php:2198 includes/admin/trait-cache.php:2358
-#: includes/admin/trait-cache.php:2383 includes/admin/trait-docs.php:298
+#: includes/admin/trait-cache.php:2200 includes/admin/trait-cache.php:2360
+#: includes/admin/trait-cache.php:2385 includes/admin/trait-docs.php:298
 #: includes/admin/trait-docs.php:300 includes/compat/registry.php:67
 #: includes/importers/source-xspeed.php:140
 msgid "Page cache"
 msgstr "Seiten-Cache"
 
-#: includes/admin/class-help.php:838 includes/admin/trait-cache.php:2470
+#: includes/admin/class-help.php:838 includes/admin/trait-cache.php:2472
 #: includes/admin/trait-docs.php:300
 #: includes/importers/source-perfmatters.php:235
 #: includes/importers/source-perfmatters.php:236
@@ -2116,11 +2116,11 @@ msgid "Serve straight from the web server"
 msgstr "Direkt vom Webserver ausliefern"
 
 #: includes/admin/class-help.php:839
-msgid "adds rules to .htaccess, after a copy of it, so cached pages are served without starting PHP; on Nginx it gives the lines to paste into the server block instead. Once a day it checks that the cache folder does not hand out its config.php, and warns on the dashboard if it does: copy the Nginx lines again."
-msgstr "fügt der .htaccess nach einer Sicherungskopie Regeln hinzu, damit zwischengespeicherte Seiten ohne PHP ausgeliefert werden; bei Nginx gibt es stattdessen die Zeilen für den server-Block aus. Einmal täglich wird geprüft, dass der Cache-Ordner seine config.php nicht ausliefert, und falls doch, erscheint ein Hinweis im Dashboard: Kopiere die Nginx-Zeilen erneut."
+msgid "adds rules to .htaccess, after a copy of it, so cached pages are served without starting PHP; on Nginx it gives the lines to paste into the server block instead. Once a day it checks that the cache folder does not hand out its config.php, and warns on the dashboard if it does: copy the Nginx lines again. OpenLiteSpeed does not apply the header rules it needs: there it stays off."
+msgstr "fügt der .htaccess nach einer Sicherungskopie Regeln hinzu, damit zwischengespeicherte Seiten ohne PHP ausgeliefert werden; bei Nginx gibt es stattdessen die Zeilen für den server-Block aus. Einmal täglich wird geprüft, dass der Cache-Ordner seine config.php nicht ausliefert, und falls doch, erscheint ein Hinweis im Dashboard: Kopiere die Nginx-Zeilen erneut. OpenLiteSpeed wendet die nötigen Header-Regeln nicht an: Dort bleibt es ausgeschaltet."
 
-#: includes/admin/class-help.php:840 includes/admin/trait-cache.php:1798
-#: includes/admin/trait-cache.php:1826 includes/admin/trait-cache.php:2204
+#: includes/admin/class-help.php:840 includes/admin/trait-cache.php:1800
+#: includes/admin/trait-cache.php:1828 includes/admin/trait-cache.php:2206
 #: includes/admin/trait-docs.php:307 includes/admin/trait-docs.php:309
 msgid "Hit diagnostics"
 msgstr "Trefferdiagnose"
@@ -2129,7 +2129,7 @@ msgstr "Trefferdiagnose"
 msgid "why pages are served from the cache or not, by reason, with the header, domain or parameter behind it. New tracking parameters are ignored on their own; the rest are one click away."
 msgstr "warum Seiten aus dem Cache kommen oder nicht, nach Grund, mit dem Header, der Domain oder dem Parameter dahinter. Neue Tracking-Parameter werden von selbst ignoriert; der Rest ist einen Klick entfernt."
 
-#: includes/admin/class-help.php:841 includes/admin/trait-cache.php:1646
+#: includes/admin/class-help.php:841 includes/admin/trait-cache.php:1648
 #: includes/admin/trait-docs.php:300
 msgid "Logged-in users"
 msgstr "Angemeldete Benutzer"
@@ -2138,7 +2138,7 @@ msgstr "Angemeldete Benutzer"
 msgid "one private copy per session for the roles you pick, never served to anyone else. It expires before its security tokens and is deleted on logout, a role or password change, or when the page changes. Not on multisite networks yet."
 msgstr "eine private Kopie pro Sitzung für die gewählten Rollen, die nie an jemand anderen ausgeliefert wird. Sie läuft vor ihren Sicherheitstokens ab und wird beim Abmelden, bei einem Rollen- oder Passwortwechsel oder bei einer Änderung der Seite gelöscht. Noch nicht in Multisite-Netzwerken."
 
-#: includes/admin/class-help.php:843 includes/admin/trait-cache.php:2517
+#: includes/admin/class-help.php:843 includes/admin/trait-cache.php:2519
 #: includes/admin/trait-docs.php:300
 msgid "Custom exclusions"
 msgstr "Eigene Ausschlüsse"
@@ -2147,8 +2147,8 @@ msgstr "Eigene Ausschlüsse"
 msgid "paths, cookies and query parameters on top of the automatic rules, and a separate cache for mobile devices."
 msgstr "Pfade, Cookies und Abfrageparameter zusätzlich zu den automatischen Regeln sowie ein separater Cache für Mobilgeräte."
 
-#: includes/admin/class-help.php:844 includes/admin/trait-cache.php:2200
-#: includes/admin/trait-cache.php:2930 includes/admin/trait-docs.php:338
+#: includes/admin/class-help.php:844 includes/admin/trait-cache.php:2202
+#: includes/admin/trait-cache.php:2932 includes/admin/trait-docs.php:338
 #: includes/admin/trait-docs.php:340 includes/admin/trait-performance.php:404
 msgid "Query deduplication"
 msgstr "Abfrage-Deduplizierung"
@@ -2157,7 +2157,7 @@ msgstr "Abfrage-Deduplizierung"
 msgid "writes wp-content/db.php, which answers identical read queries of the same request from memory. Any write clears it."
 msgstr "schreibt wp-content/db.php, das identische Leseabfragen derselben Anfrage aus dem Speicher beantwortet. Jeder Schreibvorgang leert ihn."
 
-#: includes/admin/class-help.php:845 includes/admin/trait-cache.php:2201
+#: includes/admin/class-help.php:845 includes/admin/trait-cache.php:2203
 #: includes/admin/trait-docs.php:348
 msgid "Analytics"
 msgstr "Analyse"
@@ -2198,12 +2198,12 @@ msgstr "llms.txt bei Cloudflare"
 msgid "Cloudflare does not keep .txt files by default, so llms.txt reaches your server on every request. When the daily check sees it, this section shows the Cache Rule to add, and creates it if the token has Zone › Cache Rules › Edit."
 msgstr "Cloudflare speichert .txt-Dateien standardmäßig nicht, deshalb erreicht jede Anfrage nach der llms.txt deinen Server. Wenn die tägliche Prüfung das feststellt, zeigt dieser Abschnitt die Cache Rule, die hinzugefügt werden muss, und legt sie an, wenn der Token Zone › Cache Rules › Edit hat."
 
-#: includes/admin/class-help.php:861 includes/admin/trait-cache.php:2199
-#: includes/admin/trait-cache.php:2643 includes/admin/trait-docs.php:315
+#: includes/admin/class-help.php:861 includes/admin/trait-cache.php:2201
+#: includes/admin/trait-cache.php:2645 includes/admin/trait-docs.php:315
 msgid "Browser & server"
 msgstr "Browser & Server"
 
-#: includes/admin/class-help.php:864 includes/admin/trait-cache.php:2654
+#: includes/admin/class-help.php:864 includes/admin/trait-cache.php:2656
 msgid "Caches in front of your site"
 msgstr "Caches vor deiner Website"
 
@@ -2211,7 +2211,7 @@ msgstr "Caches vor deiner Website"
 msgid "requests the home page twice as a visitor and reads the headers to see whether your host or a CDN keeps a copy. When it finds Varnish, it can purge it too, unless Proxy Cache Purge already does."
 msgstr "ruft die Startseite zweimal als Besucher auf und liest die Header, um zu sehen, ob dein Hoster oder ein CDN eine Kopie vorhält. Findet es Varnish, kann es auch diesen leeren, es sei denn, Proxy Cache Purge erledigt das bereits."
 
-#: includes/admin/class-help.php:865 includes/admin/trait-cache.php:2724
+#: includes/admin/class-help.php:865 includes/admin/trait-cache.php:2726
 msgid "Browser cache & compression"
 msgstr "Browser-Cache & Komprimierung"
 
@@ -3442,7 +3442,7 @@ msgstr "Kostenlos"
 
 #: includes/admin/class-network-dashboard.php:306
 #: includes/admin/class-network-dashboard.php:1675
-#: includes/admin/trait-cache.php:2705 includes/admin/trait-settings.php:30
+#: includes/admin/trait-cache.php:2707 includes/admin/trait-settings.php:30
 #: includes/admin/trait-settings.php:789 includes/importers/importer.php:554
 msgid "Never"
 msgstr "Nie"
@@ -3749,8 +3749,8 @@ msgid "Alert when a site has more than this much autoloaded data (1024 KB = 1 MB
 msgstr "Benachrichtigen, wenn eine Website mehr als so viele autogeladene Daten hat (1024 KB = 1 MB ist ein üblicher Grenzwert). 0 deaktiviert."
 
 #: includes/admin/class-network-dashboard.php:1792
-#: includes/admin/trait-cache.php:2617 includes/admin/trait-cache.php:2685
-#: includes/admin/trait-cache.php:3076 includes/admin/trait-media.php:567
+#: includes/admin/trait-cache.php:2619 includes/admin/trait-cache.php:2687
+#: includes/admin/trait-cache.php:3078 includes/admin/trait-media.php:567
 #: includes/admin/trait-media.php:697 includes/admin/trait-performance.php:91
 #: includes/admin/trait-performance.php:544
 #: includes/admin/trait-performance.php:1084
@@ -4255,7 +4255,7 @@ msgstr "Objekt-Cache ist aus"
 msgid "Warming up"
 msgstr "Wird aufgewärmt"
 
-#: includes/admin/screen.php:868 includes/admin/trait-cache.php:2909
+#: includes/admin/screen.php:868 includes/admin/trait-cache.php:2911
 msgid "Hit rate"
 msgstr "Trefferquote"
 
@@ -5376,7 +5376,7 @@ msgid_plural "%d could not be deleted and stay in the list."
 msgstr[0] "%d konnte nicht gelöscht werden und bleibt in der Liste."
 msgstr[1] "%d konnten nicht gelöscht werden und bleiben in der Liste."
 
-#: includes/admin/trait-cache.php:68 includes/page-cache.php:3368
+#: includes/admin/trait-cache.php:68 includes/page-cache.php:3367
 #: includes/storage/background-data.php:1057
 msgid "another plugin"
 msgstr "einem anderen Plugin"
@@ -5675,7 +5675,7 @@ msgstr "Übersichtsseite deiner Domain, unter „API“ rechts."
 msgid "Enter the token again"
 msgstr "Token erneut eingeben"
 
-#: includes/admin/trait-cache.php:892 includes/admin/trait-cache.php:3038
+#: includes/admin/trait-cache.php:892 includes/admin/trait-cache.php:3040
 msgid "Saved — leave empty to keep it"
 msgstr "Gespeichert – leer lassen, um es zu behalten"
 
@@ -5695,11 +5695,11 @@ msgstr "Alles leeren, wenn WPOptimizing die Caches leert (nach einer Bereinigung
 msgid "Purge the affected pages when a post, page or comment changes"
 msgstr "Die betroffenen Seiten leeren, wenn sich ein Beitrag, eine Seite oder ein Kommentar ändert"
 
-#: includes/admin/trait-cache.php:908 includes/admin/trait-cache.php:2708
+#: includes/admin/trait-cache.php:908 includes/admin/trait-cache.php:2710
 msgid "everything"
 msgstr "alles"
 
-#: includes/admin/trait-cache.php:914 includes/admin/trait-cache.php:2701
+#: includes/admin/trait-cache.php:914 includes/admin/trait-cache.php:2703
 msgid "Last purge"
 msgstr "Letztes Leeren"
 
@@ -5755,7 +5755,7 @@ msgstr "Cloudflare speichert standardmäßig nur Dateien mit bestimmten Endungen
 msgid "Create the rule in Cloudflare"
 msgstr "Regel in Cloudflare anlegen"
 
-#: includes/admin/trait-cache.php:989 includes/admin/trait-cache.php:2689
+#: includes/admin/trait-cache.php:989 includes/admin/trait-cache.php:2691
 msgid "Check again"
 msgstr "Erneut prüfen"
 
@@ -5817,7 +5817,7 @@ msgstr "Cloudflare speichert HTML standardmäßig nicht. Dies fügt deiner Zone 
 msgid "Visits from campaigns (utm_*, gclid, fbclid and the other parameters the page cache ignores) are served from the edge too: a Transform Rule takes those parameters off before Cloudflare looks for the page, only when they are the only ones. Analytics still sees them, because it reads the address in the browser. For this the token needs Zone › Transform Rules › Edit; without it, the edge works as before."
 msgstr "Besuche aus Kampagnen (utm_*, gclid, fbclid und die anderen Parameter, die der Seiten-Cache ignoriert) werden ebenfalls vom Edge ausgeliefert: Eine Transform Rule entfernt diese Parameter, bevor Cloudflare die Seite sucht, aber nur, wenn es die einzigen sind. Die Analyse sieht sie weiterhin, da sie die Adresse im Browser liest. Dafür braucht das Token Zone › Transform Rules › Edit; ohne diese Berechtigung funktioniert der Edge wie bisher."
 
-#: includes/admin/trait-cache.php:1077 includes/admin/trait-cache.php:2689
+#: includes/admin/trait-cache.php:1077 includes/admin/trait-cache.php:2691
 #: includes/admin/trait-media.php:604 includes/admin/trait-performance.php:679
 msgid "Check now"
 msgstr "Jetzt prüfen"
@@ -5890,7 +5890,7 @@ msgstr "Cloudflare hat das Anlegen der Regel verweigert: %s. Das Token braucht d
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
 #: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1387
 #: includes/admin/trait-cache.php:1419 includes/admin/trait-cache.php:1460
-#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3615
+#: includes/admin/trait-cache.php:2060 includes/page-cache.php:3614
 msgid "You do not have permission to manage the page cache."
 msgstr "Du hast keine Berechtigung, den Seiten-Cache zu verwalten."
 
@@ -5898,7 +5898,7 @@ msgstr "Du hast keine Berechtigung, den Seiten-Cache zu verwalten."
 msgid "Page cache enabled."
 msgstr "Seiten-Cache aktiviert."
 
-#: includes/admin/trait-cache.php:1218 includes/admin/trait-cache.php:2365
+#: includes/admin/trait-cache.php:1218 includes/admin/trait-cache.php:2367
 msgid "The page cache is not available on a multisite network."
 msgstr "Der Seiten-Cache ist in einem Multisite-Netzwerk nicht verfügbar."
 
@@ -6035,7 +6035,7 @@ msgstr[1] "%s Seiten zum Vorladen eingereiht."
 msgid "Page cache settings saved, except these addresses to purge too, which are not pages of this site: %s"
 msgstr "Seiten-Cache-Einstellungen gespeichert, außer diesen zusätzlich zu leerenden Adressen, die keine Seiten dieser Website sind: %s"
 
-#: includes/admin/trait-cache.php:1586 includes/admin/trait-cache.php:2609
+#: includes/admin/trait-cache.php:1586 includes/admin/trait-cache.php:2611
 msgid "The page cache settings changed and the lines in the server's configuration no longer match them, so pages are served through PHP again. Replace them with these and tick the box below."
 msgstr "Die Einstellungen des Seiten-Caches haben sich geändert und die Zeilen in der Serverkonfiguration passen nicht mehr dazu, daher werden die Seiten wieder über PHP ausgeliefert. Ersetze sie durch diese und aktiviere das Kästchen unten."
 
@@ -6060,90 +6060,94 @@ msgid "The web server does not have the mod_headers module enabled, and it is ne
 msgstr "Auf dem Webserver ist das Modul mod_headers nicht aktiviert; es wird gebraucht, damit Browser die Seiten nicht speichern. In cPanel: Software › EasyApache 4 › Apache Modules › mod_headers. In Plesk: Tools & Einstellungen › Apache-Webserver › headers. Oder bitte deinen Hoster: „Bitte aktiviert das Apache-Modul mod_headers für meine Website“."
 
 #: includes/admin/trait-cache.php:1629
+msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess, and they are needed to tell browsers not to keep the pages. There is no module to switch on. It works with LiteSpeed Enterprise, Apache and Nginx."
+msgstr "Dieser Server ist OpenLiteSpeed. Er ignoriert die Header-Regeln der .htaccess, die nötig sind, damit Browser die Seiten nicht speichern. Es gibt kein Modul, das man aktivieren könnte. Mit LiteSpeed Enterprise, Apache und Nginx funktioniert es."
+
+#: includes/admin/trait-cache.php:1631
 msgid "The web server refuses to read the cache folder (wp-content/cache/wpopt-page): a rule in the server's configuration or a security plugin closes it. Ask your host to allow reading the .html files in that folder."
 msgstr "Der Webserver darf den Cache-Ordner (wp-content/cache/wpopt-page) nicht lesen: Eine Regel der Serverkonfiguration oder ein Sicherheits-Plugin sperrt ihn. Bitte deinen Hoster, das Lesen der .html-Dateien in diesem Ordner zu erlauben."
 
-#: includes/admin/trait-cache.php:1631
+#: includes/admin/trait-cache.php:1633
 msgid "The site could not reach itself to check the rules (a firewall, a security plugin or the hosting blocks it). Ask your host to allow the site to make requests to its own address."
 msgstr "Die Website konnte sich nicht selbst erreichen, um die Regeln zu prüfen (eine Firewall, ein Sicherheits-Plugin oder der Hoster blockiert es). Bitte deinen Hoster, der Website Anfragen an ihre eigene Adresse zu erlauben."
 
-#: includes/admin/trait-cache.php:1633
+#: includes/admin/trait-cache.php:1635
 msgid "The web server is not applying the rules added to .htaccess (the hosting may not allow .htaccess overrides, or another rule answers first). Ask your host whether .htaccess rewrite rules are allowed for the site."
 msgstr "Der Webserver wendet die in .htaccess eingefügten Regeln nicht an (vielleicht erlaubt der Hoster keine .htaccess-Dateien oder eine andere Regel antwortet zuerst). Frag deinen Hoster, ob die Website Rewrite-Regeln in .htaccess nutzen darf."
 
-#: includes/admin/trait-cache.php:1647
+#: includes/admin/trait-cache.php:1649
 msgid "Logged-in users always get pages rendered for them. Turn this on to keep a copy per session for the roles you pick, for sites where those users see the same page from one visit to the next (members, customers reading content). Each copy is private to its session, expires before the security tokens it carries, and is deleted when the user logs out, changes role or password, or the page changes. Carts, checkout, account pages and password-protected posts are still never cached."
 msgstr "Angemeldete Benutzer bekommen immer eigens für sie erzeugte Seiten. Schalte dies ein, um für die gewählten Rollen eine Kopie pro Sitzung zu behalten – für Websites, auf denen diese Benutzer von Besuch zu Besuch dieselbe Seite sehen (Mitglieder, Kunden, die Inhalte lesen). Jede Kopie gehört nur ihrer Sitzung, läuft vor den Sicherheitstokens ab, die sie enthält, und wird gelöscht, wenn sich der Benutzer abmeldet, Rolle oder Passwort wechselt oder sich die Seite ändert. Warenkörbe, Kasse, Kontoseiten und passwortgeschützte Beiträge werden weiterhin nie zwischengespeichert."
 
-#: includes/admin/trait-cache.php:1650
+#: includes/admin/trait-cache.php:1652
 msgid "Not available on a multisite network yet."
 msgstr "In Multisite-Netzwerken noch nicht verfügbar."
 
-#: includes/admin/trait-cache.php:1653
+#: includes/admin/trait-cache.php:1655
 msgid "Cache pages for logged-in users of these roles"
 msgstr "Seiten für angemeldete Benutzer mit diesen Rollen zwischenspeichern"
 
-#: includes/admin/trait-cache.php:1656
+#: includes/admin/trait-cache.php:1658
 msgid "Roles"
 msgstr "Rollen"
 
-#: includes/admin/trait-cache.php:1656 includes/admin/trait-cache.php:1696
+#: includes/admin/trait-cache.php:1658 includes/admin/trait-cache.php:1698
 #: includes/admin/trait-settings.php:650
 msgid "None"
 msgstr "Keine"
 
 #. translators: %s: number of hours.
-#: includes/admin/trait-cache.php:1665
+#: includes/admin/trait-cache.php:1667
 #, php-format
 msgid "Each copy lives at most %s hour."
 msgid_plural "Each copy lives at most %s hours."
 msgstr[0] "Jede Kopie lebt höchstens %s Stunde."
 msgstr[1] "Jede Kopie lebt höchstens %s Stunden."
 
-#: includes/admin/trait-cache.php:1681
+#: includes/admin/trait-cache.php:1683
 msgid "Page types"
 msgstr "Seitentypen"
 
-#: includes/admin/trait-cache.php:1682
+#: includes/admin/trait-cache.php:1684
 msgid "Pages of the kinds ticked here are never cached. Saving empties the whole cache, so copies already stored stop being served at once."
 msgstr "Seiten der hier angehakten Arten werden nie zwischengespeichert. Beim Speichern wird der gesamte Cache geleert, sodass bereits gespeicherte Kopien sofort nicht mehr ausgeliefert werden."
 
-#: includes/admin/trait-cache.php:1685 includes/admin/trait-settings.php:2187
+#: includes/admin/trait-cache.php:1687 includes/admin/trait-settings.php:2187
 #: includes/scanners/css-critical.php:157
 #: includes/scanners/css-critical.php:190
 msgid "Front page"
 msgstr "Startseite"
 
-#: includes/admin/trait-cache.php:1686
+#: includes/admin/trait-cache.php:1688
 msgid "Posts page (the blog listing, when it is not the front page)"
 msgstr "Beitragsseite (die Blog-Übersicht, wenn sie nicht die Startseite ist)"
 
-#: includes/admin/trait-cache.php:1687
+#: includes/admin/trait-cache.php:1689
 msgid "Archives: categories, tags, authors, dates, custom taxonomies and content type listings"
 msgstr "Archive: Kategorien, Schlagwörter, Autoren, Datumsarchive, eigene Taxonomien und Inhaltstyp-Übersichten"
 
-#: includes/admin/trait-cache.php:1688
+#: includes/admin/trait-cache.php:1690
 msgid "Second and later pages of any listing"
 msgstr "Zweite und weitere Seiten jeder Übersicht"
 
-#: includes/admin/trait-cache.php:1694
+#: includes/admin/trait-cache.php:1696
 msgid "Never cache single pages of these content types"
 msgstr "Einzelseiten dieser Inhaltstypen nie zwischenspeichern"
 
-#: includes/admin/trait-cache.php:1718
+#: includes/admin/trait-cache.php:1720
 msgid "Page lifetime"
 msgstr "Lebensdauer der Seiten"
 
-#: includes/admin/trait-cache.php:1719
+#: includes/admin/trait-cache.php:1721
 msgid "How long a cached page is served before it is built again. Forms, «add to cart» and many buttons carry WordPress security tokens that stop working after 12 to 24 hours, so pages are never kept longer than 12 hours: older copies would show forms and buttons that fail. Saving empties the cache."
 msgstr "Wie lange eine Seite aus dem Cache ausgeliefert wird, bevor sie neu erstellt wird. Formulare, „In den Warenkorb“ und viele andere Schaltflächen enthalten WordPress-Sicherheitstokens, die nach 12 bis 24 Stunden ungültig werden. Deshalb werden Seiten nie länger als 12 Stunden aufbewahrt: Ältere Kopien würden Formulare und Schaltflächen zeigen, die nicht funktionieren. Beim Speichern wird der Cache geleert."
 
-#: includes/admin/trait-cache.php:1723 includes/importers/importer.php:704
+#: includes/admin/trait-cache.php:1725 includes/importers/importer.php:704
 msgid "Rebuild cached pages after"
 msgstr "Seiten im Cache neu erstellen nach"
 
 #. translators: %d: number of hours.
-#: includes/admin/trait-cache.php:1727 includes/importers/importer.php:532
+#: includes/admin/trait-cache.php:1729 includes/importers/importer.php:532
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -6151,994 +6155,994 @@ msgstr[0] "%d Stunde"
 msgstr[1] "%d Stunden"
 
 #. translators: %s: hours (may have decimals).
-#: includes/admin/trait-cache.php:1740
+#: includes/admin/trait-cache.php:1742
 #, php-format
 msgid "WordPress security tokens on this site are only guaranteed for %s hours, less than pages are kept: forms and buttons on older pages may fail. Choose a shorter lifetime."
 msgstr "Die Sicherheitstoken von WordPress sind auf dieser Website nur %s Stunden garantiert, kürzer als die Seiten aufbewahrt werden: Formulare und Schaltflächen auf älteren Seiten können fehlschlagen. Wähle eine kürzere Lebensdauer."
 
 #. translators: 1: filter name, 2: lifetime in hours (may have decimals), or 0 for never.
-#: includes/admin/trait-cache.php:1749
+#: includes/admin/trait-cache.php:1751
 #, php-format
 msgid "Code on this site changes it through the %1$s filter: pages are kept for %2$s hours (0 means they never expire)."
 msgstr "Code auf dieser Website ändert den Wert über den Filter %1$s: Seiten werden %2$s Stunden aufbewahrt (0 bedeutet, dass sie nie ablaufen)."
 
-#: includes/admin/trait-cache.php:1758
+#: includes/admin/trait-cache.php:1760
 msgid "Compression"
 msgstr "Komprimierung"
 
-#: includes/admin/trait-cache.php:1759
+#: includes/admin/trait-cache.php:1761
 msgid "A compressed copy of each page is stored next to the normal one and sent to every browser that accepts it: smaller pages, sent faster, at no cost per visit. Turn it off only if the server already compresses pages on its own and something looks wrong."
 msgstr "Neben der normalen Kopie jeder Seite wird eine komprimierte gespeichert und an jeden Browser gesendet, der sie annimmt: kleinere Seiten, schneller ausgeliefert, ohne Aufwand pro Besuch. Schalte es nur ab, wenn der Server Seiten bereits selbst komprimiert und etwas nicht stimmt."
 
-#: includes/admin/trait-cache.php:1761 includes/importers/importer.php:705
+#: includes/admin/trait-cache.php:1763 includes/importers/importer.php:705
 msgid "Store compressed copies (gzip)"
 msgstr "Komprimierte Kopien speichern (gzip)"
 
-#: includes/admin/trait-cache.php:1767
+#: includes/admin/trait-cache.php:1769
 msgid "Also store Brotli copies (about 10–15% smaller than gzip)"
 msgstr "Zusätzlich Brotli-Kopien speichern (etwa 10–15 % kleiner als gzip)"
 
-#: includes/admin/trait-cache.php:1767
+#: includes/admin/trait-cache.php:1769
 msgid "Sent to browsers that accept Brotli. Serving them without PHP on Nginx needs its brotli module."
 msgstr "Wird an Browser gesendet, die Brotli akzeptieren. Um sie unter Nginx ohne PHP auszuliefern, ist dessen Brotli-Modul nötig."
 
-#: includes/admin/trait-cache.php:1772
+#: includes/admin/trait-cache.php:1774
 msgid "Preload hints (experimental)"
 msgstr "Preload-Hinweise (experimentell)"
 
-#: includes/admin/trait-cache.php:1773
+#: includes/admin/trait-cache.php:1775
 msgid "Each cached page is stored with up to three preload hints: its main image and up to two stylesheets from its head, so the browser can start downloading them before it reads the page. Cloudflare can turn them into 103 Early Hints if you switch Early Hints on there; other servers just send them with the page. Pages the web server sends without PHP go without them."
 msgstr "Jede zwischengespeicherte Seite wird mit bis zu drei Preload-Hinweisen gespeichert: ihrem Hauptbild und bis zu zwei Stylesheets aus ihrem Kopfbereich, damit der Browser sie herunterladen kann, bevor er die Seite liest. Cloudflare kann sie in 103 Early Hints umwandeln, wenn du dort Early Hints aktivierst; andere Server senden sie einfach mit der Seite. Seiten, die der Webserver ohne PHP ausliefert, kommen ohne sie aus."
 
-#: includes/admin/trait-cache.php:1775
+#: includes/admin/trait-cache.php:1777
 msgid "Send preload hints for the main image and stylesheets of cached pages"
 msgstr "Preload-Hinweise für Hauptbild und Stylesheets zwischengespeicherter Seiten senden"
 
-#: includes/admin/trait-cache.php:1778
+#: includes/admin/trait-cache.php:1780
 msgid "Purge also these pages"
 msgstr "Auch diese Seiten leeren"
 
-#: includes/admin/trait-cache.php:1779
+#: includes/admin/trait-cache.php:1781
 msgid "Pages purged every time any page is purged, for example a page that lists the latest posts or products in a way WPOptimizing cannot see. They go to Cloudflare, Varnish and the hosting's cache too, also with the page cache off. One per line: a path or a full address of this site."
 msgstr "Seiten, die jedes Mal geleert werden, wenn irgendeine Seite geleert wird, zum Beispiel eine Seite, die die neuesten Beiträge oder Produkte auf eine Weise auflistet, die WPOptimizing nicht erkennen kann. Sie werden auch bei Cloudflare, in Varnish und im Cache des Hostings geleert, auch wenn der Seiten-Cache ausgeschaltet ist. Eine pro Zeile: ein Pfad oder eine vollständige Adresse dieser Website."
 
-#: includes/admin/trait-cache.php:1782 includes/importers/importer.php:706
+#: includes/admin/trait-cache.php:1784 includes/importers/importer.php:706
 msgid "Purge also these URLs every time any page is purged"
 msgstr "Diese URLs jedes Mal mit leeren, wenn irgendeine Seite geleert wird"
 
-#: includes/admin/trait-cache.php:1783
+#: includes/admin/trait-cache.php:1785
 msgid "e.g. /latest-news/"
 msgstr "z. B. /neueste-nachrichten/"
 
-#: includes/admin/trait-cache.php:1799
+#: includes/admin/trait-cache.php:1801
 msgid "Counts how each request was answered and, when a page was not served from the cache, why. Off by default: while it is on, every request PHP handles adds one byte to a counter file."
 msgstr "Zählt, wie jede Anfrage beantwortet wurde und – wenn eine Seite nicht aus dem Cache kam – warum. Standardmäßig aus: Solange es aktiv ist, fügt jede Anfrage, die PHP verarbeitet, einer Zählerdatei ein Byte hinzu."
 
-#: includes/admin/trait-cache.php:1801
+#: includes/admin/trait-cache.php:1803
 msgid "Count cache hits and the reasons for misses"
 msgstr "Cache-Treffer und die Gründe für Fehlzugriffe zählen"
 
-#: includes/admin/trait-cache.php:1811
+#: includes/admin/trait-cache.php:1813
 msgid "See the diagnostics"
 msgstr "Diagnose ansehen"
 
-#: includes/admin/trait-cache.php:1827
+#: includes/admin/trait-cache.php:1829
 msgid "How each request was answered and, when a page was not served from the cache, why. WPOptimizing fixes on its own what is safe to fix and tells you about the rest."
 msgstr "Wie jede Anfrage beantwortet wurde und, wenn eine Seite nicht aus dem Cache kam, warum. WPOptimizing behebt selbst, was sich gefahrlos beheben lässt, und weist dich auf den Rest hin."
 
-#: includes/admin/trait-cache.php:1842
+#: includes/admin/trait-cache.php:1844
 msgid "The hit diagnostics are off. Turn them on in the page cache settings and come back after some visits."
 msgstr "Die Trefferdiagnose ist ausgeschaltet. Schalte sie in den Einstellungen des Seiten-Caches ein und komm nach einigen Besuchen wieder."
 
-#: includes/admin/trait-cache.php:1842 includes/admin/trait-cache.php:2046
+#: includes/admin/trait-cache.php:1844 includes/admin/trait-cache.php:2048
 msgid "Page cache settings"
 msgstr "Einstellungen des Seiten-Caches"
 
-#: includes/admin/trait-cache.php:1849
+#: includes/admin/trait-cache.php:1851
 msgid "No requests counted yet."
 msgstr "Noch keine Anfragen gezählt."
 
-#: includes/admin/trait-cache.php:1855
+#: includes/admin/trait-cache.php:1857
 msgid "Hit rate, last 24 hours"
 msgstr "Trefferquote, letzte 24 Stunden"
 
-#: includes/admin/trait-cache.php:1856
+#: includes/admin/trait-cache.php:1858
 msgid "Hit rate, last 7 days"
 msgstr "Trefferquote, letzte 7 Tage"
 
 #. translators: %s: number of requests.
-#: includes/admin/trait-cache.php:1864
+#: includes/admin/trait-cache.php:1866
 #, php-format
 msgid "%s request"
 msgid_plural "%s requests"
 msgstr[0] "%s Anfrage"
 msgstr[1] "%s Anfragen"
 
-#: includes/admin/trait-cache.php:1868
+#: includes/admin/trait-cache.php:1870
 msgid "Hits seen by PHP: pages the web server sends without PHP and pages served by a CDN never reach these counters, so the real share of hits is higher. The share is hits, stale copies and 304 answers over the requests a page cache can answer: the preload's own visits, logged-in users, the admin, files that are not pages and methods other than GET are counted apart."
 msgstr "Von PHP gesehene Treffer: Seiten, die der Webserver ohne PHP ausliefert, und Seiten aus einem CDN erreichen diese Zähler nie, die tatsächliche Trefferquote ist also höher. Die Quote ist Treffer, veraltete Kopien und 304-Antworten geteilt durch die Anfragen, die ein Seiten-Cache beantworten kann: die eigenen Besuche des Vorladens, angemeldete Benutzer, der Adminbereich, Dateien, die keine Seiten sind, und andere Methoden als GET werden getrennt gezählt."
 
-#: includes/admin/trait-cache.php:1880
+#: includes/admin/trait-cache.php:1882
 msgid "What WPOptimizing found"
 msgstr "Was WPOptimizing gefunden hat"
 
-#: includes/admin/trait-cache.php:1882
+#: includes/admin/trait-cache.php:1884
 msgid "Nothing to change: no reason that keeps pages out of the cache stands out."
 msgstr "Nichts zu ändern: kein Grund, der Seiten aus dem Cache hält, sticht hervor."
 
-#: includes/admin/trait-cache.php:1892
+#: includes/admin/trait-cache.php:1894
 msgid "Changed by WPOptimizing"
 msgstr "Von WPOptimizing geändert"
 
 #. translators: 1: date and time, 2: query parameter name.
-#: includes/admin/trait-cache.php:1900
+#: includes/admin/trait-cache.php:1902
 #, php-format
 msgid "%1$s: ignored the tracking parameter «%2$s». To undo it, take it out of the ignored parameters in the page cache settings."
 msgstr "%1$s: Tracking-Parameter „%2$s“ wird ignoriert. Zum Rückgängigmachen entferne ihn aus den ignorierten Parametern in den Einstellungen des Seiten-Caches."
 
-#: includes/admin/trait-cache.php:1910
+#: includes/admin/trait-cache.php:1912
 msgid "Requests by outcome"
 msgstr "Anfragen nach Ergebnis"
 
-#: includes/admin/trait-cache.php:1919
+#: includes/admin/trait-cache.php:1921
 msgid "Outcome"
 msgstr "Ergebnis"
 
-#: includes/admin/trait-cache.php:1919
+#: includes/admin/trait-cache.php:1921
 msgid "Last 24 hours"
 msgstr "Letzte 24 Stunden"
 
-#: includes/admin/trait-cache.php:1919
+#: includes/admin/trait-cache.php:1921
 msgid "Last 7 days"
 msgstr "Letzte 7 Tage"
 
-#: includes/admin/trait-cache.php:1934
+#: includes/admin/trait-cache.php:1936
 msgid "Samples by reason"
 msgstr "Stichproben nach Grund"
 
-#: includes/admin/trait-cache.php:1935
+#: includes/admin/trait-cache.php:1937
 msgid "Estimated from one request in every 20, so small numbers are rough. Only the path is recorded, never the query string; a parameter or a cookie by its name, never its value."
 msgstr "Geschätzt aus einer von 20 Anfragen, kleine Zahlen sind daher grob. Gespeichert wird nur der Pfad, nie der Query-String; ein Parameter oder ein Cookie nur mit Namen, nie mit Wert."
 
 #. translators: 1: outcome, 2: estimated number of requests.
-#: includes/admin/trait-cache.php:1950
+#: includes/admin/trait-cache.php:1952
 #, php-format
 msgid "%1$s (about %2$s)"
 msgstr "%1$s (etwa %2$s)"
 
-#: includes/admin/trait-cache.php:1956
+#: includes/admin/trait-cache.php:1958
 msgid "Cause"
 msgstr "Ursache"
 
-#: includes/admin/trait-cache.php:1957
+#: includes/admin/trait-cache.php:1959
 msgid "Path"
 msgstr "Pfad"
 
-#: includes/admin/trait-cache.php:1963
+#: includes/admin/trait-cache.php:1965
 msgid "Estimated requests"
 msgstr "Geschätzte Anfragen"
 
 #. translators: 1: query parameter name, 2: estimated number of requests.
-#: includes/admin/trait-cache.php:1991
+#: includes/admin/trait-cache.php:1993
 #, php-format
 msgid "The tracking parameter «%1$s» kept about %2$s requests out of the cache. WPOptimizing will ignore it at its next housekeeping, so links that carry it get the cached page."
 msgstr "Der Tracking-Parameter „%1$s“ hat etwa %2$s Anfragen aus dem Cache gehalten. WPOptimizing ignoriert ihn bei der nächsten Wartung, sodass Links mit ihm die zwischengespeicherte Seite erhalten."
 
 #. translators: 1: query parameter name, 2: estimated number of requests.
-#: includes/admin/trait-cache.php:1995
+#: includes/admin/trait-cache.php:1997
 #, php-format
 msgid "About %2$s requests carried the parameter «%1$s», which is not cached. If the page looks the same with and without it, ignore it; if it changes the page (a filter or a sort order), cache one copy per value."
 msgstr "Etwa %2$s Anfragen trugen den Parameter „%1$s“, der nicht zwischengespeichert wird. Wenn die Seite mit und ohne ihn gleich aussieht, ignoriere ihn; wenn er die Seite ändert (ein Filter oder eine Sortierung), speichere eine Kopie pro Wert."
 
-#: includes/admin/trait-cache.php:2000
+#: includes/admin/trait-cache.php:2002
 msgid "Ignore it"
 msgstr "Ignorieren"
 
-#: includes/admin/trait-cache.php:2001
+#: includes/admin/trait-cache.php:2003
 msgid "Cache one copy per value"
 msgstr "Eine Kopie pro Wert"
 
 #. translators: 1: host name, 2: estimated number of requests, 3: filter name.
-#: includes/admin/trait-cache.php:2007
+#: includes/admin/trait-cache.php:2009
 #, php-format
 msgid "About %2$s requests came for «%1$s», a name this site does not answer to as its own, and they were not cached. If that domain shows this site, add it with the filter %3$s."
 msgstr "Etwa %2$s Anfragen kamen für „%1$s“, einen Namen, den diese Website nicht als eigenen kennt, und wurden nicht zwischengespeichert. Wenn diese Domain diese Website zeigt, füge sie mit dem Filter %3$s hinzu."
 
 #. translators: %s: estimated number of requests.
-#: includes/admin/trait-cache.php:2014
+#: includes/admin/trait-cache.php:2016
 #, php-format
 msgid "About %s requests came for the server's address instead of the site's name, usually bots trying it. Nothing to do."
 msgstr "Etwa %s Anfragen gingen an die Adresse des Servers statt an den Namen der Website, meist Bots, die es versuchen. Nichts zu tun."
 
 #. translators: 1: Cache-Control header value, 2: estimated number of pages, 3: most frequent path.
-#: includes/admin/trait-cache.php:2019
+#: includes/admin/trait-cache.php:2021
 #, php-format
 msgid "About %2$s pages were not cached because they answer «Cache-Control: %1$s», which forbids shared caches. It usually comes from a plugin that starts a session on every page. The most frequent: %3$s"
 msgstr "Etwa %2$s Seiten wurden nicht zwischengespeichert, weil sie „Cache-Control: %1$s“ senden, was gemeinsame Caches verbietet. Das kommt meist von einem Plugin, das auf jeder Seite eine Sitzung startet. Am häufigsten: %3$s"
 
 #. translators: 1: cookie names, 2: estimated number of pages, 3: most frequent path.
-#: includes/admin/trait-cache.php:2029
+#: includes/admin/trait-cache.php:2031
 #, php-format
 msgid "About %2$s pages were not cached because they hand the visitor the cookie %1$s, and a page that does cannot be shared. The most frequent: %3$s"
 msgstr "Etwa %2$s Seiten wurden nicht zwischengespeichert, weil sie dem Besucher das Cookie %1$s geben, und eine solche Seite kann nicht geteilt werden. Am häufigsten: %3$s"
 
 #. translators: 1: HTTP status code, 2: estimated number of pages.
-#: includes/admin/trait-cache.php:2037
+#: includes/admin/trait-cache.php:2039
 #, php-format
 msgid "About %2$s pages answered with error %1$s. An error is never cached, so every visitor waits for it again: look at the server's error log."
 msgstr "Etwa %2$s Seiten antworteten mit Fehler %1$s. Ein Fehler wird nie zwischengespeichert, also wartet jeder Besucher erneut darauf: sieh dir das Fehlerprotokoll des Servers an."
 
 #. translators: 1: preload visits, 2: visitors' requests.
-#: includes/admin/trait-cache.php:2042
+#: includes/admin/trait-cache.php:2044
 #, php-format
 msgid "The preload made %1$s visits in 7 days, more than twice the %2$s requests from visitors. A longer page lifetime or fewer preloaded pages would save the server that work."
 msgstr "Das Vorladen hat in 7 Tagen %1$s Besuche gemacht, mehr als das Doppelte der %2$s Anfragen von Besuchern. Eine längere Lebensdauer der Seiten oder weniger vorgeladene Seiten würden dem Server diese Arbeit sparen."
 
 #. translators: %s: query parameter name.
-#: includes/admin/trait-cache.php:2067
+#: includes/admin/trait-cache.php:2069
 #, php-format
 msgid "The parameter «%s» is now ignored by the page cache."
 msgstr "Der Seiten-Cache ignoriert jetzt den Parameter „%s“."
 
 #. translators: %s: query parameter name.
-#: includes/admin/trait-cache.php:2067
+#: includes/admin/trait-cache.php:2069
 #, php-format
 msgid "The page cache now keeps one copy per value of «%s»."
 msgstr "Der Seiten-Cache speichert jetzt eine Kopie pro Wert von „%s“."
 
-#: includes/admin/trait-cache.php:2073
+#: includes/admin/trait-cache.php:2075
 msgid "Nothing changed."
 msgstr "Nichts geändert."
 
-#: includes/admin/trait-cache.php:2085
+#: includes/admin/trait-cache.php:2087
 msgid "Served from the cache (HIT)"
 msgstr "Aus dem Cache ausgeliefert (HIT)"
 
-#: includes/admin/trait-cache.php:2086
+#: includes/admin/trait-cache.php:2088
 msgid "Served an expired copy while it was rebuilt (STALE)"
 msgstr "Abgelaufene Kopie ausgeliefert, während sie neu erzeugt wurde (STALE)"
 
-#: includes/admin/trait-cache.php:2087
+#: includes/admin/trait-cache.php:2089
 msgid "Browser copy still valid (304)"
 msgstr "Browserkopie noch gültig (304)"
 
-#: includes/admin/trait-cache.php:2088
+#: includes/admin/trait-cache.php:2090
 msgid "Rendered and stored (MISS)"
 msgstr "Erzeugt und gespeichert (MISS)"
 
-#: includes/admin/trait-cache.php:2089
+#: includes/admin/trait-cache.php:2091
 msgid "HEAD request with no copy yet"
 msgstr "HEAD-Anfrage ohne vorhandene Kopie"
 
-#: includes/admin/trait-cache.php:2090
+#: includes/admin/trait-cache.php:2092
 msgid "Preload visits (not part of the share)"
 msgstr "Besuche des Vorladens (nicht Teil der Quote)"
 
-#: includes/admin/trait-cache.php:2091
+#: includes/admin/trait-cache.php:2093
 msgid "Not cached: method other than GET or HEAD"
 msgstr "Nicht gecacht: andere Methode als GET oder HEAD"
 
-#: includes/admin/trait-cache.php:2092
+#: includes/admin/trait-cache.php:2094
 msgid "Not cached: logged-in user"
 msgstr "Nicht gecacht: angemeldeter Benutzer"
 
-#: includes/admin/trait-cache.php:2093
+#: includes/admin/trait-cache.php:2095
 msgid "Not cached: cookie that prevents caching (cart, password, commenter or your own list)"
 msgstr "Nicht gecacht: Cookie, das Caching verhindert (Warenkorb, Passwort, Kommentator oder deine eigene Liste)"
 
-#: includes/admin/trait-cache.php:2094
+#: includes/admin/trait-cache.php:2096
 msgid "Not cached: excluded browser or bot"
 msgstr "Nicht gecacht: ausgeschlossener Browser oder Bot"
 
-#: includes/admin/trait-cache.php:2095
+#: includes/admin/trait-cache.php:2097
 msgid "Not cached: dynamic file (wp-cron.php, admin-ajax.php, sitemaps…)"
 msgstr "Nicht gecacht: dynamische Datei (wp-cron.php, admin-ajax.php, Sitemaps…)"
 
-#: includes/admin/trait-cache.php:2096
+#: includes/admin/trait-cache.php:2098
 msgid "Not cached: excluded URL (feeds, REST API or your own list)"
 msgstr "Nicht gecacht: ausgeschlossene URL (Feeds, REST-API oder deine eigene Liste)"
 
-#: includes/admin/trait-cache.php:2097
+#: includes/admin/trait-cache.php:2099
 msgid "Not cached: query string not allowed"
 msgstr "Nicht gecacht: Abfrageparameter nicht erlaubt"
 
-#: includes/admin/trait-cache.php:2098
+#: includes/admin/trait-cache.php:2100
 msgid "Not cached: tracking parameters in the URL (the clean copy is still served)"
 msgstr "Nicht zwischengespeichert: Tracking-Parameter in der URL (die saubere Kopie wird weiterhin ausgeliefert)"
 
-#: includes/admin/trait-cache.php:2099
+#: includes/admin/trait-cache.php:2101
 msgid "Not cached: host name this site does not answer to"
 msgstr "Nicht gecacht: Hostname, auf den diese Website nicht antwortet"
 
-#: includes/admin/trait-cache.php:2100
+#: includes/admin/trait-cache.php:2102
 msgid "Not cached: currency or country cookie with an unknown value"
 msgstr "Nicht gecacht: Währungs- oder Länder-Cookie mit unbekanntem Wert"
 
-#: includes/admin/trait-cache.php:2101
+#: includes/admin/trait-cache.php:2103
 msgid "Not cached: the page was sent in pieces before it ended"
 msgstr "Nicht gecacht: die Seite wurde in Teilen gesendet, bevor sie fertig war"
 
-#: includes/admin/trait-cache.php:2102
+#: includes/admin/trait-cache.php:2104
 msgid "Not cached: admin screen"
 msgstr "Nicht gecacht: Admin-Bildschirm"
 
-#: includes/admin/trait-cache.php:2103
+#: includes/admin/trait-cache.php:2105
 msgid "Not cached: page not found"
 msgstr "Nicht gecacht: Seite nicht gefunden"
 
-#: includes/admin/trait-cache.php:2104
+#: includes/admin/trait-cache.php:2106
 msgid "Not cached: search results"
 msgstr "Nicht gecacht: Suchergebnisse"
 
-#: includes/admin/trait-cache.php:2105
+#: includes/admin/trait-cache.php:2107
 msgid "Not cached: feed"
 msgstr "Nicht gecacht: Feed"
 
-#: includes/admin/trait-cache.php:2106
+#: includes/admin/trait-cache.php:2108
 msgid "Not cached: the page asked not to be cached (DONOTCACHEPAGE)"
 msgstr "Nicht gecacht: die Seite hat verlangt, nicht gecacht zu werden (DONOTCACHEPAGE)"
 
-#: includes/admin/trait-cache.php:2107
+#: includes/admin/trait-cache.php:2109
 msgid "Not cached: excluded page"
 msgstr "Nicht gecacht: ausgeschlossene Seite"
 
-#: includes/admin/trait-cache.php:2108
+#: includes/admin/trait-cache.php:2110
 msgid "Not cached: excluded page type"
 msgstr "Nicht gecacht: ausgeschlossener Seitentyp"
 
-#: includes/admin/trait-cache.php:2109
+#: includes/admin/trait-cache.php:2111
 msgid "Not cached: the response sets a cookie"
 msgstr "Nicht gecacht: die Antwort setzt ein Cookie"
 
-#: includes/admin/trait-cache.php:2110
+#: includes/admin/trait-cache.php:2112
 msgid "Not cached: the response forbids shared caches (private or no-store)"
 msgstr "Nicht gecacht: die Antwort verbietet gemeinsame Caches (private oder no-store)"
 
-#: includes/admin/trait-cache.php:2111
+#: includes/admin/trait-cache.php:2113
 msgid "Not cached: HTTP status other than 200"
 msgstr "Nicht gecacht: HTTP-Status ungleich 200"
 
-#: includes/admin/trait-cache.php:2112
+#: includes/admin/trait-cache.php:2114
 msgid "Not cached: not a complete HTML page"
 msgstr "Nicht gecacht: keine vollständige HTML-Seite"
 
-#: includes/admin/trait-cache.php:2113
+#: includes/admin/trait-cache.php:2115
 msgid "Not cached: the settings changed while the page was rendered"
 msgstr "Nicht gecacht: die Einstellungen haben sich geändert, während die Seite erzeugt wurde"
 
-#: includes/admin/trait-cache.php:2114
+#: includes/admin/trait-cache.php:2116
 msgid "Not cached: the page was cut short (the visitor left, the time limit or a fatal error)"
 msgstr "Nicht zwischengespeichert: die Seite wurde mittendrin abgebrochen (Besucher gegangen, Zeitlimit oder schwerer Fehler)"
 
-#: includes/admin/trait-cache.php:2115
+#: includes/admin/trait-cache.php:2117
 msgid "Not cached: the page was purged while it was rendered"
 msgstr "Nicht gecacht: Die Seite wurde während der Erstellung geleert"
 
-#: includes/admin/trait-cache.php:2116
+#: includes/admin/trait-cache.php:2118
 msgid "Not cached: too many currency copies of the same URL"
 msgstr "Nicht gecacht: zu viele Währungskopien derselben URL"
 
-#: includes/admin/trait-cache.php:2117
+#: includes/admin/trait-cache.php:2119
 msgid "Not cached: other reason"
 msgstr "Nicht gecacht: anderer Grund"
 
-#: includes/admin/trait-cache.php:2160
+#: includes/admin/trait-cache.php:2162
 msgid "Speed up the admin and the front end with a persistent object cache and per-request query deduplication — safe, reversible and free. Full-page HTML caching is available too, but it is opt-in and off by default, so nothing ever serves a stale page unless you turn it on."
 msgstr "Beschleunige das Backend und das Frontend mit einem persistenten Objekt-Cache und Query-Deduplizierung pro Anfrage — sicher, umkehrbar und kostenlos. Auch vollständiges HTML-Seiten-Caching ist verfügbar, aber optional und standardmäßig aus, sodass nie eine veraltete Seite ausgeliefert wird, außer du aktivierst es."
 
-#: includes/admin/trait-cache.php:2191
+#: includes/admin/trait-cache.php:2193
 msgid "This site is served through Cloudflare, which keeps its own copy of your pages and files. Connect it so WPOptimizing purges it along with the other caches."
 msgstr "Diese Website wird über Cloudflare ausgeliefert, das eine eigene Kopie deiner Seiten und Dateien vorhält. Verbinde es, damit WPOptimizing sie zusammen mit den anderen Caches leert."
 
-#: includes/admin/trait-cache.php:2192
+#: includes/admin/trait-cache.php:2194
 msgid "Set up Cloudflare"
 msgstr "Cloudflare einrichten"
 
-#: includes/admin/trait-cache.php:2218
+#: includes/admin/trait-cache.php:2220
 msgid "A persistent object cache stores the results of expensive database queries in memory (or on disk). It uses your server cache (Redis or Memcached) when available, APCu if you choose it, and a self-contained SQLite store otherwise."
 msgstr "Ein persistenter Objekt-Cache speichert die Ergebnisse aufwändiger Datenbankabfragen im Arbeitsspeicher (oder auf der Festplatte). Er nutzt den Cache deines Servers (Redis oder Memcached), sofern verfügbar, APCu, wenn du es auswählst, andernfalls einen eigenständigen SQLite-Speicher."
 
-#: includes/admin/trait-cache.php:2230 includes/admin/trait-cache.php:2393
-#: includes/admin/trait-cache.php:2729
+#: includes/admin/trait-cache.php:2232 includes/admin/trait-cache.php:2395
+#: includes/admin/trait-cache.php:2731
 msgctxt "state of a cache"
 msgid "Active"
 msgstr "Aktiv"
 
-#: includes/admin/trait-cache.php:2233 includes/admin/trait-cache.php:2396
-#: includes/admin/trait-cache.php:2730
+#: includes/admin/trait-cache.php:2235 includes/admin/trait-cache.php:2398
+#: includes/admin/trait-cache.php:2732
 msgid "Not active"
 msgstr "Nicht aktiv"
 
-#: includes/admin/trait-cache.php:2239
+#: includes/admin/trait-cache.php:2241
 msgid "Active backend"
 msgstr "Aktives Backend"
 
-#: includes/admin/trait-cache.php:2260
+#: includes/admin/trait-cache.php:2262
 msgid "Available backends"
 msgstr "Verfügbare Backends"
 
-#: includes/admin/trait-cache.php:2273
+#: includes/admin/trait-cache.php:2275
 msgid "Hits / misses (this request)"
 msgstr "Treffer / Fehlversuche (diese Anfrage)"
 
 #. translators: 1: hit count, 2: miss count, 3: hit ratio percentage.
-#: includes/admin/trait-cache.php:2277
+#: includes/admin/trait-cache.php:2279
 #, php-format
 msgid "%1$s hits · %2$s misses · %3$d%% hit rate"
 msgstr "%1$s Treffer · %2$s Fehlversuche · %3$d %% Trefferquote"
 
-#: includes/admin/trait-cache.php:2297
+#: includes/admin/trait-cache.php:2299
 msgid "WPOptimizing detects your host or plugin page cache and purges it automatically after a cleanup (and from the toolbar “Clear all caches”), so visitors never see stale content. Its own page cache, in this tab, is optional and does not run alongside another one."
 msgstr "WPOptimizing erkennt den Seiten-Cache deines Hosts oder Plugins und leert ihn nach einer Bereinigung automatisch (und über die Schaltfläche „Alle Caches leeren“ in der Werkzeugleiste), damit Besucher nie veraltete Inhalte sehen. Sein eigener Seiten-Cache in diesem Tab ist optional und läuft nicht parallel zu einem anderen."
 
-#: includes/admin/trait-cache.php:2299
+#: includes/admin/trait-cache.php:2301
 msgid "Detected page caches"
 msgstr "Erkannte Seiten-Caches"
 
-#: includes/admin/trait-cache.php:2303
+#: includes/admin/trait-cache.php:2305
 msgid "Integration"
 msgstr "Integration"
 
-#: includes/admin/trait-cache.php:2306
+#: includes/admin/trait-cache.php:2308
 msgid "Auto-purges on changes"
 msgstr "Wird bei Änderungen automatisch geleert"
 
-#: includes/admin/trait-cache.php:2307
+#: includes/admin/trait-cache.php:2309
 msgid "Purged after cleanup and from the toolbar"
 msgstr "Wird nach der Bereinigung und über die Werkzeugleiste geleert"
 
-#: includes/admin/trait-cache.php:2317
+#: includes/admin/trait-cache.php:2319
 msgid "A newer version of the object cache drop-in is available. Update to get the latest fixes and backends."
 msgstr "Eine neuere Version des Objekt-Cache-Drop-ins ist verfügbar. Aktualisiere für die neuesten Korrekturen und Backends."
 
-#: includes/admin/trait-cache.php:2332
+#: includes/admin/trait-cache.php:2334
 msgid "Only a network administrator can enable or disable the object cache on this multisite network."
 msgstr "Nur ein Netzwerkadministrator kann den Objekt-Cache in diesem Multisite-Netzwerk aktivieren oder deaktivieren."
 
-#: includes/admin/trait-cache.php:2336 includes/admin/trait-cache.php:2949
+#: includes/admin/trait-cache.php:2338 includes/admin/trait-cache.php:2951
 msgid "Update drop-in"
 msgstr "Drop-in aktualisieren"
 
-#: includes/admin/trait-cache.php:2339
+#: includes/admin/trait-cache.php:2341
 msgid "Disable object cache"
 msgstr "Objekt-Cache deaktivieren"
 
-#: includes/admin/trait-cache.php:2341 includes/admin/trait-cache.php:2347
+#: includes/admin/trait-cache.php:2343 includes/admin/trait-cache.php:2349
 msgid "Clear cache now"
 msgstr "Cache jetzt leeren"
 
-#: includes/admin/trait-cache.php:2343
+#: includes/admin/trait-cache.php:2345
 msgid "Enable object cache"
 msgstr "Objekt-Cache aktivieren"
 
-#: includes/admin/trait-cache.php:2359
+#: includes/admin/trait-cache.php:2361
 msgid "A page cache serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress."
 msgstr "Ein Seiten-Cache liefert anonymen Besuchern eine statische HTML-Kopie jeder Seite, sodass die meisten Anfragen WordPress gar nicht erst starten."
 
-#: includes/admin/trait-cache.php:2367
+#: includes/admin/trait-cache.php:2369
 msgid "On a multisite network the page cache is part of Pro and needs an active license."
 msgstr "In einem Multisite-Netzwerk ist der Seiten-Cache Teil von Pro und erfordert eine aktive Lizenz."
 
-#: includes/admin/trait-cache.php:2384
+#: includes/admin/trait-cache.php:2386
 msgid "Serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress — the single biggest speed win. Opt-in and off by default: logged-in users, carts, checkout, admin, feeds and any dynamic request are never cached, and the cache is purged automatically whenever content changes."
 msgstr "Liefert anonymen Besuchern eine statische HTML-Kopie jeder Seite, sodass die meisten Anfragen WordPress gar nicht erst starten — der größte Geschwindigkeitsgewinn. Optional und standardmäßig aus: angemeldete Benutzer, Warenkörbe, Kasse, Admin, Feeds und jede dynamische Anfrage werden nie gecacht, und der Cache wird bei Inhaltsänderungen automatisch geleert."
 
 #. translators: %s: cache files and folders.
-#: includes/admin/trait-cache.php:2397
+#: includes/admin/trait-cache.php:2399
 #, php-format
 msgid "The web server cannot write to %s: no page is stored there until they belong to its user again."
 msgstr "Der Webserver kann nicht in %s schreiben: Dort wird keine Seite gespeichert, bis diese wieder seinem Benutzer gehören."
 
-#: includes/admin/trait-cache.php:2400
+#: includes/admin/trait-cache.php:2402
 msgid "WP_CACHE constant"
 msgstr "Konstante WP_CACHE"
 
-#: includes/admin/trait-cache.php:2401
+#: includes/admin/trait-cache.php:2403
 msgid "Defined"
 msgstr "Definiert"
 
-#: includes/admin/trait-cache.php:2401
+#: includes/admin/trait-cache.php:2403
 msgid "Not defined"
 msgstr "Nicht definiert"
 
 #. translators: %s: detected page-cache plugin names.
-#: includes/admin/trait-cache.php:2412
+#: includes/admin/trait-cache.php:2414
 #, php-format
 msgid "Another page cache is active: %s. Disable it before enabling ours to avoid two caches fighting over the same page."
 msgstr "Ein anderer Seiten-Cache ist aktiv: %s. Deaktiviere ihn, bevor du unseren aktivierst, damit sich nicht zwei Caches um dieselbe Seite streiten."
 
-#: includes/admin/trait-cache.php:2428
+#: includes/admin/trait-cache.php:2430
 msgid "Only a network administrator can manage the page cache on this multisite network."
 msgstr "Nur ein Netzwerk-Administrator kann den Seiten-Cache in diesem Multisite-Netzwerk verwalten."
 
-#: includes/admin/trait-cache.php:2430
+#: includes/admin/trait-cache.php:2432
 msgid "Disable page cache"
 msgstr "Seiten-Cache deaktivieren"
 
-#: includes/admin/trait-cache.php:2432
+#: includes/admin/trait-cache.php:2434
 msgid "Clear page cache now"
 msgstr "Seiten-Cache jetzt leeren"
 
-#: includes/admin/trait-cache.php:2434
+#: includes/admin/trait-cache.php:2436
 msgid "Enable page cache"
 msgstr "Seiten-Cache aktivieren"
 
-#: includes/admin/trait-cache.php:2462
+#: includes/admin/trait-cache.php:2464
 msgid "WP-Cron is running late: a scheduled task has been waiting for more than 10 minutes. WP-Cron depends on visits that reach WordPress, and most visits are now answered from the cache. Set a system cron that calls wp-cron.php every minute."
 msgstr "WP-Cron hängt hinterher: Eine geplante Aufgabe wartet seit mehr als 10 Minuten. WP-Cron hängt von Besuchen ab, die WordPress erreichen, und die meisten Besuche werden jetzt aus dem Cache beantwortet. Richte einen System-Cron ein, der wp-cron.php jede Minute aufruft."
 
-#: includes/admin/trait-cache.php:2471
+#: includes/admin/trait-cache.php:2473
 msgid "Rebuilds the cached pages in the background after they are cleared, so the next visitor gets the fast copy instead of waiting for WordPress. It visits a few pages at a time and waits while the server is busy."
 msgstr "Baut die zwischengespeicherten Seiten nach dem Leeren im Hintergrund neu auf, damit der nächste Besucher die schnelle Kopie erhält, statt auf WordPress zu warten. Es ruft jeweils nur wenige Seiten auf und wartet, solange der Server ausgelastet ist."
 
-#: includes/admin/trait-cache.php:2474
+#: includes/admin/trait-cache.php:2476
 msgid "Pages waiting"
 msgstr "Wartende Seiten"
 
-#: includes/admin/trait-cache.php:2478
+#: includes/admin/trait-cache.php:2480
 msgid "Last run"
 msgstr "Letzter Lauf"
 
 #. translators: 1: date and time, 2: number of pages.
-#: includes/admin/trait-cache.php:2482
+#: includes/admin/trait-cache.php:2484
 #, php-format
 msgid "%1$s (%2$s page)"
 msgid_plural "%1$s (%2$s pages)"
 msgstr[0] "%1$s (%2$s Seite)"
 msgstr[1] "%1$s (%2$s Seiten)"
 
-#: includes/admin/trait-cache.php:2491
+#: includes/admin/trait-cache.php:2493
 msgid "Pages found in the sitemap"
 msgstr "In der Sitemap gefundene Seiten"
 
-#: includes/admin/trait-cache.php:2494
+#: includes/admin/trait-cache.php:2496
 msgid "Pages that could not be preloaded"
 msgstr "Seiten, die nicht vorgeladen werden konnten"
 
 #. translators: 1: page address, 2: HTTP status code (0 when there was no answer).
-#: includes/admin/trait-cache.php:2497
+#: includes/admin/trait-cache.php:2499
 #, php-format
 msgid "%1$s (HTTP %2$s)"
 msgstr "%1$s (HTTP %2$s)"
 
-#: includes/admin/trait-cache.php:2503 includes/importers/importer.php:707
+#: includes/admin/trait-cache.php:2505 includes/importers/importer.php:707
 msgid "Rebuild pages automatically after they are cleared"
 msgstr "Seiten nach dem Leeren automatisch neu aufbauen"
 
-#: includes/admin/trait-cache.php:2505
+#: includes/admin/trait-cache.php:2507
 msgid "Preload now"
 msgstr "Jetzt vorladen"
 
-#: includes/admin/trait-cache.php:2508
+#: includes/admin/trait-cache.php:2510
 msgid "Also preload the pages listed in the site's sitemap"
 msgstr "Auch die in der Sitemap der Website aufgeführten Seiten vorladen"
 
-#: includes/admin/trait-cache.php:2518
+#: includes/admin/trait-cache.php:2520
 msgid "Extra rules on top of the automatic ones (which can never be removed). One entry per line."
 msgstr "Zusätzliche Regeln zu den automatischen (die nie entfernt werden können). Ein Eintrag pro Zeile."
 
-#: includes/admin/trait-cache.php:2521 includes/importers/importer.php:708
+#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:708
 msgid "Never cache these URL paths"
 msgstr "Diese URL-Pfade nie cachen"
 
-#: includes/admin/trait-cache.php:2521
+#: includes/admin/trait-cache.php:2523
 msgid "e.g. /my-dynamic-page/"
 msgstr "z. B. /meine-dynamische-seite/"
 
-#: includes/admin/trait-cache.php:2522 includes/importers/importer.php:709
+#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:709
 msgid "Never cache when these cookies are present"
 msgstr "Nie cachen, wenn diese Cookies vorhanden sind"
 
-#: includes/admin/trait-cache.php:2522
+#: includes/admin/trait-cache.php:2524
 msgid "cookie name fragment, e.g. my_membership_"
 msgstr "Cookie-Namensfragment, z. B. my_membership_"
 
-#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:710
+#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:710
 msgid "Still cache with these query parameters"
 msgstr "Trotz dieser Query-Parameter cachen"
 
-#: includes/admin/trait-cache.php:2523
+#: includes/admin/trait-cache.php:2525
 msgid "parameter name, e.g. currency"
 msgstr "Parametername, z. B. currency"
 
-#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:711
+#: includes/admin/trait-cache.php:2526 includes/importers/importer.php:711
 msgid "Also ignore these tracking parameters (the page is cached as if they were not there)"
 msgstr "Diese Tracking-Parameter ebenfalls ignorieren (die Seite wird zwischengespeichert, als wären sie nicht da)"
 
-#: includes/admin/trait-cache.php:2524
+#: includes/admin/trait-cache.php:2526
 msgid "parameter name, e.g. ref"
 msgstr "Parametername, z. B. ref"
 
-#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:712
+#: includes/admin/trait-cache.php:2527 includes/importers/importer.php:712
 msgid "Never cache for these browsers or bots"
 msgstr "Für diese Browser oder Bots nie cachen"
 
-#: includes/admin/trait-cache.php:2525
+#: includes/admin/trait-cache.php:2527
 msgid "part of the user agent, e.g. Lighthouse"
 msgstr "Teil des User-Agents, z. B. Lighthouse"
 
-#: includes/admin/trait-cache.php:2531
+#: includes/admin/trait-cache.php:2533
 msgid "Also cache these text files generated by WordPress (only kept when the answer is text or XML and the same for everybody)"
 msgstr "Auch diese von WordPress erzeugten Textdateien zwischenspeichern (nur wenn die Antwort Text oder XML und für alle gleich ist)"
 
-#: includes/admin/trait-cache.php:2531
+#: includes/admin/trait-cache.php:2533
 msgid "file name from the site's address, * for any characters, e.g. ai.txt"
 msgstr "Dateiname ab der Adresse der Website, * für beliebige Zeichen, z. B. ai.txt"
 
-#: includes/admin/trait-cache.php:2532
+#: includes/admin/trait-cache.php:2534
 msgid "Also cache these REST API routes, for visitors who are not logged in (only routes whose answer is the same for everybody)"
 msgstr "Auch diese REST-API-Routen cachen, für nicht angemeldete Besucher (nur Routen, deren Antwort für alle gleich ist)"
 
-#: includes/admin/trait-cache.php:2532
+#: includes/admin/trait-cache.php:2534
 msgid "route after /wp-json/, e.g. my-plugin/v1/settings"
 msgstr "Route nach /wp-json/, z. B. mein-plugin/v1/settings"
 
-#: includes/admin/trait-cache.php:2546
+#: includes/admin/trait-cache.php:2548
 msgid "Also cache llms.txt, robots.txt, the XML sitemaps and Markdown copies generated by WordPress or a plugin (only kept when the answer is text or XML and the same for everybody, and purged with any content change)"
 msgstr "Auch llms.txt, robots.txt, die XML-Sitemaps und Markdown-Kopien zwischenspeichern, die WordPress oder ein Plugin erzeugt (nur wenn die Antwort Text oder XML und für alle gleich ist; bei jeder Inhaltsänderung geleert)"
 
-#: includes/admin/trait-cache.php:2551
+#: includes/admin/trait-cache.php:2553
 msgid "Mobile devices"
 msgstr "Mobilgeräte"
 
-#: includes/admin/trait-cache.php:2552
+#: includes/admin/trait-cache.php:2554
 msgid "Turn this on only if your theme shows phones a different page, for example another menu or fewer sections. Pages are then cached twice, once for phones and once for computers."
 msgstr "Aktiviere dies nur, wenn dein Theme auf Smartphones eine andere Seite zeigt, etwa ein anderes Menü oder weniger Bereiche. Die Seiten werden dann doppelt zwischengespeichert: einmal für Smartphones und einmal für Computer."
 
-#: includes/admin/trait-cache.php:2554 includes/importers/importer.php:713
+#: includes/admin/trait-cache.php:2556 includes/importers/importer.php:713
 msgid "Separate cache for mobile devices"
 msgstr "Separater Cache für Mobilgeräte"
 
-#: includes/admin/trait-cache.php:2566
+#: includes/admin/trait-cache.php:2568
 msgid "HTML minification"
 msgstr "HTML-Minifizierung"
 
-#: includes/admin/trait-cache.php:2567
+#: includes/admin/trait-cache.php:2569
 msgid "Removes ordinary HTML comments, spaces at the end of lines and repeated empty lines from the cached copy. The spaces between tags, attributes, scripts, styles and preformatted text are never touched, and the page is stored as it was if anything looks unusual."
 msgstr "Entfernt aus der zwischengespeicherten Kopie gewöhnliche HTML-Kommentare, Leerzeichen am Zeilenende und wiederholte Leerzeilen. Leerzeichen zwischen Tags, Attribute, Skripte, Stile und vorformatierter Text werden nie angetastet, und wenn etwas ungewöhnlich aussieht, wird die Seite unverändert gespeichert."
 
-#: includes/admin/trait-cache.php:2569 includes/importers/importer.php:714
+#: includes/admin/trait-cache.php:2571 includes/importers/importer.php:714
 msgid "Minify the HTML of cached pages"
 msgstr "HTML der zwischengespeicherten Seiten minifizieren"
 
-#: includes/admin/trait-cache.php:2571
+#: includes/admin/trait-cache.php:2573
 msgid "Keep HTML comments containing"
 msgstr "HTML-Kommentare behalten, die Folgendes enthalten"
 
-#: includes/admin/trait-cache.php:2572
+#: includes/admin/trait-cache.php:2574
 msgid "part of the comment, e.g. ko foreach"
 msgstr "Teil des Kommentars, z. B. ko foreach"
 
-#: includes/admin/trait-cache.php:2574
+#: includes/admin/trait-cache.php:2576
 msgid "Conditional comments, comments starting with <code>&lt;!--!</code> and anything between <code>&lt;!--noptimize--&gt;</code> and <code>&lt;!--/noptimize--&gt;</code> are always kept. One entry per line."
 msgstr "Bedingte Kommentare, Kommentare, die mit <code>&lt;!--!</code> beginnen, und alles zwischen <code>&lt;!--noptimize--&gt;</code> und <code>&lt;!--/noptimize--&gt;</code> bleiben immer erhalten. Ein Eintrag pro Zeile."
 
-#: includes/admin/trait-cache.php:2579
+#: includes/admin/trait-cache.php:2581
 msgid "Serve without PHP"
 msgstr "Ohne PHP ausliefern"
 
-#: includes/admin/trait-cache.php:2580
+#: includes/admin/trait-cache.php:2582
 msgid "The web server answers from the cached file directly, without starting PHP: faster pages and far more visitors at once on the same server. Only pages that need nothing else from PHP are served this way (no currency or query string; security headers sent from PHP go with them when every page sends the same; phones get their own copy when it is on); the rest keep going through PHP as now."
 msgstr "Der Webserver antwortet direkt mit der gespeicherten Datei, ohne PHP zu starten: schnellere Seiten und weit mehr gleichzeitige Besucher auf demselben Server. Nur Seiten, die sonst nichts von PHP brauchen, werden so ausgeliefert (keine Währung, keine Parameter in der Adresse; von PHP gesendete Sicherheits-Header werden mitgeschickt, wenn alle Seiten dieselben senden; Mobilgeräte erhalten ihre eigene Kopie, wenn das aktiv ist); der Rest läuft weiterhin über PHP."
 
-#: includes/admin/trait-cache.php:2589
+#: includes/admin/trait-cache.php:2591
 msgid "On a multisite network this is only available with Apache or LiteSpeed. Pages are served through PHP, from the cache."
 msgstr "In einem Multisite-Netzwerk ist dies nur mit Apache oder LiteSpeed verfügbar. Die Seiten werden über PHP aus dem Cache ausgeliefert."
 
-#: includes/admin/trait-cache.php:2594
+#: includes/admin/trait-cache.php:2596
 msgid "On: the web server serves this site's cached pages. Only a network administrator can switch it off, because the rules are in the .htaccess shared by every site of the network."
 msgstr "Aktiv: Der Webserver liefert die gespeicherten Seiten dieser Website aus. Nur ein Netzwerk-Administrator kann es abschalten, weil die Regeln in der .htaccess stehen, die alle Websites des Netzwerks teilen."
 
-#: includes/admin/trait-cache.php:2595
+#: includes/admin/trait-cache.php:2597
 msgid "Off. Only a network administrator can switch it on, because the rules go into the .htaccess shared by every site of the network."
 msgstr "Aus. Nur ein Netzwerk-Administrator kann es einschalten, weil die Regeln in die .htaccess kommen, die alle Websites des Netzwerks teilen."
 
-#: includes/admin/trait-cache.php:2598
+#: includes/admin/trait-cache.php:2600
 msgid "Serve cached pages straight from the web server (adds rules to .htaccess, backed up first)"
 msgstr "Zwischengespeicherte Seiten direkt vom Webserver ausliefern (fügt Regeln zur .htaccess hinzu, vorher gesichert)"
 
-#: includes/admin/trait-cache.php:2600
+#: includes/admin/trait-cache.php:2602
 msgid "The .htaccess is shared by every site of the network: each site that switches this on gets its own block of rules, for its own address and with its own exclusions."
 msgstr "Die .htaccess wird von allen Websites des Netzwerks geteilt: Jede Website, die dies einschaltet, erhält einen eigenen Regelblock für ihre eigene Adresse und mit ihren eigenen Ausschlüssen."
 
-#: includes/admin/trait-cache.php:2607
+#: includes/admin/trait-cache.php:2609
 msgid "This server does not read .htaccess (it is probably Nginx), so WordPress cannot add the rules itself. Whoever manages the server can add these lines to the site's configuration:"
 msgstr "Dieser Server liest keine .htaccess (vermutlich Nginx), daher kann WordPress die Regeln nicht selbst hinzufügen. Wer den Server verwaltet, kann diese Zeilen in die Konfiguration der Website einfügen:"
 
-#: includes/admin/trait-cache.php:2612
+#: includes/admin/trait-cache.php:2614
 msgid "These lines are in the server's configuration: serve cached pages straight from the web server"
 msgstr "Diese Zeilen stehen in der Serverkonfiguration: zwischengespeicherte Seiten direkt vom Webserver ausliefern"
 
-#: includes/admin/trait-cache.php:2629
+#: includes/admin/trait-cache.php:2631
 msgid "Preloading, serving pages without PHP, Brotli copies, HTML minification, hit diagnostics, caching text files and REST routes, and page caching at Cloudflare's edge are not included in this plugin."
 msgstr "Vorladen, Ausliefern der Seiten ohne PHP, Brotli-Kopien, HTML-Minifizierung, Treffer-Diagnose, das Cachen von Textdateien und REST-Routen sowie das Seiten-Caching am Cloudflare-Edge sind in diesem Plugin nicht enthalten."
 
-#: includes/admin/trait-cache.php:2631
+#: includes/admin/trait-cache.php:2633
 msgid "Pro adds preloading, serving pages without PHP, Brotli copies, HTML minification, hit diagnostics, caching text files and REST routes, and page caching at Cloudflare's edge."
 msgstr "Pro ergänzt Vorladen, Ausliefern der Seiten ohne PHP, Brotli-Kopien, HTML-Minifizierung, Treffer-Diagnose, das Cachen von Textdateien und REST-Routen sowie das Seiten-Caching am Cloudflare-Edge."
 
-#: includes/admin/trait-cache.php:2644
+#: includes/admin/trait-cache.php:2646
 msgid "The caches outside WordPress: the ones your host or CDN keeps in front of the site, and the copies of your files that visitors’ browsers keep."
 msgstr "Die Caches außerhalb von WordPress: die, die dein Hoster oder CDN vor der Website hält, und die Kopien deiner Dateien, die die Browser der Besucher behalten."
 
-#: includes/admin/trait-cache.php:2655
+#: includes/admin/trait-cache.php:2657
 msgid "Your host or CDN may keep its own copy of each page, which a WordPress plugin cannot see from the inside. This asks for your home page as a visitor and reads what each layer says about itself."
 msgstr "Dein Hoster oder CDN kann eine eigene Kopie jeder Seite vorhalten, die ein WordPress-Plugin von innen nicht sieht. Dies ruft deine Startseite wie ein Besucher ab und liest, was jede Schicht über sich sagt."
 
-#: includes/admin/trait-cache.php:2660
+#: includes/admin/trait-cache.php:2662
 msgid "No cache in front of the site: every visit reaches your server."
 msgstr "Kein Cache vor der Website: Jeder Besuch erreicht deinen Server."
 
-#: includes/admin/trait-cache.php:2663
+#: includes/admin/trait-cache.php:2665
 msgid "Present"
 msgstr "Vorhanden"
 
-#: includes/admin/trait-cache.php:2663
+#: includes/admin/trait-cache.php:2665
 msgid "Serving from its cache"
 msgstr "Liefert aus seinem Cache"
 
-#: includes/admin/trait-cache.php:2663
+#: includes/admin/trait-cache.php:2665
 msgid "Present, not serving this page from cache"
 msgstr "Vorhanden, liefert diese Seite nicht aus dem Cache"
 
 #. translators: %s: human time difference.
-#: includes/admin/trait-cache.php:2670
+#: includes/admin/trait-cache.php:2672
 #, php-format
 msgid "Checked %s ago."
 msgstr "Vor %s geprüft."
 
-#: includes/admin/trait-cache.php:2681
+#: includes/admin/trait-cache.php:2683
 msgid "Varnish is purged by Proxy Cache Purge, so WPOptimizing leaves it to it."
 msgstr "Varnish wird von Proxy Cache Purge geleert, deshalb überlässt WPOptimizing es ihm."
 
-#: includes/admin/trait-cache.php:2683
+#: includes/admin/trait-cache.php:2685
 msgid "Purge Varnish when content changes and when all caches are flushed"
 msgstr "Varnish leeren, wenn sich Inhalte ändern und alle Caches geleert werden"
 
-#: includes/admin/trait-cache.php:2684
+#: includes/admin/trait-cache.php:2686
 msgid "Sends PURGE requests for the pages a change makes stale. Varnish only accepts them when its configuration allows PURGE from this server, which hosts that run Varnish usually set up."
 msgstr "Sendet PURGE-Anfragen für die Seiten, die eine Änderung veralten lässt. Varnish nimmt sie nur an, wenn seine Konfiguration PURGE von diesem Server erlaubt, was Hoster mit Varnish meist so einrichten."
 
-#: includes/admin/trait-cache.php:2697
+#: includes/admin/trait-cache.php:2699
 msgid "Hosting cache"
 msgstr "Hosting-Cache"
 
-#: includes/admin/trait-cache.php:2698
+#: includes/admin/trait-cache.php:2700
 msgid "WPOptimizing purges your host’s page cache when content changes and when the whole site does (theme, menus, updates, “Clear all caches”), even with its own page cache off. Hosts that can only empty everything are emptied only for site-wide changes."
 msgstr "WPOptimizing leert den Seiten-Cache deines Hosters, wenn sich Inhalte ändern und wenn sich die ganze Website ändert (Theme, Menüs, Updates, „Alle Caches leeren“), auch wenn der eigene Seiten-Cache ausgeschaltet ist. Hoster, die nur alles auf einmal leeren können, werden nur bei Änderungen an der ganzen Website geleert."
 
 #. translators: %d: number of URLs.
-#: includes/admin/trait-cache.php:2710
+#: includes/admin/trait-cache.php:2712
 #, php-format
 msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] "%d Seite"
 msgstr[1] "%d Seiten"
 
-#: includes/admin/trait-cache.php:2725
+#: includes/admin/trait-cache.php:2727
 msgid "Tells returning visitors’ browsers to reuse your CSS, JS, images and fonts instead of re-downloading them, and serves everything GZIP/Brotli-compressed. Adds a managed, reversible block to .htaccess (Apache/LiteSpeed)."
 msgstr "Weist die Browser wiederkehrender Besucher an, dein CSS, JS, Bilder und Schriften wiederzuverwenden, statt sie erneut zu laden, und liefert alles GZIP/Brotli-komprimiert. Fügt der .htaccess einen verwalteten, umkehrbaren Block hinzu (Apache/LiteSpeed)."
 
-#: includes/admin/trait-cache.php:2735
+#: includes/admin/trait-cache.php:2737
 msgid "Your server does not use .htaccess (e.g. Nginx). Add equivalent expires and gzip rules to your server config instead."
 msgstr "Dein Server verwendet kein .htaccess (z. B. Nginx). Füge stattdessen entsprechende Expires- und gzip-Regeln in deiner Serverkonfiguration hinzu."
 
-#: includes/admin/trait-cache.php:2744
+#: includes/admin/trait-cache.php:2746
 msgid "Disable browser cache"
 msgstr "Browser-Cache deaktivieren"
 
-#: includes/admin/trait-cache.php:2746
+#: includes/admin/trait-cache.php:2748
 msgid "Enable browser cache & compression"
 msgstr "Browser-Cache & Komprimierung aktivieren"
 
-#: includes/admin/trait-cache.php:2762 includes/admin/trait-docs.php:346
+#: includes/admin/trait-cache.php:2764 includes/admin/trait-docs.php:346
 msgid "Cache analytics"
 msgstr "Cache-Analyse"
 
-#: includes/admin/trait-cache.php:2763
+#: includes/admin/trait-cache.php:2765
 msgid "Hit/miss ratio, query metrics and the most-duplicated queries, aggregated per day over the last 30 days."
 msgstr "Trefferquote, Abfragemetriken und die am häufigsten duplizierten Abfragen, täglich aggregiert über die letzten 30 Tage."
 
-#: includes/admin/trait-cache.php:2770
+#: includes/admin/trait-cache.php:2772
 msgid "No analytics yet — figures appear after some traffic flows through the cache."
 msgstr "Noch keine Analyse — Zahlen erscheinen, sobald etwas Traffic durch den Cache läuft."
 
-#: includes/admin/trait-cache.php:2773
+#: includes/admin/trait-cache.php:2775
 msgid "Overall hit rate"
 msgstr "Gesamttrefferquote"
 
-#: includes/admin/trait-cache.php:2779 includes/admin/trait-performance.php:235
+#: includes/admin/trait-cache.php:2781 includes/admin/trait-performance.php:235
 #: includes/admin/trait-performance.php:2451
 msgid "Improvable"
 msgstr "Verbesserbar"
 
-#: includes/admin/trait-cache.php:2780 includes/admin/trait-performance.php:236
+#: includes/admin/trait-cache.php:2782 includes/admin/trait-performance.php:236
 #: includes/admin/trait-performance.php:2452
 msgid "High"
 msgstr "Hoch"
 
-#: includes/admin/trait-cache.php:2787 includes/admin/trait-performance.php:243
+#: includes/admin/trait-cache.php:2789 includes/admin/trait-performance.php:243
 msgid "Time WordPress takes to start sending the page — the server share of TTFB (not the visitor network)."
 msgstr "Zeit, die WordPress braucht, um die Seite zu senden — der Server-Anteil des TTFB (nicht das Netzwerk des Besuchers)."
 
-#: includes/admin/trait-cache.php:2788
+#: includes/admin/trait-cache.php:2790
 msgid "Open the Performance report"
 msgstr "Leistungsbericht öffnen"
 
-#: includes/admin/trait-cache.php:2816
+#: includes/admin/trait-cache.php:2818
 msgid "Requests sampled"
 msgstr "Erfasste Anfragen"
 
-#: includes/admin/trait-cache.php:2819
+#: includes/admin/trait-cache.php:2821
 msgid "Total hits / misses"
 msgstr "Treffer / Fehlversuche gesamt"
 
-#: includes/admin/trait-cache.php:2825
+#: includes/admin/trait-cache.php:2827
 msgid "Duplicate queries avoided"
 msgstr "Vermiedene doppelte Abfragen"
 
 #. translators: 1: duplicate queries avoided, 2: total read queries.
-#: includes/admin/trait-cache.php:2829
+#: includes/admin/trait-cache.php:2831
 #, php-format
 msgid "%1$s of %2$s read queries"
 msgstr "%1$s von %2$s Leseabfragen"
 
-#: includes/admin/trait-cache.php:2844
+#: includes/admin/trait-cache.php:2846
 msgid "Read queries by type"
 msgstr "Leseabfragen nach Typ"
 
-#: includes/admin/trait-cache.php:2851
+#: includes/admin/trait-cache.php:2853
 msgid "Slow queries (>50 ms)"
 msgstr "Langsame Abfragen (>50 ms)"
 
-#: includes/admin/trait-cache.php:2858
+#: includes/admin/trait-cache.php:2860
 msgid "Total query time"
 msgstr "Gesamte Abfragezeit"
 
 #. translators: %s: total seconds spent running queries.
-#: includes/admin/trait-cache.php:2862
+#: includes/admin/trait-cache.php:2864
 #, php-format
 msgid "%s s"
 msgstr "%s s"
 
-#: includes/admin/trait-cache.php:2872
+#: includes/admin/trait-cache.php:2874
 msgid "Duplicate queries by source"
 msgstr "Doppelte Abfragen nach Quelle"
 
-#: includes/admin/trait-cache.php:2874 includes/admin/trait-cache.php:2968
+#: includes/admin/trait-cache.php:2876 includes/admin/trait-cache.php:2970
 msgid "Source"
 msgstr "Quelle"
 
-#: includes/admin/trait-cache.php:2905
+#: includes/admin/trait-cache.php:2907
 msgid "Per-day trend"
 msgstr "Tagestrend"
 
-#: includes/admin/trait-cache.php:2916
+#: includes/admin/trait-cache.php:2918
 msgid "Requests"
 msgstr "Anfragen"
 
-#: includes/admin/trait-cache.php:2931
+#: includes/admin/trait-cache.php:2933
 msgid "Installs a db.php drop-in that returns the cached result of identical read queries within the same request (admin and front end), so the same query never hits MySQL twice. Any write clears it immediately, so results are never stale."
 msgstr "Installiert ein db.php-Drop-in, das das zwischengespeicherte Ergebnis identischer Leseabfragen innerhalb derselben Anfrage zurückgibt (Backend und Frontend), sodass dieselbe Abfrage MySQL nie zweimal trifft. Jeder Schreibvorgang leert es sofort, daher sind die Ergebnisse nie veraltet."
 
-#: includes/admin/trait-cache.php:2945
+#: includes/admin/trait-cache.php:2947
 msgid "Only a network administrator can manage this on a multisite network."
 msgstr "Nur ein Netzwerkadministrator kann dies in einem Multisite-Netzwerk verwalten."
 
-#: includes/admin/trait-cache.php:2947
+#: includes/admin/trait-cache.php:2949
 msgid "Query deduplication is active."
 msgstr "Abfrage-Deduplizierung ist aktiv."
 
-#: includes/admin/trait-cache.php:2952
+#: includes/admin/trait-cache.php:2954
 msgid "Disable query deduplication"
 msgstr "Abfrage-Deduplizierung deaktivieren"
 
-#: includes/admin/trait-cache.php:2954
+#: includes/admin/trait-cache.php:2956
 msgid "Enable query deduplication"
 msgstr "Abfrage-Deduplizierung aktivieren"
 
-#: includes/admin/trait-cache.php:2961
+#: includes/admin/trait-cache.php:2963
 msgid "Most duplicated queries"
 msgstr "Am häufigsten duplizierte Abfragen"
 
-#: includes/admin/trait-cache.php:2962
+#: includes/admin/trait-cache.php:2964
 msgid "“Times” is the highest number of times a single page load repeated the exact same read (deduplication collapses them to one hit on MySQL). It is a rolling peak recorded over time, not a fixed window. “Source” is the plugin, theme or WordPress core that fired the query."
 msgstr "„Mal“ ist die höchste Anzahl, wie oft ein einzelner Seitenaufruf denselben Lesevorgang wiederholte (die Deduplizierung fasst sie zu einem einzigen MySQL-Zugriff zusammen). Es ist ein über die Zeit erfasster Spitzenwert, kein festes Zeitfenster. „Quelle“ ist das Plugin, Theme oder der WordPress-Kern, der die Abfrage auslöste."
 
-#: includes/admin/trait-cache.php:2966
+#: includes/admin/trait-cache.php:2968
 msgid "Times"
 msgstr "Mal"
 
-#: includes/admin/trait-cache.php:2967
+#: includes/admin/trait-cache.php:2969
 msgid "Query"
 msgstr "Abfrage"
 
-#: includes/admin/trait-cache.php:2989 includes/admin/trait-docs.php:354
+#: includes/admin/trait-cache.php:2991 includes/admin/trait-docs.php:354
 msgid "Cache settings"
 msgstr "Cache-Einstellungen"
 
-#: includes/admin/trait-cache.php:2990
+#: includes/admin/trait-cache.php:2992
 msgid "Choose the cache backend (and the Redis/Memcached connection), plus safe admin-side optimizations."
 msgstr "Wähle das Cache-Backend (und die Redis-/Memcached-Verbindung) sowie sichere Admin-Optimierungen."
 
-#: includes/admin/trait-cache.php:3000 includes/importers/importer.php:640
+#: includes/admin/trait-cache.php:3002 includes/importers/importer.php:640
 msgid "Backend"
 msgstr "Backend"
 
-#: includes/admin/trait-cache.php:3000
+#: includes/admin/trait-cache.php:3002
 msgid "Auto picks the fastest available backend: Redis, then Memcached, then SQLite. APCu is only used when chosen here, and never from WP-CLI or a system cron, which cannot see its memory."
 msgstr "Auto wählt das schnellste verfügbare Backend: Redis, dann Memcached, dann SQLite. APCu wird nur verwendet, wenn du es hier auswählst, und nie von WP-CLI oder einem System-Cron aus, die seinen Speicher nicht sehen."
 
-#: includes/admin/trait-cache.php:3003
+#: includes/admin/trait-cache.php:3005
 msgid "Auto (recommended)"
 msgstr "Auto (empfohlen)"
 
-#: includes/admin/trait-cache.php:3017
+#: includes/admin/trait-cache.php:3019
 msgid "not available"
 msgstr "nicht verfügbar"
 
-#: includes/admin/trait-cache.php:3026 includes/importers/importer.php:641
+#: includes/admin/trait-cache.php:3028 includes/importers/importer.php:641
 #: includes/importers/importer.php:642
 msgid "Redis host / port"
 msgstr "Redis-Host / -Port"
 
-#: includes/admin/trait-cache.php:3037
+#: includes/admin/trait-cache.php:3039
 msgid "Redis password"
 msgstr "Redis-Passwort"
 
-#: includes/admin/trait-cache.php:3039
+#: includes/admin/trait-cache.php:3041
 msgid "Remove the saved password"
 msgstr "Gespeichertes Passwort entfernen"
 
-#: includes/admin/trait-cache.php:3043 includes/importers/importer.php:643
+#: includes/admin/trait-cache.php:3045 includes/importers/importer.php:643
 #: includes/importers/source-xspeed.php:459
 msgid "Redis database"
 msgstr "Redis-Datenbank"
 
-#: includes/admin/trait-cache.php:3045
+#: includes/admin/trait-cache.php:3047
 msgid "Numeric index (0–255). Leave 0 unless your Redis uses a dedicated database."
 msgstr "Numerischer Index (0–255). Lass 0, sofern dein Redis keine dedizierte Datenbank nutzt."
 
-#: includes/admin/trait-cache.php:3049 includes/importers/importer.php:644
+#: includes/admin/trait-cache.php:3051 includes/importers/importer.php:644
 #: includes/importers/importer.php:645
 msgid "Memcached host / port"
 msgstr "Memcached-Host / -Port"
 
-#: includes/admin/trait-cache.php:3058
+#: includes/admin/trait-cache.php:3060
 msgid "Admin optimizations"
 msgstr "Admin-Optimierungen"
 
-#: includes/admin/trait-cache.php:3058
+#: includes/admin/trait-cache.php:3060
 msgid "Safe admin-side speedups. These never cache full admin pages (which would break security tokens)."
 msgstr "Sichere Admin-Beschleunigungen. Sie speichern nie ganze Admin-Seiten (das würde Sicherheitstokens zerstören)."
 
-#: includes/admin/trait-cache.php:3061
+#: includes/admin/trait-cache.php:3063
 msgid "Cache dashboard comment counts (At a Glance / menu bubble). Refreshed instantly when comments change."
 msgstr "Kommentaranzahl im Dashboard zwischenspeichern (Auf einen Blick / Menü-Blase). Wird bei Kommentaränderungen sofort aktualisiert."
 
-#: includes/admin/trait-cache.php:3074 includes/admin/trait-performance.php:505
+#: includes/admin/trait-cache.php:3076 includes/admin/trait-performance.php:505
 #: includes/importers/importer.php:646 includes/importers/importer.php:647
 #: includes/importers/importer.php:648
 msgid "Heartbeat by area"
 msgstr "Heartbeat je Bereich"
 
-#: includes/admin/trait-cache.php:3100
+#: includes/admin/trait-cache.php:3102
 msgid "Must-use plugin"
 msgstr "Must-use-Plugin"
 
 #. translators: %s: plugin name.
-#: includes/admin/trait-cache.php:3104
+#: includes/admin/trait-cache.php:3106
 #, php-format
 msgid "Plugin: %s"
 msgstr "Plugin: %s"
 
 #. translators: %s: theme name.
-#: includes/admin/trait-cache.php:3111
+#: includes/admin/trait-cache.php:3113
 #, php-format
 msgid "Theme: %s"
 msgstr "Theme: %s"
 
-#: includes/admin/trait-cache.php:3157
+#: includes/admin/trait-cache.php:3159
 msgid "None (per-request only)"
 msgstr "Keiner (nur pro Anfrage)"
 
@@ -13884,11 +13888,11 @@ msgstr "Anzeigen"
 msgid "You do not have permission to do this."
 msgstr "Du hast keine Berechtigung, dies zu tun."
 
-#: includes/cleanup/backup-store.php:712
+#: includes/cleanup/backup-store.php:706
 msgid "Not done: the backups have reached their size limit. Delete old backups under Backups, or raise “Max backup size” in Settings, and try again."
 msgstr "Nicht ausgeführt: Die Sicherungen haben ihr Größenlimit erreicht. Lösche alte Sicherungen unter Sicherungen oder erhöhe „Maximale Sicherungsgröße“ in den Einstellungen und versuche es erneut."
 
-#: includes/cleanup/backup-store.php:714
+#: includes/cleanup/backup-store.php:708
 msgid "Not done: a backup could not be created first (check disk space and folder permissions). Please try again."
 msgstr "Nicht ausgeführt: Es konnte vorher keine Sicherung erstellt werden (prüfe Speicherplatz und Ordnerberechtigungen). Bitte versuche es erneut."
 
@@ -14465,7 +14469,7 @@ msgstr "war nicht mehr MyISAM; nichts zu konvertieren"
 msgid "Server cache (Nginx)"
 msgstr "Server-Cache (Nginx)"
 
-#: includes/edge-cache.php:111 includes/page-cache.php:3035
+#: includes/edge-cache.php:111 includes/page-cache.php:3034
 msgid "Page cache (WPOptimizing)"
 msgstr "Seiten-Cache (WPOptimizing)"
 
@@ -18032,21 +18036,21 @@ msgstr "Kritisches CSS wird erzeugt…"
 msgid "Generating the reduced stylesheet copies…"
 msgstr "Reduzierte Stylesheet-Kopien werden erzeugt…"
 
-#: includes/lifecycle.php:95
+#: includes/lifecycle.php:89
 msgid "Settings for "
 msgstr "Einstellungen von "
 
-#: includes/lifecycle.php:131 includes/lifecycle.php:147
+#: includes/lifecycle.php:125 includes/lifecycle.php:141
 msgid "Delete with its data"
 msgstr "Mit seinen Daten löschen"
 
 #. translators: %s: comma-separated names of plugins.
-#: includes/lifecycle.php:188
+#: includes/lifecycle.php:182
 #, php-format
 msgid "Not included because they are active: %s. Deactivate them first."
 msgstr "Nicht enthalten, weil sie aktiv sind: %s. Deaktiviere sie zuerst."
 
-#: includes/lifecycle.php:304
+#: includes/lifecycle.php:335
 msgid "Keep all revisions (exclude from WPOptimizing cleanup)"
 msgstr "Alle Revisionen behalten (von der WPOptimizing-Bereinigung ausschließen)"
 
@@ -18214,20 +18218,20 @@ msgstr "OPcache kompiliert mehr neu als nötig"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "Es ist nichts offensichtlich falsch konfiguriert — der Cache ist nicht voll, wurde nicht neu gestartet und läuft lange genug für ein Urteil —, das hier ist also eher zu beobachten als sofort zu ändern. Bleibt es niedrig, liegt es meist an Dateien, die sich im laufenden Betrieb auf der Festplatte ändern."
 
-#: includes/page-cache-static.php:934
+#: includes/page-cache-static.php:954
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing: Die Einstellungsdatei des Seiten-Caches kann heruntergeladen werden."
 
-#: includes/page-cache-static.php:935
+#: includes/page-cache-static.php:955
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "Der Webserver liefert die config.php des Cache-Ordners als Datei aus. Wenn die Website mit Nginx läuft, kopiere die Regeln des Seiten-Caches erneut in seine Konfiguration und lade Nginx neu; dieser Hinweis verschwindet nach der nächsten täglichen Prüfung."
 
-#: includes/page-cache-static.php:937
+#: includes/page-cache-static.php:957
 msgid "Go to the Nginx rules"
 msgstr "Zu den Nginx-Regeln"
 
 #. translators: %s: plugin name, e.g. WP Rocket.
-#: includes/page-cache.php:3374
+#: includes/page-cache.php:3373
 #, php-format
 msgid "%s replaced WPOptimizing's page cache file, so pages are now cached by it. WPOptimizing's page cache has been switched off so the two do not get in each other's way."
 msgstr "%s hat die Seitencache-Datei von WPOptimizing ersetzt, die Seiten werden jetzt also von diesem Plugin zwischengespeichert. Der Seitencache von WPOptimizing wurde ausgeschaltet, damit sich die beiden nicht in die Quere kommen."
@@ -18834,111 +18838,131 @@ msgstr "Das Lesen der Seiten dieser Vorlage hat die Serveranfrage abbrechen lass
 msgid "Generation of the reduced copies stopped. Nothing has changed: the previous copies are still the ones in use."
 msgstr "Die Erzeugung der reduzierten Kopien wurde angehalten. Nichts hat sich geändert: Die vorherigen Kopien sind weiterhin in Gebrauch."
 
+#. translators: %s: list of tables with their sizes.
+#: includes/server-health.php:379
+#, php-format
+msgid "Most of it is logs: %s. Keep them for less time in the plugin that writes them, instead of giving them memory."
+msgstr "Das meiste davon sind Protokolle: %s. Bewahre sie in dem Plugin, das sie schreibt, kürzer auf, statt ihnen Speicher zu geben."
+
+#: includes/server-health.php:381
+msgid "What does not fit in memory is read from the disk."
+msgstr "Was nicht in den Speicher passt, wird von der Festplatte gelesen."
+
+#: includes/server-health.php:385
+msgid "The memory of the server cannot be seen from here: raise it in steps, checking that there is free memory after each one."
+msgstr "Der Arbeitsspeicher des Servers ist von hier aus nicht sichtbar: Erhöhe den Wert schrittweise und prüfe jedes Mal, ob noch Speicher frei ist."
+
+#: includes/server-health.php:386
+msgid "The value below leaves room for PHP and the web server."
+msgstr "Der Wert unten lässt Platz für PHP und den Webserver."
+
+#. translators: %s: memory of the server.
+#: includes/server-health.php:389
+#, php-format
+msgid "Do not raise it: the server has %s of memory, and PHP and the web server need the rest."
+msgstr "Erhöhe ihn nicht: Der Server hat %s Arbeitsspeicher, und PHP und der Webserver brauchen den Rest."
+
 #. translators: 1: used memory, 2: memory limit.
-#: includes/server-health.php:294
+#: includes/server-health.php:406
 #, php-format
 msgid "Redis is almost full (%1$s of %2$s)"
 msgstr "Redis ist fast voll (%1$s von %2$s)"
 
-#: includes/server-health.php:295
+#: includes/server-health.php:407
 msgid "When it fills up it starts throwing away keys or refusing writes. Raise maxmemory, or ask your host for a bigger Redis."
 msgstr "Wenn er voll ist, wirft er Schlüssel weg oder lehnt Schreibvorgänge ab. Erhöhe maxmemory oder bitte deinen Hoster um einen größeren Redis."
 
-#: includes/server-health.php:299
+#: includes/server-health.php:411
 msgid "Redis is set to refuse writes when it fills up"
 msgstr "Redis ist so eingestellt, dass er bei vollem Speicher Schreibvorgänge ablehnt"
 
-#: includes/server-health.php:300
+#: includes/server-health.php:412
 msgid "With maxmemory-policy noeviction, a full Redis rejects every write and WordPress quietly works without its cache. For a cache, allkeys-lru is the right policy."
 msgstr "Mit maxmemory-policy noeviction lehnt ein voller Redis jeden Schreibvorgang ab und WordPress läuft unbemerkt ohne Cache. Für einen Cache ist allkeys-lru die richtige Richtlinie."
 
 #. translators: %d: keys per hour.
-#: includes/server-health.php:305
+#: includes/server-health.php:417
 #, php-format
 msgid "Redis throws away about %d keys an hour to make room"
 msgstr "Redis wirft etwa %d Schlüssel pro Stunde weg, um Platz zu schaffen"
 
-#: includes/server-health.php:306
+#: includes/server-health.php:418
 msgid "Every evicted key is a query that runs again. More memory for Redis makes the cache keep what it already computed."
 msgstr "Jeder verdrängte Schlüssel ist eine Abfrage, die erneut läuft. Mehr Speicher für Redis lässt den Cache behalten, was er schon berechnet hat."
 
 #. translators: %d: hit percentage.
-#: includes/server-health.php:311
+#: includes/server-health.php:423
 #, php-format
 msgid "Only %d%% of Redis lookups are hits"
 msgstr "Nur %d%% der Redis-Abfragen sind Treffer"
 
-#: includes/server-health.php:312
+#: includes/server-health.php:424
 msgid "Something is flushing the cache often or keys expire too soon. Check for plugins that flush the whole cache on every save, and that Redis has enough memory."
 msgstr "Etwas leert den Cache häufig oder Schlüssel laufen zu früh ab. Suche nach Plugins, die bei jedem Speichern den ganzen Cache leeren, und prüfe, ob Redis genug Speicher hat."
 
 #. translators: %d: number of connections.
-#: includes/server-health.php:317
+#: includes/server-health.php:429
 #, php-format
 msgid "Redis has refused %d connections"
 msgstr "Redis hat %d Verbindungen abgelehnt"
 
-#: includes/server-health.php:318
+#: includes/server-health.php:430
 msgid "It hit maxclients: on those requests the site ran without a cache. Raise maxclients or ask your host."
 msgstr "Er hat maxclients erreicht: Bei diesen Anfragen lief die Website ohne Cache. Erhöhe maxclients oder frag deinen Hoster."
 
 #. translators: %s: fragmentation ratio.
-#: includes/server-health.php:323
+#: includes/server-health.php:435
 #, php-format
 msgid "Redis memory is fragmented (%s×)"
 msgstr "Der Redis-Speicher ist fragmentiert (%s×)"
 
-#: includes/server-health.php:324
+#: includes/server-health.php:436
 msgid "It holds more memory than its data needs. activedefrag yes, or a restart in a quiet hour, gives it back."
 msgstr "Er belegt mehr Speicher, als seine Daten brauchen. activedefrag yes oder ein Neustart in einer ruhigen Stunde gibt ihn zurück."
 
 #. translators: 1: buffer pool size, 2: data size.
-#: includes/server-health.php:329
+#: includes/server-health.php:441
 #, php-format
 msgid "The InnoDB buffer pool (%1$s) is smaller than your data (%2$s)"
 msgstr "Der InnoDB-Buffer-Pool (%1$s) ist kleiner als deine Daten (%2$s)"
 
-#: includes/server-health.php:330
-msgid "MySQL cannot keep the tables in memory and reads them from disk. Raise innodb_buffer_pool_size to at least the size of your data, or ask your host."
-msgstr "MySQL kann die Tabellen nicht im Speicher halten und liest sie von der Festplatte. Erhöhe innodb_buffer_pool_size mindestens auf die Größe deiner Daten oder frag deinen Hoster."
-
 #. translators: %d: percentage.
-#: includes/server-health.php:335
+#: includes/server-health.php:447
 #, php-format
 msgid "%d%% of MySQL temporary tables go to disk"
 msgstr "%d%% der temporären MySQL-Tabellen landen auf der Festplatte"
 
-#: includes/server-health.php:336
+#: includes/server-health.php:448
 msgid "Sorting and grouping that does not fit in memory is written to disk. Raise tmp_table_size and max_heap_table_size together."
 msgstr "Sortieren und Gruppieren, das nicht in den Speicher passt, wird auf die Festplatte geschrieben. Erhöhe tmp_table_size und max_heap_table_size gemeinsam."
 
 #. translators: 1: connections used, 2: maximum.
-#: includes/server-health.php:341
+#: includes/server-health.php:453
 #, php-format
 msgid "MySQL has used %1$d of its %2$d connections"
 msgstr "MySQL hat %1$d von %2$d Verbindungen genutzt"
 
-#: includes/server-health.php:342
+#: includes/server-health.php:454
 msgid "At the limit, new visits get \"Error establishing a database connection\". Raise max_connections or find what holds connections open."
 msgstr "Am Limit erhalten neue Besucher „Fehler beim Aufbau einer Datenbankverbindung“. Erhöhe max_connections oder finde heraus, was Verbindungen offen hält."
 
 #. translators: %d: tables per hour.
-#: includes/server-health.php:347
+#: includes/server-health.php:459
 #, php-format
 msgid "MySQL opens about %d tables an hour"
 msgstr "MySQL öffnet etwa %d Tabellen pro Stunde"
 
-#: includes/server-health.php:348
+#: includes/server-health.php:460
 msgid "Its table cache is too small for the number of tables, so it keeps closing and reopening them. Raise table_open_cache."
 msgstr "Sein Tabellen-Cache ist für die Anzahl der Tabellen zu klein, daher schließt und öffnet er sie ständig neu. Erhöhe table_open_cache."
 
 #. translators: %s: server version.
-#: includes/server-health.php:353
+#: includes/server-health.php:465
 #, php-format
 msgid "Your database server (%s) is out of support"
 msgstr "Dein Datenbankserver (%s) wird nicht mehr unterstützt"
 
-#: includes/server-health.php:354
+#: includes/server-health.php:466
 msgid "It no longer receives security fixes and is slower than current versions. Ask your host to move you to MySQL 8 or MariaDB 10.6 or later."
 msgstr "Er erhält keine Sicherheitsupdates mehr und ist langsamer als aktuelle Versionen. Bitte deinen Hoster um einen Wechsel auf MySQL 8 oder MariaDB 10.6 oder neuer."
 
@@ -19084,11 +19108,11 @@ msgstr "Lizenzeinstellungen öffnen"
 msgid "Sent by WPOptimizing."
 msgstr "Gesendet von WPOptimizing."
 
-#: wpoptimizing.php:3170
+#: wpoptimizing.php:3165
 msgid "Once Weekly"
 msgstr "Einmal wöchentlich"
 
-#: wpoptimizing.php:3176
+#: wpoptimizing.php:3171
 msgid "Once Monthly"
 msgstr "Einmal monatlich"
 

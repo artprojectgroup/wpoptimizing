@@ -85,6 +85,11 @@ function wpoptimizing_browser_cache_rules() {
 		'    Header set Cache-Control "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400"',
 		'  </FilesMatch>',
 		'</IfModule>',
+		// Text files on disk went out as bare «text/plain», and browsers read them as windows-1252:
+		// every accent of llms.txt came out broken (wpoptimizing.com, 27/12/2026).
+		'<IfModule mod_mime.c>',
+		'  AddCharset UTF-8 .txt .md',
+		'</IfModule>',
 	);
 }
 
@@ -169,6 +174,10 @@ function wpoptimizing_browser_cache_apply( $enable ) {
 		wpoptimizing_browser_cache_marker(),
 		$enable ? wpoptimizing_browser_cache_rules() : null
 	);
+	// The same charset line, added by hand on our own sites before the plugin carried it.
+	if ( $enable && 'done' === $code && wpoptimizing_htaccess_block_present( wpoptimizing_browser_cache_htaccess_path(), 'APG Charset' ) ) {
+		wpoptimizing_htaccess_block_apply( wpoptimizing_browser_cache_htaccess_path(), 'APG Charset', null );
+	}
 	return array(
 		'ok'   => 'done' === $code,
 		'code' => $code,

@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.1
+Stable tag: 0.3.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.3.2 =
+* Security: on OpenLiteSpeed the plugin's private folders could be read from outside by whoever knew a file's name; now they are closed there too.
+* Database diagnosis: the InnoDB memory it proposes never exceeds what the server has, and it is only marked as important when MySQL really reads a lot from the disk.
+* Database diagnosis: when most of the data is logs, it says which tables they are and how much they take.
+* Browser cache in .htaccess: .txt and .md files are sent as UTF-8, so accents in llms.txt show correctly.
 
 = 0.3.1 =
 * Deleting another copy of the plugin, such as a renamed folder, no longer ends in a critical error nor removes the caches of the active one.

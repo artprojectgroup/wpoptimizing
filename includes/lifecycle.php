@@ -38,14 +38,8 @@ function wpoptimizing_ensure_data_dir_protection() {
 		wp_mkdir_p( WPOPT_DIR );
 	}
 
-	$htaccess = WPOPT_DIR . '/.htaccess';
-	if ( ! file_exists( $htaccess ) ) {
-		$rules = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
-			. "<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"
-			. "<IfModule mod_autoindex.c>\nOptions -Indexes\n</IfModule>\n";
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		file_put_contents( $htaccess, $rules, LOCK_EX );
-	}
+	require_once __DIR__ . '/private-folder.php';
+	wpoptimizing_private_folder_close( WPOPT_DIR );
 
 	$index = WPOPT_DIR . '/index.php';
 	if ( ! file_exists( $index ) ) {

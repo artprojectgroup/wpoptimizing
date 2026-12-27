@@ -1112,8 +1112,8 @@ trait WPOptimizing_Performance_Trait {
 		echo '<table class="widefat striped wpopt-table-full"><tbody>';
 		$rows = array(
 			__( 'Database server', 'wpoptimizing' )        => (string) ( $mysql['vars']['version'] ?? '—' ),
-			__( 'InnoDB buffer pool', 'wpoptimizing' )     => isset( $mysql['vars']['innodb_buffer_pool_size'] ) ? size_format( (int) $mysql['vars']['innodb_buffer_pool_size'] ) : '—',
-			__( 'Your InnoDB data', 'wpoptimizing' )       => size_format( (int) $mysql['innodb'] ),
+			__( 'InnoDB buffer pool', 'wpoptimizing' )     => isset( $mysql['vars']['innodb_buffer_pool_size'] ) ? size_format( (int) $mysql['vars']['innodb_buffer_pool_size'], 1 ) : '—',
+			__( 'Your InnoDB data', 'wpoptimizing' )       => size_format( (int) $mysql['innodb'], 1 ),
 			__( 'Connections used / max', 'wpoptimizing' ) => (int) ( $mysql['status']['max_used_connections'] ?? 0 ) . ' / ' . (int) ( $mysql['vars']['max_connections'] ?? 0 ),
 		);
 		if ( $redis ) {

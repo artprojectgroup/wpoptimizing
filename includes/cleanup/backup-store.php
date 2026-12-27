@@ -50,14 +50,8 @@ function wpoptimizing_backup_ensure_dir() {
 		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
 		file_put_contents( $index, "<?php\n// Silence is golden.\n", LOCK_EX );
 	}
-	$htaccess = WPOPT_BACKUP_DIR . '/.htaccess';
-	if ( ! file_exists( $htaccess ) ) {
-		$rules = "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n"
-			. "<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n"
-			. "<IfModule mod_autoindex.c>\nOptions -Indexes\n</IfModule>\n";
-		// phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
-		file_put_contents( $htaccess, $rules, LOCK_EX );
-	}
+	require_once dirname( __DIR__ ) . '/private-folder.php';
+	wpoptimizing_private_folder_close( WPOPT_BACKUP_DIR );
 	return true;
 }
 
