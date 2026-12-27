@@ -173,7 +173,9 @@ trait WPOptimizing_Cache_Trait {
 			$line = sprintf( __( 'wp-content/%1$s belongs to %2$s.', 'wpoptimizing' ), $file, $name );
 		}
 		$can = wpoptimizing_dropin_can_replace( $kind, $owner, $active_caches );
-		echo '<div class="notice notice-warning inline wpopt-prose"><p>' . esc_html( $line ) . '</p>';
+		// Not a .notice: some sites hide or move the notices of the admin, and the only button of the
+		// screen went with it (a shop, 27/12/2026).
+		echo '<div class="wpopt-prose"><p><strong>' . esc_html( $line ) . '</strong></p>';
 		if ( ! $can['ok'] ) {
 			echo '<p>' . esc_html( $this->dropin_refusal_text( $kind, $can['reason'], '' !== $name ? $name : $file ) ) . '</p>';
 			// The way out of «use its cache or deactivate it first»: bring its settings over before
@@ -596,31 +598,29 @@ trait WPOptimizing_Cache_Trait {
 	}
 
 	/**
-	 * Wizard entry point: enable the object cache, but only when no drop-in is
-	 * present yet (never clobber an existing one, ours or foreign).
+	 * Wizard entry point: enable the object cache, but only in a slot it may take
+	 * by itself (wpoptimizing_dropin_wizard_slot()).
 	 *
 	 * @return void
 	 */
 	public function wizard_install_object_cache() {
-		$dest = defined( 'WPOPT_DROPIN_DEST' ) ? WPOPT_DROPIN_DEST : WP_CONTENT_DIR . '/object-cache.php';
-		if ( file_exists( $dest ) ) {
-			return;
+		$slot = wpoptimizing_dropin_wizard_slot( 'object' );
+		if ( '' !== $slot ) {
+			$this->install_object_cache_dropin( 'replace' === $slot );
 		}
-		$this->install_object_cache_dropin();
 	}
 
 	/**
-	 * Wizard entry point: enable query deduplication, but only when no db.php
-	 * drop-in is present yet (never clobber an existing one, ours or foreign).
+	 * Wizard entry point: enable query deduplication, but only in a slot it may take
+	 * by itself (wpoptimizing_dropin_wizard_slot()).
 	 *
 	 * @return void
 	 */
 	public function wizard_install_db_dropin() {
-		$dest = defined( 'WPOPT_DB_DROPIN_DEST' ) ? WPOPT_DB_DROPIN_DEST : WP_CONTENT_DIR . '/db.php';
-		if ( file_exists( $dest ) ) {
-			return;
+		$slot = wpoptimizing_dropin_wizard_slot( 'db' );
+		if ( '' !== $slot ) {
+			$this->install_db_dropin( 'replace' === $slot );
 		}
-		$this->install_db_dropin();
 	}
 
 	/**
@@ -1031,7 +1031,7 @@ trait WPOptimizing_Cache_Trait {
 				'updated'
 			);
 		} elseif ( 'notwritable' === $code ) {
-			$this->cache_flash( __( 'Could not write .htaccess. Check file permissions.', 'wpoptimizing' ), 'error' );
+			$this->cache_flash( wpoptimizing_htaccess_notwritable_message(), 'error' );
 		} elseif ( 'nobackup' === $code ) {
 			$this->cache_flash( wpoptimizing_backup_failure_message( wpoptimizing_backup_failure() ), 'error' );
 		} else {
@@ -1357,7 +1357,12 @@ trait WPOptimizing_Cache_Trait {
 
 		$an    = $this->get_cache_analytics();
 		$csec  = isset( $_GET['csec'] ) ? sanitize_key( wp_unslash( $_GET['csec'] ) ) : 'object'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$csecs = array( 'object', 'page', 'browser', 'dedup', 'analytics', 'cloudflare', 'settings' );
+		$csecs = array( 'object', 'page', 'browser', 'dedup', 'analytics', 'settings' );
+		// Only on a site served through Cloudflare, or already connected to it.
+		$cf_show = wpoptimizing_cf_detected() || wpoptimizing_cf_configured();
+		if ( $cf_show ) {
+			$csecs[] = 'cloudflare';
+		}
 		if ( ! in_array( $csec, $csecs, true ) ) {
 			$csec = 'object';
 		}
@@ -1377,7 +1382,9 @@ trait WPOptimizing_Cache_Trait {
 		$this->subsection_menu_link( 'cache', 'csec', 'browser', __( 'Browser & server', 'wpoptimizing' ), $csec );
 		$this->subsection_menu_link( 'cache', 'csec', 'dedup', __( 'Query deduplication', 'wpoptimizing' ), $csec );
 		$this->subsection_menu_link( 'cache', 'csec', 'analytics', __( 'Analytics', 'wpoptimizing' ), $csec );
-		$this->subsection_menu_link( 'cache', 'csec', 'cloudflare', 'Cloudflare', $csec );
+		if ( $cf_show ) {
+			$this->subsection_menu_link( 'cache', 'csec', 'cloudflare', 'Cloudflare', $csec );
+		}
 		$this->subsection_menu_link( 'cache', 'csec', 'settings', __( 'Settings', 'wpoptimizing' ), $csec );
 		echo '</ul><br class="clear" />';
 

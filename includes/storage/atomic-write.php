@@ -59,6 +59,50 @@ function wpoptimizing_atomic_tmp_path( $path ) {
 }
 
 /**
+ * Run a write on a file its owner left read-only, and leave its permissions as they were.
+ *
+ * Solid Security (now Kadence Security) recommends 0444 for .htaccess and wp-config.php: nothing
+ * could be written there and «Serve without PHP» and the browser cache answered «check file
+ * permissions» on a file that belongs to PHP itself (a shop, 27/12/2026). The owner of a file
+ * may change its mode, so the write bit is given to the owner alone, only while $write runs.
+ *
+ * @since 0.2.0
+ * @param string   $path  File; when it does not exist, its folder has to be writable.
+ * @param callable $write What to do once it can be written.
+ * @return mixed What $write returns; null when the file cannot be made writable (another owner,
+ *               chmod() disabled by the host, an immutable file) and $write did not run.
+ */
+function wpoptimizing_file_unlocked( $path, callable $write ) {
+	$path = (string) $path;
+	clearstatcache( true, $path );
+	if ( ! file_exists( $path ) ) {
+		return wp_is_writable( dirname( $path ) ) ? $write() : null;
+	}
+	$mode = @fileperms( $path ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- Unreadable mode: nothing to put back.
+	if ( ! wp_is_writable( $path ) ) {
+		if ( false === $mode || ! function_exists( 'chmod' ) ) {
+			return null;
+		}
+		@chmod( $path, ( $mode & 0777 ) | 0200 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod -- Refused when the file is not ours; checked below.
+		clearstatcache( true, $path );
+		if ( ! wp_is_writable( $path ) ) {
+			@chmod( $path, $mode & 0777 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod
+			return null;
+		}
+	}
+	try {
+		return $write();
+	} finally {
+		// The write may have swapped a new file in, or deleted it.
+		clearstatcache( true, $path );
+		if ( false !== $mode && function_exists( 'chmod' ) && file_exists( $path ) && ( fileperms( $path ) & 0777 ) !== ( $mode & 0777 ) ) {
+			@chmod( $path, $mode & 0777 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged, WordPress.WP.AlternativeFunctions.file_system_operations_chmod
+			clearstatcache( true, $path );
+		}
+	}
+}
+
+/**
  * Does the disk take new data here? Writes a probe and deletes it.
  *
  * disk_free_space() answers for the server's disk, not for the hosting account's quota: a shop

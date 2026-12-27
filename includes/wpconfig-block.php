@@ -219,7 +219,13 @@ function wpoptimizing_wpconfig_apply_block( $name, $body, $add ) {
 		);
 	}
 	if ( ! wp_is_writable( $path ) ) {
-		return array(
+		$r = wpoptimizing_file_unlocked(
+			$path,
+			static function () use ( $name, $body, $add ) {
+				return wpoptimizing_wpconfig_apply_block( $name, $body, $add );
+			}
+		);
+		return is_array( $r ) ? $r : array(
 			'ok'   => false,
 			'code' => 'notwritable',
 		);

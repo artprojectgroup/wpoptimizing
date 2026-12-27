@@ -751,6 +751,8 @@ body.desktop-mode-chromeless .wpoptimizing-admin > h1 {
 .wpoptimizing-admin .wpopt-btn-row form { margin: 0; }
 /* Spacing helpers reused across tabs. */
 .wpoptimizing-admin .wpopt-notice { margin: 12px 0; }
+/* Plugins that hide every admin notice also hid ours that are part of the screen. */
+#wpbody-content .wpoptimizing-admin .notice.inline:not([hidden]):not(.hidden):not([style*="none"]) { display: block !important; }
 .wpoptimizing-admin .wpopt-desc-tight { margin: .2em 0 14px; }
 
 /* Image-optimization action groups (recompress / next-gen copies) + settings card. */

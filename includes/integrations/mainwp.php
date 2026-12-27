@@ -30,7 +30,8 @@
  *    allow-list, nothing else of the request is read, and an action that is not ours is left
  *    for whoever it belongs to — `$information` passes through untouched.
  *  - Destructive work needs the site's own consent: cleanup only with «Allow cleanup from
- *    MainWP» switched on, on the site (option wpoptimizing_mainwp_cleanup, off by default).
+ *    MainWP» switched on, on the site (option wpoptimizing_mainwp_cleanup; while it has never
+ *    been saved, on from the first signed request of our own extension).
  *    Reading, analysing and flushing caches need nothing more than the connection, because they
  *    are what the connected administrator can already do.
  *
@@ -66,6 +67,7 @@ function wpoptimizing_mainwp_boot() {
 	}
 }
 wpoptimizing_mainwp_boot();
+
 
 /**
  * Sync: add this site's status when the Dashboard asks for it.

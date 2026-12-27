@@ -101,6 +101,9 @@ function wpoptimizing_plugin_action_links( $links ) {
 
 	return $links;
 }
+// Hooked here, next to its function: Jetpack Sync applies this filter on front-end requests, where
+// this file is not loaded, and a hook without its function stopped them (a shop, 27/12/2026).
+add_filter( 'plugin_action_links_' . WPOPTIMIZING_BASENAME, 'wpoptimizing_plugin_action_links' );
 
 /**
  * On the Plugins screen, every inactive plugin leads to its uninstall together with its data.
@@ -197,6 +200,8 @@ function wpoptimizing_deactivate() {
 	wp_clear_scheduled_hook( 'wpoptimizing_psi_monitor_tick' );
 	wp_clear_scheduled_hook( 'wpoptimizing_psi_monitor_sweep' );
 	wp_clear_scheduled_hook( 'wpoptimizing_ccss_force' );
+	wp_clear_scheduled_hook( 'wpoptimizing_ccss_first' );
+	wp_clear_scheduled_hook( 'wpoptimizing_wizard_plugin_rules' );
 	wp_clear_scheduled_hook( 'wpoptimizing_ucss_generate' );
 	wp_clear_scheduled_hook( 'wpoptimizing_ucss_hourly' );
 	// HTML at Cloudflare's edge: without the plugin no edit purges it, so the rule goes too.

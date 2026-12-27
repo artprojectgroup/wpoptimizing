@@ -39,6 +39,16 @@ function wpoptimizing_htaccess_block_strip( $contents, $marker, $trim_start = fa
 }
 
 /**
+ * What to tell when .htaccess cannot be written not even after asking for the permission.
+ *
+ * @since 0.2.0
+ * @return string
+ */
+function wpoptimizing_htaccess_notwritable_message() {
+	return __( 'Could not write .htaccess, and its permissions could not be changed from here: the file belongs to another user of the server, or your host blocks it. Ask them to make it belong to the same user as the rest of the site, with permissions 644, and try again.', 'wpoptimizing' );
+}
+
+/**
  * Whether a file carries the block.
  *
  * @param string $path   File path.
@@ -66,7 +76,16 @@ function wpoptimizing_htaccess_block_present( $path, $marker ) {
  */
 function wpoptimizing_htaccess_block_apply( $path, $marker, $rules, $own_file = false ) {
 	$enable = is_array( $rules );
-	if ( file_exists( $path ) ? ! wp_is_writable( $path ) : ! wp_is_writable( dirname( $path ) ) ) {
+	if ( file_exists( $path ) && ! wp_is_writable( $path ) ) {
+		$code = wpoptimizing_file_unlocked(
+			$path,
+			static function () use ( $path, $marker, $rules, $own_file ) {
+				return wpoptimizing_htaccess_block_apply( $path, $marker, $rules, $own_file );
+			}
+		);
+		return null === $code ? 'notwritable' : $code;
+	}
+	if ( ! file_exists( $path ) && ! wp_is_writable( dirname( $path ) ) ) {
 		return 'notwritable';
 	}
 

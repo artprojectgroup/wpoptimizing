@@ -717,6 +717,30 @@ class WPOPT_General_Cleanup {
 	 */
 	public static function profile_settings_map() {
 		return array(
+			'recommended' => array(
+				'keep_revisions'              => 5,
+				'keep_auto_drafts'            => 0,
+				'auto_drafts_max_age_days'    => 0,
+				'revisions_max_age_days'      => 0,
+				'delete_auto_drafts'          => 1,
+				'delete_trashed_posts'        => 1,
+				'delete_spam_comments'        => 1,
+				'delete_trashed_comments'     => 1,
+				'delete_unapproved_comments'  => 0,
+				'delete_pingbacks'            => 1,
+				'delete_trackbacks'           => 1,
+				'delete_expired_transients'   => 1,
+				'delete_all_transients'       => 0,
+				'delete_oembed_cache'         => 1,
+				'delete_unused_tags'          => 1,
+				'delete_orphan_elements'      => 1,
+				'delete_duplicate_meta'       => 1,
+				'delete_action_scheduler'     => 1,
+				'delete_plugin_logs'          => 1,
+				'delete_wc_sessions'          => 0,
+				'delete_wc_orphan_variations' => 0,
+				'optimize_tables'             => 1,
+			),
 			'safe'        => array(
 				'keep_revisions'              => 5,
 				'keep_auto_drafts'            => 0,
@@ -780,11 +804,11 @@ class WPOPT_General_Cleanup {
 				'delete_expired_transients'   => 1,
 				'delete_all_transients'       => 0,
 				'delete_oembed_cache'         => 1,
-				'delete_unused_tags'          => 0,
+				'delete_unused_tags'          => 1,
 				'delete_orphan_elements'      => 1,
-				'delete_duplicate_meta'       => 0,
+				'delete_duplicate_meta'       => 1,
 				'delete_action_scheduler'     => 1,
-				'delete_plugin_logs'          => 0,
+				'delete_plugin_logs'          => 1,
 				'delete_wc_sessions'          => 1,
 				'delete_wc_orphan_variations' => 1,
 				'optimize_tables'             => 1,
@@ -864,6 +888,17 @@ class WPOPT_General_Cleanup {
 	 */
 	public static function profile_performance_map() {
 		return array(
+			'recommended' => array(
+				'enable_object_cache' => true,
+				'enable_query_dedup'  => true,
+				'enable_admin_counts' => true,
+				'heartbeat'           => 'slow',
+				'speculation'         => 'conservative',
+				'image_opt'           => true,
+				'server_timing'       => true,
+				'resource_hints'      => true,
+				'google_fonts'        => true,
+			),
 			'safe'        => array(
 				'enable_object_cache' => true,
 				'enable_query_dedup'  => true,
@@ -893,7 +928,7 @@ class WPOPT_General_Cleanup {
 				'heartbeat'           => 'slow',
 				'speculation'         => 'conservative',
 				'image_opt'           => true,
-				'server_timing'       => false,
+				'server_timing'       => true,
 				'resource_hints'      => true,
 				'google_fonts'        => true,
 			),
@@ -928,19 +963,20 @@ class WPOPT_General_Cleanup {
 	 * welcome wizard and Quick Profiles enable sensible ones too. Each list holds
 	 * the tweak ids to enable for that profile.
 	 *
-	 * Only "safe" and selected "moderate" tweaks are auto-enabled. WooCommerce/
-	 * membership profiles also skip jquery_migrate and front-end Dashicons, since
-	 * their plugin ecosystems are more likely to rely on legacy jQuery or the icon
-	 * font.
+	 * Only "safe" and selected "moderate" tweaks are auto-enabled. The membership
+	 * profile also skips jquery_migrate and front-end Dashicons, since its plugin
+	 * ecosystem is more likely to rely on legacy jQuery or the icon font. The
+	 * recommended and WooCommerce ones carry what real sites run with (0.2.0).
 	 *
 	 * @return array<string,string[]>
 	 */
 	public static function profile_core_tweaks_map() {
 		$safe = array( 'emojis', 'generator', 'rsd_link', 'wlwmanifest', 'shortlink', 'self_pingbacks' );
 		return array(
+			'recommended' => array_merge( $safe, array( 'jquery_migrate', 'dashicons_frontend', 'embeds', 'remote_block_patterns', 'rest_head_links' ) ),
 			'safe'        => $safe,
 			'blog'        => array_merge( $safe, array( 'jquery_migrate', 'embeds', 'remote_block_patterns', 'rest_head_links' ) ),
-			'woocommerce' => array_merge( $safe, array( 'embeds', 'remote_block_patterns', 'rest_head_links', 'cart_fragments' ) ),
+			'woocommerce' => array_merge( $safe, array( 'jquery_migrate', 'dashicons_frontend', 'embeds', 'remote_block_patterns', 'rest_head_links', 'cart_fragments' ) ),
 			'membership'  => array_merge( $safe, array( 'embeds', 'remote_block_patterns', 'rest_head_links' ) ),
 			'aggressive'  => array_merge( $safe, array( 'jquery_migrate', 'dashicons_frontend', 'embeds', 'remote_block_patterns', 'rest_head_links', 'cart_fragments' ) ),
 		);
@@ -1022,7 +1058,7 @@ class WPOPT_General_Cleanup {
 	/**
 	 * Recommend the cleanup profile that best fits the detected signals. Pure
 	 * (unit-testable). WooCommerce and membership/LMS sites get their tailored
-	 * preset; everything else gets the conservative "safe" recommended default.
+	 * preset; everything else gets the "recommended" one.
 	 *
 	 * @param array $signals Output of detect_site_signals() (or a subset).
 	 * @return string Profile key.
@@ -1034,7 +1070,7 @@ class WPOPT_General_Cleanup {
 		if ( ! empty( $signals['membership'] ) ) {
 			return 'membership';
 		}
-		return 'safe';
+		return 'recommended';
 	}
 
 	/**
@@ -1074,6 +1110,11 @@ class WPOPT_General_Cleanup {
 	 */
 	public static function profile_alert_thresholds_map() {
 		return array(
+			'recommended' => array(
+				'alert_reclaim_mb'  => 100,
+				'alert_stale_days'  => 14,
+				'alert_autoload_kb' => 2048,
+			),
 			'safe'        => array(
 				'alert_reclaim_mb'  => 100,
 				'alert_stale_days'  => 14,
@@ -1111,6 +1152,10 @@ class WPOPT_General_Cleanup {
 		$map  = self::profile_settings_map();
 		$perf = self::profile_performance_map();
 		$meta = array(
+			'recommended' => array(
+				'label'       => __( 'Recommended', 'wpoptimizing' ),
+				'description' => __( 'Keeps 5 revisions and removes auto-drafts, everything in the trash, spam, pingbacks and trackbacks, expired transients, the oEmbed cache, unused tags, orphaned and duplicate metadata, and task and plugin logs over 30 days old; then it optimizes the tables. Comments waiting for approval are kept.', 'wpoptimizing' ),
+			),
 			'safe'        => array(
 				'label'       => __( 'Safe', 'wpoptimizing' ),
 				'description' => __( 'Conservative defaults: keeps 5 revisions and removes auto-drafts, trashed posts and comments, spam, expired transients and the oEmbed cache, then optimizes the tables.', 'wpoptimizing' ),
@@ -1121,7 +1166,7 @@ class WPOPT_General_Cleanup {
 			),
 			'woocommerce' => array(
 				'label'       => __( 'WooCommerce', 'wpoptimizing' ),
-				'description' => __( 'Keeps 5 revisions and product tags; also removes pingbacks and trackbacks, orphan elements, old Action Scheduler logs, expired customer sessions and orphaned variations. Never touches non-expired transients (carts/sessions).', 'wpoptimizing' ),
+				'description' => __( 'Keeps 5 revisions and product tags; also removes pingbacks and trackbacks, unused post tags, orphaned and duplicate metadata, old task and plugin logs, expired customer sessions and orphaned variations. Never touches non-expired transients (carts/sessions).', 'wpoptimizing' ),
 			),
 			'membership'  => array(
 				'label'       => __( 'Membership', 'wpoptimizing' ),

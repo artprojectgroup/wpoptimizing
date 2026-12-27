@@ -2229,7 +2229,13 @@ function wpoptimizing_page_cache_pro_leftovers() {
 		if ( get_transient( 'wpoptimizing_pc_leftovers_retry' ) ) {
 			return;
 		}
-		if ( ! wp_is_writable( $path ) || ! function_exists( 'wpoptimizing_backup_file_first' ) || ! wpoptimizing_backup_file_first( $path, 'htaccess' ) || ! wpopt_pc_write_atomic( $path, $new ) ) {
+		$done = wpoptimizing_file_unlocked(
+			$path,
+			static function () use ( $path, $new ) {
+				return function_exists( 'wpoptimizing_backup_file_first' ) && wpoptimizing_backup_file_first( $path, 'htaccess' ) && wpopt_pc_write_atomic( $path, $new );
+			}
+		);
+		if ( ! $done ) {
 			set_transient( 'wpoptimizing_pc_leftovers_retry', 1, DAY_IN_SECONDS );
 			return;
 		}
@@ -2340,7 +2346,7 @@ function wpoptimizing_page_cache_purge_page_action() {
 	// site, or a subsite administrator could empty another site's copies and its CDN purges.
 	if ( is_multisite() && ! current_user_can( 'manage_network_options' ) ) {
 		$owner = get_site_by_path( (string) wp_parse_url( $url, PHP_URL_HOST ), (string) wp_parse_url( $url, PHP_URL_PATH ) );
-		if ( ! $owner || (int) $owner->blog_id !== get_current_blog_id() ) {
+		if ( ! $owner || get_current_blog_id() !== (int) $owner->blog_id ) {
 			wp_safe_redirect( home_url( '/' ) );
 			exit;
 		}

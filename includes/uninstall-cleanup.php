@@ -57,6 +57,8 @@ function wpoptimizing_uninstall_cron_hooks() {
 		'wpoptimizing_psi_monitor_tick',
 		'wpoptimizing_psi_monitor_sweep',
 		'wpoptimizing_ccss_force',
+		'wpoptimizing_ccss_first',
+		'wpoptimizing_wizard_plugin_rules',
 		'wpoptimizing_ucss_generate',
 		'wpoptimizing_ucss_hourly',
 		'wpoptimizing_maintenance_report',
@@ -524,11 +526,16 @@ function wpoptimizing_uninstall_purge_global() {
 	}
 	// get_home_path(), WordPress's own answer for where .htaccess lives (it may not be ABSPATH).
 	$htaccess = function_exists( 'get_home_path' ) ? get_home_path() . '.htaccess' : '';
-	if ( '' !== $htaccess && is_file( $htaccess ) && is_writable( $htaccess ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable
+	if ( '' !== $htaccess && is_file( $htaccess ) && is_readable( $htaccess ) ) {
 		$old = (string) file_get_contents( $htaccess ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 		$new = (string) preg_replace( '/# BEGIN WPOptimizing Page Cache.*?# END WPOptimizing Page Cache\R(\R)?/s', '', $old );
 		if ( $new !== $old ) {
-			file_put_contents( $htaccess, $new, LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Uninstall: taking our own block out.
+			wpoptimizing_file_unlocked(
+				$htaccess,
+				static function () use ( $htaccess, $new ) {
+					return file_put_contents( $htaccess, $new, LOCK_EX ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents -- Uninstall: taking our own block out.
+				}
+			);
 		}
 	}
 

@@ -84,6 +84,8 @@ function wpoptimizing_dropin_slugs( $head ) {
  * - xSpeed 1.4.10: «XSPEED_DROPIN» heads its advanced-cache.php (the token its own
  *   xspeed_has_canonical_dropin_signature() checks) and «XSPEED_OBJECT_CACHE_DROPIN» its
  *   object-cache.php. Both files are copies baked at install time, so nothing else in them names it.
+ * - LiteSpeed Cache up to 2.x: an empty advanced-cache.php headed «LiteSpeed Cache Plugin». It
+ *   outlives the plugin (a shop had one of 2019, 27/12/2026).
  *
  * @return array<string,array{name:string,slug:string}> Token => the plugin's name and folder.
  */
@@ -97,6 +99,10 @@ function wpoptimizing_dropin_signatures() {
 			'name' => 'xSpeed',
 			'slug' => 'xspeed',
 		),
+		'LiteSpeed Cache Plugin'     => array(
+			'name' => 'LiteSpeed Cache',
+			'slug' => 'litespeed-cache',
+		),
 	);
 }
 
@@ -107,13 +113,14 @@ function wpoptimizing_dropin_signatures() {
  * @return array{name:string,plugin:string,active:?bool,routes_db:bool}
  *         `plugin` is the owner's plugin file when it is installed here; `active` is null when the
  *         owner could not be matched to an installed plugin (a mu-plugin, a host, a leftover).
- *         `routes_db` marks HyperDB/LudicrousDB-style drop-ins, which hold the database connection
+ *         `routes_db` marks HyperDB, LudicrousDB and SQLite drop-ins, which hold the database connection
  *         itself and must never be replaced.
  */
 function wpoptimizing_dropin_owner( $path ) {
 	$head  = wpoptimizing_dropin_head( $path );
 	$name  = wpoptimizing_dropin_header_name( $head );
 	$slugs = wpoptimizing_dropin_slugs( $head );
+	$known = false;
 	if ( '' === $name && empty( $slugs ) ) {
 		// Only a line of the comment that is the token alone (« * XSPEED_DROPIN»): a file that merely
 		// mentions it in passing is not that plugin's.
@@ -121,6 +128,7 @@ function wpoptimizing_dropin_owner( $path ) {
 			if ( 1 === preg_match( '/^[ \t\/*#]*' . preg_quote( $token, '/' ) . '[ \t]*$/m', $head ) ) {
 				$name  = $sig['name'];
 				$slugs = array( $sig['slug'] );
+				$known = true;
 				break;
 			}
 		}
@@ -129,7 +137,7 @@ function wpoptimizing_dropin_owner( $path ) {
 		'name'      => $name,
 		'plugin'    => '',
 		'active'    => null,
-		'routes_db' => 1 === preg_match( '/hyperdb|ludicrousdb|db-config\.php/i', $head ),
+		'routes_db' => 1 === preg_match( '/hyperdb|ludicrousdb|db-config\.php|sqlite-database-integration|SQLITE_DB_DROPIN/i', $head ),
 	);
 	if ( '' === $head ) {
 		return $owner;
@@ -155,6 +163,10 @@ function wpoptimizing_dropin_owner( $path ) {
 	if ( '' === $owner['name'] && ! empty( $slugs ) ) {
 		$owner['name'] = $slugs[0];
 	}
+	// One of the plugins listed above, and not installed any more: what is left of it.
+	if ( $known && '' === $owner['plugin'] ) {
+		$owner['active'] = false;
+	}
 	return $owner;
 }
 
@@ -165,7 +177,7 @@ function wpoptimizing_dropin_owner( $path ) {
  *   over the same page is worse than either alone.
  * - object-cache.php: only when its owner is no longer active (a leftover), or when the person
  *   chose ours for the object cache in Settings > Compatibility.
- * - db.php: yes, except a drop-in that routes the database connection (HyperDB, LudicrousDB):
+ * - db.php: yes, except a drop-in that routes the database connection (HyperDB, LudicrousDB, SQLite):
  *   without it the site may not reach its database at all. A profiler or Query Monitor only
  *   loses its query log while ours is in place.
  *
@@ -244,9 +256,51 @@ function wpoptimizing_dropin_backup( $kind ) {
 	$all[ $kind ] = array(
 		'name' => (string) $owner['name'],
 		'time' => time(),
+		// Query Monitor's db.php is a link into its folder and loads files next to the real one.
+		'link' => is_link( $src ) ? (string) realpath( $src ) : '',
 	);
 	update_option( WPOPTIMIZING_DROPIN_BACKUPS_OPTION, $all, false );
 	return true;
+}
+
+/**
+ * The file a kept drop-in was a link to, '' when it was a file of its own.
+ *
+ * Copies kept before 0.2.0 did not say so: Query Monitor's is recognised by its header.
+ *
+ * @since 0.2.0
+ * @param string $kind   Kind.
+ * @param array  $kept   Its entry in the option.
+ * @param string $backup The copy.
+ * @return string
+ */
+function wpoptimizing_dropin_link_target( $kind, array $kept, $backup ) {
+	if ( '' !== (string) ( $kept['link'] ?? '' ) ) {
+		return (string) $kept['link'];
+	}
+	return 'db' === $kind && false !== strpos( wpoptimizing_dropin_head( $backup ), '@package query-monitor' )
+		? WP_PLUGIN_DIR . '/query-monitor/wp-content/db.php'
+		: '';
+}
+
+/**
+ * Whether the welcome wizard may take a slot by itself: free, or held by something that loses
+ * nothing that matters (what a plugin no longer active left behind; for db.php, Query Monitor).
+ * Anything else is asked for in Speed › Cache.
+ *
+ * @since 0.2.0
+ * @param string $kind 'object' | 'db' | 'page'.
+ * @return string 'free' | 'replace' | ''.
+ */
+function wpoptimizing_dropin_wizard_slot( $kind ) {
+	$path = wpoptimizing_dropin_path( $kind );
+	if ( '' === $path || ! file_exists( $path ) ) {
+		return '' === $path ? '' : 'free';
+	}
+	$owner = wpoptimizing_dropin_owner( $path );
+	$gone  = false === $owner['active'];
+	$qm    = 'db' === $kind && 'query-monitor/query-monitor.php' === $owner['plugin'];
+	return ( ( $gone && 'db' !== $kind ) || $qm ) && wpoptimizing_dropin_can_replace( $kind, $owner )['ok'] ? 'replace' : '';
 }
 
 /**
@@ -262,9 +316,21 @@ function wpoptimizing_dropin_restore( $kind ) {
 	if ( ! isset( $all[ $kind ] ) || ! is_readable( $backup ) || '' === $dest || file_exists( $dest ) ) {
 		return '';
 	}
-	$ok = function_exists( 'wpoptimizing_atomic_install_file' ) ? wpoptimizing_atomic_install_file( $backup, $dest ) : @copy( $backup, $dest ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
-	if ( ! $ok ) {
-		return '';
+	$link = wpoptimizing_dropin_link_target( $kind, (array) $all[ $kind ], $backup );
+	if ( '' !== $link ) {
+		// Put back as a link or not at all: a copy looks for its files in the wrong folder and stops
+		// the site. Without it the plugin only loses its query list.
+		if ( ! is_readable( $link ) || ! function_exists( 'symlink' ) || ! @symlink( $link, $dest ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+			wp_delete_file( $backup );
+			unset( $all[ $kind ] );
+			update_option( WPOPTIMIZING_DROPIN_BACKUPS_OPTION, $all, false );
+			return '';
+		}
+	} else {
+		$ok = function_exists( 'wpoptimizing_atomic_install_file' ) ? wpoptimizing_atomic_install_file( $backup, $dest ) : @copy( $backup, $dest ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
+		if ( ! $ok ) {
+			return '';
+		}
 	}
 	if ( function_exists( 'opcache_invalidate' ) ) {
 		@opcache_invalidate( $dest, true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
@@ -275,4 +341,3 @@ function wpoptimizing_dropin_restore( $kind ) {
 	update_option( WPOPTIMIZING_DROPIN_BACKUPS_OPTION, $all, false );
 	return '' !== $name ? $name : basename( $dest );
 }
-

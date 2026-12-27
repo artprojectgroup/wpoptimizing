@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.15
+Stable tag: 0.2.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -30,7 +30,7 @@ Most cleanup plugins delete blindly. WPOptimizing attributes every option, post/
 
 * **Delete what the analysis attributes** — orphan options, meta, tables, files, cron events and empty records — and **uninstall leftover extensions**, one at a time, always backup-first and restorable from the Backups tab.
 * **General cleanup**: post revisions, auto-drafts, trashed posts, spam/pending/trashed comments, pingbacks/trackbacks, expired (or all) transients, oEmbed caches, unused tags, orphaned and duplicate metadata, Action Scheduler logs and table optimization.
-* **Quick profiles** (Safe, Blog, WooCommerce, Membership, Agency) apply cleanup, performance and front-end settings in one click — from Settings or the welcome wizard.
+* **Quick profiles** (Recommended, Safe, Blog, WooCommerce, Membership, Agency) apply cleanup, performance and front-end settings in one click — from Settings or the welcome wizard.
 * **Dry-run preview**, detailed logs and a printable report.
 * **Backup-first**: orphan, autoload, empty-row, cron and media deletions, the general cleanup, uninstalls and the .htaccess and wp-config.php edits are backed up first and restorable from Backups; if the backup cannot be written, nothing is changed. Custom post types and taxonomies are never auto-deleted.
 
@@ -174,6 +174,17 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.2.0 =
+* Welcome wizard: a new installation is left more complete, now also with the browser cache in .htaccess and, when the first analysis ends, only the essential options in autoload.
+* Cleanup: new «Recommended» profile, the one the wizard proposes on sites that are not shops or memberships; the WooCommerce one also removes duplicate metadata, unused post tags and old plugin logs.
+* .htaccess and wp-config.php: when a security plugin left them read-only, they are unlocked just for the change and left as they were.
+* Speed › Cache: the button that replaces another plugin's file no longer disappears on sites that hide the notices of the admin.
+* Page cache: the file that an old LiteSpeed Cache left behind is recognised and can be replaced.
+* Query Monitor: the wizard takes the place of its db.php, which is put back when you disable it, as the link it was.
+* Cloudflare: its section only appears on sites served through Cloudflare or already connected to it.
+* MainWP: its section only appears with MainWP Child active.
+* Fixed a fatal error on the public pages of sites with Jetpack.
 
 = 0.1.15 =
 * A list of scripts and styles damaged by a full disk no longer stops the site from contributing to the knowledge base, and the list no longer grows with every analysis.

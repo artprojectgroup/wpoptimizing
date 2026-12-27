@@ -1720,12 +1720,12 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	echo '<input type="checkbox" id="wpopt-wizard-browser" class="wpopt-toggle-input" checked />';
 	echo '<span class="wpopt-toggle-track" aria-hidden="true"><span class="wpopt-toggle-knob"></span></span>';
 	echo '<span class="wpopt-toggle-label"><strong>' . esc_html__( 'Speed up pages in the browser (recommended).', 'wpoptimizing' ) . '</strong> '
-		. esc_html__( 'Minifies CSS and JavaScript and loads images, videos and backgrounds as they come near. Check your key pages afterwards; everything can be changed in Speed › Page & browser.', 'wpoptimizing' );
+		. esc_html__( 'Minifies CSS and JavaScript, lets browsers keep the files of the site (rules in .htaccess) and loads images, videos and backgrounds as they come near. Check your key pages afterwards; everything can be changed in Speed › Page & browser.', 'wpoptimizing' );
 	echo '</span></label>';
 	echo '</div>';
 	// Object cache opt-in — on by default (native), installed when the first
-	// analysis starts. Only offered when no drop-in is present yet.
-	if ( ! defined( 'WPOPT_DROPIN_DEST' ) || ! file_exists( WPOPT_DROPIN_DEST ) ) {
+	// analysis starts. Only offered when the slot is free or what holds it can go.
+	if ( '' !== wpoptimizing_dropin_wizard_slot( 'object' ) ) {
 		echo '<div class="wpopt-wizard-panel">';
 		echo '<label class="wpopt-toggle wpopt-toggle--block">';
 		echo '<input type="checkbox" id="wpopt-wizard-cache" class="wpopt-toggle-input" checked />';
@@ -1737,17 +1737,29 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	}
 
 	// Query-deduplication opt-in — on by default, installed when the first
-	// analysis starts. Only offered when no db.php drop-in is present yet.
-	if ( ! defined( 'WPOPT_DB_DROPIN_DEST' ) || ! file_exists( WPOPT_DB_DROPIN_DEST ) ) {
+	// analysis starts. Only offered when the slot is free or holds Query Monitor's.
+	$wiz_db_slot = wpoptimizing_dropin_wizard_slot( 'db' );
+	if ( '' !== $wiz_db_slot ) {
 		echo '<div class="wpopt-wizard-panel">';
 		echo '<label class="wpopt-toggle wpopt-toggle--block">';
 		echo '<input type="checkbox" id="wpopt-wizard-dedup" class="wpopt-toggle-input" checked />';
 		echo '<span class="wpopt-toggle-track" aria-hidden="true"><span class="wpopt-toggle-knob"></span></span>';
 		echo '<span class="wpopt-toggle-label"><strong>' . esc_html__( 'Enable query deduplication (recommended).', 'wpoptimizing' ) . '</strong> '
 			. esc_html__( 'Stops the same database read query running twice within a request. Safe and reversible — any write clears it instantly, so results are never stale. You can disable it anytime in Speed › Cache.', 'wpoptimizing' )
+			. ( 'replace' === $wiz_db_slot ? ' ' . esc_html__( 'It takes the place of Query Monitor\'s db.php, which is put back if you disable it; meanwhile Query Monitor shows less detail about the queries.', 'wpoptimizing' ) : '' )
 			. '</span></label>';
 		echo '</div>';
 	}
+
+	// Autoload: waits for the analysis, which is what tells the options apart.
+	echo '<div class="wpopt-wizard-panel">';
+	echo '<label class="wpopt-toggle wpopt-toggle--block">';
+	echo '<input type="checkbox" id="wpopt-wizard-autoload" class="wpopt-toggle-input" checked />';
+	echo '<span class="wpopt-toggle-track" aria-hidden="true"><span class="wpopt-toggle-knob"></span></span>';
+	echo '<span class="wpopt-toggle-label"><strong>' . esc_html__( 'Load only the essential options on every page (recommended).', 'wpoptimizing' ) . '</strong>'
+		. ' ' . esc_html__( 'When the first analysis ends, the rest stop loading on every page. Nothing is deleted: they are still read when needed, and you can undo it in Autoload.', 'wpoptimizing' )
+		. '</span></label>';
+	echo '</div>';
 
 	// Self-hosted Google Fonts + Heartbeat control — safe, reversible front-end
 	// speed-ups. Google Fonts on by default (privacy + one less third-party host);
@@ -1913,6 +1925,10 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	if(ps&&ps.value){extra.push("wpopt_wizard_profile="+encodeURIComponent(ps.value));}
 	if(cc&&cc.checked){extra.push("wpopt_wizard_cache=1");}
 	if(dd&&dd.checked){extra.push("wpopt_wizard_dedup=1");}
+	var al=document.getElementById("wpopt-wizard-autoload");
+	var pl=document.getElementById("wpopt-wizard-plugins");
+	if(al&&al.checked){extra.push("wpopt_wizard_autoload=1");}
+	if(pl&&pl.checked){extra.push("wpopt_wizard_plugins=1");}
 	if(pc&&pc.checked){extra.push("wpopt_wizard_pagecache=1");}
 	if(br&&br.checked){extra.push("wpopt_wizard_browser=1");}
 	if(dy&&dy.checked){extra.push("wpopt_wizard_daily=1");}
@@ -2034,6 +2050,7 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 			if ( ! empty( $wiz_perf[ $wiz_profile ]['google_fonts'] ) && function_exists( 'wpoptimizing_gfonts_queue_prime' ) ) {
 				wpoptimizing_gfonts_queue_prime();
 			}
+			update_option( WPOPT_SWEEPER_OPTION, 1, true ); // Expired transients, a few at a time.
 		}
 	}
 	// Page cache and browser side: over the profile's values, under the import's.
@@ -2046,6 +2063,16 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 			wpoptimizing_wizard_defaults_save( $wiz_group );
 			$wiz_todo[ $wiz_group ] = 1;
 		}
+	}
+	// Autoload and plugins by URL need the analysis: done when it ends.
+	$wiz_after = array();
+	foreach ( array( 'autoload', 'plugins' ) as $wiz_group ) {
+		if ( isset( $q[ 'wpopt_wizard_' . $wiz_group ] ) && '1' === sanitize_text_field( $q[ 'wpopt_wizard_' . $wiz_group ] ) ) {
+			$wiz_after[ $wiz_group ] = 1;
+		}
+	}
+	if ( $wiz_after ) {
+		update_option( WPOPTIMIZING_WIZARD_AFTER_SCAN_OPTION, $wiz_after, false );
 	}
 	// Independent advanced tweaks picked in the wizard (those not part of any
 	// profile). Merge them on top of whatever the profile enabled; restricted to

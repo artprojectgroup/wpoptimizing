@@ -240,10 +240,7 @@ function wpoptimizing_cache_leftovers_repair_wp_cache() {
 	if ( function_exists( 'wpoptimizing_load_lib' ) ) {
 		wpoptimizing_load_lib( 'includes/cleanup/backup-store.php' );
 	}
-	if ( ! wp_is_writable( $path ) || ! function_exists( 'wpoptimizing_backup_file_first' ) || ! wpoptimizing_backup_file_first( $path, 'wpconfig' ) ) {
-		return false;
-	}
-	return wpoptimizing_cache_leftover_write( $path, $new );
+	return wpoptimizing_cache_leftover_replace( $path, $new, 'wpconfig' );
 }
 
 /**
@@ -327,6 +324,25 @@ function wpoptimizing_cache_leftover_write( $path, $content ) {
 }
 
 /**
+ * Sustituir el contenido de .htaccess o wp-config.php con copia previa, aunque el fichero esté en
+ * sólo lectura (vuelve a quedar como estaba).
+ *
+ * @since 0.2.0
+ * @param string $path    Fichero.
+ * @param string $content Contenido.
+ * @param string $kind    Tipo de copia: htaccess|wpconfig.
+ * @return bool
+ */
+function wpoptimizing_cache_leftover_replace( $path, $content, $kind ) {
+	return (bool) wpoptimizing_file_unlocked(
+		$path,
+		static function () use ( $path, $content, $kind ) {
+			return function_exists( 'wpoptimizing_backup_file_first' ) && wpoptimizing_backup_file_first( $path, $kind ) && wpoptimizing_cache_leftover_write( $path, $content );
+		}
+	);
+}
+
+/**
  * Comentar sólo las WP_CACHE ajenas, con copia previa. Lo llama la instalación de nuestra
  * caché de página, que es la que las vuelve un problema: sin nuestro bloque, la de otro es la
  * única y no molesta.
@@ -349,10 +365,7 @@ function wpoptimizing_cache_leftovers_fix_wp_cache() {
 	if ( function_exists( 'wpoptimizing_load_lib' ) ) {
 		wpoptimizing_load_lib( 'includes/cleanup/backup-store.php' );
 	}
-	if ( ! wp_is_writable( $path ) || ! function_exists( 'wpoptimizing_backup_file_first' ) || ! wpoptimizing_backup_file_first( $path, 'wpconfig' ) ) {
-		return false;
-	}
-	return wpoptimizing_cache_leftover_write( $path, $new );
+	return wpoptimizing_cache_leftover_replace( $path, $new, 'wpconfig' );
 }
 
 /**
@@ -378,7 +391,7 @@ function wpoptimizing_cache_leftovers_clean() {
 		$ht  = function_exists( 'get_home_path' ) ? get_home_path() . '.htaccess' : ABSPATH . '.htaccess';
 		$old = (string) file_get_contents( $ht ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 		$new = wpoptimizing_cache_leftover_strip( $old, $state['htaccess'] );
-		if ( $new !== $old && wp_is_writable( $ht ) && $backup( $ht, 'htaccess' ) && wpoptimizing_cache_leftover_write( $ht, $new ) ) {
+		if ( $new !== $old && wpoptimizing_cache_leftover_replace( $ht, $new, 'htaccess' ) ) {
 			$done[] = 'htaccess';
 		} elseif ( $new !== $old ) {
 			$failed[] = 'htaccess';
@@ -405,7 +418,7 @@ function wpoptimizing_cache_leftovers_clean() {
 		$path = wpoptimizing_wpconfig_path();
 		$old  = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 		$new  = wpoptimizing_cache_leftover_neutralize_wp_cache( $old );
-		if ( $new !== $old && wp_is_writable( $path ) && $backup( $path, 'wpconfig' ) && wpoptimizing_cache_leftover_write( $path, $new ) ) {
+		if ( $new !== $old && wpoptimizing_cache_leftover_replace( $path, $new, 'wpconfig' ) ) {
 			$done[] = 'wp_cache';
 		} elseif ( $new !== $old ) {
 			$failed[] = 'wp_cache';

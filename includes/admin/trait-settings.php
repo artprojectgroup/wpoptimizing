@@ -55,7 +55,7 @@ trait WPOptimizing_Settings_Trait {
 				fclose( $fh ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
 				return compact( 'counts', 'ext_stats', 'total_rows', 'total_size' );
 			}
-			$delim = wpoptimizing_csv_delimiter( $first_line );
+			$delim  = wpoptimizing_csv_delimiter( $first_line );
 			$header = str_getcsv( $first_line, $delim, '"', '\\' );
 			$hmap   = $header ? array_flip( array_map( 'strtolower', array_map( 'trim', $header ) ) ) : array();
 			$si     = $hmap['project_status'] ?? $hmap['proyecto_estado'] ?? $hmap['status'] ?? null;
@@ -727,20 +727,22 @@ else :
 		// --- MainWP -----------------------------------------------------------
 		// Free: the site shows up in MainWP with its status, and the Dashboard can analyse it and
 		// flush its caches (includes/integrations/mainwp.php). Cleanup and scheduling from there
-		// are Pro, and need this site's consent: the switch below, off by default.
-		$this->render_section_header(
-			__( 'MainWP', 'wpoptimizing' ),
-			__( 'With the MainWP Child connected, this site shows its WPOptimizing status in your MainWP Dashboard, and the Dashboard can analyze it and clear its caches.', 'wpoptimizing' ),
-			array(
-				'icon'   => 'networking',
-				'doc'    => 'wpopt-doc-mainwp',
-				'anchor' => 'wpopt-set-mainwp',
-			)
-		);
-		$mwp_pro = false;
-		if ( ! $mwp_pro ) {
-			$mwp_note = __( 'Cleanup and scheduling from MainWP are not included in this plugin.', 'wpoptimizing' );
-			$this->render_pro_note( $mwp_note );
+		// are Pro, and need this site's consent: the switch below.
+		if ( function_exists( 'wpoptimizing_mainwp_boot' ) ) { // Only with the MainWP Child active.
+			$this->render_section_header(
+				__( 'MainWP', 'wpoptimizing' ),
+				__( 'With the MainWP Child connected, this site shows its WPOptimizing status in your MainWP Dashboard, and the Dashboard can analyze it and clear its caches.', 'wpoptimizing' ),
+				array(
+					'icon'   => 'networking',
+					'doc'    => 'wpopt-doc-mainwp',
+					'anchor' => 'wpopt-set-mainwp',
+				)
+			);
+			$mwp_pro = false;
+			if ( ! $mwp_pro ) {
+				$mwp_note = __( 'Cleanup and scheduling from MainWP are not included in this plugin.', 'wpoptimizing' );
+				$this->render_pro_note( $mwp_note );
+			}
 		}
 
 		// --- Compatibility with other plugins ---------------------------------
@@ -970,10 +972,6 @@ else :
 				'label' => __( 'Core tweaks', 'wpoptimizing' ),
 				'icon'  => 'admin-customizer',
 			),
-			'#wpopt-set-mainwp'      => array(
-				'label' => __( 'MainWP', 'wpoptimizing' ),
-				'icon'  => 'networking',
-			),
 			'#wpopt-set-compat'      => array(
 				'label' => __( 'Compatibility', 'wpoptimizing' ),
 				'icon'  => 'admin-links',
@@ -987,6 +985,18 @@ else :
 				'icon'  => 'migrate',
 			),
 		);
+
+		if ( function_exists( 'wpoptimizing_mainwp_boot' ) ) { // Same condition as the section.
+			$at    = array_search( '#wpopt-set-tweaks', array_keys( $items ), true );
+			$items = array_slice( $items, 0, $at + 1, true )
+				+ array(
+					'#wpopt-set-mainwp' => array(
+						'label' => __( 'MainWP', 'wpoptimizing' ),
+						'icon'  => 'networking',
+					),
+				)
+				+ array_slice( $items, $at + 1, null, true );
+		}
 
 
 		// Webhooks had a section but no entry here, so it was only reachable by scrolling. Same

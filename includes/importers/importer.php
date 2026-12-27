@@ -1221,7 +1221,8 @@ function wpoptimizing_importer_page_cache_takeover() {
 	if ( wpoptimizing_page_cache_is_active() ) {
 		return null;
 	}
-	$r = wpoptimizing_page_cache_install( false );
+	// The advanced-cache.php of a plugin that is gone is replaced (kept aside); any other stays.
+	$r = wpoptimizing_page_cache_install( function_exists( 'wpoptimizing_dropin_wizard_slot' ) && 'replace' === wpoptimizing_dropin_wizard_slot( 'page' ) );
 	return ! empty( $r['ok'] ) ? '' : (string) ( $r['code'] ?? 'failed' );
 }
 

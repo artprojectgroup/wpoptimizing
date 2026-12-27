@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.1.15
+Stable tag: 0.2.0
 
 License: GNU General Public License v3 or later
 
@@ -38,7 +38,7 @@ La mayoría de los limpiadores borran a ciegas. WPOptimizing atribuye cada opci�
 
 - **Borra lo que atribuye el análisis**: opciones, metadatos, tablas, archivos, tareas de cron y registros vacíos huérfanos, y **desinstala restos de extensiones**, de una en una, siempre con copia previa que se puede restaurar desde la pestaña Copias de seguridad.
 - **Limpieza general**: revisiones, borradores automáticos, entradas en la papelera, comentarios spam, pendientes o en la papelera, pingbacks y trackbacks, transitorios caducados (o todos), cachés de oEmbed, etiquetas sin usar, metadatos huérfanos y duplicados, registros de Action Scheduler y optimización de tablas.
-- **Perfiles rápidos** (Seguro, Blog, WooCommerce, Membresía y Agencia) que aplican ajustes de limpieza, rendimiento y front-end con un clic, desde Ajustes o desde el asistente de bienvenida.
+- **Perfiles rápidos** (Recomendado, Seguro, Blog, WooCommerce, Membresía y Agencia) que aplican ajustes de limpieza, rendimiento y front-end con un clic, desde Ajustes o desde el asistente de bienvenida.
 - **Vista previa sin borrar nada**, registros detallados e informe imprimible.
 - **Copia antes de tocar nada**: los borrados de huérfanos, autoload, filas vacías, cron y medios, la limpieza general, las desinstalaciones y los cambios en .htaccess y wp-config.php hacen copia antes y se pueden restaurar desde Copias de seguridad; si la copia no se puede escribir, no se cambia nada. Los tipos de contenido y las taxonomías nunca se borran solos.
 
@@ -171,6 +171,18 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.2.0
+
+- Asistente de bienvenida: una instalación nueva queda más configurada, ahora también con la caché de navegador en .htaccess y, al terminar el primer análisis, sólo las opciones esenciales en autoload.
+- Limpieza: perfil nuevo «Recomendado», el que propone el asistente en los sitios que no son tienda ni membresía; el de WooCommerce quita además los metadatos duplicados, las etiquetas de entradas sin usar y los registros antiguos de plugins.
+- .htaccess y wp-config.php: si un plugin de seguridad los dejó en sólo lectura, se desbloquean sólo para el cambio y quedan como estaban.
+- Velocidad › Caché: el botón que sustituye el archivo de otro plugin ya no desaparece en los sitios que ocultan los avisos del escritorio.
+- Caché de página: se reconoce y se puede sustituir el archivo que dejó un LiteSpeed Cache antiguo.
+- Query Monitor: el asistente ocupa el lugar de su db.php, que vuelve a su sitio al desactivarlo, y se devuelve como el enlace que era.
+- Cloudflare: su apartado sólo aparece en los sitios servidos a través de Cloudflare o ya conectados.
+- MainWP: su apartado sólo aparece con MainWP Child activo.
+- Corregido un error fatal en las páginas públicas de los sitios con Jetpack.
 
 ### 0.1.15
 
