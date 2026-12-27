@@ -654,7 +654,7 @@ function wpoptimizing_tasks_print_script( array $tasks ) {
 		var empty=box.querySelector(".wpopt-tasks-empty");if(empty){empty.hidden=list.length>0;}});}
 	var timer=null,delay=3000;
 	function tick(){clearTimeout(timer);post({action:"wpoptimizing_tasks_status",nonce:S.nonce}).then(function(r){if(!r||!r.success){throw new Error("status");}delay=3000;var list=r.data||[],now={};list.forEach(function(t){now[t.id]=t;});
-		var reload=Object.keys(seen).some(function(id){return !now[id]&&seen[id].reload;});seen=now;if(reload){window.location.reload();return;}
+		var reload=Object.keys(seen).some(function(id){return !now[id]&&seen[id].reload;});seen=now;if(reload&&window.wpoptReload(true)){return;}
 		paint(list);var screen=document.querySelector(".wpopt-tasks[data-mode=all]");if(list.length||screen){timer=setTimeout(tick,screen&&list.length?delay:15000);}}).catch(function(){delay=Math.min(delay*2,30000);timer=setTimeout(tick,delay);});}
 	function start(){paint(T);timer=setTimeout(tick,1500);}
 	if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",start);}else{start();}

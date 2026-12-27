@@ -133,6 +133,7 @@ function wpoptimizing_uninstall_with_data_link( $links, $file ) {
 }
 add_filter( 'plugin_action_links', 'wpoptimizing_uninstall_with_data_link', 20, 2 );
 
+
 /**
  * Plugin activation hook.
  *

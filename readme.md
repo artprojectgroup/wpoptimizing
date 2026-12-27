@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 
 License: GNU General Public License v3 or later
 
@@ -56,7 +56,7 @@ La mayoría de los limpiadores borran a ciegas. WPOptimizing atribuye cada opci�
 - **Fachadas de vídeos y mapas** (hay que activarlo): YouTube y Vimeo muestran la miniatura y cargan el reproductor sólo al pulsar; Google Maps, si lo eliges, espera tras un botón «Mostrar mapa».
 - **Control de Heartbeat** por zona (escritorio, editor y parte pública) y recuentos de comentarios del escritorio en caché.
 - **Convivencia con las cachés del alojamiento y de otros plugins**: detecta WP Rocket, LiteSpeed, SiteGround Speed Optimizer, W3 Total Cache, WP Super Cache, Kinsta, Varnish y muchas más, y las vacía después de una limpieza y cada vez que cambia el contenido (WP Engine, Kinsta, SiteGround, Cloudways, Pressable, Nginx Helper, RunCloud, GridPane y Pantheon), además de un botón *Vaciar todas las cachés*. Lo que dejó un plugin de caché antiguo (reglas en .htaccess, su advanced-cache.php, una segunda línea WP_CACHE) se limpia con copia previa.
-- **Importar desde otro plugin**: trae los ajustes de WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Perfmatters, FlyingPress, Breeze, WP-Optimize, Powered Cache, xSpeed, Hummingbird, Autoptimize, Cache Enabler, Comet Cache, Swift Performance, SpeedyCache, Jetpack Boost, Super Page Cache y Redis Object Cache, con vista previa y deshacer en un clic; nunca copia credenciales ni enciende nada que allí estuviera apagado.
+- **Importar desde otro plugin**: trae los ajustes de WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Perfmatters, FlyingPress, Breeze, WP-Optimize, Powered Cache, xSpeed, Hummingbird, Autoptimize, Cache Enabler, Comet Cache, Swift Performance, SpeedyCache, Jetpack Boost, Super Page Cache, Redis Object Cache, WP Redis, SQLite Object Cache, Cachify, Fast Velocity Minify, Heartbeat Control, Disable Emojis y Lazy Load for Videos, con vista previa y deshacer en un clic; nunca copia credenciales ni enciende nada que allí estuviera apagado.
 - **Purga de Cloudflare** con tu propio token de API: todo al vaciar las cachés y sólo las páginas afectadas cuando cambia el contenido.
 - **Caché del navegador y compresión** mediante un bloque gestionado de .htaccess.
 - **Historial**: métricas de la referencia frente a ahora con minigráficos, y puntuaciones de PageSpeed Insights y Chrome UX Report bajo demanda.
@@ -171,6 +171,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.2.2
+
+- Desinstalar plugins y temas: la página ya no se recarga si una tarea en segundo plano termina justo al confirmar, lo que los dejaba instalados sin avisar.
+- Desinstalar plugins y temas: el aviso dice ahora cuáles se han desinstalado, cuáles siguen instalados y por qué.
+- Importar desde otro plugin: siete más, Heartbeat Control, Fast Velocity Minify, Cachify, WP Redis, SQLite Object Cache, Disable Emojis y Lazy Load for Videos; cada uno se desactiva después de traer sus ajustes.
+- Importar desde otro plugin: si están activos un plugin y su extensión de pago, se desactivan los dos.
 
 ### 0.2.1
 

@@ -2080,7 +2080,7 @@ trait WPOptimizing_Data_Ops_Trait {
 	 *
 	 * @param string[] $plugins Plugin slugs.
 	 * @param string[] $themes  Theme slugs.
-	 * @return array{plugins:string[],themes:string[]} Slugs whose folder is verifiably gone afterwards.
+	 * @return array{plugins:string[],themes:string[],errors:string[]} Slugs whose folder is verifiably gone afterwards, and what WordPress answered.
 	 */
 	protected function uninstall_projects( array $plugins, array $themes ) {
 		if ( ! current_user_can( 'delete_plugins' ) ) {
@@ -2090,6 +2090,7 @@ trait WPOptimizing_Data_Ops_Trait {
 			$themes = array();
 		}
 		$themes = array_values( array_intersect( $themes, array_map( 'strval', array_keys( wp_get_themes() ) ) ) );
+		$errors = array();
 
 		// Plugins
 		if ( ! empty( $plugins ) ) {
@@ -2112,8 +2113,11 @@ trait WPOptimizing_Data_Ops_Trait {
 
 			if ( ! empty( $files_to_delete ) ) {
 				$this->with_suppressed_l10n_warnings(
-					static function () use ( $files_to_delete ) {
-						delete_plugins( $files_to_delete );
+					static function () use ( $files_to_delete, &$errors ) {
+						$answer = delete_plugins( $files_to_delete );
+						if ( is_wp_error( $answer ) ) {
+							$errors[] = $answer->get_error_message();
+						}
 					}
 				);
 			}
@@ -2135,24 +2139,28 @@ trait WPOptimizing_Data_Ops_Trait {
 			);
 
 			$this->with_suppressed_l10n_warnings(
-				static function () use ( $themes, $active_stylesheet, $active_template ) {
+				static function () use ( $themes, $active_stylesheet, $active_template, &$errors ) {
 					foreach ( $themes as $slug ) {
 						if ( $slug === $active_stylesheet || $slug === $active_template ) {
 							continue;
 						}
-						delete_theme( $slug );
+						$answer = delete_theme( $slug );
+						if ( is_wp_error( $answer ) ) {
+							$errors[] = $answer->get_error_message();
+						}
 					}
 				}
 			);
 		}
 
-		// What delete_plugins()/delete_theme() answered is not looked at: a WP_Error, a null
+		// What delete_plugins()/delete_theme() answered only explains a failure: a WP_Error, a null
 		// (filesystem credentials needed) or a skipped active theme all left the folder in place,
 		// and the cascade deleted the data of an extension that was still installed. The folder
 		// being gone is the only answer that counts.
 		$gone = array(
 			'plugins' => array(),
 			'themes'  => array(),
+			'errors'  => $errors,
 		);
 		foreach ( $plugins as $slug ) {
 			if ( ! $this->project_still_on_disk( 'plugin', (string) $slug ) ) {
@@ -2165,6 +2173,69 @@ trait WPOptimizing_Data_Ops_Trait {
 			}
 		}
 		return $gone;
+	}
+
+	/**
+	 * Display names of the extensions about to be uninstalled.
+	 *
+	 * @param string[] $plugins Plugin slugs.
+	 * @param string[] $themes  Theme slugs.
+	 * @return array{plugins:array<string,string>,themes:array<string,string>} Slug => name.
+	 */
+	protected function project_names( array $plugins, array $themes ) {
+		return array(
+			'plugins' => array_intersect_key( $this->get_all_plugins_by_slug(), array_flip( $plugins ) ),
+			'themes'  => array_intersect_key( $this->get_all_themes_by_slug(), array_flip( $themes ) ),
+		);
+	}
+
+	/**
+	 * Say which extensions are gone and which are still installed, and why.
+	 *
+	 * @param array $names What project_names() returned.
+	 * @param array $gone  What uninstall_projects() returned.
+	 * @return void
+	 */
+	protected function flash_uninstall_result( array $names, array $gone ) {
+		$done = array();
+		$left = array();
+		foreach ( array( 'plugins', 'themes' ) as $kind ) {
+			foreach ( $names[ $kind ] as $slug => $name ) {
+				if ( in_array( (string) $slug, $gone[ $kind ], true ) ) {
+					$done[] = $name;
+				} else {
+					$left[] = $name;
+				}
+			}
+		}
+		$msg = array();
+		if ( $done ) {
+			/* translators: %s: comma-separated names of plugins and themes. */
+			$msg[] = sprintf( __( 'Uninstalled: %s.', 'wpoptimizing' ), implode( ', ', $done ) );
+		}
+		if ( $left ) {
+			/* translators: %s: comma-separated names of plugins and themes. */
+			$msg[] = sprintf( __( 'Still installed: %s.', 'wpoptimizing' ), implode( ', ', $left ) );
+			$msg   = array_merge( $msg, array_map( 'wp_strip_all_tags', $gone['errors'] ) );
+		}
+		// Told here with the names: on its own it said that nothing had been done.
+		$reason = wpoptimizing_backup_failure();
+		if ( '' !== $reason ) {
+			$msg[] = wpoptimizing_backup_failure_message( $reason );
+			wpoptimizing_backup_failure( '' );
+		}
+		if ( ! $msg ) {
+			return;
+		}
+		set_transient(
+			'wpoptimizing_flash',
+			array(
+				'code' => 'wpoptimizing_uninstalled',
+				'msg'  => implode( ' ', array_unique( $msg ) ),
+				'type' => $left || '' !== $reason ? 'error' : 'updated',
+			),
+			60
+		);
 	}
 
 	/**

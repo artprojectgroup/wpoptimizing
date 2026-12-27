@@ -367,5 +367,15 @@ function wpoptimizing_audit_log( $action, array $context = array() ) {
 function wpoptimizing_admin_js_helpers() {
 	return 'window.wpoptPost=window.wpoptPost||function(u,d){var b=d;if(!(d instanceof URLSearchParams)){b=new URLSearchParams();Object.keys(d||{}).forEach(function(k){var v=d[k];if(Array.isArray(v)){v.forEach(function(x){b.append(k+"[]",x);});}else{b.set(k,v);}});}'
 		. 'return fetch(u,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/x-www-form-urlencoded;charset=UTF-8"},body:b.toString()}).then(function(r){return r.json();});};'
-		. 'window.wpoptNum=window.wpoptNum||function(n){return Number(n||0).toLocaleString(document.documentElement.lang||undefined);};';
+		. 'window.wpoptNum=window.wpoptNum||function(n){return Number(n||0).toLocaleString(document.documentElement.lang||undefined);};'
+		// The reload a finished task asks for. A form on its way is never cut: the answer that
+		// arrived while its confirmation was open reloaded the page the moment it was accepted, and
+		// the uninstall was never sent (a shop, 27/12/2026). With keep, the rows the user has
+		// ticked, or an error on screen, are not lost either. Returns whether it reloads. Two minutes, because a form that
+		// downloads a file leaves the page where it was.
+		. 'window.wpoptReload=window.wpoptReload||(function(){var sent=0;window.addEventListener("submit",function(e){if(!e.defaultPrevented){sent=Date.now();}});'
+		. 'return function(keep){if(Date.now()-sent<120000){return false;}'
+		. 'if(keep&&document.querySelector("#wpopt-flash-notice.notice-error")){return false;}'
+		. 'if(keep&&Array.prototype.some.call(document.querySelectorAll(".wp-list-table tbody input[type=checkbox]"),function(b){return b.checked!==b.defaultChecked;})){return false;}'
+		. 'window.location.reload();return true;};}());';
 }

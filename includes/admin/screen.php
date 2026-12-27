@@ -1064,7 +1064,7 @@ function wpoptimizing_render_page() {
 	$ui->render();
 	echo '</div>';
 	wp_print_inline_script_tag(
-		sprintf(
+		wpoptimizing_admin_js_helpers() . sprintf(
 			'
 (function(){
 var url=%1$s, nonce=%2$s, cancelNonce=%4$s, startNonce=%5$s, pendingNow=%6$s, timer=null, starting=false;
@@ -1098,7 +1098,7 @@ function poll(){
 			// Never under the open wizard: the reload would lose what is being chosen. Once it is
 			// closed, the next poll reloads.
 			var wz=document.getElementById("wpopt-wizard-overlay");
-			if(r.data.done&&(!wz||wz.hidden)){window.location.reload();}
+			if(r.data.done&&(!wz||wz.hidden)){window.wpoptReload();}
 		})
 		.catch(function(){});
 }

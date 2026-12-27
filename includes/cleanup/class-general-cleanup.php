@@ -1558,6 +1558,7 @@ class WPOPT_General_Cleanup {
 		wp_schedule_event( $first_run, $schedule, $hook );
 	}
 
+
 	/**
 	 * Return available tables for optimization exclusion.
 	 *

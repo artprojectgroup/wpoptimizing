@@ -52,96 +52,124 @@ const WPOPTIMIZING_IMPORTER_FINISH_OPTION = 'wpoptimizing_importer_finish';
  */
 function wpoptimizing_importer_sources() {
 	$sources = array(
-		'wp-rocket'        => array(
+		'wp-rocket'                  => array(
 			'label' => 'WP Rocket',
 			'slugs' => array( 'wp-rocket' ),
 		),
-		'litespeed'        => array(
+		'litespeed'                  => array(
 			'label' => 'LiteSpeed Cache',
 			'slugs' => array( 'litespeed-cache' ),
 		),
-		'w3tc'             => array(
+		'w3tc'                       => array(
 			'label' => 'W3 Total Cache',
 			'slugs' => array( 'w3-total-cache' ),
 		),
-		'wp-super-cache'   => array(
+		'wp-super-cache'             => array(
 			'label' => 'WP Super Cache',
 			'slugs' => array( 'wp-super-cache' ),
 		),
-		'wp-fastest-cache' => array(
+		'wp-fastest-cache'           => array(
 			'label' => 'WP Fastest Cache',
-			'slugs' => array( 'wp-fastest-cache' ),
+			'slugs' => array( 'wp-fastest-cache', 'wp-fastest-cache-premium' ),
 		),
-		'siteground'       => array(
+		'siteground'                 => array(
 			'label' => 'SiteGround Speed Optimizer',
 			'slugs' => array( 'sg-cachepress' ),
 		),
-		'perfmatters'      => array(
+		'perfmatters'                => array(
 			'label' => 'Perfmatters',
 			'slugs' => array( 'perfmatters' ),
 		),
-		'flyingpress'      => array(
+		'flyingpress'                => array(
 			'label' => 'FlyingPress',
 			'slugs' => array( 'flying-press' ),
 		),
-		'breeze'           => array(
+		'breeze'                     => array(
 			'label' => 'Breeze',
 			'slugs' => array( 'breeze' ),
 		),
-		'wp-optimize'      => array(
+		'wp-optimize'                => array(
 			'label' => 'WP-Optimize',
 			'slugs' => array( 'wp-optimize' ),
 		),
-		'powered-cache'    => array(
+		'powered-cache'              => array(
 			'label' => 'Powered Cache',
 			'slugs' => array( 'powered-cache' ),
 		),
-		'xspeed'           => array(
+		'xspeed'                     => array(
 			'label' => 'xSpeed',
 			'slugs' => array( 'xspeed' ),
 		),
-		'hummingbird'      => array(
+		'hummingbird'                => array(
 			'label' => 'Hummingbird',
 			'slugs' => array( 'hummingbird-performance', 'wp-hummingbird' ),
 		),
-		'autoptimize'      => array(
+		'autoptimize'                => array(
 			'label' => 'Autoptimize',
 			'slugs' => array( 'autoptimize' ),
 		),
-		'cache-enabler'    => array(
+		'cache-enabler'              => array(
 			'label' => 'Cache Enabler',
 			'slugs' => array( 'cache-enabler' ),
 		),
-		'comet-cache'      => array(
+		'comet-cache'                => array(
 			'label' => 'Comet Cache',
 			'slugs' => array( 'comet-cache', 'comet-cache-pro' ),
 		),
-		'swift'            => array(
+		'swift'                      => array(
 			'label' => 'Swift Performance',
 			'slugs' => array( 'swift-performance-lite', 'swift-performance' ),
 		),
-		'speedycache'      => array(
+		'speedycache'                => array(
 			'label' => 'SpeedyCache',
 			'slugs' => array( 'speedycache', 'speedycache-pro' ),
 		),
-		'jetpack-boost'    => array(
+		'jetpack-boost'              => array(
 			'label' => 'Jetpack Boost',
 			'slugs' => array( 'jetpack-boost' ),
 		),
-		'super-page-cache' => array(
+		'super-page-cache'           => array(
 			'label' => 'Super Page Cache',
 			'slugs' => array( 'wp-cloudflare-page-cache' ),
 		),
-		'asset-cleanup'    => array(
+		'asset-cleanup'              => array(
 			'label' => 'Asset CleanUp',
 			'slugs' => array( 'wp-asset-clean-up', 'wp-asset-clean-up-pro' ),
 		),
-		'redis-cache'      => array(
+		'redis-cache'                => array(
 			'label' => 'Redis Object Cache',
 			'slugs' => array( 'redis-cache' ),
 		),
+		'cachify'                    => array(
+			'label' => 'Cachify',
+			'slugs' => array( 'cachify' ),
+		),
+		'fast-velocity-minify'       => array(
+			'label' => 'Fast Velocity Minify',
+			'slugs' => array( 'fast-velocity-minify' ),
+		),
+		'heartbeat-control'          => array(
+			'label' => 'Heartbeat Control',
+			'slugs' => array( 'heartbeat-control' ),
+		),
+		'disable-emojis'             => array(
+			'label' => 'Disable Emojis',
+			'slugs' => array( 'disable-emojis' ),
+		),
+		'lazy-load-for-videos'       => array(
+			'label' => 'Lazy Load for Videos',
+			'slugs' => array( 'lazy-load-for-videos' ),
+		),
+		'sqlite-object-cache'        => array(
+			'label' => 'SQLite Object Cache',
+			'slugs' => array( 'sqlite-object-cache' ),
+		),
+		'wp-redis'                   => array(
+			'label' => 'WP Redis',
+			'slugs' => array( 'wp-redis' ),
+		),
 	);
-	$out     = array();
+	$out = array();
 	foreach ( $sources as $id => $def ) {
 		if ( is_readable( wpoptimizing_importer_source_file( $id ) ) ) {
 			$out[ $id ] = $def;
@@ -253,6 +281,19 @@ function wpoptimizing_importer_importable() {
 }
 
 /**
+ * Is a source's plugin active here? For the ones that work from the first minute with their
+ * defaults, without saving any setting.
+ *
+ * @since 0.2.2
+ * @param string     $id      Source id.
+ * @param array|null $plugins get_plugins() (null: read it).
+ * @return bool
+ */
+function wpoptimizing_importer_is_active( $id, $plugins = null ) {
+	return 'inactive' !== wpoptimizing_importer_deactivation( $id, $plugins )['scope'];
+}
+
+/**
  * Sources with something to bring over, the ones whose plugin is active first: that is the order
  * they are offered in, and the one that decides when two of them give the same setting a
  * different value (what the site runs today beats what an old plugin left behind).
@@ -265,7 +306,7 @@ function wpoptimizing_importer_active_first( array $found, $plugins = null ) {
 	$on  = array();
 	$off = array();
 	foreach ( $found as $id => $src ) {
-		$src['active'] = 'inactive' !== wpoptimizing_importer_deactivation( $id, $plugins )['scope'];
+		$src['active'] = wpoptimizing_importer_is_active( $id, $plugins );
 		if ( $src['active'] ) {
 			$on[ $id ] = $src;
 		} else {
@@ -463,8 +504,8 @@ function wpoptimizing_importer_value_text( $v, $target = '' ) {
 			return $freq[ $v ];
 		}
 	}
-	if ( 'wpoptimizing_image_settings.max_width' === $target && is_numeric( $v ) ) {
-		/* translators: %d: width in pixels. */
+	if ( in_array( $target, array( 'wpoptimizing_image_settings.max_width', 'wpoptimizing_image_settings.max_height' ), true ) && is_numeric( $v ) ) {
+		/* translators: %d: size in pixels. */
 		return sprintf( __( '%d px', 'wpoptimizing' ), (int) $v );
 	}
 	if ( 'wpoptimizing_cdn.dirs' === $target && is_array( $v ) ) {
@@ -602,7 +643,8 @@ function wpoptimizing_importer_target_labels() {
 		'wpoptimizing_general_cleanup_settings.delete_wc_orphan_variations' => __( 'WooCommerce: delete orphaned product variations (their product no longer exists)', 'wpoptimizing' ),
 		'wpoptimizing_general_cleanup_settings.optimize_tables' => __( 'Optimize database tables', 'wpoptimizing' ),
 		'wpoptimizing_gc_task_schedules.revisions'      => $in( __( 'Per-task frequency (advanced)', 'wpoptimizing' ), __( 'Post revisions', 'wpoptimizing' ) ),
-		'wpoptimizing_image_settings.max_width'         => __( 'Max dimensions (px)', 'wpoptimizing' ),
+		'wpoptimizing_image_settings.max_width'         => $in( __( 'Max dimensions (px)', 'wpoptimizing' ), __( 'Width', 'wpoptimizing' ) ),
+		'wpoptimizing_image_settings.max_height'        => $in( __( 'Max dimensions (px)', 'wpoptimizing' ), __( 'Height', 'wpoptimizing' ) ),
 		'wpoptimizing_image_settings.resize_uploads'    => __( 'Scale down oversized uploads to the max dimensions — the full-size original is preserved', 'wpoptimizing' ),
 		'wpoptimizing_image_settings.serve_nextgen'     => __( 'Serve WebP/AVIF on the front-end (as <picture> sources, falling back to the original)', 'wpoptimizing' ),
 		'wpoptimizing_image_settings.nextgen_on_upload' => __( 'Generate a WebP copy on upload — new images get their copy immediately, without waiting for the bulk pass. AVIF stays a bulk action (too slow per upload).', 'wpoptimizing' ),
@@ -669,16 +711,18 @@ function wpoptimizing_importer_summary_html( array $src ) {
 }
 
 /**
- * The installed plugin of a source: its main file («folder/file.php»), or ''.
+ * The installed plugins of a source: main files («folder/file.php»). More than one when the free
+ * plugin and its paid add-on are installed side by side (SpeedyCache, WP Fastest Cache…).
  *
+ * @since 0.2.2
  * @param string     $id      Source id.
  * @param array|null $plugins get_plugins() (null: read it).
- * @return string
+ * @return string[]
  */
-function wpoptimizing_importer_plugin_file( $id, $plugins = null ) {
+function wpoptimizing_importer_plugin_files( $id, $plugins = null ) {
 	$slugs = (array) ( wpoptimizing_importer_sources()[ (string) $id ]['slugs'] ?? array() );
 	if ( empty( $slugs ) ) {
-		return '';
+		return array();
 	}
 	if ( null === $plugins ) {
 		if ( ! function_exists( 'get_plugins' ) ) {
@@ -686,12 +730,24 @@ function wpoptimizing_importer_plugin_file( $id, $plugins = null ) {
 		}
 		$plugins = get_plugins();
 	}
+	$out = array();
 	foreach ( array_keys( (array) $plugins ) as $file ) {
 		if ( in_array( dirname( (string) $file ), $slugs, true ) ) {
-			return (string) $file;
+			$out[] = (string) $file;
 		}
 	}
-	return '';
+	return $out;
+}
+
+/**
+ * The first of them, or ''.
+ *
+ * @param string     $id      Source id.
+ * @param array|null $plugins get_plugins() (null: read it).
+ * @return string
+ */
+function wpoptimizing_importer_plugin_file( $id, $plugins = null ) {
+	return (string) ( wpoptimizing_importer_plugin_files( $id, $plugins )[0] ?? '' );
 }
 
 /**
@@ -725,25 +781,46 @@ function wpoptimizing_importer_deactivation_scope( $site_active, $network_active
  * @return array{file:string,scope:string} scope as wpoptimizing_importer_deactivation_scope().
  */
 function wpoptimizing_importer_deactivation( $id, $plugins = null ) {
-	$file = wpoptimizing_importer_plugin_file( $id, $plugins );
-	if ( '' === $file ) {
-		return array(
-			'file'  => '',
-			'scope' => 'inactive',
-		);
+	$found = array(
+		'file'  => '',
+		'scope' => 'inactive',
+	);
+	foreach ( wpoptimizing_importer_plugin_files( $id, $plugins ) as $file ) {
+		$scope = wpoptimizing_plugin_deactivation_scope( $file );
+		if ( '' === $found['file'] || 'inactive' === $found['scope'] ) {
+			$found = array(
+				'file'  => $file,
+				'scope' => $scope,
+			);
+		}
+		if ( 'denied' === $scope ) {
+			// One that this person cannot switch off keeps the source running.
+			return array(
+				'file'  => $file,
+				'scope' => $scope,
+			);
+		}
 	}
+	return $found;
+}
+
+/**
+ * Can the current user deactivate this plugin here, and how?
+ *
+ * @since 0.2.2
+ * @param string $file Main file of the plugin («folder/file.php»).
+ * @return string As wpoptimizing_importer_deactivation_scope().
+ */
+function wpoptimizing_plugin_deactivation_scope( $file ) {
 	if ( ! function_exists( 'is_plugin_active' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	}
 	$network = is_multisite() && is_plugin_active_for_network( $file );
-	return array(
-		'file'  => $file,
-		'scope' => wpoptimizing_importer_deactivation_scope(
-			! $network && is_plugin_active( $file ),
-			$network,
-			current_user_can( 'activate_plugins' ),
-			is_multisite() && current_user_can( 'manage_network_plugins' )
-		),
+	return wpoptimizing_importer_deactivation_scope(
+		! $network && is_plugin_active( $file ),
+		$network,
+		current_user_can( 'activate_plugins' ),
+		is_multisite() && current_user_can( 'manage_network_plugins' )
 	);
 }
 
@@ -763,13 +840,23 @@ function wpoptimizing_importer_deactivate( $id ) {
 			'scope' => $d['scope'],
 		);
 	}
-	$network = 'network' === $d['scope'];
-	deactivate_plugins( $d['file'], false, $network );
-	$still = $network ? is_plugin_active_for_network( $d['file'] ) : is_plugin_active( $d['file'] );
+	$done = true;
+	// Backwards, so a paid add-on goes before the free plugin it needs.
+	foreach ( array_reverse( wpoptimizing_importer_plugin_files( $id ) ) as $file ) {
+		$scope = wpoptimizing_plugin_deactivation_scope( $file );
+		if ( ! in_array( $scope, array( 'site', 'network' ), true ) ) {
+			continue;
+		}
+		$network = 'network' === $scope;
+		deactivate_plugins( $file, false, $network );
+		if ( $network ? is_plugin_active_for_network( $file ) : is_plugin_active( $file ) ) {
+			$done = false;
+		}
+	}
 	// wp-config.php is put right by wpoptimizing_page_cache_after_plugin_deactivated() (page-cache.php),
 	// on «deactivated_plugin», whoever deactivates the plugin: LiteSpeed Cache takes WP_CACHE out.
 	return array(
-		'done'  => ! $still,
+		'done'  => $done,
 		'scope' => $d['scope'],
 	);
 }
@@ -781,10 +868,22 @@ function wpoptimizing_importer_deactivate( $id ) {
  * @return string
  */
 function wpoptimizing_importer_deactivated_message( array $ids ) {
+	return wpoptimizing_plugins_deactivated_message( wpoptimizing_importer_labels( $ids ), count( $ids ) );
+}
+
+/**
+ * The same, by name.
+ *
+ * @since 0.2.2
+ * @param string $names Plugin name, or several already joined.
+ * @param int    $count How many.
+ * @return string
+ */
+function wpoptimizing_plugins_deactivated_message( $names, $count ) {
 	return sprintf(
 		/* translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»). */
-		_n( '%s has been deactivated (not deleted): you can switch it on again from Plugins.', '%s have been deactivated (not deleted): you can switch them on again from Plugins.', count( $ids ), 'wpoptimizing' ),
-		wpoptimizing_importer_labels( $ids )
+		_n( '%s has been deactivated (not deleted): you can switch it on again from Plugins.', '%s have been deactivated (not deleted): you can switch them on again from Plugins.', $count, 'wpoptimizing' ),
+		$names
 	);
 }
 
@@ -896,27 +995,29 @@ function wpoptimizing_importer_finish_later( $id, $serves, array $dirs = array()
  */
 function wpoptimizing_importer_cache_dirs() {
 	$dirs = array(
-		'wp-rocket'        => array( 'cache/wp-rocket', 'cache/min', 'cache/busting', 'cache/critical-css', 'cache/used-css', 'cache/fonts', 'cache/background-css' ),
-		'litespeed'        => array( 'litespeed/css', 'litespeed/js', 'litespeed/ccss', 'litespeed/ucss', 'litespeed/lqip', 'litespeed/vpi', 'litespeed/avatar', 'litespeed/localres', 'litespeed/optimax' ),
-		'w3tc'             => array( 'cache/page_enhanced', 'cache/page', 'cache/minify', 'cache/object', 'cache/db', 'cache/fragment' ),
-		'wp-super-cache'   => array( 'cache/supercache', 'cache/blogs', 'cache/meta' ),
-		'wp-fastest-cache' => array( 'cache/all', 'cache/wpfc-minified', 'cache/wpfc-mobile-cache', 'cache/wpfc-widget-cache', 'cache/tmpWpfc', 'cache/testWpFc' ),
-		'siteground'       => array( 'cache/sgo-cache', 'uploads:siteground-optimizer-assets' ),
-		'perfmatters'      => array( 'cache/perfmatters' ),
-		'flyingpress'      => array( 'cache/flying-press' ),
-		'breeze'           => array( 'cache/breeze', 'cache/breeze-minification', 'cache/breeze-extra', 'uploads:breeze' ),
-		'wp-optimize'      => array( 'cache/wpo-cache', 'cache/wpo-minify', 'cache/wpo-fonts', 'cache/gtag', 'cache/wpo-gravatars', 'cache/wpo-youtube-thumbnails' ),
-		'powered-cache'    => array( 'cache/powered-cache', 'cache/min' ),
-		'xspeed'           => array( 'cache/xspeed', 'cache/xspeed-static' ),
-		'hummingbird'      => array( 'wphb-cache/cache', 'wphb-cache/gravatar', 'wphb-cache/critical-css', 'uploads:hummingbird-assets' ),
-		'autoptimize'      => array( 'cache/autoptimize', 'uploads/ao_ccss' ), // ao_ccss is always under wp-content/uploads.
-		'cache-enabler'    => array( 'cache/cache-enabler' ),
-		'comet-cache'      => array( 'cache/comet-cache' ),
-		'swift'            => array( 'cache/swift-performance' ),
-		'speedycache'      => array( 'cache/speedycache' ),
-		'jetpack-boost'    => array( 'boost-cache/cache', 'boost-cache/static' ),
-		'super-page-cache' => array( 'wp-cloudflare-super-page-cache/*/fallback_cache', 'wp-cloudflare-super-page-cache/*/cached_html_pages', 'wp-cloudflare-super-page-cache/*/purge_cache_queue', 'wp-cloudflare-super-page-cache/*/fonts' ),
-		'asset-cleanup'    => array( 'cache/asset-cleanup' ),
+		'wp-rocket'            => array( 'cache/wp-rocket', 'cache/min', 'cache/busting', 'cache/critical-css', 'cache/used-css', 'cache/fonts', 'cache/background-css' ),
+		'litespeed'            => array( 'litespeed/css', 'litespeed/js', 'litespeed/ccss', 'litespeed/ucss', 'litespeed/lqip', 'litespeed/vpi', 'litespeed/avatar', 'litespeed/localres', 'litespeed/optimax' ),
+		'w3tc'                 => array( 'cache/page_enhanced', 'cache/page', 'cache/minify', 'cache/object', 'cache/db', 'cache/fragment' ),
+		'wp-super-cache'       => array( 'cache/supercache', 'cache/blogs', 'cache/meta' ),
+		'wp-fastest-cache'     => array( 'cache/all', 'cache/wpfc-minified', 'cache/wpfc-mobile-cache', 'cache/wpfc-widget-cache', 'cache/tmpWpfc', 'cache/testWpFc' ),
+		'siteground'           => array( 'cache/sgo-cache', 'uploads:siteground-optimizer-assets' ),
+		'perfmatters'          => array( 'cache/perfmatters' ),
+		'flyingpress'          => array( 'cache/flying-press' ),
+		'breeze'               => array( 'cache/breeze', 'cache/breeze-minification', 'cache/breeze-extra', 'uploads:breeze' ),
+		'wp-optimize'          => array( 'cache/wpo-cache', 'cache/wpo-minify', 'cache/wpo-fonts', 'cache/gtag', 'cache/wpo-gravatars', 'cache/wpo-youtube-thumbnails' ),
+		'powered-cache'        => array( 'cache/powered-cache', 'cache/min' ),
+		'xspeed'               => array( 'cache/xspeed', 'cache/xspeed-static' ),
+		'hummingbird'          => array( 'wphb-cache/cache', 'wphb-cache/gravatar', 'wphb-cache/critical-css', 'uploads:hummingbird-assets' ),
+		'autoptimize'          => array( 'cache/autoptimize', 'uploads/ao_ccss' ), // ao_ccss is always under wp-content/uploads.
+		'cache-enabler'        => array( 'cache/cache-enabler' ),
+		'comet-cache'          => array( 'cache/comet-cache' ),
+		'swift'                => array( 'cache/swift-performance' ),
+		'speedycache'          => array( 'cache/speedycache' ),
+		'jetpack-boost'        => array( 'boost-cache/cache', 'boost-cache/static' ),
+		'super-page-cache'     => array( 'wp-cloudflare-super-page-cache/*/fallback_cache', 'wp-cloudflare-super-page-cache/*/cached_html_pages', 'wp-cloudflare-super-page-cache/*/purge_cache_queue', 'wp-cloudflare-super-page-cache/*/fonts' ),
+		'asset-cleanup'        => array( 'cache/asset-cleanup' ),
+		'cachify'              => array( 'cache/cachify' ),
+		'fast-velocity-minify' => array( 'cache/fvm' ),
 	);
 	/**
 	 * Filters the cache folders deleted when moving from each source.
@@ -1012,27 +1113,28 @@ function wpoptimizing_importer_dir_is_safe( $real, $is_link, $content, array $pr
  * @return bool
  */
 function wpoptimizing_importer_off_everywhere( $id ) {
-	$file = wpoptimizing_importer_plugin_file( $id );
-	if ( '' === $file ) {
+	$files = wpoptimizing_importer_plugin_files( $id );
+	if ( empty( $files ) ) {
 		return true; // Not even installed.
 	}
 	if ( ! function_exists( 'is_plugin_active' ) ) {
 		require_once ABSPATH . 'wp-admin/includes/plugin.php';
 	}
-	if ( ! is_multisite() ) {
-		return ! is_plugin_active( $file );
-	}
-	if ( is_plugin_active_for_network( $file ) ) {
-		return false;
-	}
-	foreach ( get_sites(
-		array(
-			'number' => 0,
-			'fields' => 'ids',
-		)
-	) as $blog_id ) {
-		if ( in_array( $file, (array) get_blog_option( (int) $blog_id, 'active_plugins', array() ), true ) ) {
+	foreach ( $files as $file ) {
+		if ( is_plugin_active( $file ) ) { // On this site, or on the whole network.
 			return false;
+		}
+	}
+	if ( is_multisite() ) {
+		foreach ( get_sites(
+			array(
+				'number' => 0,
+				'fields' => 'ids',
+			)
+		) as $blog_id ) {
+			if ( array_intersect( $files, (array) get_blog_option( (int) $blog_id, 'active_plugins', array() ) ) ) {
+				return false;
+			}
 		}
 	}
 	return true;
@@ -1806,6 +1908,7 @@ function wpoptimizing_importer_cdn_restricted_note( $from, $host ) {
 		)
 	);
 }
+
 
 /**
  * Our options with the changes applied over their current values, as an import payload. Pure

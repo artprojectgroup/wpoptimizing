@@ -1114,7 +1114,7 @@ else :
 			echo '<p class="description wpopt-desc-mb">' . esc_html(
 				sprintf(
 					/* translators: %s: comma-separated plugin names. */
-					__( 'WPOptimizing covers everything these plugins are used for, so you can manage it all from one place and deactivate them: %s. Check your settings here first.', 'wpoptimizing' ),
+					__( 'WPOptimizing covers everything these plugins are used for, so you can manage it all from one place and deactivate them: %s. If they appear in «Import from another plugin», that brings their settings over and deactivates them for you; otherwise, check your settings here first.', 'wpoptimizing' ),
 					implode( ', ', $replaceable )
 				)
 			) . '</p>';

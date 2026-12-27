@@ -700,10 +700,11 @@ class WPOptimizing_Projects_List_Table extends WPOptimizing_Base_List_Table {
 		$slug = (string) ( $item['slug'] ?? '' );
 		// data-label: the confirmation names what is about to be uninstalled/deactivated.
 		return sprintf(
-			'<input type="checkbox" name="%s" value="%s" data-label="%s" />',
+			'<input type="checkbox" name="%s" value="%s" data-label="%s"%s />',
 			esc_attr( $name ),
 			esc_attr( $slug ),
-			esc_attr( (string) ( $item['name'] ?? $slug ) )
+			esc_attr( (string) ( $item['name'] ?? $slug ) ),
+			checked( ! empty( $item['picked'] ), true, false )
 		);
 	}
 

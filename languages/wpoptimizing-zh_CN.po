@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T13:30:59+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T14:52:51+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -21,11 +21,11 @@ msgstr ""
 msgid "https://wpoptimizing.com"
 msgstr ""
 
-#: includes/activity-log.php:41 includes/admin/class-admin-list-tables.php:1841
+#: includes/activity-log.php:41 includes/admin/class-admin-list-tables.php:1842
 msgid "Table"
 msgstr "表"
 
-#: includes/activity-log.php:42 includes/admin/class-admin-list-tables.php:743
+#: includes/activity-log.php:42 includes/admin/class-admin-list-tables.php:744
 msgid "Option"
 msgstr "选项"
 
@@ -41,8 +41,8 @@ msgstr "用户元数据"
 msgid "Cron event"
 msgstr "Cron 事件"
 
-#: includes/activity-log.php:46 includes/admin/class-admin-list-tables.php:2133
-#: includes/admin/class-admin-ui.php:4591
+#: includes/activity-log.php:46 includes/admin/class-admin-list-tables.php:2134
+#: includes/admin/class-admin-ui.php:4594
 #: includes/admin/trait-cleanup-tab.php:280
 #: includes/admin/trait-performance.php:636
 #: includes/admin/trait-plugin-rules.php:99
@@ -51,8 +51,8 @@ msgstr "Cron 事件"
 msgid "Plugin"
 msgstr "插件"
 
-#: includes/activity-log.php:47 includes/admin/class-admin-list-tables.php:2134
-#: includes/admin/class-admin-ui.php:4599
+#: includes/activity-log.php:47 includes/admin/class-admin-list-tables.php:2135
+#: includes/admin/class-admin-ui.php:4602
 #: includes/admin/trait-cleanup-tab.php:281
 #: includes/admin/trait-performance.php:637
 #: includes/admin/trait-settings.php:234
@@ -60,7 +60,7 @@ msgstr "插件"
 msgid "Theme"
 msgstr "主题"
 
-#: includes/activity-log.php:48 includes/admin/class-admin-list-tables.php:1220
+#: includes/activity-log.php:48 includes/admin/class-admin-list-tables.php:1221
 msgid "File"
 msgstr "文件"
 
@@ -90,9 +90,9 @@ msgstr "WPOptimizing"
 msgid "WPOptimizing — performance & cleanup"
 msgstr "WPOptimizing — 性能与清理"
 
-#: includes/admin-bar.php:43 includes/admin/class-admin-ui.php:2642
-#: includes/admin/class-admin-ui.php:2768 includes/admin/class-help.php:691
-#: includes/admin/screen.php:1192
+#: includes/admin-bar.php:43 includes/admin/class-admin-ui.php:2645
+#: includes/admin/class-admin-ui.php:2771 includes/admin/class-help.php:691
+#: includes/admin/screen.php:1205
 msgid "Analyze now"
 msgstr "立即分析"
 
@@ -279,10 +279,10 @@ msgstr "它会在后台继续运行。"
 msgid "Save as PDF / Print"
 msgstr "另存为 PDF / 打印"
 
-#: includes/admin/chrome.php:283 includes/admin/class-admin-ui.php:3215
-#: includes/admin/class-admin-ui.php:3371
-#: includes/admin/class-admin-ui.php:4300
-#: includes/admin/class-admin-ui.php:4309 includes/admin/trait-cache.php:830
+#: includes/admin/chrome.php:283 includes/admin/class-admin-ui.php:3218
+#: includes/admin/class-admin-ui.php:3374
+#: includes/admin/class-admin-ui.php:4303
+#: includes/admin/class-admin-ui.php:4312 includes/admin/trait-cache.php:830
 msgid "Close"
 msgstr "关闭"
 
@@ -313,26 +313,26 @@ msgid "Filter"
 msgstr "筛选"
 
 #: includes/admin/class-admin-list-tables.php:300
-#: includes/admin/class-admin-ui.php:4215
+#: includes/admin/class-admin-ui.php:4218
 msgid "Protected from deletion — click to unprotect"
 msgstr "已保护以防删除——点击取消保护"
 
 #: includes/admin/class-admin-list-tables.php:301
-#: includes/admin/class-admin-ui.php:4216
+#: includes/admin/class-admin-ui.php:4219
 msgid "Protect from deletion"
 msgstr "保护以防删除"
 
 #: includes/admin/class-admin-list-tables.php:493
-#: includes/admin/class-admin-list-tables.php:2206
-#: includes/importers/importer.php:656
+#: includes/admin/class-admin-list-tables.php:2207
+#: includes/importers/importer.php:735
 msgid "Value"
 msgstr "值"
 
 #: includes/admin/class-admin-list-tables.php:494
 #: includes/admin/class-admin-list-tables.php:606
 #: includes/admin/class-admin-list-tables.php:680
-#: includes/admin/class-admin-list-tables.php:2006
-#: includes/admin/class-admin-list-tables.php:2208
+#: includes/admin/class-admin-list-tables.php:2007
+#: includes/admin/class-admin-list-tables.php:2209
 #: includes/admin/trait-activity.php:95 includes/admin/trait-settings.php:223
 #: includes/admin/trait-settings.php:267
 msgid "Type"
@@ -340,16 +340,16 @@ msgstr "类型"
 
 #: includes/admin/class-admin-list-tables.php:495
 #: includes/admin/trait-settings.php:205 includes/admin/trait-settings.php:224
-#: includes/cleanup/class-general-cleanup.php:1836
+#: includes/cleanup/class-general-cleanup.php:1878
 msgid "Records"
 msgstr "记录数"
 
 #: includes/admin/class-admin-list-tables.php:496
 #: includes/admin/class-admin-list-tables.php:607
-#: includes/admin/class-admin-list-tables.php:906
-#: includes/admin/class-admin-list-tables.php:1221
-#: includes/admin/class-admin-list-tables.php:1396
-#: includes/admin/class-admin-list-tables.php:1844
+#: includes/admin/class-admin-list-tables.php:907
+#: includes/admin/class-admin-list-tables.php:1222
+#: includes/admin/class-admin-list-tables.php:1397
+#: includes/admin/class-admin-list-tables.php:1845
 #: includes/admin/trait-backups.php:177
 #: includes/admin/trait-media-audit.php:237 includes/admin/trait-media.php:1163
 #: includes/admin/trait-settings.php:225
@@ -357,13 +357,13 @@ msgid "Size"
 msgstr "大小"
 
 #: includes/admin/class-admin-list-tables.php:497
-#: includes/admin/class-admin-list-tables.php:2210
+#: includes/admin/class-admin-list-tables.php:2211
 msgid "Confidence"
 msgstr "置信度"
 
 #: includes/admin/class-admin-list-tables.php:503
 #: includes/admin/class-admin-list-tables.php:613
-#: includes/admin/class-admin-list-tables.php:2212
+#: includes/admin/class-admin-list-tables.php:2213
 #: includes/admin/trait-settings.php:222
 msgid "Extension"
 msgstr "扩展"
@@ -386,110 +386,110 @@ msgstr "名称"
 msgid "Slug"
 msgstr "别名"
 
-#: includes/admin/class-admin-list-tables.php:744
+#: includes/admin/class-admin-list-tables.php:745
 msgid "Attribution"
 msgstr "归因"
 
-#: includes/admin/class-admin-list-tables.php:745
+#: includes/admin/class-admin-list-tables.php:746
 msgid "Crowd"
 msgstr "众包"
 
-#: includes/admin/class-admin-list-tables.php:746
+#: includes/admin/class-admin-list-tables.php:747
 #: includes/admin/trait-media.php:856 includes/admin/trait-media.php:893
 msgid "Weight"
 msgstr "权重"
 
-#: includes/admin/class-admin-list-tables.php:749
+#: includes/admin/class-admin-list-tables.php:750
 msgid "Read on"
 msgstr "读取频率"
 
-#: includes/admin/class-admin-list-tables.php:817
+#: includes/admin/class-admin-list-tables.php:818
 msgid "Other sites confirm this autoloaded option belongs to an uninstalled extension — likely safe to disable."
 msgstr "其他网站确认此自动加载选项属于已卸载的扩展 — 很可能可以安全禁用。"
 
 #. translators: %s: number of sites
-#: includes/admin/class-admin-list-tables.php:820
+#: includes/admin/class-admin-list-tables.php:821
 #, php-format
 msgid "orphan · %s site"
 msgid_plural "orphan · %s sites"
 msgstr[0] "孤立 · %s 站点"
 
-#: includes/admin/class-admin-list-tables.php:836
-#: includes/admin/class-admin-list-tables.php:1785
-#: includes/admin/class-admin-list-tables.php:2038
-#: includes/admin/class-admin-list-tables.php:2136
+#: includes/admin/class-admin-list-tables.php:837
+#: includes/admin/class-admin-list-tables.php:1786
+#: includes/admin/class-admin-list-tables.php:2039
+#: includes/admin/class-admin-list-tables.php:2137
 #: includes/admin/trait-cache.php:3097 includes/admin/trait-settings.php:235
 #: includes/admin/trait-tables.php:183
 #: includes/resolvers/attribution-origins.php:102
 msgid "WordPress core"
 msgstr "WordPress 核心"
 
-#: includes/admin/class-admin-list-tables.php:839
+#: includes/admin/class-admin-list-tables.php:840
 msgid "Transient"
 msgstr "瞬态"
 
-#: includes/admin/class-admin-list-tables.php:850
-#: includes/admin/class-admin-list-tables.php:2243
+#: includes/admin/class-admin-list-tables.php:851
+#: includes/admin/class-admin-list-tables.php:2244
 #: includes/admin/trait-settings.php:208
 msgid "Orphan"
 msgstr "孤立项"
 
-#: includes/admin/class-admin-list-tables.php:854
+#: includes/admin/class-admin-list-tables.php:855
 msgid "No installed plugin or theme, the scan or other sites claim this option. It may be left over from something uninstalled, or belong to code WPOptimizing cannot see."
 msgstr "没有已安装的插件或主题、扫描或其他站点认领此选项。它可能是已卸载内容的残留，或属于 WPOptimizing 看不到的代码。"
 
-#: includes/admin/class-admin-list-tables.php:855
+#: includes/admin/class-admin-list-tables.php:856
 #: includes/admin/trait-autoload.php:82 includes/admin/trait-autoload.php:190
 #: includes/admin/trait-tables.php:1007
 msgid "Unattributed"
 msgstr "未归属"
 
-#: includes/admin/class-admin-list-tables.php:859
+#: includes/admin/class-admin-list-tables.php:860
 msgid "Likely orphan"
 msgstr "很可能孤立"
 
-#: includes/admin/class-admin-list-tables.php:897
-#: includes/admin/class-admin-list-tables.php:1218
-#: includes/admin/class-admin-list-tables.php:1392
+#: includes/admin/class-admin-list-tables.php:898
+#: includes/admin/class-admin-list-tables.php:1219
+#: includes/admin/class-admin-list-tables.php:1393
 #: includes/admin/trait-performance.php:1999
 msgid "Preview"
 msgstr "预览"
 
-#: includes/admin/class-admin-list-tables.php:898
+#: includes/admin/class-admin-list-tables.php:899
 msgid "File (relative to uploads)"
 msgstr "文件（相对于 uploads）"
 
-#: includes/admin/class-admin-list-tables.php:901
-#: includes/admin/class-admin-list-tables.php:1846
+#: includes/admin/class-admin-list-tables.php:902
+#: includes/admin/class-admin-list-tables.php:1847
 msgid "Suspected owner"
 msgstr "疑似归属"
 
-#: includes/admin/class-admin-list-tables.php:904
+#: includes/admin/class-admin-list-tables.php:905
 msgid "Why it is here"
 msgstr "为何在此"
 
-#: includes/admin/class-admin-list-tables.php:973
+#: includes/admin/class-admin-list-tables.php:974
 msgid "In use, cannot be deleted here"
 msgstr "正在使用，无法在此删除"
 
-#: includes/admin/class-admin-list-tables.php:981
+#: includes/admin/class-admin-list-tables.php:982
 msgid "The library uses:"
 msgstr "媒体库使用："
 
-#: includes/admin/class-admin-list-tables.php:1013
+#: includes/admin/class-admin-list-tables.php:1014
 msgid "Kept"
 msgstr "保留"
 
-#: includes/admin/class-admin-list-tables.php:1014
+#: includes/admin/class-admin-list-tables.php:1015
 msgid "File to keep (lowest ID)"
 msgstr "保留的文件（最小 ID）"
 
-#: includes/admin/class-admin-list-tables.php:1015
+#: includes/admin/class-admin-list-tables.php:1016
 #: includes/admin/trait-cache.php:2874
 msgid "Duplicates"
 msgstr "重复项"
 
-#: includes/admin/class-admin-list-tables.php:1016
+#: includes/admin/class-admin-list-tables.php:1017
 #: includes/admin/class-network-dashboard.php:272
 #: includes/admin/class-network-dashboard.php:290
 #: includes/admin/class-network-dashboard.php:1613
@@ -498,119 +498,119 @@ msgstr "重复项"
 msgid "Reclaimable"
 msgstr "可回收"
 
-#: includes/admin/class-admin-list-tables.php:1107
-#: includes/admin/class-admin-list-tables.php:1131
+#: includes/admin/class-admin-list-tables.php:1108
+#: includes/admin/class-admin-list-tables.php:1132
 msgid "edit"
 msgstr "编辑"
 
 #. translators: %s: number of duplicate copies in the set.
-#: includes/admin/class-admin-list-tables.php:1139
+#: includes/admin/class-admin-list-tables.php:1140
 #, php-format
 msgid "%s copy"
 msgid_plural "%s copies"
 msgstr[0] "%s 个副本"
 
-#: includes/admin/class-admin-list-tables.php:1219
-#: includes/admin/class-admin-list-tables.php:1393
+#: includes/admin/class-admin-list-tables.php:1220
+#: includes/admin/class-admin-list-tables.php:1394
 msgid "ID"
 msgstr "ID"
 
-#: includes/admin/class-admin-list-tables.php:1305
+#: includes/admin/class-admin-list-tables.php:1306
 msgid "No matching attachments."
 msgstr "没有匹配的附件。"
 
-#: includes/admin/class-admin-list-tables.php:1322
+#: includes/admin/class-admin-list-tables.php:1323
 #: includes/admin/trait-media.php:2627
 msgid "Edit attachment"
 msgstr "编辑附件"
 
-#: includes/admin/class-admin-list-tables.php:1394
+#: includes/admin/class-admin-list-tables.php:1395
 msgid "Image"
 msgstr "图片"
 
-#: includes/admin/class-admin-list-tables.php:1395
+#: includes/admin/class-admin-list-tables.php:1396
 #: includes/admin/trait-media.php:1163
 msgid "Dimensions"
 msgstr "尺寸"
 
-#: includes/admin/class-admin-list-tables.php:1397
+#: includes/admin/class-admin-list-tables.php:1398
 msgid "What would help"
 msgstr "改进建议"
 
-#: includes/admin/class-admin-list-tables.php:1398
+#: includes/admin/class-admin-list-tables.php:1399
 msgid "Est. saving"
 msgstr "预计节省"
 
-#: includes/admin/class-admin-list-tables.php:1499
+#: includes/admin/class-admin-list-tables.php:1500
 #: includes/admin/trait-media.php:2190
 msgid "View image"
 msgstr "查看图片"
 
-#: includes/admin/class-admin-list-tables.php:1509
+#: includes/admin/class-admin-list-tables.php:1510
 msgid "No images need attention."
 msgstr "没有需要处理的图片。"
 
-#: includes/admin/class-admin-list-tables.php:1563
+#: includes/admin/class-admin-list-tables.php:1564
 msgid "Oversized"
 msgstr "尺寸过大"
 
-#: includes/admin/class-admin-list-tables.php:1566
+#: includes/admin/class-admin-list-tables.php:1567
 msgid "No WebP"
 msgstr "无 WebP"
 
-#: includes/admin/class-admin-list-tables.php:1569
+#: includes/admin/class-admin-list-tables.php:1570
 msgid "No AVIF"
 msgstr "无 AVIF"
 
-#: includes/admin/class-admin-list-tables.php:1572
+#: includes/admin/class-admin-list-tables.php:1573
 msgid "Large file"
 msgstr "大文件"
 
-#: includes/admin/class-admin-list-tables.php:1628
+#: includes/admin/class-admin-list-tables.php:1629
 msgid "Hook"
 msgstr "钩子"
 
-#: includes/admin/class-admin-list-tables.php:1629
+#: includes/admin/class-admin-list-tables.php:1630
 msgid "Schedule"
 msgstr "计划"
 
-#: includes/admin/class-admin-list-tables.php:1630
+#: includes/admin/class-admin-list-tables.php:1631
 msgid "Next run"
 msgstr "下次运行"
 
-#: includes/admin/class-admin-list-tables.php:1631
-#: includes/admin/class-admin-list-tables.php:2207
+#: includes/admin/class-admin-list-tables.php:1632
+#: includes/admin/class-admin-list-tables.php:2208
 #: includes/admin/trait-cache.php:2234 includes/admin/trait-cache.php:2397
 #: includes/admin/trait-cache.php:2731 includes/admin/trait-media-audit.php:599
 #: includes/admin/trait-settings.php:204 includes/admin/trait-settings.php:226
-#: includes/cleanup/class-general-cleanup.php:1850
+#: includes/cleanup/class-general-cleanup.php:1892
 msgid "Status"
 msgstr "状态"
 
-#: includes/admin/class-admin-list-tables.php:1700
+#: includes/admin/class-admin-list-tables.php:1701
 msgid "No scheduled events."
 msgstr "没有计划任务。"
 
-#: includes/admin/class-admin-list-tables.php:1733
+#: includes/admin/class-admin-list-tables.php:1734
 #: includes/admin/class-help.php:983
 msgid "Run now"
 msgstr "立即运行"
 
-#: includes/admin/class-admin-list-tables.php:1737
+#: includes/admin/class-admin-list-tables.php:1738
 msgid "Resume"
 msgstr "恢复"
 
-#: includes/admin/class-admin-list-tables.php:1738
+#: includes/admin/class-admin-list-tables.php:1739
 #: includes/admin/class-help.php:984
 msgid "Pause"
 msgstr "暂停"
 
-#: includes/admin/class-admin-list-tables.php:1764
+#: includes/admin/class-admin-list-tables.php:1765
 msgid "One-time"
 msgstr "一次性"
 
 #. translators: %s: human-readable time difference.
-#: includes/admin/class-admin-list-tables.php:1773
+#: includes/admin/class-admin-list-tables.php:1774
 #, php-format
 msgid "in %s"
 msgstr "%s后"
@@ -618,22 +618,22 @@ msgstr "%s后"
 #. translators: %s: human-readable time difference.
 #. translators: %s: human time difference
 #. translators: %s: human time diff
-#: includes/admin/class-admin-list-tables.php:1775
+#: includes/admin/class-admin-list-tables.php:1776
 #: includes/admin/class-network-dashboard.php:1678
 #: includes/admin/class-network-dashboard.php:2038
 #, php-format
 msgid "%s ago"
 msgstr "%s 前"
 
-#: includes/admin/class-admin-list-tables.php:1779
+#: includes/admin/class-admin-list-tables.php:1780
 msgid "Paused"
 msgstr "已暂停"
 
-#: includes/admin/class-admin-list-tables.php:1782
+#: includes/admin/class-admin-list-tables.php:1783
 msgid "Orphaned"
 msgstr "孤立"
 
-#: includes/admin/class-admin-list-tables.php:1787
+#: includes/admin/class-admin-list-tables.php:1788
 #: includes/admin/class-network-dashboard.php:302
 #: includes/admin/class-network-dashboard.php:1684
 #: includes/admin/screen.php:854 includes/admin/screen.php:855
@@ -646,131 +646,131 @@ msgstr "孤立"
 msgid "Active"
 msgstr "已启用"
 
-#: includes/admin/class-admin-list-tables.php:1842
+#: includes/admin/class-admin-list-tables.php:1843
 msgid "Engine"
 msgstr "引擎"
 
-#: includes/admin/class-admin-list-tables.php:1843
+#: includes/admin/class-admin-list-tables.php:1844
 msgid "Rows"
 msgstr "行数"
 
-#: includes/admin/class-admin-list-tables.php:1845
+#: includes/admin/class-admin-list-tables.php:1846
 msgid "Overhead"
 msgstr "开销"
 
-#: includes/admin/class-admin-list-tables.php:1921
+#: includes/admin/class-admin-list-tables.php:1922
 msgid "No tables found."
 msgstr "未找到表。"
 
-#: includes/admin/class-admin-list-tables.php:1969
+#: includes/admin/class-admin-list-tables.php:1970
 msgid "Manage in Orphans"
 msgstr "在“孤立项”中管理"
 
-#: includes/admin/class-admin-list-tables.php:2003
+#: includes/admin/class-admin-list-tables.php:2004
 msgid "Don't load"
 msgstr "不加载"
 
-#: includes/admin/class-admin-list-tables.php:2004
+#: includes/admin/class-admin-list-tables.php:2005
 msgid "Handle"
 msgstr "标识符"
 
-#: includes/admin/class-admin-list-tables.php:2005
-#: includes/admin/class-admin-list-tables.php:2111
+#: includes/admin/class-admin-list-tables.php:2006
+#: includes/admin/class-admin-list-tables.php:2112
 #: includes/frontend-assets.php:1751
 msgid "Owner"
 msgstr "拥有者"
 
-#: includes/admin/class-admin-list-tables.php:2018
+#: includes/admin/class-admin-list-tables.php:2019
 msgid "Protected — cannot be disabled"
 msgstr "受保护——无法停用"
 
 #. translators: %d: number of sites that report this owner.
-#: includes/admin/class-admin-list-tables.php:2066
+#: includes/admin/class-admin-list-tables.php:2067
 #, php-format
 msgid "Not resolved on this site. %d site sharing its registry attributes this handle to this extension."
 msgid_plural "Not resolved on this site. %d sites sharing their registry attribute this handle to this extension."
 msgstr[0] "本站点未能解析。有 %d 个共享其清单的站点将此句柄归属于此扩展。"
 
-#: includes/admin/class-admin-list-tables.php:2076
+#: includes/admin/class-admin-list-tables.php:2077
 msgid "shared data"
 msgstr "共享数据"
 
-#: includes/admin/class-admin-list-tables.php:2082
+#: includes/admin/class-admin-list-tables.php:2083
 msgid "The sites sharing their registry attribute this handle to more than one extension, so its owner cannot be established. Check what uses it before unloading it."
 msgstr "共享清单的站点将此句柄归属于不止一个扩展，因此无法确定其所有者。卸载前请先确认哪些内容在使用它。"
 
-#: includes/admin/class-admin-list-tables.php:2083
+#: includes/admin/class-admin-list-tables.php:2084
 msgid "conflicting"
 msgstr "存在冲突"
 
-#: includes/admin/class-admin-list-tables.php:2090
+#: includes/admin/class-admin-list-tables.php:2091
 msgid "Style"
 msgstr "样式"
 
-#: includes/admin/class-admin-list-tables.php:2090
+#: includes/admin/class-admin-list-tables.php:2091
 msgid "Script"
 msgstr "脚本"
 
-#: includes/admin/class-admin-list-tables.php:2110
+#: includes/admin/class-admin-list-tables.php:2111
 msgid "Match"
 msgstr "匹配"
 
-#: includes/admin/class-admin-list-tables.php:2125
+#: includes/admin/class-admin-list-tables.php:2126
 msgid "exact"
 msgstr "精确"
 
-#: includes/admin/class-admin-list-tables.php:2125
+#: includes/admin/class-admin-list-tables.php:2126
 msgid "contains"
 msgstr "包含"
 
-#: includes/admin/class-admin-list-tables.php:2135
+#: includes/admin/class-admin-list-tables.php:2136
 #: includes/admin/trait-settings.php:236
 msgid "Library"
 msgstr "库"
 
-#: includes/admin/class-admin-list-tables.php:2151
+#: includes/admin/class-admin-list-tables.php:2152
 #: includes/admin/trait-cleanup-tab.php:427
 msgid "Remove"
 msgstr "移除"
 
-#: includes/admin/class-admin-list-tables.php:2209
+#: includes/admin/class-admin-list-tables.php:2210
 #: includes/admin/trait-cleanup-tab.php:822 includes/admin/trait-docs.php:400
 msgid "Empty records"
 msgstr "空记录"
 
-#: includes/admin/class-admin-list-tables.php:2241
-#: includes/admin/class-admin-ui.php:2366
-#: includes/admin/class-admin-ui.php:2475 includes/admin/class-help.php:1073
+#: includes/admin/class-admin-list-tables.php:2242
+#: includes/admin/class-admin-ui.php:2369
+#: includes/admin/class-admin-ui.php:2478 includes/admin/class-help.php:1073
 #: includes/admin/trait-tables.php:1006
 msgid "In use"
 msgstr "使用中"
 
-#: includes/admin/class-admin-list-tables.php:2242
-#: includes/admin/class-admin-ui.php:2364
-#: includes/admin/class-admin-ui.php:2473 includes/admin/class-help.php:1071
+#: includes/admin/class-admin-list-tables.php:2243
+#: includes/admin/class-admin-ui.php:2367
+#: includes/admin/class-admin-ui.php:2476 includes/admin/class-help.php:1071
 #: includes/admin/trait-docs.php:444 includes/admin/trait-settings.php:209
 msgid "Inactive"
 msgstr "未启用"
 
-#: includes/admin/class-admin-list-tables.php:2244
-#: includes/admin/class-admin-ui.php:1593
-#: includes/admin/class-admin-ui.php:1594
-#: includes/admin/class-admin-ui.php:2363
-#: includes/admin/class-admin-ui.php:2471 includes/admin/class-help.php:1070
+#: includes/admin/class-admin-list-tables.php:2245
+#: includes/admin/class-admin-ui.php:1596
+#: includes/admin/class-admin-ui.php:1597
+#: includes/admin/class-admin-ui.php:2366
+#: includes/admin/class-admin-ui.php:2474 includes/admin/class-help.php:1070
 #: includes/admin/class-network-dashboard.php:1646
 #: includes/admin/trait-docs.php:389
 msgid "To identify"
 msgstr "待识别"
 
-#: includes/admin/class-admin-list-tables.php:2249
+#: includes/admin/class-admin-list-tables.php:2250
 msgid "read-only"
 msgstr "只读"
 
-#: includes/admin/class-admin-list-tables.php:2319
+#: includes/admin/class-admin-list-tables.php:2320
 msgid "No snapshots match these filters."
 msgstr "没有符合这些筛选条件的快照。"
 
-#: includes/admin/class-admin-list-tables.php:2345
+#: includes/admin/class-admin-list-tables.php:2346
 msgid "No backups match the current filter."
 msgstr "没有备份符合当前筛选。"
 
@@ -851,166 +851,166 @@ msgid "No option meets the Smart Activation rule (read on at least %1$d%% of the
 msgstr "没有选项符合智能激活规则（在至少 %1$d%% 的测量请求中被读取，且不超过 %2$d KB）。列表中的 %3$d 个候选项仍可逐个启用。"
 
 #. translators: %s: table name.
-#: includes/admin/class-admin-ui.php:799
+#: includes/admin/class-admin-ui.php:801
 #, php-format
 msgid "%s: AUTO_INCREMENT restored."
 msgstr "%s：已恢复 AUTO_INCREMENT。"
 
 #. translators: 1: table name, 2: reason.
-#: includes/admin/class-admin-ui.php:801
+#: includes/admin/class-admin-ui.php:803
 #, php-format
 msgid "%1$s was not changed: %2$s."
 msgstr "%1$s 未更改：%2$s。"
 
-#: includes/admin/class-admin-ui.php:1069
+#: includes/admin/class-admin-ui.php:1071
 msgid "Timeline retention updated."
 msgstr "时间线保留期限已更新。"
 
-#: includes/admin/class-admin-ui.php:1121
+#: includes/admin/class-admin-ui.php:1123
 msgid "You do not have permission to change the WP-Cron setting."
 msgstr "你没有权限修改 WP-Cron 设置。"
 
-#: includes/admin/class-admin-ui.php:1132
+#: includes/admin/class-admin-ui.php:1134
 msgid "wp-config.php could not be located, so WP-Cron was left unchanged."
 msgstr "无法找到 wp-config.php，因此未更改 WP-Cron。"
 
-#: includes/admin/class-admin-ui.php:1133
+#: includes/admin/class-admin-ui.php:1135
 msgid "wp-config.php is not writable. Add the constant manually using the snippet shown below."
 msgstr "wp-config.php 不可写。请使用下方显示的代码片段手动添加该常量。"
 
-#: includes/admin/class-admin-ui.php:1134
+#: includes/admin/class-admin-ui.php:1136
 msgid "wp-config.php has an unexpected format, so it was left untouched. Add the constant manually."
 msgstr "wp-config.php 格式异常，因此未做改动。请手动添加该常量。"
 
-#: includes/admin/class-admin-ui.php:1135
+#: includes/admin/class-admin-ui.php:1137
 msgid "Could not save wp-config.php. Check file permissions and try again."
 msgstr "无法保存 wp-config.php。请检查文件权限后重试。"
 
-#: includes/admin/class-admin-ui.php:1140
+#: includes/admin/class-admin-ui.php:1142
 msgid "WP-Cron disabled. Now add the system-cron line shown below so scheduled tasks keep running."
 msgstr "已禁用 WP-Cron。现在请添加下方显示的系统 cron 行，以便计划任务继续运行。"
 
-#: includes/admin/class-admin-ui.php:1141
+#: includes/admin/class-admin-ui.php:1143
 msgid "WP-Cron re-enabled — WordPress will run scheduled tasks on page loads again."
 msgstr "已重新启用 WP-Cron — WordPress 将再次在页面加载时运行计划任务。"
 
-#: includes/admin/class-admin-ui.php:1144
+#: includes/admin/class-admin-ui.php:1146
 msgid "WP-Cron was left unchanged."
 msgstr "未更改 WP-Cron。"
 
-#: includes/admin/class-admin-ui.php:1172
+#: includes/admin/class-admin-ui.php:1174
 msgid "No reclaimable overhead was found — nothing to optimize."
 msgstr "未找到可回收开销 — 没有需要优化的内容。"
 
 #. translators: %d: number of tables optimized.
-#: includes/admin/class-admin-ui.php:1182
+#: includes/admin/class-admin-ui.php:1184
 #, php-format
 msgid "%d table optimized — overhead reclaimed."
 msgid_plural "%d tables optimized — overhead reclaimed."
 msgstr[0] "%d 个表已优化 — 已回收开销。"
 
-#: includes/admin/class-admin-ui.php:1204
+#: includes/admin/class-admin-ui.php:1206
 msgid "Local Google Fonts removed — the site will use the original Google-hosted fonts again."
 msgstr "已移除本地 Google Fonts — 站点将重新使用 Google 托管的字体。"
 
-#: includes/admin/class-admin-ui.php:1222
+#: includes/admin/class-admin-ui.php:1224
 msgid "Activity log cleared. Tracking continues from now."
 msgstr "活动日志已清除。将从现在起继续跟踪。"
 
-#: includes/admin/class-admin-ui.php:1252
+#: includes/admin/class-admin-ui.php:1254
 msgid "Thank you! Data sharing is now on — your attribution metadata helps everyone, and your site now receives the shared dataset too."
 msgstr "谢谢！数据共享已开启——你的归因元数据将帮助所有人，你的站点现在也会收到共享数据集。"
 
-#: includes/admin/class-admin-ui.php:1293
+#: includes/admin/class-admin-ui.php:1295
 msgid "nothing to download"
 msgstr "没有可下载的内容"
 
 #. translators: %d: number of knowledge-base layers downloaded.
-#: includes/admin/class-admin-ui.php:1297
+#: includes/admin/class-admin-ui.php:1299
 #, php-format
 msgid "all %d layers"
 msgstr "全部 %d 层"
 
 #. translators: 1: layers downloaded, 2: total layers, 3: list of layers that did not arrive, with the reason.
-#: includes/admin/class-admin-ui.php:1303
+#: includes/admin/class-admin-ui.php:1305
 #, php-format
 msgid "%1$d of %2$d layers. Did not arrive — %3$s"
 msgstr "%2$d 层中的 %1$d 层。未收到：%3$s"
 
-#: includes/admin/class-admin-ui.php:1310
+#: includes/admin/class-admin-ui.php:1312
 msgid "Data sharing is off, so nothing was uploaded."
 msgstr "数据共享已关闭，因此未上传任何内容。"
 
 #. translators: %s: download result.
-#: includes/admin/class-admin-ui.php:1313
+#: includes/admin/class-admin-ui.php:1315
 #, php-format
 msgid "Download: %s."
 msgstr "下载：%s。"
 
-#: includes/admin/class-admin-ui.php:1318
+#: includes/admin/class-admin-ui.php:1320
 msgid "database"
 msgstr "数据库"
 
-#: includes/admin/class-admin-ui.php:1319 includes/admin/trait-backups.php:520
+#: includes/admin/class-admin-ui.php:1321 includes/admin/trait-backups.php:520
 #: includes/admin/trait-table-data.php:56
 #: includes/admin/trait-table-data.php:76
 msgid "files"
 msgstr "文件"
 
-#: includes/admin/class-admin-ui.php:1320
+#: includes/admin/class-admin-ui.php:1322
 msgid "assets"
 msgstr "资源"
 
-#: includes/admin/class-admin-ui.php:1321
+#: includes/admin/class-admin-ui.php:1323
 msgid "autoload"
 msgstr "自动加载"
 
-#: includes/admin/class-admin-ui.php:1326
+#: includes/admin/class-admin-ui.php:1328
 msgid "paused after repeated failures"
 msgstr "多次失败后已暂停"
 
-#: includes/admin/class-admin-ui.php:1327
+#: includes/admin/class-admin-ui.php:1329
 msgid "daily limit reached, it goes out tomorrow"
 msgstr "已达每日上限，将于明天发送"
 
 #. translators: 1: per-layer upload result, 2: download result.
-#: includes/admin/class-admin-ui.php:1336
+#: includes/admin/class-admin-ui.php:1338
 #, php-format
 msgid "Shared dataset synced. Upload — %1$s. Download: %2$s."
 msgstr "共享数据集已同步。上传 — %1$s。下载：%2$s。"
 
-#: includes/admin/class-admin-ui.php:1337
+#: includes/admin/class-admin-ui.php:1339
 msgid "nothing to send"
 msgstr "无内容可发送"
 
-#: includes/admin/class-admin-ui.php:1400
+#: includes/admin/class-admin-ui.php:1402
 msgid "Cleanup profile applied."
 msgstr "清理配置已应用。"
 
-#: includes/admin/class-admin-ui.php:1400 includes/integrations/mainwp.php:525
+#: includes/admin/class-admin-ui.php:1402 includes/integrations/mainwp.php:525
 msgid "Unknown cleanup profile."
 msgstr "未知的清理配置。"
 
-#: includes/admin/class-admin-ui.php:1479
+#: includes/admin/class-admin-ui.php:1482
 msgid "You do not have sufficient permissions."
 msgstr "你没有足够的权限。"
 
 #. translators: %d: row limit
-#: includes/admin/class-admin-ui.php:1604
+#: includes/admin/class-admin-ui.php:1607
 #, php-format
 msgid "<strong>Large installation:</strong> Results are limited to %d rows to prevent memory exhaustion. To raise the limit, add this line to wp-config.php:"
 msgstr "<strong>大型安装：</strong>为避免耗尽内存，结果限制为 %d 行。要提高限制，请将这一行添加到 wp-config.php："
 
-#: includes/admin/class-admin-ui.php:1629
+#: includes/admin/class-admin-ui.php:1632
 msgid "WPOptimizing sections"
 msgstr "WPOptimizing 分区"
 
-#: includes/admin/class-admin-ui.php:1631 includes/admin/trait-settings.php:352
+#: includes/admin/class-admin-ui.php:1634 includes/admin/trait-settings.php:352
 msgid "Menu"
 msgstr "菜单"
 
-#: includes/admin/class-admin-ui.php:1655
-#: includes/admin/class-admin-ui.php:1656 includes/admin/class-help.php:798
+#: includes/admin/class-admin-ui.php:1658
+#: includes/admin/class-admin-ui.php:1659 includes/admin/class-help.php:798
 #: includes/admin/class-help.php:1026 includes/admin/screen.php:746
 #: includes/admin/screen.php:747 includes/admin/trait-cache.php:2210
 #: includes/admin/trait-cleanup-tab.php:1179 includes/admin/trait-docs.php:494
@@ -1019,128 +1019,128 @@ msgstr "菜单"
 msgid "Settings"
 msgstr "设置"
 
-#: includes/admin/class-admin-ui.php:1658
+#: includes/admin/class-admin-ui.php:1661
 msgid "Collapse or expand the menu"
 msgstr "折叠或展开菜单"
 
-#: includes/admin/class-admin-ui.php:1658
+#: includes/admin/class-admin-ui.php:1661
 msgid "Collapse menu"
 msgstr "收起菜单"
 
-#: includes/admin/class-admin-ui.php:1711
-#: includes/admin/class-admin-ui.php:1719
-#: includes/admin/class-admin-ui.php:1898
-#: includes/admin/class-admin-ui.php:1908
-#: includes/admin/class-admin-ui.php:2095
-#: includes/admin/class-admin-ui.php:2104 includes/admin/screen.php:887
+#: includes/admin/class-admin-ui.php:1714
+#: includes/admin/class-admin-ui.php:1722
+#: includes/admin/class-admin-ui.php:1901
+#: includes/admin/class-admin-ui.php:1911
+#: includes/admin/class-admin-ui.php:2098
+#: includes/admin/class-admin-ui.php:2107 includes/admin/screen.php:887
 #: includes/admin/trait-cleanup-tab.php:649
 #: includes/admin/trait-cleanup-tab.php:656
-#: includes/cleanup/class-general-cleanup.php:1844
+#: includes/cleanup/class-general-cleanup.php:1886
 msgid "Database"
 msgstr "数据库"
 
-#: includes/admin/class-admin-ui.php:1712
-#: includes/admin/class-admin-ui.php:1799
-#: includes/admin/class-admin-ui.php:1899
-#: includes/admin/class-admin-ui.php:1986
-#: includes/admin/class-admin-ui.php:2096
-#: includes/admin/class-admin-ui.php:2179 includes/admin/trait-backups.php:269
+#: includes/admin/class-admin-ui.php:1715
+#: includes/admin/class-admin-ui.php:1802
+#: includes/admin/class-admin-ui.php:1902
+#: includes/admin/class-admin-ui.php:1989
+#: includes/admin/class-admin-ui.php:2099
+#: includes/admin/class-admin-ui.php:2182 includes/admin/trait-backups.php:269
 #: includes/admin/trait-cleanup-tab.php:650
 #: includes/admin/trait-cleanup-tab.php:736
 #: includes/admin/trait-media-audit.php:236
 msgid "Files"
 msgstr "文件"
 
-#: includes/admin/class-admin-ui.php:1720
+#: includes/admin/class-admin-ui.php:1723
 msgid "Entries confirmed as belonging to extensions that are no longer installed. Nothing on the site uses them; delete them unless you plan to reinstall that extension and keep its settings (a backup is made first)."
 msgstr "已确认属于不再安装的扩展的条目。网站上没有任何内容使用它们；除非你打算重新安装该扩展并保留其设置，否则请删除它们（会先创建备份）。"
 
-#: includes/admin/class-admin-ui.php:1731
-#: includes/admin/class-admin-ui.php:1812
+#: includes/admin/class-admin-ui.php:1734
+#: includes/admin/class-admin-ui.php:1815
 msgid "Nothing was left behind by uninstalled extensions. If you no longer use a plugin or theme, uninstall it from the Inactive tab and re-run the analysis."
 msgstr "已卸载的扩展没有留下任何内容。如果你不再使用某个插件或主题，请在“未启用”标签中卸载它并重新运行分析。"
 
-#: includes/admin/class-admin-ui.php:1800
+#: includes/admin/class-admin-ui.php:1803
 msgid "Files and folders confirmed as belonging to extensions that are no longer installed. Nothing on the site uses them; delete them unless you plan to reinstall that extension and keep its data (a backup is made first)."
 msgstr "已确认属于不再安装的扩展的文件和文件夹。网站上没有任何内容使用它们；除非你打算重新安装该扩展并保留其数据，否则请删除它们（会先创建备份）。"
 
-#: includes/admin/class-admin-ui.php:1900
-#: includes/admin/class-admin-ui.php:2066
-#: includes/admin/class-admin-ui.php:2097
-#: includes/admin/class-admin-ui.php:2246
+#: includes/admin/class-admin-ui.php:1903
+#: includes/admin/class-admin-ui.php:2069
+#: includes/admin/class-admin-ui.php:2100
+#: includes/admin/class-admin-ui.php:2249
 msgid "Plugins & Themes"
 msgstr "插件和主题"
 
-#: includes/admin/class-admin-ui.php:1909
+#: includes/admin/class-admin-ui.php:1912
 msgid "This section lists options, tables, user roles, data types, and taxonomies that belong to installed but currently inactive plugins or themes. These items are not required for the site to run now, though they may be needed again if those extensions are reactivated."
 msgstr "此部分列出属于已安装但当前未启用的插件或主题的选项、表、用户角色、数据类型和分类法。这些项目对网站当前运行不是必需的，但如果这些扩展重新启用，可能会再次需要。"
 
-#: includes/admin/class-admin-ui.php:1916
-#: includes/admin/class-admin-ui.php:1994
+#: includes/admin/class-admin-ui.php:1919
+#: includes/admin/class-admin-ui.php:1997
 msgid "You can select or deselect all rows from the header checkbox, or manually mark and unmark the ones you want to keep or remove. Once you have reviewed your selection, click <strong>Delete</strong> to apply the changes."
 msgstr "你可以通过表头复选框选择或取消选择所有行，或手动标记和取消标记要保留或移除的行。检查完选择后，点击 <strong>删除</strong> 以应用更改。"
 
-#: includes/admin/class-admin-ui.php:1924
-#: includes/admin/class-admin-ui.php:2002
+#: includes/admin/class-admin-ui.php:1927
+#: includes/admin/class-admin-ui.php:2005
 msgid "Nothing here belongs to inactive extensions. If you stopped using a plugin or theme, uninstall it from the Plugins & Themes list so WPOptimizing can flag anything it leaves behind."
 msgstr "这里没有属于未启用扩展的内容。如果你不再使用某个插件或主题，请在“插件与主题”列表中卸载它，以便 WPOptimizing 标记它遗留的内容。"
 
-#: includes/admin/class-admin-ui.php:1987
+#: includes/admin/class-admin-ui.php:1990
 msgid "This section lists files and folders that belong to installed but currently inactive plugins or themes. These items are not required for the site to run now, though they may be needed again if those extensions are reactivated."
 msgstr "此部分列出属于已安装但当前未启用的插件或主题的文件和文件夹。这些项目对网站当前运行不是必需的，但如果这些扩展重新启用，可能会再次需要。"
 
-#: includes/admin/class-admin-ui.php:2067
+#: includes/admin/class-admin-ui.php:2070
 msgid "This section lists installed plugins and themes that are currently inactive. You can select them to uninstall directly and, if you want, check the option to also remove all associated disposable items."
 msgstr "此部分列出当前未启用的已安装插件和主题。你可以选择它们直接卸载，并可勾选选项同时移除所有相关的可清理项目。"
 
-#: includes/admin/class-admin-ui.php:2075
+#: includes/admin/class-admin-ui.php:2078
 msgid "No inactive plugins or themes — everything installed is in use. Check Orphans for leftovers from extensions you have already removed."
 msgstr "没有未启用的插件或主题——已安装的都在使用中。查看“孤立项”以发现你已删除扩展的残留。"
 
-#: includes/admin/class-admin-ui.php:2076
-#: includes/admin/class-admin-ui.php:2753 includes/admin/screen.php:892
+#: includes/admin/class-admin-ui.php:2079
+#: includes/admin/class-admin-ui.php:2756 includes/admin/screen.php:892
 msgid "Review orphans"
 msgstr "查看孤立项"
 
-#: includes/admin/class-admin-ui.php:2105
+#: includes/admin/class-admin-ui.php:2108
 msgid "Records currently associated with active plugins or themes. You cannot delete these, but if one is attributed to the wrong extension you can select it and reassign it to the correct owner below."
 msgstr "当前与已启用插件或主题关联的记录。你无法删除它们，但如果某条记录归属的扩展有误，可以在下方选中并将其重新归属到正确的所有者。"
 
-#: includes/admin/class-admin-ui.php:2116
+#: includes/admin/class-admin-ui.php:2119
 msgid "This informational view lists database records attributed to your active extensions; it fills in after an analysis runs."
 msgstr "此信息视图列出归属于你已启用扩展的数据库记录；分析运行后会填充。"
 
-#: includes/admin/class-admin-ui.php:2180
+#: includes/admin/class-admin-ui.php:2183
 msgid "This section lists files and folders currently associated with active plugins or themes. It is informational and does not allow deletion."
 msgstr "此部分列出当前与已启用插件或主题相关的文件和文件夹。仅供参考，不允许删除。"
 
-#: includes/admin/class-admin-ui.php:2191
+#: includes/admin/class-admin-ui.php:2194
 msgid "This informational view lists files attributed to your active extensions; it fills in after an analysis runs."
 msgstr "此信息视图列出归属于你已启用扩展的文件；分析运行后会填充。"
 
-#: includes/admin/class-admin-ui.php:2247
+#: includes/admin/class-admin-ui.php:2250
 msgid "This section lists active plugins and themes. You can select items to deactivate."
 msgstr "此部分列出已启用的插件和主题。你可以选择要停用的项目。"
 
-#: includes/admin/class-admin-ui.php:2333
-#: includes/admin/class-admin-ui.php:2437 includes/admin/class-help.php:706
+#: includes/admin/class-admin-ui.php:2336
+#: includes/admin/class-admin-ui.php:2440 includes/admin/class-help.php:706
 msgid "Home"
 msgstr "首页"
 
-#: includes/admin/class-admin-ui.php:2334
+#: includes/admin/class-admin-ui.php:2337
 msgid "Where your site stands and what to do next. Nothing on this page changes your site: each suggestion opens the screen that does it, where you confirm it."
 msgstr "你的站点现状以及下一步该做什么。此页面上的任何内容都不会更改你的站点：每条建议都会打开执行它的页面，由你在那里确认。"
 
-#: includes/admin/class-admin-ui.php:2345 includes/admin/class-help.php:713
+#: includes/admin/class-admin-ui.php:2348 includes/admin/class-help.php:713
 msgid "What the analysis found"
 msgstr "分析发现了什么"
 
-#: includes/admin/class-admin-ui.php:2346
+#: includes/admin/class-admin-ui.php:2349
 msgid "Records and files the last analysis attributed, by state. Open one to review it."
 msgstr "上次分析归属的记录和文件，按状态分类。打开其中一项进行查看。"
 
-#: includes/admin/class-admin-ui.php:2362
-#: includes/admin/class-admin-ui.php:2472 includes/admin/class-help.php:1007
+#: includes/admin/class-admin-ui.php:2365
+#: includes/admin/class-admin-ui.php:2475 includes/admin/class-help.php:1007
 #: includes/admin/class-help.php:1069
 #: includes/admin/class-network-dashboard.php:270
 #: includes/admin/class-network-dashboard.php:288
@@ -1150,101 +1150,101 @@ msgstr "上次分析归属的记录和文件，按状态分类。打开其中一
 msgid "Orphans"
 msgstr "孤立项"
 
-#: includes/admin/class-admin-ui.php:2362
+#: includes/admin/class-admin-ui.php:2365
 msgid "Left behind by extensions that are no longer installed. Attributed with evidence: you can delete them (a backup is made first)."
 msgstr "由已不再安装的扩展留下。已有证据归属：你可以删除它们（会先创建备份）。"
 
-#: includes/admin/class-admin-ui.php:2363
+#: includes/admin/class-admin-ui.php:2366
 msgid "No owner could be identified. They may belong to something still in use: review them one by one before deleting anything."
 msgstr "无法识别其所有者。它们可能属于仍在使用的内容：删除任何内容前请逐一检查。"
 
-#: includes/admin/class-admin-ui.php:2364
+#: includes/admin/class-admin-ui.php:2367
 msgid "They belong to plugins or themes that are installed but deactivated. Delete them only if you will not use those extensions again."
 msgstr "它们属于已安装但已停用的插件或主题。只有在你不会再使用这些扩展时才删除它们。"
 
-#: includes/admin/class-admin-ui.php:2365
-#: includes/admin/class-admin-ui.php:2474 includes/admin/class-help.php:1072
+#: includes/admin/class-admin-ui.php:2368
+#: includes/admin/class-admin-ui.php:2477 includes/admin/class-help.php:1072
 msgid "Empty"
 msgstr "空记录"
 
-#: includes/admin/class-admin-ui.php:2365
+#: includes/admin/class-admin-ui.php:2368
 msgid "Records with no value stored. The Status column says whose they are; those of active extensions or WordPress are read-only."
 msgstr "没有存储任何值的记录。“状态”列显示它们属于谁；属于已启用扩展或 WordPress 的记录为只读。"
 
-#: includes/admin/class-admin-ui.php:2366
+#: includes/admin/class-admin-ui.php:2369
 msgid "They belong to active extensions or WordPress. Read-only: fix a wrong owner or protect a record, but nothing is deleted here."
 msgstr "它们属于已启用的扩展或 WordPress。只读：可以更正错误的所有者或保护记录，但这里不会删除任何内容。"
 
-#: includes/admin/class-admin-ui.php:2368
+#: includes/admin/class-admin-ui.php:2371
 msgid "Filter the results by state"
 msgstr "按状态筛选结果"
 
-#: includes/admin/class-admin-ui.php:2441
+#: includes/admin/class-admin-ui.php:2444
 msgid "Diagnose"
 msgstr "诊断"
 
-#: includes/admin/class-admin-ui.php:2443 includes/admin/class-help.php:728
-#: includes/admin/screen.php:1794 includes/admin/screen.php:2051
+#: includes/admin/class-admin-ui.php:2446 includes/admin/class-help.php:728
+#: includes/admin/screen.php:1807 includes/admin/screen.php:2064
 #: includes/admin/trait-cache.php:3074 includes/admin/trait-docs.php:32
 #: includes/admin/trait-performance.php:821
 msgid "Performance"
 msgstr "性能"
 
-#: includes/admin/class-admin-ui.php:2444 includes/admin/class-help.php:757
+#: includes/admin/class-admin-ui.php:2447 includes/admin/class-help.php:757
 #: includes/admin/trait-docs.php:464
 msgid "History"
 msgstr "历史记录"
 
-#: includes/admin/class-admin-ui.php:2448
+#: includes/admin/class-admin-ui.php:2451
 msgid "Speed"
 msgstr "速度"
 
-#: includes/admin/class-admin-ui.php:2450 includes/admin/screen.php:897
+#: includes/admin/class-admin-ui.php:2453 includes/admin/screen.php:897
 #: includes/admin/trait-cache.php:2162 includes/admin/trait-cache.php:2303
 #: includes/admin/trait-cache.php:2701 includes/admin/trait-docs.php:226
 msgid "Cache"
 msgstr "缓存"
 
-#: includes/admin/class-admin-ui.php:2451
+#: includes/admin/class-admin-ui.php:2454
 msgid "Page & browser"
 msgstr "页面与浏览器"
 
-#: includes/admin/class-admin-ui.php:2452 includes/admin/class-help.php:881
+#: includes/admin/class-admin-ui.php:2455 includes/admin/class-help.php:881
 #: includes/admin/trait-docs.php:333 includes/admin/trait-settings.php:2016
 #: includes/admin/trait-settings.php:2035 includes/frontend-assets.php:1697
 msgid "Smart Assets"
 msgstr "智能资源"
 
-#: includes/admin/class-admin-ui.php:2453 includes/admin/class-help.php:911
+#: includes/admin/class-admin-ui.php:2456 includes/admin/class-help.php:911
 #: includes/admin/class-network-dashboard.php:1648
 #: includes/admin/screen.php:877 includes/admin/trait-docs.php:252
 msgid "Autoload"
 msgstr "自动加载"
 
-#: includes/admin/class-admin-ui.php:2457
+#: includes/admin/class-admin-ui.php:2460
 msgid "Clean up"
 msgstr "清理"
 
-#: includes/admin/class-admin-ui.php:2459 includes/admin/class-help.php:932
+#: includes/admin/class-admin-ui.php:2462 includes/admin/class-help.php:932
 #: includes/admin/network-settings-ui.php:48
 #: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:352
 #: includes/background-tasks.php:546
 msgid "General cleanup"
 msgstr "常规清理"
 
-#: includes/admin/class-admin-ui.php:2460 includes/admin/class-help.php:954
+#: includes/admin/class-admin-ui.php:2463 includes/admin/class-help.php:954
 #: includes/admin/trait-docs.php:264 includes/admin/trait-history.php:432
 #: includes/admin/trait-tables.php:934
 #: includes/importers/source-perfmatters.php:330
 msgid "Tables"
 msgstr "数据表"
 
-#: includes/admin/class-admin-ui.php:2461 includes/admin/class-help.php:977
+#: includes/admin/class-admin-ui.php:2464 includes/admin/class-help.php:977
 #: includes/admin/trait-cron.php:449 includes/admin/trait-docs.php:276
 msgid "Cron jobs"
 msgstr "Cron 任务"
 
-#: includes/admin/class-admin-ui.php:2462 includes/admin/class-help.php:1003
+#: includes/admin/class-admin-ui.php:2465 includes/admin/class-help.php:1003
 #: includes/admin/class-network-dashboard.php:273
 #: includes/admin/class-network-dashboard.php:291
 #: includes/admin/class-network-dashboard.php:1649
@@ -1252,617 +1252,617 @@ msgstr "Cron 任务"
 msgid "Media"
 msgstr "媒体"
 
-#: includes/admin/class-admin-ui.php:2466
+#: includes/admin/class-admin-ui.php:2469
 msgid "Review the analysis"
 msgstr "查看分析结果"
 
-#: includes/admin/class-admin-ui.php:2469 includes/admin/class-help.php:1065
+#: includes/admin/class-admin-ui.php:2472 includes/admin/class-help.php:1065
 msgid "Analysis results"
 msgstr "分析结果"
 
-#: includes/admin/class-admin-ui.php:2479
+#: includes/admin/class-admin-ui.php:2482
 msgid "History & recovery"
 msgstr "历史与恢复"
 
-#: includes/admin/class-admin-ui.php:2481 includes/admin/class-help.php:1122
+#: includes/admin/class-admin-ui.php:2484 includes/admin/class-help.php:1122
 msgid "Activity"
 msgstr "活动"
 
-#: includes/admin/class-admin-ui.php:2482 includes/admin/class-help.php:1140
+#: includes/admin/class-admin-ui.php:2485 includes/admin/class-help.php:1140
 #: includes/admin/trait-tasks.php:24
 msgid "Background tasks"
 msgstr "后台任务"
 
-#: includes/admin/class-admin-ui.php:2483 includes/admin/class-help.php:1160
+#: includes/admin/class-admin-ui.php:2486 includes/admin/class-help.php:1160
 #: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:484
 #: includes/admin/trait-settings.php:365 includes/admin/trait-settings.php:1417
 msgid "Backups"
 msgstr "备份"
 
-#: includes/admin/class-admin-ui.php:2487
-#: includes/admin/class-admin-ui.php:3196
+#: includes/admin/class-admin-ui.php:2490
+#: includes/admin/class-admin-ui.php:3199
 msgid "Help"
 msgstr "帮助"
 
-#: includes/admin/class-admin-ui.php:2489 includes/admin/class-help.php:600
+#: includes/admin/class-admin-ui.php:2492 includes/admin/class-help.php:600
 #: includes/admin/class-help.php:1180 includes/admin/trait-docs.php:24
 msgid "Documentation"
 msgstr "文档"
 
-#: includes/admin/class-admin-ui.php:2638 includes/admin/screen.php:1219
+#: includes/admin/class-admin-ui.php:2641 includes/admin/screen.php:1232
 msgid "No analysis has been completed yet."
 msgstr "尚未完成任何分析。"
 
-#: includes/admin/class-admin-ui.php:2652
+#: includes/admin/class-admin-ui.php:2655
 msgid "Please wait while we analyze your ecosystem."
 msgstr "正在分析您的生态系统，请稍候。"
 
-#: includes/admin/class-admin-ui.php:2691
+#: includes/admin/class-admin-ui.php:2694
 msgid "Great news! There is nothing to display in this section."
 msgstr "好消息！此部分没有任何内容可显示。"
 
 #. translators: 1: number of database records, 2: number of files.
-#: includes/admin/class-admin-ui.php:2730
+#: includes/admin/class-admin-ui.php:2733
 #, php-format
 msgid "%1$d in the database and %2$d files, left by uninstalled plugins, can be reviewed and cleaned."
 msgstr "数据库中有 %1$d 项、文件中有 %2$d 个，由已卸载的插件遗留，可供审查和清理。"
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin-ui.php:2737
+#: includes/admin/class-admin-ui.php:2740
 #, php-format
 msgid "%d file left by an uninstalled plugin can be reviewed and cleaned."
 msgid_plural "%d files left by uninstalled plugins can be reviewed and cleaned."
 msgstr[0] "已卸载插件遗留的 %d 个文件可供审查和清理。"
 
 #. translators: %d: number of orphaned records.
-#: includes/admin/class-admin-ui.php:2743
+#: includes/admin/class-admin-ui.php:2746
 #, php-format
 msgid "%d record left by an uninstalled plugin can be reviewed and cleaned."
 msgid_plural "%d records left by uninstalled plugins can be reviewed and cleaned."
 msgstr[0] "%d 条记录由已卸载的插件遗留，可审查并清除。"
 
-#: includes/admin/class-admin-ui.php:2750
+#: includes/admin/class-admin-ui.php:2753
 msgid "Orphaned records found"
 msgstr "发现孤立记录"
 
-#: includes/admin/class-admin-ui.php:2764
+#: includes/admin/class-admin-ui.php:2767
 msgid "Analysis is out of date"
 msgstr "分析已过期"
 
 #. translators: %s: human-readable time difference, e.g. "3 weeks".
-#: includes/admin/class-admin-ui.php:2766
+#: includes/admin/class-admin-ui.php:2769
 #, php-format
 msgid "Last analyzed %s ago — re-run it to refresh the findings."
 msgstr "上次分析在 %s前——重新运行以更新结果。"
 
-#: includes/admin/class-admin-ui.php:2778
+#: includes/admin/class-admin-ui.php:2781
 msgid "Autoloaded options are heavy"
 msgstr "自动加载的选项过大"
 
 #. translators: %s: human-readable size, e.g. "1.2 MB".
-#: includes/admin/class-admin-ui.php:2780
+#: includes/admin/class-admin-ui.php:2783
 #, php-format
 msgid "%s of options load on every page request. Review what can be disabled."
 msgstr "每次页面请求都会加载 %s 的选项。请检查哪些可以禁用。"
 
-#: includes/admin/class-admin-ui.php:2782
+#: includes/admin/class-admin-ui.php:2785
 msgid "Review autoload"
 msgstr "查看自动加载"
 
-#: includes/admin/class-admin-ui.php:2799
+#: includes/admin/class-admin-ui.php:2802
 msgid "Reclaimable media space"
 msgstr "可回收的媒体空间"
 
 #. translators: %s: human-readable size, e.g. "12 MB".
-#: includes/admin/class-admin-ui.php:2801
+#: includes/admin/class-admin-ui.php:2804
 #, php-format
 msgid "About %s in duplicate or potentially-unused attachments."
 msgstr "约 %s 的重复或可能未使用的附件。"
 
-#: includes/admin/class-admin-ui.php:2803
+#: includes/admin/class-admin-ui.php:2806
 msgid "Review media"
 msgstr "查看媒体"
 
-#: includes/admin/class-admin-ui.php:2818
+#: includes/admin/class-admin-ui.php:2821
 msgid "Orphaned scheduled tasks"
 msgstr "孤立的计划任务"
 
 #. translators: %d: number of orphaned cron events.
-#: includes/admin/class-admin-ui.php:2821
+#: includes/admin/class-admin-ui.php:2824
 #, php-format
 msgid "%d scheduled event left by an uninstalled plugin."
 msgid_plural "%d scheduled events left by uninstalled plugins."
 msgstr[0] "%d 个计划事件由已卸载的插件遗留。"
 
-#: includes/admin/class-admin-ui.php:2825
+#: includes/admin/class-admin-ui.php:2828
 msgid "Review cron jobs"
 msgstr "查看 Cron 任务"
 
-#: includes/admin/class-admin-ui.php:2839
+#: includes/admin/class-admin-ui.php:2842
 msgid "Analytics never receives cookie consent"
 msgstr "Analytics 从未收到 Cookie 同意"
 
 #. translators: 1: consent banner plugin, e.g. "Complianz"; 2: analytics plugin, e.g. "Google Analytics for WooCommerce".
-#: includes/admin/class-admin-ui.php:2842
+#: includes/admin/class-admin-ui.php:2845
 #, php-format
 msgid "%2$s only learns that visitors accepted cookies in %1$s through the WP Consent API plugin, which is not installed: Google receives every visit as without consent and they do not appear in Realtime."
 msgstr "%2$s 只能通过 WP Consent API 插件得知访客已在 %1$s 中接受 Cookie，而该插件未安装：Google 将每次访问都视为未同意，这些访问不会出现在“实时”报告中。"
 
-#: includes/admin/class-admin-ui.php:2854
+#: includes/admin/class-admin-ui.php:2857
 msgid "Install WP Consent API"
 msgstr "安装 WP Consent API"
 
-#: includes/admin/class-admin-ui.php:2896
-#: includes/admin/class-admin-ui.php:3008 includes/maintenance-report.php:102
+#: includes/admin/class-admin-ui.php:2899
+#: includes/admin/class-admin-ui.php:3011 includes/maintenance-report.php:102
 msgid "Excellent"
 msgstr "优秀"
 
-#: includes/admin/class-admin-ui.php:2897
-#: includes/admin/class-admin-ui.php:3009 includes/admin/screen.php:907
+#: includes/admin/class-admin-ui.php:2900
+#: includes/admin/class-admin-ui.php:3012 includes/admin/screen.php:907
 #: includes/admin/trait-cache.php:2778 includes/admin/trait-performance.php:227
 #: includes/admin/trait-performance.php:2443
 #: includes/maintenance-report.php:105
 msgid "Good"
 msgstr "良好"
 
-#: includes/admin/class-admin-ui.php:2898
-#: includes/admin/class-admin-ui.php:3010 includes/maintenance-report.php:108
+#: includes/admin/class-admin-ui.php:2901
+#: includes/admin/class-admin-ui.php:3013 includes/maintenance-report.php:108
 msgid "Fair"
 msgstr "一般"
 
-#: includes/admin/class-admin-ui.php:2899
-#: includes/admin/class-admin-ui.php:3011
+#: includes/admin/class-admin-ui.php:2902
+#: includes/admin/class-admin-ui.php:3014
 msgid "Needs work"
 msgstr "需要改进"
 
-#: includes/admin/class-admin-ui.php:2905
+#: includes/admin/class-admin-ui.php:2908
 msgid "Reduce autoload weight"
 msgstr "降低自动加载体积"
 
-#: includes/admin/class-admin-ui.php:2906
+#: includes/admin/class-admin-ui.php:2909
 msgid "Remove orphaned items"
 msgstr "移除孤立项"
 
-#: includes/admin/class-admin-ui.php:2907
+#: includes/admin/class-admin-ui.php:2910
 msgid "Reclaim media space"
 msgstr "回收媒体空间"
 
-#: includes/admin/class-admin-ui.php:2908
+#: includes/admin/class-admin-ui.php:2911
 #: includes/admin/trait-cleanup-tab.php:1194
-#: includes/admin/trait-settings.php:584 includes/importers/importer.php:597
+#: includes/admin/trait-settings.php:584 includes/importers/importer.php:675
 msgid "Delete expired transients"
 msgstr "删除过期的 Transients"
 
-#: includes/admin/class-admin-ui.php:2909
+#: includes/admin/class-admin-ui.php:2912
 msgid "Trim the options table"
 msgstr "精简选项表"
 
 #. translators: %d: 0-100 health score.
-#: includes/admin/class-admin-ui.php:2930
+#: includes/admin/class-admin-ui.php:2933
 #, php-format
 msgid "Optimization health score: %d out of 100"
 msgstr "优化健康评分：%d/100"
 
-#: includes/admin/class-admin-ui.php:2934 includes/admin/class-help.php:711
+#: includes/admin/class-admin-ui.php:2937 includes/admin/class-help.php:711
 msgid "Optimization health"
 msgstr "优化健康度"
 
-#: includes/admin/class-admin-ui.php:2937 includes/admin/trait-cache.php:2785
+#: includes/admin/class-admin-ui.php:2940 includes/admin/trait-cache.php:2785
 msgid "Server TTFB (avg)"
 msgstr "服务器 TTFB（平均）"
 
-#: includes/admin/class-admin-ui.php:2940
+#: includes/admin/class-admin-ui.php:2943
 msgid "Your site is in great shape. Keep it that way with a periodic analysis."
 msgstr "你的站点状态很好。通过定期分析保持下去。"
 
-#: includes/admin/class-admin-ui.php:2942
+#: includes/admin/class-admin-ui.php:2945
 msgid "Top ways to raise your score:"
 msgstr "提升评分的最佳方式："
 
-#: includes/admin/class-admin-ui.php:3017
+#: includes/admin/class-admin-ui.php:3020
 msgid "Optimization health — open the dashboard for details"
 msgstr "优化健康度——打开仪表板查看详情"
 
-#: includes/admin/class-admin-ui.php:3030 includes/admin/class-help.php:712
+#: includes/admin/class-admin-ui.php:3033 includes/admin/class-help.php:712
 #: includes/maintenance-report.php:110
 msgid "Needs attention"
 msgstr "需要关注"
 
-#: includes/admin/class-admin-ui.php:3042
+#: includes/admin/class-admin-ui.php:3045
 msgid "Warning:"
 msgstr "警告："
 
-#: includes/admin/class-admin-ui.php:3042
+#: includes/admin/class-admin-ui.php:3045
 msgid "Heads up:"
 msgstr "提示："
 
-#: includes/admin/class-admin-ui.php:3219
+#: includes/admin/class-admin-ui.php:3222
 msgid "More info"
 msgstr "更多信息"
 
-#: includes/admin/class-admin-ui.php:3370
+#: includes/admin/class-admin-ui.php:3373
 msgid "Unlock this with Pro"
 msgstr "用 Pro 解锁"
 
-#: includes/admin/class-admin-ui.php:3379
+#: includes/admin/class-admin-ui.php:3382
 msgid "Without an active license, the plugin analyzes everything and shows up to 25 records in each list. Activate your license to act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
 msgstr "没有有效许可证时，插件会分析全部内容，并在每个列表中最多显示 25 条记录。激活你的许可证即可据此执行操作：清理孤立项、关闭自动加载、优化媒体等等。这些删除和常规清理一样，会先创建备份且可恢复。"
 
-#: includes/admin/class-admin-ui.php:3385
+#: includes/admin/class-admin-ui.php:3388
 msgid "Upgrade to Pro"
 msgstr "升级到 Pro"
 
-#: includes/admin/class-admin-ui.php:3551 includes/admin/class-help.php:1057
+#: includes/admin/class-admin-ui.php:3554 includes/admin/class-help.php:1057
 #: includes/admin/trait-media-audit.php:494
 #: includes/admin/trait-media-audit.php:614 includes/admin/trait-media.php:1684
 #: includes/admin/trait-media.php:1889 includes/admin/trait-media.php:2109
 msgid "Delete selected"
 msgstr "删除所选"
 
-#: includes/admin/class-admin-ui.php:3554 includes/admin/class-help.php:1060
+#: includes/admin/class-admin-ui.php:3557 includes/admin/class-help.php:1060
 #: includes/admin/trait-media.php:1685 includes/admin/trait-media.php:1890
 #: includes/admin/trait-media.php:2110
 msgid "Delete all"
 msgstr "全部删除"
 
-#: includes/admin/class-admin-ui.php:3555
+#: includes/admin/class-admin-ui.php:3558
 msgid "A backup is created before deletion."
 msgstr "删除前会创建备份。"
 
 #. translators: %d: number of selected items.
-#: includes/admin/class-admin-ui.php:3557
+#: includes/admin/class-admin-ui.php:3560
 #, php-format
 msgid "Delete the %d selected item? A backup is created first."
 msgid_plural "Delete the %d selected items? A backup is created first."
 msgstr[0] "删除所选的 %d 个项目？将先创建备份。"
 
 #. translators: %d: number of filtered items.
-#: includes/admin/class-admin-ui.php:3559
+#: includes/admin/class-admin-ui.php:3562
 #, php-format
 msgid "Delete the %d filtered item? A backup is created first."
 msgid_plural "Delete ALL %d filtered items? A backup is created first."
 msgstr[0] "删除全部 %d 个已筛选项目？将先创建备份。"
 
-#: includes/admin/class-admin-ui.php:3580
+#: includes/admin/class-admin-ui.php:3583
 msgid "This plugin deletes one item at a time, backing it up first. Pro deletes as many as you select, or all of them at once."
 msgstr "本插件一次删除一项，并先进行备份。Pro 可删除所选的任意数量，或一次全部删除。"
 
-#: includes/admin/class-admin-ui.php:3620
+#: includes/admin/class-admin-ui.php:3623
 #: includes/admin/trait-cleanup-tab.php:969 includes/admin/trait-media.php:1093
 msgid "WPOptimizing — Working…"
 msgstr "WPOptimizing — 处理中…"
 
-#: includes/admin/class-admin-ui.php:3625 includes/admin/class-help.php:1146
+#: includes/admin/class-admin-ui.php:3628 includes/admin/class-help.php:1146
 #: includes/admin/trait-media.php:1099 includes/background-tasks.php:635
 msgid "Stop"
 msgstr "停止"
 
-#: includes/admin/class-admin-ui.php:3633
+#: includes/admin/class-admin-ui.php:3636
 msgid "Also delete the content of orphaned custom post types and the terms of orphaned taxonomies (backed up and restorable)."
 msgstr "同时删除孤立自定义文章类型的内容和孤立分类法的条目（已备份且可还原）。"
 
-#: includes/admin/class-admin-ui.php:3666
-#: includes/admin/class-admin-ui.php:3747
+#: includes/admin/class-admin-ui.php:3669
+#: includes/admin/class-admin-ui.php:3750
 msgid "Select the items to delete"
 msgstr "选择要删除的项目"
 
 #. translators: 1: the button's label (e.g. «Delete all»), 2: most items one run takes.
-#: includes/admin/class-admin-ui.php:3712
+#: includes/admin/class-admin-ui.php:3715
 #, php-format
 msgid "«%1$s» takes %2$s items per run; repeat to continue."
 msgstr "“%1$s”每次处理 %2$s 个项目；重复操作以继续。"
 
-#: includes/admin/class-admin-ui.php:3745
+#: includes/admin/class-admin-ui.php:3748
 msgid "Select at least one item first."
 msgstr "请先至少选择一个项目。"
 
-#: includes/admin/class-admin-ui.php:3746
+#: includes/admin/class-admin-ui.php:3749
 msgid "This scan was bounded, so acting on everything is not offered. Tick the items you have checked yourself."
 msgstr "本次分析有上限，因此不提供对全部执行的操作。请勾选你自己核对过的项目。"
 
-#: includes/admin/class-admin-ui.php:3748
+#: includes/admin/class-admin-ui.php:3751
 msgid "This plugin deletes one item at a time. Select just one; Pro deletes as many as you select."
 msgstr "本插件一次只删除一项。请只选择一项；Pro 可删除所选的任意数量。"
 
 #. translators: 1: processed count, 2: total count.
-#: includes/admin/class-admin-ui.php:3750
+#: includes/admin/class-admin-ui.php:3753
 #, php-format
 msgid "Processing %1$s of %2$s…"
 msgstr "正在处理 %2$s 中的 %1$s…"
 
 #. translators: %s: total processed.
-#: includes/admin/class-admin-ui.php:3752
+#: includes/admin/class-admin-ui.php:3755
 #, php-format
 msgid "Done — %s processed. Reloading…"
 msgstr "完成 — 已处理 %s。正在重新加载…"
 
-#: includes/admin/class-admin-ui.php:3753
+#: includes/admin/class-admin-ui.php:3756
 msgid "Stopped. Reloading…"
 msgstr "已停止。正在重新加载…"
 
-#: includes/admin/class-admin-ui.php:3754 includes/background-tasks.php:571
+#: includes/admin/class-admin-ui.php:3757 includes/background-tasks.php:571
 msgid "Stopping after the current batch…"
 msgstr "将在当前批次完成后停止…"
 
-#: includes/admin/class-admin-ui.php:3755
+#: includes/admin/class-admin-ui.php:3758
 msgid "The action could not start."
 msgstr "无法启动该操作。"
 
 #. translators: %s: server load in percent, e.g. "73%".
 #. translators: %s: CPU load, with its percent sign (for example 72%).
-#: includes/admin/class-admin-ui.php:3757 includes/admin/trait-media.php:1106
+#: includes/admin/class-admin-ui.php:3760 includes/admin/trait-media.php:1106
 #: includes/background-tasks.php:570
 #, php-format
 msgid "The server is busy (CPU at %s): waiting for it to calm down…"
 msgstr "服务器繁忙（CPU 占用 %s）：正在等待负载降低…"
 
-#: includes/admin/class-admin-ui.php:3758 includes/admin/trait-media.php:1107
+#: includes/admin/class-admin-ui.php:3761 includes/admin/trait-media.php:1107
 msgid "It runs in the background: you can close this page and it will go on."
 msgstr "在后台运行：可以关闭此页面，处理会继续。"
 
-#: includes/admin/class-admin-ui.php:3759
+#: includes/admin/class-admin-ui.php:3762
 msgid "One or more selected items are attributed by heuristic or are unknown — they may belong to an active plugin. Continue?"
 msgstr "一个或多个所选项目通过启发式归因或属于未知 — 它们可能属于已启用的插件。是否继续？"
 
 #. translators: %d: number of low-confidence items in the filtered set.
-#: includes/admin/class-admin-ui.php:3761
+#: includes/admin/class-admin-ui.php:3764
 #, php-format
 msgid "%d of the items to process are attributed by heuristic or are unknown — they may belong to an active plugin. Review them, or filter by confidence first. Continue anyway?"
 msgstr "待处理的项目中有 %d 项是通过启发式归属或未知的——它们可能属于某个已启用的插件。请先检查，或先按可信度筛选。仍要继续吗？"
 
 #. translators: 1: number shown, 2: total found.
-#: includes/admin/class-admin-ui.php:3890
+#: includes/admin/class-admin-ui.php:3893
 #, php-format
 msgid "<strong>Without a license:</strong> showing %1$s of %2$s records found."
 msgstr "<strong>未激活许可证：</strong>显示 %2$s 条中的 %1$s 条记录。"
 
 #. translators: %s: number of records found.
-#: includes/admin/class-admin-ui.php:3899
+#: includes/admin/class-admin-ui.php:3902
 #, php-format
 msgid "<strong>Without a license:</strong> all %s records found are shown. Deleting them needs an active license."
 msgstr "<strong>未激活许可证：</strong>已显示找到的全部 %s 条记录。删除它们需要有效的许可证。"
 
-#: includes/admin/class-admin-ui.php:3981
 #: includes/admin/class-admin-ui.php:3984
+#: includes/admin/class-admin-ui.php:3987
 msgid "Search"
 msgstr "搜索"
 
-#: includes/admin/class-admin-ui.php:3998
+#: includes/admin/class-admin-ui.php:4001
 msgid "When uninstalling, also remove any unnecessary files or data associated with the selected plugins or themes."
 msgstr "卸载时，也删除与所选插件或主题相关的所有不必要文件或数据。"
 
-#: includes/admin/class-admin-ui.php:4008
+#: includes/admin/class-admin-ui.php:4011
 msgid "Deleted records are removed from the scan immediately. Low-confidence selections are confirmed first."
 msgstr "已删除的记录会立即从扫描中移除。低置信度的选择会先要求确认。"
 
-#: includes/admin/class-admin-ui.php:4010 includes/admin/trait-media.php:1892
+#: includes/admin/class-admin-ui.php:4013 includes/admin/trait-media.php:1892
 msgid "A copy is saved to the Backups tab before deletion."
 msgstr "删除前会将副本保存到“备份”选项卡。"
 
-#: includes/admin/class-admin-ui.php:4022
+#: includes/admin/class-admin-ui.php:4025
 #: includes/admin/trait-cleanup-tab.php:295
 msgid "Attribute selected"
 msgstr "归属所选"
 
-#: includes/admin/class-admin-ui.php:4034 includes/admin/class-help.php:1096
+#: includes/admin/class-admin-ui.php:4037 includes/admin/class-help.php:1096
 msgid "Protect selected"
 msgstr "保护所选"
 
-#: includes/admin/class-admin-ui.php:4035
+#: includes/admin/class-admin-ui.php:4038
 msgid "Unprotect selected"
 msgstr "取消保护所选"
 
-#: includes/admin/class-admin-ui.php:4043
+#: includes/admin/class-admin-ui.php:4046
 msgid "Select records to reassign a wrong attribution, or to protect them from future cleanups. Active records are never deleted here."
 msgstr "选择记录以重新归属错误的归属，或保护它们免受未来清理。活动记录绝不会在此处被删除。"
 
-#: includes/admin/class-admin-ui.php:4048 includes/admin/class-help.php:1165
+#: includes/admin/class-admin-ui.php:4051 includes/admin/class-help.php:1165
 #: includes/admin/trait-backups.php:155
 msgid "Delete"
 msgstr "删除"
 
-#: includes/admin/class-admin-ui.php:4053
+#: includes/admin/class-admin-ui.php:4056
 msgid "Select at least one plugin or theme first."
 msgstr "请先至少选择一个插件或主题。"
 
-#: includes/admin/class-admin-ui.php:4054
+#: includes/admin/class-admin-ui.php:4057
 msgid "These plugins and themes will be uninstalled: their files are deleted from the server. This cannot be undone from WPOptimizing."
 msgstr "这些插件和主题将被卸载：其文件会从服务器删除。此操作无法在 WPOptimizing 中撤销。"
 
-#: includes/admin/class-admin-ui.php:4055
+#: includes/admin/class-admin-ui.php:4058
 msgid "Their data and files found by the analysis will also be deleted (a copy is saved to Backups)."
 msgstr "分析找到的它们的数据和文件也将被删除（会在“备份”中保存一份副本）。"
 
-#: includes/admin/class-admin-ui.php:4056
+#: includes/admin/class-admin-ui.php:4059
 msgid "These plugins and themes will be deactivated. You can activate them again from the Plugins screen."
 msgstr "这些插件和主题将被停用。你可以在“插件”页面重新启用它们。"
 
-#: includes/admin/class-admin-ui.php:4081
+#: includes/admin/class-admin-ui.php:4084
 msgid "One or more selected items are attributed by heuristic or are unknown — they may belong to an active plugin. Are you sure you want to delete them?"
 msgstr "一个或多个所选项目通过启发式归因或属于未知 — 它们可能属于已启用的插件。确定要删除吗？"
 
-#: includes/admin/class-admin-ui.php:4114
+#: includes/admin/class-admin-ui.php:4117
 msgid "Confidence:"
 msgstr "置信度："
 
-#: includes/admin/class-admin-ui.php:4278
+#: includes/admin/class-admin-ui.php:4281
 msgid "View its content in the database"
 msgstr "在数据库中查看其内容"
 
-#: includes/admin/class-admin-ui.php:4308
+#: includes/admin/class-admin-ui.php:4311
 msgid "Full content"
 msgstr "完整内容"
 
-#: includes/admin/class-admin-ui.php:4363
+#: includes/admin/class-admin-ui.php:4366
 msgid "Query failed."
 msgstr "查询失败。"
 
-#: includes/admin/class-admin-ui.php:4369
+#: includes/admin/class-admin-ui.php:4372
 msgid "No rows found."
 msgstr "未找到行。"
 
-#: includes/admin/class-admin-ui.php:4382
+#: includes/admin/class-admin-ui.php:4385
 msgid "Click to view the full content"
 msgstr "点击查看完整内容"
 
-#: includes/admin/class-admin-ui.php:4391
+#: includes/admin/class-admin-ui.php:4394
 msgid "Showing first 50 rows."
 msgstr "显示前 50 行。"
 
-#: includes/admin/class-admin-ui.php:4397
+#: includes/admin/class-admin-ui.php:4400
 msgid "Request failed."
 msgstr "请求失败。"
 
-#: includes/admin/class-admin-ui.php:4496 includes/importers/importer.php:573
+#: includes/admin/class-admin-ui.php:4499 includes/importers/importer.php:651
 msgid "Test mode: apply only for logged-in administrators"
 msgstr "测试模式：仅对已登录的管理员生效"
 
-#: includes/admin/class-admin-ui.php:4497
+#: includes/admin/class-admin-ui.php:4500
 msgid "While test mode is on, only you (a logged-in user who can manage WPOptimizing) get the change; visitors get the page as before. Check your key pages, then switch test mode off to apply it to everyone."
 msgstr "测试模式开启期间，只有你（可管理 WPOptimizing 的已登录用户）会看到更改；访客看到的页面保持不变。检查关键页面后，关闭测试模式即可对所有人生效。"
 
-#: includes/admin/class-admin-ui.php:4515
+#: includes/admin/class-admin-ui.php:4518
 msgid "Unsaved changes"
 msgstr "有未保存的更改"
 
-#: includes/admin/class-admin-ui.php:4606
+#: includes/admin/class-admin-ui.php:4609
 msgid "No related active extensions."
 msgstr "没有相关的已启用扩展。"
 
-#: includes/admin/class-admin-ui.php:4606
+#: includes/admin/class-admin-ui.php:4609
 msgid "No related inactive extensions."
 msgstr "没有相关的未启用扩展。"
 
-#: includes/admin/class-admin-ui.php:4675
+#: includes/admin/class-admin-ui.php:4697
 msgid "Deactivate selected"
 msgstr "停用所选"
 
-#: includes/admin/class-admin-ui.php:4678 includes/admin/class-help.php:1097
+#: includes/admin/class-admin-ui.php:4700 includes/admin/class-help.php:1097
 msgid "Uninstall selected"
 msgstr "卸载所选"
 
-#: includes/admin/class-admin-ui.php:4679
+#: includes/admin/class-admin-ui.php:4701
 msgid "This plugin uninstalls one extension at a time: if you tick several, only the first is uninstalled. Pro uninstalls every one you select."
 msgstr "本插件一次只卸载一个扩展：如果勾选多个，只会卸载第一个。Pro 会卸载你选择的所有扩展。"
 
 #. translators: %d: number of attachments marked as known.
-#: includes/admin/class-admin-ui.php:4831
+#: includes/admin/class-admin-ui.php:4853
 #, php-format
 msgid "%d attachment marked as known; it will no longer appear as unused."
 msgid_plural "%d attachments marked as known; they will no longer appear as unused."
 msgstr[0] "已将 %d 个附件标记为已知；它将不再显示为未使用。"
 
 #. translators: %d: number of unscheduled events.
-#: includes/admin/class-admin-ui.php:4857
+#: includes/admin/class-admin-ui.php:4879
 #, php-format
 msgid "%d orphaned scheduled event unscheduled."
 msgid_plural "%d orphaned scheduled events unscheduled."
 msgstr[0] "已取消 %d 个孤立计划事件的计划。"
 
 #. translators: %d: number of tables optimized.
-#: includes/admin/class-admin-ui.php:4878
+#: includes/admin/class-admin-ui.php:4900
 #, php-format
 msgid "%d table optimized."
 msgid_plural "%d tables optimized."
 msgstr[0] "已优化 %d 个表。"
 
 #. translators: 1: number of tables checked, 2: number of them repaired.
-#: includes/admin/class-admin-ui.php:4901
+#: includes/admin/class-admin-ui.php:4923
 #, php-format
 msgid "%1$d table checked, %2$d repaired."
 msgid_plural "%1$d tables checked, %2$d repaired."
 msgstr[0] "已检查 %1$d 个数据表，修复 %2$d 个。"
 
 #. translators: %d: number of tables converted to InnoDB.
-#: includes/admin/class-admin-ui.php:4922
+#: includes/admin/class-admin-ui.php:4944
 #, php-format
 msgid "%d table converted to InnoDB."
 msgid_plural "%d tables converted to InnoDB."
 msgstr[0] "已将 %d 个表转换为 InnoDB。"
 
 #. translators: 1: recompressed count, 2: WebP copies, 3: AVIF copies.
-#: includes/admin/class-admin-ui.php:4949
+#: includes/admin/class-admin-ui.php:4971
 #, php-format
 msgid "Images optimized: %1$d recompressed/resized, %2$d WebP and %3$d AVIF copies created."
 msgstr "图片已优化：%1$d 张重新压缩/调整尺寸，创建了 %2$d 个 WebP 和 %3$d 个 AVIF 副本。"
 
-#: includes/admin/class-admin-ui.php:5041
+#: includes/admin/class-admin-ui.php:5063
 msgid "The action was stopped before changing anything."
 msgstr "操作在做出任何更改前已停止。"
 
-#: includes/admin/class-admin-ui.php:5042
+#: includes/admin/class-admin-ui.php:5064
 msgid "The action was stopped part-way. Part of it may have been applied: check the list, and run it again for the rest."
 msgstr "操作中途停止。部分内容可能已生效：请检查列表，并再次运行以处理其余部分。"
 
-#: includes/admin/class-admin-ui.php:5045
+#: includes/admin/class-admin-ui.php:5067
 msgid "The action stopped before changing anything. Please try again."
 msgstr "操作在做出任何更改之前就已停止。请重试。"
 
-#: includes/admin/class-admin-ui.php:5046
+#: includes/admin/class-admin-ui.php:5068
 msgid "The action stopped part-way because a batch failed. Part of it may have been applied: check the list, and run it again for the rest."
 msgstr "由于某个批次失败，操作中途停止。部分内容可能已应用：请检查列表，并再次运行以处理其余部分。"
 
 #. translators: %s: number of options.
-#: includes/admin/class-admin-ui.php:5089
+#: includes/admin/class-admin-ui.php:5111
 #, php-format
 msgid "Autoload turned off for %s option."
 msgid_plural "Autoload turned off for %s options."
 msgstr[0] "已为 %s 个选项关闭自动加载。"
 
 #. translators: %s: number of records.
-#: includes/admin/class-admin-ui.php:5092
+#: includes/admin/class-admin-ui.php:5114
 #, php-format
 msgid "%s record deleted."
 msgid_plural "%s records deleted."
 msgstr[0] "已删除 %s 条记录。"
 
 #. translators: %s: number of records.
-#: includes/admin/class-admin-ui.php:5095
+#: includes/admin/class-admin-ui.php:5117
 #, php-format
 msgid "%s could not be removed and stays in the list."
 msgid_plural "%s could not be removed and stay in the list."
 msgstr[0] "%s 项无法移除，仍保留在列表中。"
 
 #. translators: %s: number of files and folders.
-#: includes/admin/class-admin-ui.php:5103
+#: includes/admin/class-admin-ui.php:5125
 #, php-format
 msgid "%s file or folder processed."
 msgid_plural "%s files and folders processed."
 msgstr[0] "已处理 %s 个文件和文件夹。"
 
 #. translators: %s: number of items.
-#: includes/admin/class-admin-ui.php:5107
+#: includes/admin/class-admin-ui.php:5129
 #, php-format
 msgid "%s item processed."
 msgid_plural "%s items processed."
 msgstr[0] "已处理 %s 项。"
 
-#: includes/admin/class-admin-ui.php:5110
+#: includes/admin/class-admin-ui.php:5132
 msgid "The action was stopped part-way."
 msgstr "操作中途停止。"
 
-#: includes/admin/class-admin-ui.php:5110
+#: includes/admin/class-admin-ui.php:5132
 msgid "The action stopped part-way because a batch failed."
 msgstr "由于某个批次失败，操作中途停止。"
 
-#: includes/admin/class-admin-ui.php:5111
+#: includes/admin/class-admin-ui.php:5133
 msgid "The rest was not touched; you can run it again."
 msgstr "其余部分未受影响；你可以再次运行。"
 
-#: includes/admin/class-admin-ui.php:5115
+#: includes/admin/class-admin-ui.php:5137
 msgid "You can undo it below, or from the Autoload tab at any time."
 msgstr "你可以在下方撤销，或随时在 Autoload 选项卡中撤销。"
 
-#: includes/admin/class-admin-ui.php:5116
+#: includes/admin/class-admin-ui.php:5138
 msgid "A backup was made first: you can undo it below, or from Backups at any time."
 msgstr "操作前已创建备份：你可以在下方撤销，或随时在“备份”中撤销。"
 
-#: includes/admin/class-admin-ui.php:5147
+#: includes/admin/class-admin-ui.php:5169
 msgid "That action can no longer be undone from here. Its backup, if any, is still in Backups."
 msgstr "此操作已无法在这里撤销。它的备份（如有）仍在“备份”中。"
 
 #. translators: %s: number of options.
-#: includes/admin/class-admin-ui.php:5157
+#: includes/admin/class-admin-ui.php:5179
 #, php-format
 msgid "Undone: autoload turned back on for %s option."
 msgid_plural "Undone: autoload turned back on for %s options."
@@ -1898,7 +1898,7 @@ msgstr "立即开始新的分析，不受低流量时段限制；每小时最多
 
 #: includes/admin/class-help.php:692
 #: includes/admin/class-network-dashboard.php:1590
-#: includes/admin/screen.php:1209 includes/admin/trait-performance.php:2376
+#: includes/admin/screen.php:1222 includes/admin/trait-performance.php:2376
 msgid "View report"
 msgstr "查看报告"
 
@@ -2198,7 +2198,7 @@ msgstr "提供你自己的 CSS 和 JavaScript 的压缩副本；已压缩、外�
 #: includes/admin/class-help.php:837 includes/admin/network-settings-ui.php:42
 #: includes/admin/trait-performance.php:56
 #: includes/admin/trait-performance.php:2165
-#: includes/importers/importer.php:572
+#: includes/importers/importer.php:650 includes/importers/source-debloat.php:69
 #: includes/importers/source-hummingbird.php:154
 #: includes/importers/source-hummingbird.php:161
 #: includes/importers/source-perfmatters.php:173
@@ -2263,7 +2263,7 @@ msgid "How the page reaches the visitor. All optional and off by default."
 msgstr "页面如何到达访客。全部可选，默认关闭。"
 
 #: includes/admin/class-help.php:849 includes/admin/trait-settings.php:1138
-#: includes/importers/importer.php:578
+#: includes/importers/importer.php:656
 msgid "Speculative loading"
 msgstr "推测式加载"
 
@@ -2272,7 +2272,7 @@ msgid "the browser prepares the next page on click (conservative) or on hover (e
 msgstr "浏览器在点击时（保守）或悬停时（积极）预先准备下一个页面。后台、登录、购物车和结账页面除外。"
 
 #: includes/admin/class-help.php:850 includes/admin/trait-settings.php:1150
-#: includes/importers/importer.php:579
+#: includes/importers/importer.php:657
 msgid "Image loading"
 msgstr "图片加载"
 
@@ -2289,7 +2289,7 @@ msgid "the background images of sections and columns below the top of the page l
 msgstr "页面顶部以下的分区和列的背景图片会在访客接近时加载。第一个分区、页头和主图始终随页面加载；没有 JavaScript 时，一切照常加载。"
 
 #: includes/admin/class-help.php:853 includes/admin/trait-settings.php:1226
-#: includes/importers/importer.php:583
+#: includes/importers/importer.php:661
 msgid "Preload key resources"
 msgstr "预加载关键资源"
 
@@ -2298,7 +2298,7 @@ msgid "the featured image and any address you add."
 msgstr "特色图片以及你添加的任何地址。"
 
 #: includes/admin/class-help.php:855 includes/admin/trait-settings.php:1189
-#: includes/importers/importer.php:585
+#: includes/importers/importer.php:663
 msgid "Lazy embeds"
 msgstr "延迟嵌入"
 
@@ -2323,7 +2323,7 @@ msgid "a header with the time the server took, to read in the developer tools of
 msgstr "一个记录服务器耗时的响应头，可在浏览器的开发者工具中查看。"
 
 #: includes/admin/class-help.php:858 includes/admin/trait-settings.php:1206
-#: includes/importers/importer.php:582
+#: includes/importers/importer.php:660
 msgid "Resource hints"
 msgstr "资源提示"
 
@@ -2333,7 +2333,7 @@ msgstr "自动：对 Google Fonts 的源使用 preconnect，对页面加载的�
 
 #. translators: %s: the other plugin's setting.
 #: includes/admin/class-help.php:860 includes/admin/trait-settings.php:1234
-#: includes/importers/importer.php:586
+#: includes/importers/importer.php:664
 #: includes/importers/source-wp-fastest-cache.php:255
 #: includes/importers/source-wp-fastest-cache.php:282
 msgid "Google Fonts"
@@ -2352,8 +2352,8 @@ msgid "avatars and the Google tag script are downloaded in the background and se
 msgstr "头像和 Google 代码的脚本在后台下载并从你的网站提供；在副本生成之前保留原地址。统计数据仍然发送给 Google。"
 
 #: includes/admin/class-help.php:862 includes/admin/trait-settings.php:1270
-#: includes/compat/registry.php:83 includes/importers/importer.php:559
-#: includes/importers/importer.php:560
+#: includes/compat/registry.php:83 includes/importers/importer.php:637
+#: includes/importers/importer.php:638
 msgid "CDN rewriting"
 msgstr "CDN 重写"
 
@@ -2370,7 +2370,7 @@ msgid "The CSS and JavaScript loaded on your public pages, with the plugin or th
 msgstr "你的公开页面上加载的 CSS 和 JavaScript，以及每个文件所属的插件或主题。每项更改都会立即保存。"
 
 #: includes/admin/class-help.php:888 includes/admin/trait-settings.php:2053
-#: includes/importers/importer.php:547 includes/importers/importer.php:548
+#: includes/importers/importer.php:625 includes/importers/importer.php:626
 msgid "Manual unloading"
 msgstr "手动卸载"
 
@@ -2387,7 +2387,7 @@ msgid "stops loading the assets of a plugin or theme on the pages where it is no
 msgstr "根据知识库，在插件或主题未被使用的页面上停止加载其资源。"
 
 #: includes/admin/class-help.php:892 includes/admin/trait-settings.php:2096
-#: includes/importers/importer.php:548
+#: includes/importers/importer.php:626
 msgid "Test mode"
 msgstr "测试模式"
 
@@ -2626,7 +2626,7 @@ msgstr "回收站"
 msgid "the copies of the deleted media. Restore puts the files back; Delete removes the copy for good and frees its space."
 msgstr "已删除媒体的副本。“还原”会将文件放回原处；“删除”会永久移除副本并释放其空间。"
 
-#: includes/admin/class-help.php:1016 includes/admin/screen.php:2214
+#: includes/admin/class-help.php:1016 includes/admin/screen.php:2227
 #: includes/admin/trait-docs.php:316 includes/admin/trait-media.php:816
 #: includes/admin/trait-media.php:1474
 msgid "Image optimization"
@@ -2955,7 +2955,7 @@ msgstr "在此站点安装 MainWP Child 插件、并在你的 MainWP Dashboard �
 #: includes/admin/class-network-dashboard.php:283
 #: includes/admin/class-network-dashboard.php:1642
 #: includes/admin/class-network-dashboard.php:1718
-#: includes/admin/screen.php:1791 includes/admin/screen.php:1952
+#: includes/admin/screen.php:1804 includes/admin/screen.php:1965
 #: includes/admin/trait-settings.php:368 includes/admin/trait-settings.php:1464
 #: wpoptimizing.php:1286
 msgid "License"
@@ -2965,7 +2965,7 @@ msgstr "许可证"
 msgid "The license is checked with the license server only on this screen, when you save the key and once a day; the rest of the admin uses the last answer. When a check fails, the plugin waits and tries again by itself."
 msgstr "仅在此页面、保存密钥时以及每天一次向许可证服务器检查许可证；后台其他地方使用最近一次的结果。检查失败时，插件会等待并自动重试。"
 
-#: includes/admin/class-help.php:1214 includes/admin/screen.php:1975
+#: includes/admin/class-help.php:1214 includes/admin/screen.php:1988
 #: includes/admin/trait-settings.php:391 includes/admin/trait-settings.php:402
 msgid "License key"
 msgstr "许可证密钥"
@@ -3094,7 +3094,7 @@ msgid "Cleanup options"
 msgstr "清理选项"
 
 #: includes/admin/class-help.php:1247 includes/admin/trait-cleanup-tab.php:1183
-#: includes/admin/trait-settings.php:555 includes/importers/importer.php:588
+#: includes/admin/trait-settings.php:555 includes/importers/importer.php:666
 msgid "Revisions to keep per post"
 msgstr "每篇文章保留的修订数"
 
@@ -3136,7 +3136,7 @@ msgid "daily by default, only inside the low-traffic window (02:00 to 06:00, sit
 msgstr "默认每天一次，只在低流量时段内进行（站点时间 02:00 至 06:00）。手动分析总是立即运行。"
 
 #: includes/admin/class-help.php:1253 includes/admin/trait-settings.php:703
-#: includes/admin/trait-settings.php:710 includes/importers/importer.php:587
+#: includes/admin/trait-settings.php:710 includes/importers/importer.php:665
 msgid "Automatic maintenance"
 msgstr "自动维护"
 
@@ -3145,7 +3145,7 @@ msgid "runs the general cleanup on a schedule, from hourly to monthly. Manual on
 msgstr "按计划运行常规清理，频率从每小时到每月。默认仅手动。"
 
 #: includes/admin/class-help.php:1254 includes/admin/trait-settings.php:790
-#: includes/importers/importer.php:607
+#: includes/importers/importer.php:685
 msgid "Per-task frequency (advanced)"
 msgstr "按任务设置频率（高级）"
 
@@ -3338,7 +3338,7 @@ msgstr "网络报告"
 
 #: includes/admin/class-network-dashboard.php:259
 #: includes/admin/trait-settings.php:178
-#: includes/cleanup/class-general-cleanup.php:1826
+#: includes/cleanup/class-general-cleanup.php:1868
 msgid "Generated:"
 msgstr "生成时间："
 
@@ -3390,7 +3390,7 @@ msgstr "免费"
 #: includes/admin/class-network-dashboard.php:306
 #: includes/admin/class-network-dashboard.php:1675
 #: includes/admin/trait-cache.php:2705 includes/admin/trait-settings.php:30
-#: includes/admin/trait-settings.php:787 includes/importers/importer.php:463
+#: includes/admin/trait-settings.php:787 includes/importers/importer.php:541
 msgid "Never"
 msgstr "从不"
 
@@ -3463,7 +3463,7 @@ msgid "License key:"
 msgstr "许可证密钥："
 
 #: includes/admin/class-network-dashboard.php:1367
-#: includes/admin/screen.php:256 includes/admin/screen.php:1977
+#: includes/admin/screen.php:256 includes/admin/screen.php:1990
 #: includes/admin/trait-settings.php:419 includes/admin/trait-settings.php:421
 msgid "Activate"
 msgstr "启用"
@@ -3957,7 +3957,7 @@ msgstr "自动清理"
 msgid "History retention"
 msgstr "历史保留"
 
-#: includes/admin/network-settings-ui.php:50 includes/admin/screen.php:1795
+#: includes/admin/network-settings-ui.php:50 includes/admin/screen.php:1808
 #: includes/admin/trait-media.php:847 includes/admin/trait-media.php:856
 msgid "Images"
 msgstr "图片"
@@ -4121,7 +4121,7 @@ msgstr "你的安装已就绪。运行首次分析以发现孤立记录、文件
 msgid "Run first analysis →"
 msgstr "运行首次分析 →"
 
-#: includes/admin/screen.php:697 includes/admin/screen.php:1766
+#: includes/admin/screen.php:697 includes/admin/screen.php:1779
 msgid "Dismiss"
 msgstr "忽略"
 
@@ -4231,501 +4231,505 @@ msgstr "你没有足够的权限访问此页面。"
 msgid "Analyses your plugins, themes, database and files to speed up your site and find what was left behind. Use the menu on the left: Diagnose, Speed, Clean up, and Analysis results to review what the analysis found."
 msgstr "分析你的插件、主题、数据库和文件，以加快网站速度并找出遗留内容。使用左侧菜单：诊断、速度、清理，以及分析结果——在这里查看分析发现的内容。"
 
+#: includes/admin/screen.php:1167
+msgid "The automatic cleanup already does its job."
+msgstr "自动清理已经在做它的工作。"
+
 #. translators: 1: human time difference (e.g., "5 mins"), 2: localized reason.
-#: includes/admin/screen.php:1216
+#: includes/admin/screen.php:1229
 #, php-format
 msgid "Last analysis: %1$s ago (%2$s)."
 msgstr "上次分析：%1$s 前（%2$s）。"
 
 #. translators: %s: number of database queries that did not finish.
-#: includes/admin/screen.php:1235
+#: includes/admin/screen.php:1248
 #, php-format
 msgid "The last analysis could not read part of the database: %s query did not finish (it took too long or the server returned an error). The database lists keep the results of the previous analysis; analyze again at a quieter time."
 msgid_plural "The last analysis could not read part of the database: %s queries did not finish (they took too long or the server returned an error). The database lists keep the results of the previous analysis; analyze again at a quieter time."
 msgstr[0] "上次分析未能读取部分数据库：%s 个查询未完成（耗时过长或服务器返回错误）。数据库列表保留上一次分析的结果；请在较空闲时重新分析。"
 
-#: includes/admin/screen.php:1249
+#: includes/admin/screen.php:1262
 msgid "The last analysis did not finish."
 msgstr "上次分析未完成。"
 
-#: includes/admin/screen.php:1280
+#: includes/admin/screen.php:1293
 msgid "Data sharing is off."
 msgstr "数据共享已关闭。"
 
-#: includes/admin/screen.php:1281
+#: includes/admin/screen.php:1294
 msgid "WPOptimizing is using only your local attribution — it is not receiving the shared attribution dataset that improves accuracy. Turn on sharing (opt-in and reciprocal) to give back and receive the community dataset."
 msgstr "WPOptimizing 仅使用你的本地归因 — 它未接收可提高准确性的共享归因数据集。开启共享（需主动选择且互惠）以回馈并接收社区数据集。"
 
-#: includes/admin/screen.php:1283
+#: includes/admin/screen.php:1296
 msgid "Enable sharing"
 msgstr "启用共享"
 
-#: includes/admin/screen.php:1331
+#: includes/admin/screen.php:1344
 msgid "WPOptimizing — Analysis in progress"
 msgstr "WPOptimizing — 分析进行中"
 
-#: includes/admin/screen.php:1334 includes/admin/trait-settings.php:1379
+#: includes/admin/screen.php:1347 includes/admin/trait-settings.php:1379
 msgid "Starting…"
 msgstr "正在开始…"
 
-#: includes/admin/screen.php:1336
+#: includes/admin/screen.php:1349
 msgid "Cancel analysis"
 msgstr "取消分析"
 
-#: includes/admin/screen.php:1437
+#: includes/admin/screen.php:1450
 msgid "s remaining"
 msgstr "秒剩余"
 
-#: includes/admin/screen.php:1438
+#: includes/admin/screen.php:1451
 msgid "min remaining"
 msgstr "分钟剩余"
 
-#: includes/admin/screen.php:1440
+#: includes/admin/screen.php:1453
 msgid "h remaining"
 msgstr "小时剩余"
 
 #. translators: %s: setting name in the other plugin.
-#: includes/admin/screen.php:1671 includes/admin/trait-cleanup-tab.php:916
+#: includes/admin/screen.php:1684 includes/admin/trait-cleanup-tab.php:916
 #: includes/admin/trait-settings.php:769
-#: includes/cleanup/class-general-cleanup.php:1774
-#: includes/importers/importer.php:607
+#: includes/cleanup/class-general-cleanup.php:1816
+#: includes/importers/importer.php:685
 #: includes/importers/source-hummingbird.php:207
 msgid "Post revisions"
 msgstr "文章修订版本"
 
-#: includes/admin/screen.php:1782
+#: includes/admin/screen.php:1795
 msgid "Welcome"
 msgstr "欢迎"
 
-#: includes/admin/screen.php:1785 includes/admin/trait-settings.php:1682
+#: includes/admin/screen.php:1798 includes/admin/trait-settings.php:1682
 msgid "Import"
 msgstr "导入"
 
-#: includes/admin/screen.php:1793 includes/admin/trait-backups.php:221
+#: includes/admin/screen.php:1806 includes/admin/trait-backups.php:221
 #: includes/admin/trait-docs.php:36
 msgid "Cleanup"
 msgstr "清理"
 
-#: includes/admin/screen.php:1796
+#: includes/admin/screen.php:1809
 msgid "Ready"
 msgstr "完成"
 
-#: includes/admin/screen.php:1816
+#: includes/admin/screen.php:1829
 msgid "Welcome to WPOptimizing"
 msgstr "欢迎使用 WPOptimizing"
 
-#: includes/admin/screen.php:1818
+#: includes/admin/screen.php:1831
 msgid "All the WPO your WordPress needs in a single plugin, with the only cleanup that knows who owns each leftover before you delete anything."
 msgstr "你的 WordPress 所需的全部 WPO，尽在一个插件，并且是唯一一款在你删除任何内容之前就清楚每项残留归属于谁的清理工具。"
 
-#: includes/admin/screen.php:1820
+#: includes/admin/screen.php:1833
 msgid "What you choose here is applied to every site of the network, and to the sites created later. You can fine-tune each site afterwards from its own WPOptimizing screen."
 msgstr "您在此处的选择将应用到网络中的所有站点以及之后创建的站点。之后可在每个站点自己的 WPOptimizing 页面中进行微调。"
 
-#: includes/admin/screen.php:1825
+#: includes/admin/screen.php:1838
 msgid "See where the time goes and fix it: object cache, CSS and JavaScript, images and delivery, each one switched on separately."
 msgstr "找出时间花在哪里并加以解决：对象缓存、CSS 与 JavaScript、图片，以及加载与交付，每项都可单独开启。"
 
-#: includes/admin/screen.php:1827
+#: includes/admin/screen.php:1840
 msgid "See where the time goes and fix it: object and page cache, CSS and JavaScript, WebP and AVIF images and delivery, each one switched on separately."
 msgstr "找出时间花在哪里并加以解决：对象缓存与页面缓存、CSS 与 JavaScript、WebP 与 AVIF 图片，以及加载与交付，每项都可单独开启。"
 
-#: includes/admin/screen.php:1832
+#: includes/admin/screen.php:1845
 msgid "Measure and speed up"
 msgstr "测量并提速"
 
-#: includes/admin/screen.php:1837
+#: includes/admin/screen.php:1850
 msgid "Smart attribution"
 msgstr "智能归因"
 
-#: includes/admin/screen.php:1838
+#: includes/admin/screen.php:1851
 msgid "Every option, post meta, cron job and file is traced back to its owning plugin or theme using backtrace analysis, callback reflection and a community dataset."
 msgstr "通过回溯分析、回调反射和社区数据集，将每个选项、文章元数据、定时任务和文件追溯到其所属的插件或主题。"
 
-#: includes/admin/screen.php:1842
+#: includes/admin/screen.php:1855
 msgid "Safe cleanup"
 msgstr "安全清理"
 
-#: includes/admin/screen.php:1843
+#: includes/admin/screen.php:1856
 msgid "Attributed deletions, media cleanups and the general cleanup create a backup first, restorable from the Backups tab. Orphaned records (from uninstalled plugins) are separated from inactive ones so you always know the risk."
 msgstr "归属删除、媒体清理和常规清理会先创建备份，可从「备份」标签页恢复。孤立记录（来自已卸载的插件）与非活动记录分开显示，让你始终了解风险。"
 
-#: includes/admin/screen.php:1849
+#: includes/admin/screen.php:1862
 msgid "7-level confidence"
 msgstr "7 级置信度"
 
-#: includes/admin/screen.php:1850
+#: includes/admin/screen.php:1863
 msgid "Each attributed record gets a confidence badge, from the Manual rules you set yourself down to Undetermined. Only Manual, Sure, Likely and Possible items are considered fully safe for automatic cleanup."
 msgstr "每条归属记录都会获得一个可信度标记，从你自行设置的「手动」规则到「未确定」。只有「手动」、「确定」、「很可能」和「可能」的项目才被视为完全可以安全地自动清理。"
 
-#: includes/admin/screen.php:1866
+#: includes/admin/screen.php:1879
 msgid "Confidence levels — hover to learn more:"
 msgstr "置信度级别 — 悬停以了解更多："
 
-#: includes/admin/screen.php:1889
+#: includes/admin/screen.php:1902
 msgid "Help improve attribution accuracy (recommended)."
 msgstr "帮助提高归因准确性（推荐）。"
 
-#: includes/admin/screen.php:1890
+#: includes/admin/screen.php:1903
 msgid "Share attribution metadata with the WPOptimizing shared dataset and receive the community dataset in return. Only the names of options, meta keys, tables and files, their sizes and how often they are seen are sent, with your site’s domain — never option values, post or user content, or any record contents. It is reciprocal (off = the plugin keeps working with your local data only, but does not exchange the shared dataset) and you can change it anytime in Settings."
 msgstr "与 WPOptimizing 共享数据集共享归因元数据，并接收社区数据集作为回报。仅发送选项、元数据键、表和文件的名称、它们的大小及其出现频率，以及你的站点域名 — 绝不发送选项值、文章或用户内容或任何记录内容。这是互惠的（关闭 = 插件仅使用你的本地数据继续工作，但不交换共享数据集），你可以随时在“设置”中更改。"
 
-#: includes/admin/screen.php:1899 includes/admin/screen.php:1919
+#: includes/admin/screen.php:1912 includes/admin/screen.php:1932
 msgid "Import your current settings"
 msgstr "导入你当前的设置"
 
-#: includes/admin/screen.php:1900
+#: includes/admin/screen.php:1913
 msgid "Other cache or performance plugins left their settings on some sites of the network. WPOptimizing can do the whole move on each site: bring over what has an equivalent here (after the choices of the next steps, so what is imported wins), deactivate the plugin without deleting it, remove what it left in .htaccess, wp-config.php and wp-content (backing each file up first) and switch the WPOptimizing page cache on wherever it was serving the pages. Passwords and API keys are never copied, and each site can undo the settings in its Settings."
 msgstr "网络中的部分站点留有其他缓存或性能插件的设置。WPOptimizing 可以在每个站点完成整个迁移：导入此处有对应项的设置（在后续步骤的选择之后进行，因此以导入的为准），停用该插件但不删除，移除它在 .htaccess、wp-config.php 和 wp-content 中留下的内容（每个文件都先备份），并在它原本提供页面的地方启用 WPOptimizing 页面缓存。密码和 API 密钥从不复制，每个站点都可以在其“设置”中撤销这些设置。"
 
 #. translators: 1: plugin name, 2: number of sites.
-#: includes/admin/screen.php:1906
+#: includes/admin/screen.php:1919
 #, php-format
 msgid "%1$s, on %2$d site"
 msgid_plural "%1$s, on %2$d sites"
 msgstr[0] "%1$s，在 %2$d 个站点上"
 
-#: includes/admin/screen.php:1913
+#: includes/admin/screen.php:1926
 msgid "Move each site from the plugins it has"
 msgstr "从各站点现有的各个插件迁移"
 
-#: includes/admin/screen.php:1915
+#: includes/admin/screen.php:1928
 msgid "Do not import anything"
 msgstr "不导入任何内容"
 
-#: includes/admin/screen.php:1920
+#: includes/admin/screen.php:1933
 msgid "Other cache or performance plugins left their settings on this site. WPOptimizing can do the whole move: bring over what has an equivalent here, deactivate each plugin without deleting it, remove what it left in .htaccess, wp-config.php and wp-content (backing each file up first) and, if it was serving your pages, switch the WPOptimizing page cache on in its place. It is done when the analysis starts, after the choices of the next steps, so what you bring over wins over their defaults. Passwords and API keys are never copied, and you can undo the settings in Settings."
 msgstr "此站点留有其他缓存或性能插件的设置。WPOptimizing 可以完成整个迁移：导入此处有对应项的设置，停用每个插件但不删除，移除它在 .htaccess、wp-config.php 和 wp-content 中留下的内容（每个文件都先备份），如果它原本在提供你的页面，则改为启用 WPOptimizing 页面缓存。迁移在分析开始时进行，在后续步骤的选择之后，因此你导入的内容优先于其默认值。密码和 API 密钥从不复制，你可以在“设置”中撤销这些设置。"
 
-#: includes/admin/screen.php:1921
+#: includes/admin/screen.php:1934
 msgid "Tick every plugin you want to import from, or leave them all unticked to import nothing. If two of them have the same setting, what either had switched on stays on, their exclusions are added together, and any other value comes from the first one in this list."
 msgstr "勾选你想从中导入的所有插件，或全部不勾选以不导入任何内容。如果两个插件有相同的设置，任一插件已开启的功能会保持开启，它们的排除项会合并，其他值则取自此列表中的第一个。"
 
 #. translators: %s: plugin name.
-#: includes/admin/screen.php:1930 includes/admin/trait-settings.php:1754
+#: includes/admin/screen.php:1943 includes/admin/trait-settings.php:1754
 #, php-format
 msgid "Import from %s"
 msgstr "从 %s 导入"
 
 #. translators: %s: plugin name.
-#: includes/admin/screen.php:1939
+#: includes/admin/screen.php:1952
 #, php-format
 msgid "%s is active for the whole network: only a network administrator can deactivate it."
 msgstr "%s 在整个网络中启用：只有网络管理员才能停用它。"
 
-#: includes/admin/screen.php:1953
+#: includes/admin/screen.php:1966
 msgid "Activate your license to unlock the Pro features (deleting attributed records, automatic asset unloading and uninstalling extensions). You can also do this later in Settings — without a license the plugin already scans, reviews, cleans and backs up."
 msgstr "激活你的许可证以解锁 Pro 功能（删除已归属记录、自动卸载资源以及卸载扩展）。你也可以稍后在「设置」中完成：没有许可证时，插件已经可以扫描、审查、清理和备份。"
 
-#: includes/admin/screen.php:1959
+#: includes/admin/screen.php:1972
 msgid "The key is activated on every site of the network it has room for, oldest site first. Sites that share a domain share one activation; the sites left without one stay on the free version, and you are told which."
 msgstr "密钥会在网络中激活次数够用的所有站点上激活，从最早的站点开始。共享同一域名的站点共用一次激活；没有激活的站点保持免费版，并会告诉您是哪些。"
 
 #. translators: %d: number of sites.
-#: includes/admin/screen.php:1966
+#: includes/admin/screen.php:1979
 #, php-format
 msgid "%d site of the network has no license yet."
 msgid_plural "%d sites of the network have no license yet."
 msgstr[0] "网络中有 %d 个站点还没有许可证。"
 
-#: includes/admin/screen.php:1972
+#: includes/admin/screen.php:1985
 msgid "License active"
 msgstr "许可证已激活"
 
-#: includes/admin/screen.php:1973
+#: includes/admin/screen.php:1986
 msgid "Every site of the network has a license."
 msgstr "网络中的所有站点都有许可证。"
 
-#: includes/admin/screen.php:1973
+#: includes/admin/screen.php:1986
 msgid "All Pro features are unlocked on this site."
 msgstr "本站点已解锁全部 Pro 功能。"
 
-#: includes/admin/screen.php:1978
+#: includes/admin/screen.php:1991
 msgid "Enter your key and click Activate. No key yet? Continue — everything here works without a license, and you can add it anytime."
 msgstr "输入你的密钥并点击「激活」。还没有密钥？继续即可：这里的一切在没有许可证时也能运行，你可以随时添加。"
 
-#: includes/admin/screen.php:1986 includes/admin/trait-backups.php:223
+#: includes/admin/screen.php:1999 includes/admin/trait-backups.php:223
 #: includes/compat/registry.php:87
 msgid "Database cleanup"
 msgstr "数据库清理"
 
-#: includes/admin/screen.php:1987
+#: includes/admin/screen.php:2000
 msgid "Choose how thorough the automatic cleanup should be. You can fine-tune everything later in Settings."
 msgstr "选择自动清理的彻底程度。之后都可以在设置中微调。"
 
-#: includes/admin/screen.php:1993
+#: includes/admin/screen.php:2006
 msgid "Cleanup preset"
 msgstr "清理预设"
 
 #. translators: %s: cleanup profile label.
-#: includes/admin/screen.php:1998 includes/admin/trait-settings.php:498
+#: includes/admin/screen.php:2011 includes/admin/trait-settings.php:498
 #, php-format
 msgid "%s — recommended for your site"
 msgstr "%s — 为你的站点推荐"
 
-#: includes/admin/screen.php:2003
+#: includes/admin/screen.php:2016
 msgid "Pre-selected based on the plugins we detected on your site. Applied when you start the analysis below; you can change it anytime in Settings."
 msgstr "已根据在你站点上检测到的插件预选。将在下方开始分析时应用；你可以随时在“设置”中更改。"
 
-#: includes/admin/screen.php:2010
+#: includes/admin/screen.php:2023
 msgid "Ongoing maintenance (optional)"
 msgstr "持续维护（可选）"
 
-#: includes/admin/screen.php:2016
+#: includes/admin/screen.php:2029
 msgid "Clean automatically as the database grows."
 msgstr "随着数据库增长自动清理。"
 
-#: includes/admin/screen.php:2018 includes/admin/screen.php:2029
-#: includes/admin/screen.php:2122 includes/admin/screen.php:2150
-#: includes/admin/screen.php:2164 includes/admin/screen.php:2179
+#: includes/admin/screen.php:2031 includes/admin/screen.php:2042
+#: includes/admin/screen.php:2135 includes/admin/screen.php:2163
+#: includes/admin/screen.php:2177 includes/admin/screen.php:2192
 msgid "Pro"
 msgstr "Pro"
 
-#: includes/admin/screen.php:2020
+#: includes/admin/screen.php:2033
 msgid "Runs the selected preset in the background once the database grows past a threshold since the last cleanup. Safe and backup-first."
 msgstr "当数据库自上次清理以来增长超过阈值时，在后台运行所选预设。安全且先备份。"
 
-#: includes/admin/screen.php:2022
+#: includes/admin/screen.php:2035
 msgid "Growth threshold (MB)"
 msgstr "增长阈值（MB）"
 
-#: includes/admin/screen.php:2027
+#: includes/admin/screen.php:2040
 msgid "Clean every night at 3:00."
 msgstr "每晚 3:00 清理。"
 
-#: includes/admin/screen.php:2031
+#: includes/admin/screen.php:2044
 msgid "Runs the selected preset, trash included, after making its backup."
 msgstr "在创建备份后运行所选预设，包括清空回收站。"
 
-#: includes/admin/screen.php:2035
+#: includes/admin/screen.php:2048
 msgid "Email maintenance report"
 msgstr "通过电子邮件发送维护报告"
 
-#: includes/admin/screen.php:2041
+#: includes/admin/screen.php:2054
 msgid "Send report to"
 msgstr "报告发送至"
 
-#: includes/admin/screen.php:2043
+#: includes/admin/screen.php:2056
 msgid "For agencies: route the report to the maintainer instead of the site owner. Separate several addresses with commas; leave empty to use the site admin email."
 msgstr "对于代理机构：将报告发送给维护者而非站点所有者。多个地址用逗号分隔；留空则使用站点管理员邮箱。"
 
-#: includes/admin/screen.php:2052
+#: includes/admin/screen.php:2065
 msgid "Safe, reversible speed-ups. Sensible defaults are pre-selected; uncheck anything you would rather skip."
 msgstr "安全且可逆的提速。已预选合理默认项；不需要的可取消勾选。"
 
-#: includes/admin/screen.php:2058
+#: includes/admin/screen.php:2071
 msgid "Enable the page cache (recommended)."
 msgstr "启用页面缓存（推荐）。"
 
-#: includes/admin/screen.php:2059
+#: includes/admin/screen.php:2072
 msgid "Visitors get each page already made, without waiting for WordPress. It is cleared by itself when the content changes, and is not switched on if another plugin or your hosting already does this."
 msgstr "访客直接获得已生成的页面，无需等待 WordPress。内容更改时会自动清除；如果其他插件或你的主机已提供此功能，则不会启用。"
 
-#: includes/admin/screen.php:2066
+#: includes/admin/screen.php:2079
 msgid "Speed up pages in the browser (recommended)."
 msgstr "在浏览器中加速页面（推荐）。"
 
-#: includes/admin/screen.php:2067
+#: includes/admin/screen.php:2080
 msgid "Minifies CSS and JavaScript, lets browsers keep the files of the site (rules in .htaccess) and loads images, videos and backgrounds as they come near. Check your key pages afterwards; everything can be changed in Speed › Page & browser."
 msgstr "压缩 CSS 和 JavaScript，让浏览器保存网站的文件（.htaccess 中的规则），并在图片、视频和背景接近可视区域时才加载。之后请检查你的关键页面；所有设置都可在“速度 › 页面与浏览器”中更改。"
 
-#: includes/admin/screen.php:2069
+#: includes/admin/screen.php:2082
 msgid "With Pro it also defers and delays JavaScript, generates the critical CSS and removes unused CSS."
 msgstr "使用 Pro 时，还会推迟和延迟 JavaScript，生成关键 CSS，并移除未使用的 CSS。"
 
-#: includes/admin/screen.php:2080
+#: includes/admin/screen.php:2093
 msgid "Enable the object cache (recommended)."
 msgstr "启用对象缓存（推荐）。"
 
-#: includes/admin/screen.php:2081
+#: includes/admin/screen.php:2094
 msgid "Speeds up the admin and the front end with a safe persistent object cache — no full-page caching, so it never serves stale pages. You can disable it anytime in Speed › Cache."
 msgstr "以安全的持久对象缓存加速后台和前台——不做整页缓存，因此绝不提供过期页面。你可以随时在“速度 › 缓存”中禁用它。"
 
-#: includes/admin/screen.php:2094
+#: includes/admin/screen.php:2107
 msgid "Enable query deduplication (recommended)."
 msgstr "启用查询去重（推荐）。"
 
-#: includes/admin/screen.php:2095
+#: includes/admin/screen.php:2108
 msgid "Stops the same database read query running twice within a request. Safe and reversible — any write clears it instantly, so results are never stale. You can disable it anytime in Speed › Cache."
 msgstr "防止同一条数据库读取查询在一次请求内执行两次。安全且可撤销——任何写入都会立即清除它，因此结果绝不会过期。你可以随时在“速度 › 缓存”中禁用它。"
 
-#: includes/admin/screen.php:2096
+#: includes/admin/screen.php:2109
 msgid "It takes the place of Query Monitor's db.php, which is put back if you disable it; meanwhile Query Monitor shows less detail about the queries."
 msgstr "它会取代 Query Monitor 的 db.php，停用后会放回原处；在此期间 Query Monitor 显示的查询细节会较少。"
 
-#: includes/admin/screen.php:2106
+#: includes/admin/screen.php:2119
 msgid "Load only the essential options on every page (recommended)."
 msgstr "每个页面只加载必要的选项（推荐）。"
 
-#: includes/admin/screen.php:2107
+#: includes/admin/screen.php:2120
 msgid "When the first analysis ends, the rest stop loading on every page. Nothing is deleted: they are still read when needed, and you can undo it in Autoload."
 msgstr "首次分析结束后，其余选项将不再在每个页面加载。不会删除任何内容：需要时仍会读取，你也可以在 Autoload 中撤销。"
 
-#: includes/admin/screen.php:2120
+#: includes/admin/screen.php:2133
 msgid "Self-host Google Fonts (recommended)."
 msgstr "自托管 Google Fonts（推荐）。"
 
-#: includes/admin/screen.php:2124
+#: includes/admin/screen.php:2137
 msgid "Serves the font CSS and files from this site so the browser never contacts Google (faster first render, GDPR-friendly). We detect and download them when the analysis runs."
 msgstr "从本站点提供字体 CSS 和文件，使浏览器永不联系 Google（首次渲染更快，符合 GDPR）。我们会在运行分析时检测并下载它们。"
 
-#: includes/admin/screen.php:2127
+#: includes/admin/screen.php:2140
 msgid "Heartbeat activity"
 msgstr "Heartbeat 活动"
 
-#: includes/admin/screen.php:2130
+#: includes/admin/screen.php:2143
 msgid "Default (leave as-is)"
 msgstr "默认（保持不变）"
 
-#: includes/admin/screen.php:2131
+#: includes/admin/screen.php:2144
 msgid "Slow it down (recommended)"
 msgstr "将其减速（推荐）"
 
-#: includes/admin/screen.php:2132
+#: includes/admin/screen.php:2145
 msgid "Turn it off outside the editor"
 msgstr "在编辑器之外关闭"
 
-#: includes/admin/screen.php:2138
+#: includes/admin/screen.php:2151
 msgid "Heartbeat is the WordPress admin auto-save/notification ping. Slowing it down cuts admin CPU with no visible downside; you can change it in Diagnose › Performance › Server."
 msgstr "Heartbeat 是 WordPress 后台的自动保存/通知心跳。将其减速可降低后台 CPU 占用且无明显副作用；你可以在「诊断 › 性能 › 服务器」中更改。"
 
-#: includes/admin/screen.php:2148
+#: includes/admin/screen.php:2161
 msgid "Do not load plugins on the pages that do not need them (recommended)."
 msgstr "不在不需要插件的页面上加载它们（推荐）。"
 
-#: includes/admin/screen.php:2152
+#: includes/admin/screen.php:2165
 msgid "After the first analysis, the plugins that only work in the admin stop loading for visitors. The pages of the site are tested first, and what changes any of them is left as it is."
 msgstr "首次分析后，只在后台工作的插件将不再为访客加载。会先测试网站的页面，凡是会改变任一页面的都保持原样。"
 
-#: includes/admin/screen.php:2162
+#: includes/admin/screen.php:2175
 msgid "Enable Smart Assets manual unloading."
 msgstr "启用 Smart Assets 手动卸载。"
 
-#: includes/admin/screen.php:2166
+#: includes/admin/screen.php:2179
 msgid "Turns on the engine so you can stop specific CSS/JS from loading; you then choose which in the Smart Assets tab. WordPress core and jQuery are always protected, and it is fully reversible."
 msgstr "启用引擎，以便你阻止特定 CSS/JS 加载；然后在“智能资源”标签中选择哪些。WordPress 核心和 jQuery 始终受保护，且完全可撤销。"
 
-#: includes/admin/screen.php:2177
+#: includes/admin/screen.php:2190
 msgid "Enable automatic asset unloading."
 msgstr "启用资源自动卸载。"
 
-#: includes/admin/screen.php:2181
+#: includes/admin/screen.php:2194
 msgid "Automatically stops loading a known plugin or theme's CSS/JS on pages where it is not used (e.g. WooCommerce off the shop, Contact Form 7 with no form). Conservative, core/jQuery protected, reversible. Test your key pages afterwards."
 msgstr "在未使用某已知插件或主题的页面上自动停止加载其 CSS/JS（例如商店之外的 WooCommerce、没有表单的 Contact Form 7）。保守，核心/jQuery 受保护，可撤销。之后请测试你的关键页面。"
 
-#: includes/admin/screen.php:2195
+#: includes/admin/screen.php:2208
 msgid "Advanced (optional)"
 msgstr "高级（可选）"
 
-#: includes/admin/screen.php:2196
+#: includes/admin/screen.php:2209
 msgid "Not part of any preset because they change how the site behaves. Off by default — enable only if they apply to you."
 msgstr "不属于任何预设，因为它们会改变站点行为。默认关闭——仅在适用于你时才启用。"
 
-#: includes/admin/screen.php:2215
+#: includes/admin/screen.php:2228
 msgid "Shrink images and serve modern formats. These feed the optimizer in the Media tab and can be changed anytime."
 msgstr "减小图片体积并提供现代格式。这会作用于“媒体”标签中的优化器，且可随时更改。"
 
-#: includes/admin/screen.php:2237
+#: includes/admin/screen.php:2250
 msgid "Delivers lighter next-gen images, for every image that has a WebP or AVIF copy, with an automatic fallback to the original."
 msgstr "为每张拥有 WebP 或 AVIF 副本的图片提供更轻量的新一代图片，并自动回退到原图。"
 
-#: includes/admin/screen.php:2239
+#: includes/admin/screen.php:2252
 msgid "Delivers lighter next-gen images with an automatic fallback to the original. Generate the copies later from the Image optimization sub-section."
 msgstr "提供更轻量的新一代图片，并自动回退到原图。稍后可在“图片优化”子部分生成副本。"
 
-#: includes/admin/screen.php:2241
+#: includes/admin/screen.php:2254
 msgid "Serve WebP/AVIF on the front-end (recommended)."
 msgstr "在前端提供 WebP/AVIF（推荐）。"
 
-#: includes/admin/screen.php:2250
+#: includes/admin/screen.php:2263
 msgid "Scale down oversized uploads."
 msgstr "缩小过大的上传。"
 
-#: includes/admin/screen.php:2251
+#: includes/admin/screen.php:2264
 msgid "Uploads above the max size are scaled down in the same file; a copy of the original is kept."
 msgstr "超过最大尺寸的上传会在原文件中缩小；并保留一份原图副本。"
 
-#: includes/admin/screen.php:2253
+#: includes/admin/screen.php:2266
 msgid "Optimize new uploads automatically."
 msgstr "自动优化新上传。"
 
-#: includes/admin/screen.php:2254
+#: includes/admin/screen.php:2267
 msgid "Resizes uploads above the max size in the same file, recompresses them and strips their metadata; a copy of the original is kept."
 msgstr "在原文件中缩小超过最大尺寸的上传，重新压缩并去除其元数据；并保留一份原图副本。"
 
-#: includes/admin/screen.php:2266
+#: includes/admin/screen.php:2279
 msgid "Lossless mode."
 msgstr "无损模式。"
 
-#: includes/admin/screen.php:2267
+#: includes/admin/screen.php:2280
 msgid "Do not reduce image quality (smaller savings, no visible change)."
 msgstr "不降低图片质量（节省较少，无可见变化）。"
 
-#: includes/admin/screen.php:2273
+#: includes/admin/screen.php:2286
 msgid "Max size"
 msgstr "最大尺寸"
 
-#: includes/admin/screen.php:2274
+#: includes/admin/screen.php:2287
 msgid "0 on an axis disables resizing."
 msgstr "某一轴为 0 表示不缩放。"
 
-#: includes/admin/screen.php:2276
+#: includes/admin/screen.php:2289
 msgid "Quality and max size"
 msgstr "质量和最大尺寸"
 
-#: includes/admin/screen.php:2277
+#: includes/admin/screen.php:2290
 msgid "Quality 40–100 (82 is a good balance). 0 on an axis disables resizing."
 msgstr "质量 40–100（82 是不错的平衡）。某一轴为 0 表示不缩放。"
 
-#: includes/admin/screen.php:2281
+#: includes/admin/screen.php:2294
 msgid "Conversion quality"
 msgstr "转换质量"
 
-#: includes/admin/screen.php:2283 includes/admin/trait-media.php:508
+#: includes/admin/screen.php:2296 includes/admin/trait-media.php:508
 msgid "Max width in pixels"
 msgstr "最大宽度（像素）"
 
-#: includes/admin/screen.php:2284 includes/admin/trait-media.php:513
+#: includes/admin/screen.php:2297 includes/admin/trait-media.php:513
 msgid "Max height in pixels"
 msgstr "最大高度（像素）"
 
-#: includes/admin/screen.php:2291
+#: includes/admin/screen.php:2304
 msgid "All set"
 msgstr "一切就绪"
 
-#: includes/admin/screen.php:2293
+#: includes/admin/screen.php:2306
 msgid "Apply your choices to every site of the network. Each site is queued for its first analysis, and everything stays adjustable site by site in its Settings."
 msgstr "将您的选择应用到网络中的所有站点。每个站点都会排队进行首次分析，所有设置仍可在各站点的设置中逐个调整。"
 
-#: includes/admin/screen.php:2294
+#: includes/admin/screen.php:2307
 msgid "Start your first analysis. Your choices are saved when it begins, and everything stays adjustable in Settings."
 msgstr "开始你的首次分析。你的选择会在开始时保存，所有项仍可在设置中调整。"
 
-#: includes/admin/screen.php:2300
+#: includes/admin/screen.php:2313
 msgid "Apply to every site"
 msgstr "应用到所有站点"
 
-#: includes/admin/screen.php:2300
+#: includes/admin/screen.php:2313
 msgid "Apply these settings and analyze"
 msgstr "应用这些设置并开始分析"
 
-#: includes/admin/screen.php:2303
+#: includes/admin/screen.php:2316
 msgid "Set up later"
 msgstr "稍后设置"
 
-#: includes/admin/screen.php:2310
+#: includes/admin/screen.php:2323
 msgid "The object cache and query deduplication belong to the whole installation, so they are switched on once for every site. Sites created later get the same settings and, while the license has activations left, the license too."
 msgstr "对象缓存和查询去重属于整个安装，因此只需为所有站点开启一次。之后创建的站点会获得相同的设置；在许可证仍有激活次数时，也会获得许可证。"
 
-#: includes/admin/screen.php:2311
+#: includes/admin/screen.php:2324
 msgid "Your selection is saved and the options you ticked (persistent object cache, query deduplication) are switched on when the analysis starts. You can switch them off again in Speed › Cache."
 msgstr "你的选择已保存，所勾选的选项（持久对象缓存、查询去重）会在分析开始时开启。你可以在“速度 › 缓存”中再次关闭它们。"
 
-#: includes/admin/screen.php:2316
+#: includes/admin/screen.php:2329
 msgid "Back"
 msgstr "上一步"
 
-#: includes/admin/screen.php:2317
+#: includes/admin/screen.php:2330
 msgid "Next"
 msgstr "下一步"
 
@@ -5805,7 +5809,7 @@ msgstr "Cloudflare 拒绝创建规则：%s。令牌需要 区域 › Cache Rules
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
 #: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1387
 #: includes/admin/trait-cache.php:1419 includes/admin/trait-cache.php:1460
-#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3616
+#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3610
 msgid "You do not have permission to manage the page cache."
 msgstr "您无权管理页面缓存。"
 
@@ -6051,12 +6055,12 @@ msgstr "页面有效期"
 msgid "How long a cached page is served before it is built again. Forms, «add to cart» and many buttons carry WordPress security tokens that stop working after 12 to 24 hours, so pages are never kept longer than 12 hours: older copies would show forms and buttons that fail. Saving empties the cache."
 msgstr "缓存页面在重新生成之前可提供多长时间。表单、“加入购物车”按钮和许多其他按钮都带有 WordPress 安全令牌，这些令牌会在 12 到 24 小时后失效，因此页面的保留时间绝不超过 12 小时：更旧的副本会显示无法使用的表单和按钮。保存时会清空缓存。"
 
-#: includes/admin/trait-cache.php:1723 includes/importers/importer.php:612
+#: includes/admin/trait-cache.php:1723 includes/importers/importer.php:691
 msgid "Rebuild cached pages after"
 msgstr "缓存页面重新生成间隔"
 
 #. translators: %d: number of hours.
-#: includes/admin/trait-cache.php:1727 includes/importers/importer.php:441
+#: includes/admin/trait-cache.php:1727 includes/importers/importer.php:519
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -6082,7 +6086,7 @@ msgstr "压缩"
 msgid "A compressed copy of each page is stored next to the normal one and sent to every browser that accepts it: smaller pages, sent faster, at no cost per visit. Turn it off only if the server already compresses pages on its own and something looks wrong."
 msgstr "每个页面的普通副本旁会另存一份压缩副本，并发送给所有支持它的浏览器：页面更小、传输更快，且每次访问都没有额外开销。只有当服务器本身已压缩页面且出现异常时，才关闭此项。"
 
-#: includes/admin/trait-cache.php:1761 includes/importers/importer.php:613
+#: includes/admin/trait-cache.php:1761 includes/importers/importer.php:692
 msgid "Store compressed copies (gzip)"
 msgstr "存储压缩副本（gzip）"
 
@@ -6114,7 +6118,7 @@ msgstr "同时清除这些页面"
 msgid "Pages purged every time any page is purged, for example a page that lists the latest posts or products in a way WPOptimizing cannot see. They go to Cloudflare, Varnish and the hosting's cache too, also with the page cache off. One per line: a path or a full address of this site."
 msgstr "每次清除任何页面时都会一并清除的页面，例如以 WPOptimizing 无法察觉的方式列出最新文章或产品的页面。即使页面缓存已关闭，它们也会在 Cloudflare、Varnish 和主机缓存中被清除。每行一个：本站的路径或完整地址。"
 
-#: includes/admin/trait-cache.php:1782 includes/importers/importer.php:614
+#: includes/admin/trait-cache.php:1782 includes/importers/importer.php:693
 msgid "Purge also these URLs every time any page is purged"
 msgstr "每次清除任何页面时同时清除这些 URL"
 
@@ -6611,7 +6615,7 @@ msgstr "无法预加载的页面"
 msgid "%1$s (HTTP %2$s)"
 msgstr "%1$s（HTTP %2$s）"
 
-#: includes/admin/trait-cache.php:2503 includes/importers/importer.php:615
+#: includes/admin/trait-cache.php:2503 includes/importers/importer.php:694
 msgid "Rebuild pages automatically after they are cleared"
 msgstr "清除后自动重建页面"
 
@@ -6627,7 +6631,7 @@ msgstr "同时预加载站点地图中列出的页面"
 msgid "Extra rules on top of the automatic ones (which can never be removed). One entry per line."
 msgstr "在自动规则（永不可移除）之外的额外规则。每行一条。"
 
-#: includes/admin/trait-cache.php:2521 includes/importers/importer.php:616
+#: includes/admin/trait-cache.php:2521 includes/importers/importer.php:695
 msgid "Never cache these URL paths"
 msgstr "绝不缓存这些 URL 路径"
 
@@ -6635,7 +6639,7 @@ msgstr "绝不缓存这些 URL 路径"
 msgid "e.g. /my-dynamic-page/"
 msgstr "例如 /my-dynamic-page/"
 
-#: includes/admin/trait-cache.php:2522 includes/importers/importer.php:617
+#: includes/admin/trait-cache.php:2522 includes/importers/importer.php:696
 msgid "Never cache when these cookies are present"
 msgstr "存在这些 Cookie 时绝不缓存"
 
@@ -6643,7 +6647,7 @@ msgstr "存在这些 Cookie 时绝不缓存"
 msgid "cookie name fragment, e.g. my_membership_"
 msgstr "Cookie 名称片段，例如 my_membership_"
 
-#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:618
+#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:697
 msgid "Still cache with these query parameters"
 msgstr "带有这些查询参数时仍然缓存"
 
@@ -6651,7 +6655,7 @@ msgstr "带有这些查询参数时仍然缓存"
 msgid "parameter name, e.g. currency"
 msgstr "参数名称，例如 currency"
 
-#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:619
+#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:698
 msgid "Also ignore these tracking parameters (the page is cached as if they were not there)"
 msgstr "同时忽略这些跟踪参数（缓存页面时视同不存在）"
 
@@ -6659,7 +6663,7 @@ msgstr "同时忽略这些跟踪参数（缓存页面时视同不存在）"
 msgid "parameter name, e.g. ref"
 msgstr "参数名，例如 ref"
 
-#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:620
+#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:699
 msgid "Never cache for these browsers or bots"
 msgstr "永不为这些浏览器或机器人缓存"
 
@@ -6695,7 +6699,7 @@ msgstr "移动设备"
 msgid "Turn this on only if your theme shows phones a different page, for example another menu or fewer sections. Pages are then cached twice, once for phones and once for computers."
 msgstr "仅当你的主题在手机上显示不同的页面（例如不同的菜单或更少的区块）时才启用。页面将被缓存两次：一次用于手机，一次用于电脑。"
 
-#: includes/admin/trait-cache.php:2554 includes/importers/importer.php:621
+#: includes/admin/trait-cache.php:2554 includes/importers/importer.php:700
 msgid "Separate cache for mobile devices"
 msgstr "为移动设备单独缓存"
 
@@ -6707,7 +6711,7 @@ msgstr "HTML 压缩"
 msgid "Removes ordinary HTML comments, spaces at the end of lines and repeated empty lines from the cached copy. The spaces between tags, attributes, scripts, styles and preformatted text are never touched, and the page is stored as it was if anything looks unusual."
 msgstr "从缓存副本中删除普通 HTML 注释、行尾空格和重复的空行。标签之间的空格、属性、脚本、样式和预格式化文本从不改动；如有任何异常，页面将按原样存储。"
 
-#: includes/admin/trait-cache.php:2569 includes/importers/importer.php:622
+#: includes/admin/trait-cache.php:2569 includes/importers/importer.php:701
 msgid "Minify the HTML of cached pages"
 msgstr "压缩缓存页面的 HTML"
 
@@ -6970,7 +6974,7 @@ msgstr "缓存设置"
 msgid "Choose the cache backend (and the Redis/Memcached connection), plus safe admin-side optimizations."
 msgstr "选择缓存后端（以及 Redis/Memcached 连接）以及安全的后台优化。"
 
-#: includes/admin/trait-cache.php:3000 includes/importers/importer.php:549
+#: includes/admin/trait-cache.php:3000 includes/importers/importer.php:627
 msgid "Backend"
 msgstr "后端"
 
@@ -6986,8 +6990,8 @@ msgstr "自动（推荐）"
 msgid "not available"
 msgstr "不可用"
 
-#: includes/admin/trait-cache.php:3026 includes/importers/importer.php:550
-#: includes/importers/importer.php:551
+#: includes/admin/trait-cache.php:3026 includes/importers/importer.php:628
+#: includes/importers/importer.php:629
 msgid "Redis host / port"
 msgstr "Redis 主机 / 端口"
 
@@ -6999,7 +7003,7 @@ msgstr "Redis 密码"
 msgid "Remove the saved password"
 msgstr "删除已保存的密码"
 
-#: includes/admin/trait-cache.php:3043 includes/importers/importer.php:552
+#: includes/admin/trait-cache.php:3043 includes/importers/importer.php:630
 #: includes/importers/source-xspeed.php:459
 msgid "Redis database"
 msgstr "Redis 数据库"
@@ -7008,8 +7012,8 @@ msgstr "Redis 数据库"
 msgid "Numeric index (0–255). Leave 0 unless your Redis uses a dedicated database."
 msgstr "数字索引（0–255）。除非你的 Redis 使用专用数据库，否则保持为 0。"
 
-#: includes/admin/trait-cache.php:3049 includes/importers/importer.php:553
-#: includes/importers/importer.php:554
+#: includes/admin/trait-cache.php:3049 includes/importers/importer.php:631
+#: includes/importers/importer.php:632
 msgid "Memcached host / port"
 msgstr "Memcached 主机 / 端口"
 
@@ -7026,8 +7030,8 @@ msgid "Cache dashboard comment counts (At a Glance / menu bubble). Refreshed ins
 msgstr "缓存仪表盘评论计数（概览/菜单气泡）。评论变化时立即刷新。"
 
 #: includes/admin/trait-cache.php:3074 includes/admin/trait-performance.php:498
-#: includes/importers/importer.php:555 includes/importers/importer.php:556
-#: includes/importers/importer.php:557
+#: includes/importers/importer.php:633 includes/importers/importer.php:634
+#: includes/importers/importer.php:635
 msgid "Heartbeat by area"
 msgstr "按区域设置 Heartbeat"
 
@@ -7180,7 +7184,7 @@ msgid "No empty records were found. Re-run the analysis after making changes to 
 msgstr "未找到空记录。修改后请重新运行分析以刷新此列表。"
 
 #: includes/admin/trait-cleanup-tab.php:917
-#: includes/cleanup/class-general-cleanup.php:1775
+#: includes/cleanup/class-general-cleanup.php:1817
 msgid "Auto-drafts & trashed posts"
 msgstr "自动草稿和回收站文章"
 
@@ -7195,37 +7199,37 @@ msgid "Transients"
 msgstr "瞬态"
 
 #: includes/admin/trait-cleanup-tab.php:920
-#: includes/cleanup/class-general-cleanup.php:1778
+#: includes/cleanup/class-general-cleanup.php:1820
 msgid "oEmbed caches"
 msgstr "oEmbed 缓存"
 
 #: includes/admin/trait-cleanup-tab.php:921
 #: includes/admin/trait-settings.php:775
-#: includes/cleanup/class-general-cleanup.php:1779
+#: includes/cleanup/class-general-cleanup.php:1821
 msgid "Unused tags"
 msgstr "未使用标签"
 
 #: includes/admin/trait-cleanup-tab.php:922
 #: includes/admin/trait-settings.php:776
-#: includes/cleanup/class-general-cleanup.php:1780
+#: includes/cleanup/class-general-cleanup.php:1822
 msgid "Orphaned elements"
 msgstr "孤立元素"
 
 #: includes/admin/trait-cleanup-tab.php:923
 #: includes/admin/trait-settings.php:777
-#: includes/cleanup/class-general-cleanup.php:1781
+#: includes/cleanup/class-general-cleanup.php:1823
 msgid "Duplicate metadata"
 msgstr "重复元数据"
 
 #: includes/admin/trait-cleanup-tab.php:924
 #: includes/admin/trait-settings.php:778
-#: includes/cleanup/class-general-cleanup.php:1782
+#: includes/cleanup/class-general-cleanup.php:1824
 msgid "Action Scheduler logs"
 msgstr "Action Scheduler 日志"
 
 #: includes/admin/trait-cleanup-tab.php:925
 #: includes/admin/trait-settings.php:779
-#: includes/cleanup/class-general-cleanup.php:1783
+#: includes/cleanup/class-general-cleanup.php:1825
 msgid "Logs of other plugins"
 msgstr "其他插件的日志"
 
@@ -7354,7 +7358,7 @@ msgstr "已删除的其他插件日志行（无备份）"
 #: includes/admin/trait-cleanup-tab.php:1162
 #: includes/admin/trait-cleanup-tab.php:1371
 #: includes/admin/trait-cleanup-tab.php:1427
-#: includes/cleanup/class-general-cleanup.php:1831
+#: includes/cleanup/class-general-cleanup.php:1873
 msgid "Tables optimized"
 msgstr "已优化表"
 
@@ -7417,32 +7421,33 @@ msgid "Remove unapproved comments"
 msgstr "删除未审核评论"
 
 #: includes/admin/trait-cleanup-tab.php:1192
-#: includes/admin/trait-settings.php:582 includes/importers/importer.php:595
+#: includes/admin/trait-settings.php:582 includes/importers/importer.php:673
 msgid "Delete pingbacks"
 msgstr "删除Pingback"
 
 #: includes/admin/trait-cleanup-tab.php:1193
-#: includes/admin/trait-settings.php:583 includes/importers/importer.php:596
+#: includes/admin/trait-settings.php:583 includes/importers/importer.php:674
 msgid "Delete trackbacks"
 msgstr "删除Trackback"
 
 #: includes/admin/trait-cleanup-tab.php:1195
-#: includes/admin/trait-settings.php:585 includes/importers/importer.php:598
+#: includes/admin/trait-settings.php:585 includes/importers/importer.php:676
 msgid "Delete all transients, including those that have not expired yet"
 msgstr "删除所有 Transients，包括尚未过期的"
 
 #: includes/admin/trait-cleanup-tab.php:1196
-#: includes/admin/trait-settings.php:586 includes/importers/importer.php:599
+#: includes/admin/trait-settings.php:586 includes/importers/importer.php:677
 msgid "Delete oEmbed cache"
 msgstr "删除oEmbed缓存"
 
 #: includes/admin/trait-cleanup-tab.php:1197
-#: includes/admin/trait-settings.php:587 includes/importers/importer.php:600
+#: includes/admin/trait-settings.php:587 includes/importers/importer.php:678
+#: includes/importers/source-rvg-optimize-database.php:46
 msgid "Delete unused tags"
 msgstr "删除未使用标签"
 
 #: includes/admin/trait-cleanup-tab.php:1198
-#: includes/admin/trait-settings.php:588 includes/importers/importer.php:601
+#: includes/admin/trait-settings.php:588 includes/importers/importer.php:679
 msgid "Delete orphan elements"
 msgstr "删除孤立元素"
 
@@ -7459,17 +7464,17 @@ msgid "Delete old logs of other plugins"
 msgstr "删除其他插件的旧日志"
 
 #: includes/admin/trait-cleanup-tab.php:1208
-#: includes/cleanup/class-general-cleanup.php:1784
+#: includes/cleanup/class-general-cleanup.php:1826
 msgid "Expired WooCommerce sessions"
 msgstr "过期的 WooCommerce 会话"
 
 #: includes/admin/trait-cleanup-tab.php:1209
-#: includes/cleanup/class-general-cleanup.php:1785
+#: includes/cleanup/class-general-cleanup.php:1827
 msgid "Orphaned product variations"
 msgstr "孤立的商品变体"
 
 #: includes/admin/trait-cleanup-tab.php:1211
-#: includes/admin/trait-settings.php:594 includes/importers/importer.php:606
+#: includes/admin/trait-settings.php:594 includes/importers/importer.php:684
 #: includes/importers/source-wp-optimize.php:225
 msgid "Optimize database tables"
 msgstr "优化数据库表"
@@ -7895,7 +7900,19 @@ msgstr[0] "由于其他插件在保护，已保留 %d 个项目（例如网络�
 msgid "These plugins are still active: %s. A plugin active across the network can only be deactivated by a network administrator, from the network admin."
 msgstr "这些插件仍处于启用状态：%s。在整个网络中启用的插件只能由网络管理员在网络后台停用。"
 
-#: includes/admin/trait-data-ops.php:2316
+#. translators: %s: comma-separated names of plugins and themes.
+#: includes/admin/trait-data-ops.php:2214
+#, php-format
+msgid "Uninstalled: %s."
+msgstr "已卸载:%s。"
+
+#. translators: %s: comma-separated names of plugins and themes.
+#: includes/admin/trait-data-ops.php:2218
+#, php-format
+msgid "Still installed: %s."
+msgstr "仍已安装:%s。"
+
+#: includes/admin/trait-data-ops.php:2387
 msgid "Deleting the leftovers of the uninstalled extensions"
 msgstr "正在删除已卸载扩展的残留"
 
@@ -8861,7 +8878,7 @@ msgid "Options"
 msgstr "选项"
 
 #: includes/admin/trait-history.php:431
-#: includes/cleanup/class-general-cleanup.php:1777
+#: includes/cleanup/class-general-cleanup.php:1819
 #: includes/importers/source-flyingpress.php:263
 #: includes/importers/source-siteground.php:275
 msgid "Expired transients"
@@ -9370,7 +9387,8 @@ msgstr "每行一个，相对于上传文件夹：一个文件夹（其中的所
 msgid "One per line, relative to the uploads folder: a folder (everything inside it), a file name, or a pattern with * such as *-print.jpg. These images are never recompressed or converted, in bulk or on upload. Private folders of shops and forms are always left alone."
 msgstr "每行一个，相对于上传文件夹：一个文件夹（其中的所有内容）、一个文件名，或带 * 的模式，例如 *-print.jpg。这些图片永远不会被重新压缩或转换，无论是批量还是上传时。商店和表单的私有文件夹始终不受影响。"
 
-#: includes/admin/trait-media.php:504 includes/importers/importer.php:608
+#: includes/admin/trait-media.php:504 includes/importers/importer.php:686
+#: includes/importers/importer.php:687
 msgid "Max dimensions (px)"
 msgstr "最大尺寸（px）"
 
@@ -9383,8 +9401,8 @@ msgid "Down-size images that exceed these (width × height), in the same file: o
 msgstr "在原文件中缩小超过这些尺寸（宽 × 高）的图片：上传时和重新压缩时。某一轴为 0 表示禁用。"
 
 #. translators: %d: pixels.
-#. translators: %d: width in pixels.
-#: includes/admin/trait-media.php:523 includes/importers/importer.php:471
+#. translators: %d: size in pixels.
+#: includes/admin/trait-media.php:523 includes/importers/importer.php:549
 #, php-format
 msgid "%d px"
 msgstr "%d 像素"
@@ -9439,7 +9457,7 @@ msgstr "移除元数据（EXIF、注释）以减小文件；保留颜色配置�
 msgid "Optimize new uploads: resize oversized images in the same file, recompress them and strip their metadata — a copy of the original is kept"
 msgstr "优化新上传：在原文件中缩小过大的图片、重新压缩并去除其元数据 — 保留一份原图副本"
 
-#: includes/admin/trait-media.php:557 includes/importers/importer.php:610
+#: includes/admin/trait-media.php:557 includes/importers/importer.php:689
 msgid "Serve WebP/AVIF on the front-end (as <picture> sources, falling back to the original)"
 msgstr "在前端提供 WebP/AVIF（作为 <picture> 源，回退到原图）"
 
@@ -9447,7 +9465,7 @@ msgstr "在前端提供 WebP/AVIF（作为 <picture> 源，回退到原图）"
 msgid "Also backgrounds and theme images: on pages saved by the page cache, inline CSS backgrounds get their WebP/AVIF through image-set() and images outside the content get <picture> sources (the original stays as the fallback)"
 msgstr "也包括背景和主题图片：在页面缓存保存的页面上，内联 CSS 背景通过 image-set() 获得 WebP/AVIF，正文之外的图片获得 <picture> 源（原图保留作为后备）"
 
-#: includes/admin/trait-media.php:562 includes/importers/importer.php:611
+#: includes/admin/trait-media.php:562 includes/importers/importer.php:690
 msgid "Generate a WebP copy on upload — new images get their copy immediately, without waiting for the bulk pass. AVIF stays a bulk action (too slow per upload)."
 msgstr "上传时生成 WebP 副本：新图片会立即获得其副本，无需等待批处理。AVIF 仍为批处理操作（每次上传太慢）。"
 
@@ -10274,31 +10292,31 @@ msgstr "OPcache 已开"
 msgid "How often the browser calls admin-ajax.php in each area. In the editor it is autosave and the edit lock, so it can be slowed (up to 120 seconds, before locks expire) but not switched off."
 msgstr "浏览器在各区域调用 admin-ajax.php 的频率。在编辑器中它负责自动保存和编辑锁定，因此可以放慢（最多 120 秒，以免锁定过期），但不能关闭。"
 
-#: includes/admin/trait-performance.php:507 includes/importers/importer.php:555
+#: includes/admin/trait-performance.php:507 includes/importers/importer.php:633
 msgid "Admin screens"
 msgstr "后台页面"
 
-#: includes/admin/trait-performance.php:508 includes/importers/importer.php:556
+#: includes/admin/trait-performance.php:508 includes/importers/importer.php:634
 msgid "Editor (posts, pages and Site Editor)"
 msgstr "编辑器（文章、页面和站点编辑器）"
 
-#: includes/admin/trait-performance.php:509 includes/importers/importer.php:557
+#: includes/admin/trait-performance.php:509 includes/importers/importer.php:635
 msgid "Front end (logged-in users)"
 msgstr "前端（已登录用户）"
 
-#: includes/admin/trait-performance.php:512 includes/importers/importer.php:452
+#: includes/admin/trait-performance.php:512 includes/importers/importer.php:530
 msgid "Default"
 msgstr "默认"
 
 #: includes/admin/trait-performance.php:514
-#: includes/admin/trait-settings.php:1141 includes/importers/importer.php:449
-#: includes/importers/importer.php:506 includes/maintenance-report.php:33
+#: includes/admin/trait-settings.php:1141 includes/importers/importer.php:527
+#: includes/importers/importer.php:584 includes/maintenance-report.php:33
 msgid "Off"
 msgstr "关闭"
 
 #. translators: %d: number of seconds between two Heartbeat requests.
 #. translators: %d: number of seconds.
-#: includes/admin/trait-performance.php:525 includes/importers/importer.php:446
+#: includes/admin/trait-performance.php:525 includes/importers/importer.php:524
 #, php-format
 msgid "Every %d seconds"
 msgstr "每 %d 秒"
@@ -10943,8 +10961,10 @@ msgid "Another asset optimizer is active (%s). WPOptimizing minification stays o
 msgstr "另一个资源优化工具正在运行（%s）。WPOptimizing 压缩将保持关闭以避免冲突。"
 
 #: includes/admin/trait-performance.php:1599
-#: includes/importers/importer.php:539
+#: includes/importers/importer.php:617
 #: includes/importers/source-asset-cleanup.php:216
+#: includes/importers/source-debloat.php:49
+#: includes/importers/source-fast-velocity-minify.php:60
 #: includes/importers/source-perfmatters.php:197
 #: includes/importers/source-powered-cache.php:125
 #: includes/importers/source-speedycache.php:175
@@ -10954,8 +10974,10 @@ msgid "Minify CSS"
 msgstr "压缩 CSS"
 
 #: includes/admin/trait-performance.php:1600
-#: includes/importers/importer.php:540
+#: includes/importers/importer.php:618
 #: includes/importers/source-asset-cleanup.php:219
+#: includes/importers/source-debloat.php:53
+#: includes/importers/source-fast-velocity-minify.php:61
 #: includes/importers/source-perfmatters.php:198
 #: includes/importers/source-powered-cache.php:126
 #: includes/importers/source-xspeed.php:215
@@ -10963,17 +10985,17 @@ msgid "Minify JavaScript"
 msgstr "压缩 JavaScript"
 
 #: includes/admin/trait-performance.php:1603
-#: includes/importers/importer.php:541
+#: includes/importers/importer.php:619
 msgid "Exclude these handles or URL fragments (one per line)"
 msgstr "排除这些句柄或网址片段（每行一个）"
 
 #: includes/admin/trait-performance.php:1611
-#: includes/importers/importer.php:542
+#: includes/importers/importer.php:620
 msgid "Defer JavaScript (load local scripts after the page renders; jQuery stays eager)"
 msgstr "推迟 JavaScript（在页面渲染后加载本地脚本；jQuery 保持立即加载）"
 
 #: includes/admin/trait-performance.php:1613
-#: includes/importers/importer.php:543
+#: includes/importers/importer.php:621
 msgid "Do not defer these handles or URL fragments (one per line)"
 msgstr "不要推迟这些句柄或网址片段（每行一个）"
 
@@ -10986,7 +11008,7 @@ msgid "jQuery is in the list of scripts not to defer, so it stays eager. Remove 
 msgstr "jQuery 在“不推迟的脚本”列表中，因此仍会立即加载。请将其从该列表中移除，此设置才会生效。"
 
 #: includes/admin/trait-performance.php:1620
-#: includes/importers/importer.php:544
+#: includes/importers/importer.php:622
 msgid "Load CSS asynchronously (non-blocking render; only on pages that have critical CSS, so they never paint unstyled)"
 msgstr "异步加载 CSS（不阻塞渲染；仅用于有关键 CSS 的页面，因此页面不会在无样式状态下显示）"
 
@@ -10995,7 +11017,7 @@ msgid "Keep these stylesheets render-blocking (your critical/above-the-fold CSS;
 msgstr "保持这些样式表为阻塞式（您的关键/首屏 CSS；每行一个）"
 
 #: includes/admin/trait-performance.php:1624
-#: includes/importers/importer.php:545
+#: includes/importers/importer.php:623
 msgid "Critical CSS (inlined in the head, before the async stylesheets, to remove the flash)"
 msgstr "关键 CSS（内联在头部，位于异步样式表之前，以消除闪烁）"
 
@@ -11268,7 +11290,7 @@ msgid "Delaying JavaScript until the first interaction is a Pro feature."
 msgstr "延迟 JavaScript 到首次交互是 Pro 功能。"
 
 #: includes/admin/trait-performance.php:2169
-#: includes/importers/importer.php:574
+#: includes/importers/importer.php:652
 msgid "What to delay"
 msgstr "延迟哪些"
 
@@ -11297,7 +11319,7 @@ msgid "Nothing is delayed except the scripts you list in \"Also delay these\" be
 msgstr "除了你在下方“同时延迟这些”中列出的脚本外，不延迟任何内容。便于保留你在其他插件中使用的列表。"
 
 #: includes/admin/trait-performance.php:2192
-#: includes/importers/importer.php:575
+#: includes/importers/importer.php:653
 msgid "Run anyway after"
 msgstr "无论如何在此秒数后执行"
 
@@ -11346,12 +11368,12 @@ msgid "The usual suspects when something stops working after delaying \"all scri
 msgstr "延迟“所有脚本”后出问题时的常见元凶：勾选你的网站使用的那些。"
 
 #: includes/admin/trait-performance.php:2222
-#: includes/importers/importer.php:576
+#: includes/importers/importer.php:654
 msgid "Never delay these (one handle or URL fragment per line)"
 msgstr "绝不延迟这些（每行一个句柄或网址片段）"
 
 #: includes/admin/trait-performance.php:2225
-#: includes/importers/importer.php:577
+#: includes/importers/importer.php:655
 msgid "Also delay these (one handle or URL fragment per line)"
 msgstr "同时延迟这些（每行一个句柄或网址片段）"
 
@@ -12112,8 +12134,8 @@ msgid "none"
 msgstr "无"
 
 #: includes/admin/trait-settings.php:172
-#: includes/cleanup/class-general-cleanup.php:1812
-#: includes/cleanup/class-general-cleanup.php:1824
+#: includes/cleanup/class-general-cleanup.php:1854
+#: includes/cleanup/class-general-cleanup.php:1866
 msgid "Cleanup Report"
 msgstr "清理报告"
 
@@ -12291,7 +12313,7 @@ msgstr "推测式加载"
 msgid "General cleanup options"
 msgstr "常规清理选项"
 
-#: includes/admin/trait-settings.php:558 includes/importers/importer.php:589
+#: includes/admin/trait-settings.php:558 includes/importers/importer.php:667
 msgid "Delete revisions older than (days)"
 msgstr "删除早于以下天数的修订"
 
@@ -12315,31 +12337,31 @@ msgstr "当“保留自动草稿数”为0时使用。设置为0可禁用按时�
 msgid "Posts and comments sent to the trash or marked as spam more recently than this are left alone, so a mistake can still be undone. 0 empties them whatever their age."
 msgstr "在此期限内移入回收站或标记为垃圾的文章和评论不会被处理，以便还能撤销误操作。0 表示无论多久都清空。"
 
-#: includes/admin/trait-settings.php:577 includes/importers/importer.php:590
+#: includes/admin/trait-settings.php:577 includes/importers/importer.php:668
 msgid "Delete auto-drafts"
 msgstr "删除自动草稿"
 
-#: includes/admin/trait-settings.php:578 includes/importers/importer.php:591
+#: includes/admin/trait-settings.php:578 includes/importers/importer.php:669
 msgid "Delete trashed posts"
 msgstr "删除回收站文章"
 
-#: includes/admin/trait-settings.php:579 includes/importers/importer.php:592
+#: includes/admin/trait-settings.php:579 includes/importers/importer.php:670
 msgid "Delete spam comments"
 msgstr "删除垃圾评论"
 
-#: includes/admin/trait-settings.php:580 includes/importers/importer.php:593
+#: includes/admin/trait-settings.php:580 includes/importers/importer.php:671
 msgid "Delete trashed comments"
 msgstr "删除回收站评论"
 
-#: includes/admin/trait-settings.php:581 includes/importers/importer.php:594
+#: includes/admin/trait-settings.php:581 includes/importers/importer.php:672
 msgid "Delete unapproved comments (includes those awaiting moderation, not just spam)"
 msgstr "删除未批准的评论（包括等待审核的，不仅仅是垃圾评论）"
 
-#: includes/admin/trait-settings.php:589 includes/importers/importer.php:602
+#: includes/admin/trait-settings.php:589 includes/importers/importer.php:680
 msgid "Delete duplicate metadata (keeps the oldest copy)"
 msgstr "删除重复元数据（保留最旧的副本）"
 
-#: includes/admin/trait-settings.php:590 includes/importers/importer.php:603
+#: includes/admin/trait-settings.php:590 includes/importers/importer.php:681
 msgid "Delete finished Action Scheduler logs (completed/failed/canceled, 30+ days)"
 msgstr "删除已完成的 Action Scheduler 日志（已完成/失败/已取消，30 天以上）"
 
@@ -12347,11 +12369,11 @@ msgstr "删除已完成的 Action Scheduler 日志（已完成/失败/已取消�
 msgid "Delete old logs of other plugins (404s, redirects, sent emails, activity)"
 msgstr "删除其他插件的旧日志（404、重定向、已发送邮件、活动）"
 
-#: includes/admin/trait-settings.php:592 includes/importers/importer.php:604
+#: includes/admin/trait-settings.php:592 includes/importers/importer.php:682
 msgid "WooCommerce: delete expired customer sessions"
 msgstr "WooCommerce：删除过期的客户会话"
 
-#: includes/admin/trait-settings.php:593 includes/importers/importer.php:605
+#: includes/admin/trait-settings.php:593 includes/importers/importer.php:683
 msgid "WooCommerce: delete orphaned product variations (their product no longer exists)"
 msgstr "WooCommerce：删除孤立的商品变体（其商品已不存在）"
 
@@ -12392,19 +12414,19 @@ msgid "Off (manual only)"
 msgstr "关闭（仅手动）"
 
 #: includes/admin/trait-settings.php:668 includes/admin/trait-settings.php:716
-#: includes/admin/trait-settings.php:784 includes/importers/importer.php:460
+#: includes/admin/trait-settings.php:784 includes/importers/importer.php:538
 #: includes/maintenance-report.php:34
 msgid "Daily"
 msgstr "每天"
 
 #: includes/admin/trait-settings.php:669 includes/admin/trait-settings.php:717
-#: includes/admin/trait-settings.php:785 includes/importers/importer.php:461
+#: includes/admin/trait-settings.php:785 includes/importers/importer.php:539
 #: includes/maintenance-report.php:35
 msgid "Weekly"
 msgstr "每周"
 
 #: includes/admin/trait-settings.php:670 includes/admin/trait-settings.php:718
-#: includes/admin/trait-settings.php:786 includes/importers/importer.php:462
+#: includes/admin/trait-settings.php:786 includes/importers/importer.php:540
 #: includes/maintenance-report.php:37
 msgid "Monthly"
 msgstr "每月"
@@ -12433,15 +12455,15 @@ msgstr "本插件不包含计划清理（从每小时到每月，可按任务设
 msgid "Scheduled cleanup and automatic cleanup when the database grows are part of Pro and need an active license. Your schedule is kept and comes back with the license."
 msgstr "计划清理以及数据库增长时的自动清理属于 Pro，需要有效的许可证。你的计划会被保留，并随许可证一起恢复。"
 
-#: includes/admin/trait-settings.php:713 includes/importers/importer.php:457
+#: includes/admin/trait-settings.php:713 includes/importers/importer.php:535
 msgid "Manual only"
 msgstr "仅手动"
 
-#: includes/admin/trait-settings.php:714 includes/importers/importer.php:458
+#: includes/admin/trait-settings.php:714 includes/importers/importer.php:536
 msgid "Hourly"
 msgstr "每小时"
 
-#: includes/admin/trait-settings.php:715 includes/importers/importer.php:459
+#: includes/admin/trait-settings.php:715 includes/importers/importer.php:537
 msgid "Twice daily"
 msgstr "每天两次"
 
@@ -12683,7 +12705,7 @@ msgstr "在页面缓存保存的页面上，页面构建器（Avada 等）分区
 msgid "Give the first image of the content high fetch priority (the likely LCP image); it is never lazy-loaded"
 msgstr "为内容中的第一张图片设置高获取优先级（很可能是 LCP 图片）；它永远不会延迟加载"
 
-#: includes/admin/trait-settings.php:1159 includes/importers/importer.php:580
+#: includes/admin/trait-settings.php:1159 includes/importers/importer.php:658
 msgid "Images never lazy-loaded at the top of the page"
 msgstr "页面顶部永不延迟加载的图片"
 
@@ -12691,7 +12713,7 @@ msgstr "页面顶部永不延迟加载的图片"
 msgid "Automatic (the first image of the content; the first three of the whole page)"
 msgstr "自动（内容中的第一张图片；整个页面的前三张）"
 
-#: includes/admin/trait-settings.php:1166 includes/importers/importer.php:581
+#: includes/admin/trait-settings.php:1166 includes/importers/importer.php:659
 msgid "Never lazy-load images whose class or file name contains (one per line)"
 msgstr "类名或文件名包含以下内容的图片永不延迟加载（每行一个）"
 
@@ -12755,7 +12777,7 @@ msgstr "更多交付选项"
 msgid "Preload the featured image (likely LCP) on posts and pages so it starts downloading sooner"
 msgstr "在文章和页面上预加载特色图片（可能的 LCP），使其更早开始下载"
 
-#: includes/admin/trait-settings.php:1230 includes/importers/importer.php:584
+#: includes/admin/trait-settings.php:1230 includes/importers/importer.php:662
 msgid "Also preload these URLs (one per line): above-the-fold fonts or a hero image"
 msgstr "也预加载这些网址（每行一个）：首屏字体或主视觉图片"
 
@@ -12797,19 +12819,19 @@ msgstr "脚本每天下载一次并从你的网站提供，为浏览器省去一
 msgid "Stored now: %1$s avatars and %2$s copies of gtag.js; %3$s avatars waiting to be downloaded."
 msgstr "当前已保存：%1$s 个头像和 %2$s 份 gtag.js；%3$s 个头像等待下载。"
 
-#: includes/admin/trait-settings.php:1271 includes/importers/importer.php:558
+#: includes/admin/trait-settings.php:1271 includes/importers/importer.php:636
 msgid "Serve static files (images, CSS, JS) from a CDN"
 msgstr "从 CDN 提供静态文件（图片、CSS、JS）"
 
-#: includes/admin/trait-settings.php:1274 includes/importers/importer.php:475
+#: includes/admin/trait-settings.php:1274 includes/importers/importer.php:553
 msgid "Uploads (media library)"
 msgstr "Uploads（媒体库）"
 
-#: includes/admin/trait-settings.php:1275 includes/importers/importer.php:476
+#: includes/admin/trait-settings.php:1275 includes/importers/importer.php:554
 msgid "wp-content (themes and plugins)"
 msgstr "wp-content（主题和插件）"
 
-#: includes/admin/trait-settings.php:1276 includes/importers/importer.php:477
+#: includes/admin/trait-settings.php:1276 includes/importers/importer.php:555
 msgid "wp-includes (WordPress core assets)"
 msgstr "wp-includes（WordPress 核心资源）"
 
@@ -12890,8 +12912,8 @@ msgstr "由 %s 提供。"
 #. translators: %s: comma-separated plugin names.
 #: includes/admin/trait-settings.php:1587
 #, php-format
-msgid "WPOptimizing covers everything these plugins are used for, so you can manage it all from one place and deactivate them: %s. Check your settings here first."
-msgstr "WPOptimizing 已涵盖这些插件的全部用途，你可以在一处统一管理并停用它们：%s。请先检查此处的设置。"
+msgid "WPOptimizing covers everything these plugins are used for, so you can manage it all from one place and deactivate them: %s. If they appear in «Import from another plugin», that brings their settings over and deactivates them for you; otherwise, check your settings here first."
+msgstr "WPOptimizing 涵盖了这些插件的全部用途，因此您可以在一处统一管理并停用它们：%s。如果它们出现在「从其他插件导入」中，可在那里导入其设置并自动停用；否则请先在此检查您的设置。"
 
 #: includes/admin/trait-settings.php:1605
 msgid "Settings sections"
@@ -13020,7 +13042,7 @@ msgstr "你的公开页面上实际加载的 CSS 和 JavaScript。你可以在�
 msgid "No assets recorded yet. WPOptimizing samples public page loads in the background (sharing must be enabled); check back after some front-end visits."
 msgstr "尚未记录任何资源。WPOptimizing 在后台对公开页面加载进行抽样（必须启用共享）；在若干前端访问后再来查看。"
 
-#: includes/admin/trait-settings.php:2054 includes/importers/importer.php:546
+#: includes/admin/trait-settings.php:2054 includes/importers/importer.php:624
 msgid "Stop loading the ticked assets on the front-end (applies site-wide)"
 msgstr "在前端不再加载勾选的资源（应用于整个站点）"
 
@@ -13761,209 +13783,209 @@ msgstr "代理机构（最大化）"
 msgid "Most thorough: also unapproved comments, unused tags and orphaned metadata. Still never deletes non-expired transients."
 msgstr "最彻底：还包括未审核评论、未使用标签和孤立元数据。仍然绝不删除未过期的瞬态。"
 
-#: includes/cleanup/class-general-cleanup.php:1697
-#: includes/cleanup/class-general-cleanup.php:1734
-#: includes/cleanup/class-general-cleanup.php:1765
+#: includes/cleanup/class-general-cleanup.php:1739
+#: includes/cleanup/class-general-cleanup.php:1776
+#: includes/cleanup/class-general-cleanup.php:1807
 msgid "No cleanup report available."
 msgstr "没有可用的清理报告。"
 
-#: includes/cleanup/class-general-cleanup.php:1731
-#: includes/cleanup/class-general-cleanup.php:1757
+#: includes/cleanup/class-general-cleanup.php:1773
+#: includes/cleanup/class-general-cleanup.php:1799
 msgid "You are not allowed to view this report."
 msgstr "你无权查看此报告。"
 
-#: includes/cleanup/class-general-cleanup.php:1776
+#: includes/cleanup/class-general-cleanup.php:1818
 msgid "Spam & trashed comments"
 msgstr "垃圾评论和回收站评论"
 
-#: includes/cleanup/class-general-cleanup.php:1829
+#: includes/cleanup/class-general-cleanup.php:1871
 msgid "Records deleted"
 msgstr "已删除记录数"
 
-#: includes/cleanup/class-general-cleanup.php:1830
-#: includes/cleanup/class-general-cleanup.php:1849
+#: includes/cleanup/class-general-cleanup.php:1872
+#: includes/cleanup/class-general-cleanup.php:1891
 msgid "Space freed"
 msgstr "释放的空间"
 
-#: includes/cleanup/class-general-cleanup.php:1832
+#: includes/cleanup/class-general-cleanup.php:1874
 msgid "Duration"
 msgstr "耗时"
 
-#: includes/cleanup/class-general-cleanup.php:1834
+#: includes/cleanup/class-general-cleanup.php:1876
 msgid "Deleted by category"
 msgstr "按类别删除"
 
-#: includes/cleanup/class-general-cleanup.php:1836
+#: includes/cleanup/class-general-cleanup.php:1878
 msgid "Category"
 msgstr "类别"
 
-#: includes/cleanup/class-general-cleanup.php:1841
+#: includes/cleanup/class-general-cleanup.php:1883
 msgid "Total records deleted"
 msgstr "已删除记录总数"
 
-#: includes/cleanup/class-general-cleanup.php:1847
+#: includes/cleanup/class-general-cleanup.php:1889
 msgid "Size before"
 msgstr "之前大小"
 
-#: includes/cleanup/class-general-cleanup.php:1848
+#: includes/cleanup/class-general-cleanup.php:1890
 msgid "Size after"
 msgstr "之后大小"
 
 #. translators: 1: brand/product name, 2: plugin version.
-#: includes/cleanup/class-general-cleanup.php:1853
+#: includes/cleanup/class-general-cleanup.php:1895
 #, php-format
 msgid "Generated by %1$s %2$s"
 msgstr "由 %1$s %2$s 生成"
 
-#: includes/cleanup/class-general-cleanup.php:1937
+#: includes/cleanup/class-general-cleanup.php:1979
 msgid "Cleanup skipped: another execution is running."
 msgstr "已跳过清理：另一个执行正在进行中。"
 
-#: includes/cleanup/class-general-cleanup.php:1944
+#: includes/cleanup/class-general-cleanup.php:1986
 msgid "Retry scheduled due to lock."
 msgstr "由于锁定，已安排重试。"
 
-#: includes/cleanup/class-general-cleanup.php:1951
+#: includes/cleanup/class-general-cleanup.php:1993
 msgid "Took over the lock of a previous cleanup that had stopped responding."
 msgstr "已接管一个已停止响应的先前清理任务的锁。"
 
 #. translators: %s: cleanup failure message.
-#: includes/cleanup/class-general-cleanup.php:2140
+#: includes/cleanup/class-general-cleanup.php:2182
 #, php-format
 msgid "Cleanup failed: %s"
 msgstr "清理失败：%s"
 
-#: includes/cleanup/class-general-cleanup.php:2143
+#: includes/cleanup/class-general-cleanup.php:2185
 msgid "Retry scheduled after failure."
 msgstr "失败后已安排重试。"
 
 #. translators: %s: backup operation key.
-#: includes/cleanup/class-general-cleanup.php:2151
+#: includes/cleanup/class-general-cleanup.php:2193
 #, php-format
 msgid "Everything deleted was backed up first: %s (listed under Backups)."
 msgstr "所有被删除的内容都已先备份：%s（列在「备份」中）。"
 
-#: includes/cleanup/class-general-cleanup.php:2158
+#: includes/cleanup/class-general-cleanup.php:2200
 msgid "Cleanup stopped: the backup folder reached its size limit, so nothing more was deleted. What was already deleted is in the backup listed under Backups."
 msgstr "清理已停止：备份文件夹已达到大小上限，因此没有再删除任何内容。已删除的内容在「备份」中列出的备份里。"
 
-#: includes/cleanup/class-general-cleanup.php:2159
+#: includes/cleanup/class-general-cleanup.php:2201
 msgid "Cleanup stopped: its backup could not be written (check disk space and folder permissions), so nothing more was deleted. What was already deleted is in the backup listed under Backups."
 msgstr "清理已停止：无法写入其备份（请检查磁盘空间和文件夹权限），因此没有再删除任何内容。已删除的内容在「备份」中列出的备份里。"
 
-#: includes/cleanup/class-general-cleanup.php:2169
+#: includes/cleanup/class-general-cleanup.php:2211
 msgid "Execution stopped due to time budget."
 msgstr "由于时间预算限制，执行已停止。"
 
-#: includes/cleanup/class-general-cleanup.php:2174
+#: includes/cleanup/class-general-cleanup.php:2216
 msgid "The cleanup continues by itself in the background in about a minute, until it is done."
 msgstr "清理将在大约一分钟后在后台自动继续，直到完成。"
 
 #. translators: 1: DB size before cleanup, 2: DB size after cleanup, 3: estimated deleted-records size.
-#: includes/cleanup/class-general-cleanup.php:2184
+#: includes/cleanup/class-general-cleanup.php:2226
 #, php-format
 msgid "Database size: before %1$s, after %2$s, estimated deleted records %3$s."
 msgstr "数据库大小：清理前 %1$s，清理后 %2$s，预计已删除记录大小 %3$s。"
 
-#: includes/cleanup/class-general-cleanup.php:2206
+#: includes/cleanup/class-general-cleanup.php:2248
 msgid "The cleanup reached its time limit and continues by itself in the background until it is done. You can leave this page."
 msgstr "清理已达到时间上限，将在后台自动继续直到完成。你可以离开此页面。"
 
 #. translators: 1: revisions, 2: posts, 3: comments, 4: transients, 5: optimized tables.
-#: includes/cleanup/class-general-cleanup.php:2209
+#: includes/cleanup/class-general-cleanup.php:2251
 #, php-format
 msgid "General cleanup completed. Revisions: %1$d, Posts: %2$d, Comments: %3$d, Transients: %4$d, Optimized tables: %5$d."
 msgstr "常规清理完成。修订：%1$d，文章：%2$d，评论：%3$d，Transients：%4$d，优化的数据表：%5$d。"
 
 #. translators: 1: current server load in percent, 2: limit in percent.
-#: includes/cleanup/class-general-cleanup.php:2646
+#: includes/cleanup/class-general-cleanup.php:2688
 #, php-format
 msgid "The server is busy (load %1$d%%, limit %2$d%%): the cleanup waits and goes on by itself once the load drops below the limit."
 msgstr "服务器繁忙（负载 %1$d%%，上限 %2$d%%）：清理会等待，负载降到上限以下后自动继续。"
 
 #. translators: %d: number of revisions deleted.
-#: includes/cleanup/class-general-cleanup.php:2914
+#: includes/cleanup/class-general-cleanup.php:2956
 #, php-format
 msgid "Revisions cleaned: %d"
 msgstr "已清理修订版本：%d"
 
-#: includes/cleanup/class-general-cleanup.php:3012
+#: includes/cleanup/class-general-cleanup.php:3054
 msgid "Auto-drafts cleaned."
 msgstr "已清理自动草稿。"
 
-#: includes/cleanup/class-general-cleanup.php:3048
+#: includes/cleanup/class-general-cleanup.php:3090
 msgid "Trashed posts cleaned."
 msgstr "已清理回收站文章。"
 
-#: includes/cleanup/class-general-cleanup.php:3126
+#: includes/cleanup/class-general-cleanup.php:3168
 msgid "Comments cleaned."
 msgstr "已清理评论。"
 
-#: includes/cleanup/class-general-cleanup.php:3310
+#: includes/cleanup/class-general-cleanup.php:3352
 msgid "Transients cleaned."
 msgstr "已清理 Transients。"
 
-#: includes/cleanup/class-general-cleanup.php:3364
+#: includes/cleanup/class-general-cleanup.php:3406
 msgid "oEmbed cache cleaned."
 msgstr "已清理 oEmbed 缓存。"
 
-#: includes/cleanup/class-general-cleanup.php:3396
+#: includes/cleanup/class-general-cleanup.php:3438
 msgid "Unused tags cleaned."
 msgstr "已清理未使用标签。"
 
-#: includes/cleanup/class-general-cleanup.php:3574
+#: includes/cleanup/class-general-cleanup.php:3616
 msgid "Orphan elements cleaned."
 msgstr "已清理孤立元素。"
 
 #. translators: 1: table name, 2: number of rows.
-#: includes/cleanup/class-general-cleanup.php:3648
+#: includes/cleanup/class-general-cleanup.php:3690
 #, php-format
 msgid "Duplicate metadata not checked in %1$s: %2$s rows are too many to compare from here."
 msgstr "未检查 %1$s 中的重复元数据：%2$s 行太多，无法在此比较。"
 
 #. translators: %s: table name.
-#: includes/cleanup/class-general-cleanup.php:3676
+#: includes/cleanup/class-general-cleanup.php:3718
 #, php-format
 msgid "Duplicate metadata in %s: the database stopped the search before it finished; run the cleanup again later."
 msgstr "%s 中的重复元数据：数据库在完成前停止了搜索；请稍后再次运行清理。"
 
 #. translators: %d: number of duplicate meta rows removed.
-#: includes/cleanup/class-general-cleanup.php:3699
+#: includes/cleanup/class-general-cleanup.php:3741
 #, php-format
 msgid "Duplicate metadata removed: %d"
 msgstr "已移除重复元数据：%d"
 
 #. translators: %d: number of Action Scheduler entries removed.
-#: includes/cleanup/class-general-cleanup.php:3869
+#: includes/cleanup/class-general-cleanup.php:3911
 #, php-format
 msgid "Action Scheduler: removed %d finished entries."
 msgstr "Action Scheduler：已移除 %d 条已完成的条目。"
 
 #. translators: %s: number of Action Scheduler log rows deleted.
-#: includes/cleanup/class-general-cleanup.php:3878
+#: includes/cleanup/class-general-cleanup.php:3920
 #, php-format
 msgid "Action Scheduler: %s log rows deleted without a backup."
 msgstr "Action Scheduler：已删除 %s 行日志，未做备份。"
 
 #. translators: 1: plugin name, 2: log name (e.g. «404 log»), 3: rows deleted.
-#: includes/cleanup/class-general-cleanup.php:3907
+#: includes/cleanup/class-general-cleanup.php:3949
 #, php-format
 msgid "%1$s, %2$s: %3$s rows deleted without a backup."
 msgstr "%1$s，%2$s：已删除 %3$s 行（无备份）。"
 
 #. translators: %d: number of expired WooCommerce sessions removed.
-#: includes/cleanup/class-general-cleanup.php:3974
+#: includes/cleanup/class-general-cleanup.php:4016
 #, php-format
 msgid "WooCommerce: removed %d expired customer sessions."
 msgstr "WooCommerce：已移除 %d 个过期的客户会话。"
 
 #. translators: %d: number of orphaned product variations removed.
-#: includes/cleanup/class-general-cleanup.php:4056
+#: includes/cleanup/class-general-cleanup.php:4098
 #, php-format
 msgid "WooCommerce: removed %d orphaned product variations."
 msgstr "WooCommerce：已移除 %d 个孤立的商品变体。"
 
-#: includes/cleanup/class-general-cleanup.php:4102
+#: includes/cleanup/class-general-cleanup.php:4144
 msgid "Table optimization finished."
 msgstr "数据表优化完成。"
 
@@ -14105,7 +14127,7 @@ msgstr "Action Scheduler 日志清理"
 msgid "Post revision cleanup"
 msgstr "文章修订版本清理"
 
-#: includes/core-tweaks.php:74 includes/importers/importer.php:561
+#: includes/core-tweaks.php:74 includes/importers/importer.php:639
 #: includes/importers/source-xspeed.php:344
 msgid "Disable emojis"
 msgstr "停用表情符号"
@@ -14114,7 +14136,7 @@ msgstr "停用表情符号"
 msgid "Removes the emoji detection script, inline styles and DNS prefetch. Modern browsers render emoji natively."
 msgstr "移除表情符号检测脚本、内联样式和 DNS 预取。现代浏览器原生渲染表情符号。"
 
-#: includes/core-tweaks.php:79 includes/importers/importer.php:562
+#: includes/core-tweaks.php:79 includes/importers/importer.php:640
 msgid "Remove WordPress version meta"
 msgstr "移除 WordPress 版本元标签"
 
@@ -14122,7 +14144,7 @@ msgstr "移除 WordPress 版本元标签"
 msgid "Removes the generator meta tag that exposes your WordPress version in the page head and feeds."
 msgstr "移除在页头和订阅源中暴露你 WordPress 版本的 generator 元标签。"
 
-#: includes/core-tweaks.php:84 includes/importers/importer.php:563
+#: includes/core-tweaks.php:84 includes/importers/importer.php:641
 #: includes/importers/source-xspeed.php:348
 msgid "Remove RSD link"
 msgstr "移除 RSD 链接"
@@ -14131,7 +14153,7 @@ msgstr "移除 RSD 链接"
 msgid "Removes the Really Simple Discovery link, used only by some legacy remote-publishing clients."
 msgstr "移除 Really Simple Discovery 链接，仅由某些旧式远程发布客户端使用。"
 
-#: includes/core-tweaks.php:89 includes/importers/importer.php:564
+#: includes/core-tweaks.php:89 includes/importers/importer.php:642
 msgid "Remove WLW manifest link"
 msgstr "移除 WLW 清单链接"
 
@@ -14139,7 +14161,7 @@ msgstr "移除 WLW 清单链接"
 msgid "Removes the Windows Live Writer manifest link, for a long-discontinued desktop editor."
 msgstr "移除 Windows Live Writer 清单链接，对应一个早已停止维护的桌面编辑器。"
 
-#: includes/core-tweaks.php:94 includes/importers/importer.php:565
+#: includes/core-tweaks.php:94 includes/importers/importer.php:643
 msgid "Remove shortlink tag"
 msgstr "移除 shortlink 标签"
 
@@ -14147,7 +14169,7 @@ msgstr "移除 shortlink 标签"
 msgid "Removes the shortlink <link> in the head and its HTTP Link header."
 msgstr "移除页头中的 shortlink「<link>」及其 HTTP Link 头。"
 
-#: includes/core-tweaks.php:99 includes/importers/importer.php:566
+#: includes/core-tweaks.php:99 includes/importers/importer.php:644
 #: includes/importers/source-xspeed.php:352
 msgid "Disable self-pingbacks"
 msgstr "停用自我 pingback"
@@ -14156,7 +14178,7 @@ msgstr "停用自我 pingback"
 msgid "Stops WordPress from pinging your own site when you link to your own posts."
 msgstr "当你链接到自己的文章时，阻止 WordPress ping 你自己的站点。"
 
-#: includes/core-tweaks.php:105 includes/importers/importer.php:567
+#: includes/core-tweaks.php:105 includes/importers/importer.php:645
 #: includes/importers/source-perfmatters.php:88
 #: includes/importers/source-xspeed.php:347
 msgid "Remove jQuery Migrate"
@@ -14166,7 +14188,7 @@ msgstr "移除 jQuery Migrate"
 msgid "Drops the jquery-migrate compatibility script on the front end. Disable if an old theme or plugin misbehaves."
 msgstr "在前端移除 jquery-migrate 兼容脚本。如果旧主题或插件出现异常，请停用此项。"
 
-#: includes/core-tweaks.php:110 includes/importers/importer.php:568
+#: includes/core-tweaks.php:110 includes/importers/importer.php:646
 msgid "Remove Dashicons on the front end"
 msgstr "在前端移除 Dashicons"
 
@@ -14174,7 +14196,7 @@ msgstr "在前端移除 Dashicons"
 msgid "Dequeues the Dashicons icon font for logged-out visitors. Kept for logged-in users (admin bar needs it)."
 msgstr "为未登录访客移除 Dashicons 图标字体。已登录用户仍保留（管理工具栏需要它）。"
 
-#: includes/core-tweaks.php:115 includes/importers/importer.php:569
+#: includes/core-tweaks.php:115 includes/importers/importer.php:647
 msgid "Disable oEmbed extras"
 msgstr "停用 oEmbed 附加项"
 
@@ -14190,7 +14212,7 @@ msgstr "停用远程区块样板"
 msgid "Stops the block editor from fetching the remote pattern directory from WordPress.org."
 msgstr "阻止区块编辑器从 WordPress.org 获取远程样板目录。"
 
-#: includes/core-tweaks.php:125 includes/importers/importer.php:570
+#: includes/core-tweaks.php:125 includes/importers/importer.php:648
 msgid "Remove REST API head links"
 msgstr "移除页头中的 REST API 链接"
 
@@ -14198,7 +14220,7 @@ msgstr "移除页头中的 REST API 链接"
 msgid "Removes the REST API discovery <link> and Link header from the front end. The REST API keeps working."
 msgstr "从前端移除 REST API 发现「<link>」和 Link 头。REST API 仍可正常工作。"
 
-#: includes/core-tweaks.php:130 includes/importers/importer.php:571
+#: includes/core-tweaks.php:130 includes/importers/importer.php:649
 msgid "Load WooCommerce cart fragments only with a cart"
 msgstr "仅在有购物车时加载 WooCommerce 购物车片段"
 
@@ -14393,167 +14415,199 @@ msgid "This site shares the media library of the main site: its images are optim
 msgstr "此站点共享主站点的媒体库：其图片由主站点进行优化。"
 
 #. translators: %s: the other plugin's setting, e.g. "Preload cache".
-#: includes/importers/importer.php:230
+#: includes/importers/importer.php:308
 #, php-format
 msgid "%s: not imported, this edition of WPOptimizing does not have it."
 msgstr "%s：未导入，此版本的 WPOptimizing 不具备该功能。"
 
 #. translators: %d: number of seconds.
-#: includes/importers/importer.php:489
+#: includes/importers/importer.php:567
 #, php-format
 msgid "%d second"
 msgid_plural "%d seconds"
 msgstr[0] "%d 秒"
 
 #. translators: 1: number of rules, 2: some of them.
-#: includes/importers/importer.php:503
+#: includes/importers/importer.php:581
 #, php-format
 msgid "%1$d rule: %2$s"
 msgid_plural "%1$d rules: %2$s"
 msgstr[0] "%1$d 条规则：%2$s"
 
-#: includes/importers/importer.php:506
+#: includes/importers/importer.php:584
 msgid "On"
 msgstr "开"
 
-#: includes/importers/importer.php:550 includes/importers/importer.php:553
-#: includes/importers/importer.php:559
+#: includes/importers/importer.php:628 includes/importers/importer.php:631
+#: includes/importers/importer.php:637
 #: includes/importers/source-litespeed.php:394
 #: includes/importers/source-speedycache.php:310
 #: includes/importers/source-xspeed.php:453
 msgid "Host"
 msgstr "主机"
 
-#: includes/importers/importer.php:551 includes/importers/importer.php:554
+#: includes/importers/importer.php:629 includes/importers/importer.php:632
 #: includes/importers/source-litespeed.php:397
 #: includes/importers/source-speedycache.php:313
 #: includes/importers/source-xspeed.php:456
 msgid "Port"
 msgstr "端口"
 
-#: includes/importers/importer.php:609
+#: includes/importers/importer.php:686
+msgid "Width"
+msgstr "宽度"
+
+#: includes/importers/importer.php:687
+msgid "Height"
+msgstr "高度"
+
+#: includes/importers/importer.php:688
 msgid "Scale down oversized uploads to the max dimensions — the full-size original is preserved"
 msgstr "将过大的上传缩小到最大尺寸——保留全尺寸原图"
 
-#: includes/importers/importer.php:638
+#: includes/importers/importer.php:717
 msgid "Its settings have nothing WPOptimizing can bring over."
 msgstr "其设置中没有 WPOptimizing 可以导入的内容。"
 
 #. translators: %d: number of settings.
-#: includes/importers/importer.php:644
+#: includes/importers/importer.php:723
 #, php-format
 msgid "%d setting would be imported"
 msgid_plural "%d settings would be imported"
 msgstr[0] "将导入 %d 项设置"
 
-#: includes/importers/importer.php:649
+#: includes/importers/importer.php:728
 msgid "In the other plugin"
 msgstr "在另一个插件中"
 
 #. translators: %s: the other plugin's name.
-#: includes/importers/importer.php:651
+#: includes/importers/importer.php:730
 #, php-format
 msgid "In %s"
 msgstr "在 %s 中"
 
-#: includes/importers/importer.php:655
+#: includes/importers/importer.php:734
 msgid "In WPOptimizing"
 msgstr "在 WPOptimizing 中"
 
 #. translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»).
-#: includes/importers/importer.php:789
+#: includes/importers/importer.php:925
 #, php-format
 msgid "%s has been deactivated (not deleted): you can switch it on again from Plugins."
 msgid_plural "%s have been deactivated (not deleted): you can switch them on again from Plugins."
 msgstr[0] "%s 已停用（未删除）：你可以在“插件”中重新启用。"
 
 #. translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»).
-#: includes/importers/importer.php:1173
+#: includes/importers/importer.php:1311
 #, php-format
 msgid "Settings imported from %s. You can undo the import in Settings."
 msgstr "已从 %s 导入设置。你可以在“设置”中撤销此次导入。"
 
 #. translators: %s: plugin name.
-#: includes/importers/importer.php:1183
+#: includes/importers/importer.php:1321
 #, php-format
 msgid "%s was not deactivated: only a network administrator can do it, because it is active for the whole network."
 msgstr "%s 未被停用：它在整个网络中处于启用状态，只有网络管理员才能停用它。"
 
-#: includes/importers/importer.php:1189
+#: includes/importers/importer.php:1327
 msgid "What it left in .htaccess, wp-config.php or wp-content, and switching the WPOptimizing page cache on, are for whoever manages the network: Speed › Cache."
 msgstr "移除它在 .htaccess、wp-config.php 或 wp-content 中留下的内容并启用 WPOptimizing 页面缓存，需要由管理网络的人来做：“速度 › 缓存”。"
 
-#: includes/importers/importer.php:1258
+#: includes/importers/importer.php:1396
 msgid "What the old plugin left behind (rules in .htaccess, its advanced-cache.php, a WP_CACHE line) has been removed; the previous files are in Backups."
 msgstr "已移除旧插件留下的内容（.htaccess 中的规则、它的 advanced-cache.php、一行 WP_CACHE）；之前的文件在“备份”中。"
 
-#: includes/importers/importer.php:1259
+#: includes/importers/importer.php:1397
 msgid "Part of what the old plugin left behind could not be removed (a file not writable, or its backup failed), so it was left as it was: see Speed › Cache."
 msgstr "旧插件留下的部分内容无法移除（文件不可写，或备份失败），因此保持原样：请查看“速度 › 缓存”。"
 
-#: includes/importers/importer.php:1266
+#: includes/importers/importer.php:1404
 msgid "Its cache folders are being deleted; the largest ones go on in the background."
 msgstr "正在删除其缓存文件夹；较大的文件夹将在后台继续删除。"
 
-#: includes/importers/importer.php:1267
+#: includes/importers/importer.php:1405
 msgid "Its cache folders have been deleted."
 msgstr "其缓存文件夹已删除。"
 
-#: includes/importers/importer.php:1288
+#: includes/importers/importer.php:1426
 msgid "that site has no Pro license"
 msgstr "该站点没有 Pro 许可证"
 
 #. translators: %d: number of sites.
-#: includes/importers/importer.php:1296
+#: includes/importers/importer.php:1434
 #, php-format
 msgid "The old plugin was serving the pages, so the WPOptimizing page cache has been switched on in its place on %d site."
 msgid_plural "The old plugin was serving the pages, so the WPOptimizing page cache has been switched on in its place on %d sites."
 msgstr[0] "旧插件原本在提供页面，因此已在 %d 个站点上改为启用 WPOptimizing 页面缓存。"
 
-#: includes/importers/importer.php:1297
+#: includes/importers/importer.php:1435
 msgid "The old plugin was serving your pages, so the WPOptimizing page cache has been switched on in its place."
 msgstr "旧插件原本在提供你的页面，因此已改为启用 WPOptimizing 页面缓存。"
 
 #. translators: %s: reason code(s).
-#: includes/importers/importer.php:1301
+#: includes/importers/importer.php:1439
 #, php-format
 msgid "The WPOptimizing page cache could not be switched on in place of the old plugin (%s): see Speed › Cache."
 msgstr "无法启用 WPOptimizing 页面缓存来替代旧插件（%s）：请查看“速度 › 缓存”。"
 
 #. translators: 1: setting name, 2: list of patterns.
-#: includes/importers/importer.php:1497
+#: includes/importers/importer.php:1635
 #, php-format
 msgid "%1$s: these patterns use wildcards or regular expressions in the middle, which WPOptimizing does not read, so they were not imported. Add them again as plain text: %2$s"
 msgstr "%1$s：这些模式中间包含通配符或正则表达式，WPOptimizing 不读取这些内容，因此未导入。请以纯文本形式重新添加：%2$s"
 
-#: includes/importers/importer.php:1579
+#: includes/importers/importer.php:1717
 msgid "Page lifetime: the other plugin kept pages for longer than 12 hours (or for ever). Forms and «add to cart» buttons stop working on pages that old, so it was set to 10 hours."
 msgstr "页面有效期：另一个插件将页面保留超过 12 小时（或永久）。在这么旧的页面上，表单和“加入购物车”按钮会失效，因此已设置为 10 小时。"
 
 #. translators: 1: whole hours set, 2: minutes the other plugin used.
-#: includes/importers/importer.php:1587
+#: includes/importers/importer.php:1725
 #, php-format
 msgid "Page lifetime: WPOptimizing keeps pages for whole hours, from 1 to 12, so the other plugin's %2$d minutes became %1$d hour."
 msgid_plural "Page lifetime: WPOptimizing keeps pages for whole hours, from 1 to 12, so the other plugin's %2$d minutes became %1$d hours."
 msgstr[0] "页面有效期：WPOptimizing 按整小时（1 到 12 小时）保留页面，因此另一个插件的 %2$d 分钟已改为 %1$d 小时。"
 
 #. translators: %s: the setting's name in the other plugin.
-#: includes/importers/importer.php:1629
+#: includes/importers/importer.php:1767
 #, php-format
 msgid "%s: one area could not be copied as it was. WPOptimizing never switches the Heartbeat off in the editor, where it autosaves drafts and keeps the edit lock, and keeps intervals between 15 seconds and 120 (editor) or 300 (elsewhere); the nearest of those was set. Check Performance › Server."
 msgstr "%s：有一个区域无法原样复制。WPOptimizing 在编辑器中从不关闭 Heartbeat（它在那里自动保存草稿并维持编辑锁定），并将间隔保持在 15 秒到 120 秒（编辑器）或 300 秒（其他区域）之间；已设为其中最接近的值。请检查“性能 › 服务器”。"
 
 #. translators: 1: the setting's name in the other plugin, 2: the entries left out.
-#: includes/importers/importer.php:1674
+#: includes/importers/importer.php:1812
 #, php-format
 msgid "%1$s: WPOptimizing excludes images by a part of their class or file name; these entries name another attribute and were not imported: %2$s"
 msgstr "%1$s：WPOptimizing 按类名或文件名的一部分来排除图片；这些条目指向其他属性，未导入：%2$s"
 
 #. translators: 1: the setting's name in the other plugin, 2: the CDN host.
-#: includes/importers/importer.php:1806
+#: includes/importers/importer.php:1944
 #, php-format
 msgid "%1$s: not switched on. The other plugin sent only some files to %2$s (by folder, file type or exclusion list), and WPOptimizing's CDN cannot be limited that way. If that host can serve every static file of the site, set it up in WPOptimizing's CDN settings."
 msgstr "%1$s：未启用。另一个插件只将部分文件发送到 %2$s（按文件夹、文件类型或排除列表），而 WPOptimizing 的 CDN 无法这样限制。如果该主机能够提供站点的所有静态文件，请在 WPOptimizing 的 CDN 设置中进行配置。"
+
+#. translators: %s: the setting's name in the other plugin.
+#: includes/importers/importer.php:1980
+#, php-format
+msgid "%s: the other plugin waited for the visitor to interact, however long it took. WPOptimizing always runs the delayed scripts after a while, 60 seconds at most, so it was set to 60."
+msgstr "%s：另一个插件会一直等待访客交互，无论多久。WPOptimizing 总会在一段时间后运行延迟的脚本，最长 60 秒，因此已设为 60。"
+
+#. translators: 1: the setting's name in the other plugin, 2: the entries left out.
+#: includes/importers/importer.php:2024
+#, php-format
+msgid "%1$s: WPOptimizing compares a part of the handle or of the address, not patterns; these entries were not imported: %2$s"
+msgstr "%1$s：WPOptimizing 比较的是句柄或地址的一部分，而不是模式；以下条目未导入：%2$s"
+
+#. translators: %s: plugin name.
+#: includes/importers/importer.php:2047
+#, php-format
+msgid "%s: the images it already optimized stay as they are. WPOptimizing serves the WebP and AVIF copies saved next to each image (photo.jpg.webp or photo.webp) and does not find those kept elsewhere: check Media › Images and generate the ones missing."
+msgstr "%s：它已优化的图片保持不变。WPOptimizing 提供保存在每张图片旁边的 WebP 和 AVIF 副本（photo.jpg.webp 或 photo.webp），找不到存放在别处的副本：请查看「媒体 › 图片」并生成缺少的副本。"
+
+#. translators: %s: plugin name.
+#: includes/importers/importer.php:2057
+#, php-format
+msgid "%s: it optimized new images in its online service. WPOptimizing does it on your own server, without quotas or keys, so its API key was not copied."
+msgstr "%s：它在其在线服务中优化新图片。WPOptimizing 在您自己的服务器上完成，没有配额也无需密钥，因此未复制其 API 密钥。"
 
 #: includes/importers/source-asset-cleanup.php:170
 msgid "CSS/JS rule delivery: Asset CleanUp's rules were paused, so they were not imported."
@@ -14608,6 +14662,7 @@ msgstr "合并 JavaScript 文件"
 #: includes/importers/source-autoptimize.php:95
 #: includes/importers/source-breeze.php:157
 #: includes/importers/source-comet-cache.php:132
+#: includes/importers/source-fast-velocity-minify.php:76
 #: includes/importers/source-hummingbird.php:142
 #: includes/importers/source-litespeed.php:244
 #: includes/importers/source-powered-cache.php:171
@@ -14683,6 +14738,7 @@ msgstr "从源头停止加载 Google 托管的字体"
 #: includes/importers/source-asset-cleanup.php:276
 #: includes/importers/source-breeze.php:288
 #: includes/importers/source-comet-cache.php:186
+#: includes/importers/source-flying-scripts.php:58
 #: includes/importers/source-flyingpress.php:319
 #: includes/importers/source-jetpack-boost.php:154
 #: includes/importers/source-perfmatters.php:377
@@ -14753,7 +14809,9 @@ msgid "Optimize HTML Code?"
 msgstr "优化 HTML 代码？"
 
 #. translators: %s: setting name in the other plugin.
+#. translators: %s: the setting's name in the other plugin.
 #: includes/importers/source-autoptimize.php:143
+#: includes/importers/source-fast-velocity-minify.php:108
 #: includes/importers/source-wp-optimize.php:194
 #, php-format
 msgid "%s: not imported. It only applied to the files the other plugin optimized, while WPOptimizing's CDN rewrites every static file; set it up yourself if your CDN serves them all."
@@ -14834,6 +14892,8 @@ msgstr "延迟加载图片？"
 
 #. translators: %s: setting name in the other plugin.
 #: includes/importers/source-autoptimize.php:187
+#: includes/importers/source-wp-smushit.php:71
+#: includes/importers/source-wp-smushit.php:73
 msgid "Lazy-load exclusions"
 msgstr "延迟加载排除项"
 
@@ -14880,6 +14940,7 @@ msgstr "缓存查询字符串"
 #. translators: %s: the setting's name in the other plugin.
 #. translators: %s: the other plugin's setting.
 #: includes/importers/source-breeze.php:111
+#: includes/importers/source-cachify.php:63
 #: includes/importers/source-comet-cache.php:112
 #: includes/importers/source-flyingpress.php:86
 #: includes/importers/source-litespeed.php:173
@@ -14994,9 +15055,11 @@ msgstr "不延迟的脚本列表"
 
 #. translators: %s: the setting's name in the other plugin.
 #: includes/importers/source-breeze.php:198
+#: includes/importers/source-debloat.php:87
 #: includes/importers/source-flyingpress.php:142
 #: includes/importers/source-perfmatters.php:190
 #: includes/importers/source-speedycache.php:221
+#: includes/importers/source-wp-meteor.php:45
 #: includes/importers/source-xspeed.php:251
 #, php-format
 msgid "%s: imported with «Test mode: apply only for logged-in administrators» on, because delaying every script can break menus, sliders and carts. Check your key pages, then switch test mode off in Delay JavaScript."
@@ -15101,11 +15164,13 @@ msgstr "查询字符串"
 
 #. translators: 1: the setting's name in the other plugin, 2: list of post IDs.
 #: includes/importers/source-cache-enabler.php:85
+#: includes/importers/source-cachify.php:52
 #, php-format
 msgid "%1$s (%2$s): not imported; WPOptimizing excludes pages by their address. Add those pages' paths to «Never cache these URL paths»."
 msgstr "%1$s（%2$s）：未导入；WPOptimizing 按地址排除页面。请将这些页面的路径添加到“绝不缓存这些 URL 路径”。"
 
 #: includes/importers/source-cache-enabler.php:86
+#: includes/importers/source-cachify.php:53
 msgid "Post IDs"
 msgstr "文章 ID"
 
@@ -15116,6 +15181,26 @@ msgstr "创建支持 WebP 的缓存版本：未开启。Cache Enabler 只是指�
 #: includes/importers/source-cache-enabler.php:98
 msgid "Clearing: not needed. WPOptimizing clears the pages each change affects on its own, and the whole cache when plugins or the theme change."
 msgstr "清除：无需设置。WPOptimizing 会自动清除每次更改所影响的页面，并在插件或主题变化时清除整个缓存。"
+
+#: includes/importers/source-cachify.php:38
+msgid "Cache expiration"
+msgstr "缓存过期"
+
+#: includes/importers/source-cachify.php:41
+msgid "Cache minify"
+msgstr "缓存压缩"
+
+#: includes/importers/source-cachify.php:45
+msgid "Browser User Agents"
+msgstr "浏览器用户代理"
+
+#. translators: %s: the setting's name in the other plugin.
+#. translators: %s: the other plugin's setting.
+#: includes/importers/source-cachify.php:64
+#: includes/importers/source-speedycache.php:102
+#: includes/importers/source-wp-fastest-cache.php:173
+msgid "Logged-in Users"
+msgstr "已登录用户"
 
 #: includes/importers/source-comet-cache.php:63
 msgid "Enable/Disable"
@@ -15206,6 +15291,170 @@ msgstr "为 RSS、RDF、Atom 订阅源启用缓存？"
 msgid "Caching Enabled for GET (Query String) Requests?"
 msgstr "为 GET（查询字符串）请求启用缓存？"
 
+#: includes/importers/source-debloat.php:50
+#: includes/importers/source-debloat.php:56
+msgid "Exclude Styles"
+msgstr "排除样式"
+
+#: includes/importers/source-debloat.php:59
+#: includes/importers/source-powered-cache.php:144
+#: includes/importers/source-xspeed.php:229
+msgid "Defer JavaScript"
+msgstr "推迟 JavaScript"
+
+#: includes/importers/source-debloat.php:60
+#: includes/importers/source-debloat.php:62
+#: includes/importers/source-perfmatters.php:164
+msgid "Excluded from Deferral"
+msgstr "不推迟的脚本"
+
+#: includes/importers/source-debloat.php:67
+#: includes/importers/source-debloat.php:72
+#: includes/importers/source-perfmatters.php:179
+msgid "Delayed Scripts"
+msgstr "延迟的脚本"
+
+#: includes/importers/source-debloat.php:70
+#: includes/importers/source-debloat.php:82
+#: includes/importers/source-debloat.php:88
+#: includes/importers/source-perfmatters.php:191
+msgid "Delay All Scripts"
+msgstr "延迟所有脚本"
+
+#: includes/importers/source-debloat.php:76
+msgid "Maximum Delay (in seconds)"
+msgstr "最大延迟（秒）"
+
+#: includes/importers/source-debloat.php:77
+#: includes/importers/source-debloat.php:79
+#: includes/importers/source-perfmatters.php:182
+msgid "Excluded from Delay"
+msgstr "不延迟执行的脚本"
+
+#. translators: %s: the setting's name in the other plugin.
+#: includes/importers/source-debloat.php:98
+#: includes/importers/source-flyingpress.php:105
+#: includes/importers/source-perfmatters.php:213
+#: includes/importers/source-super-page-cache.php:209
+#, php-format
+msgid "%s: not imported. WPOptimizing generates critical CSS on your server instead of removing unused CSS."
+msgstr "%s：未导入。WPOptimizing 会在你的服务器上生成关键 CSS，而不是移除未使用的 CSS。"
+
+#. translators: %s: setting name in the other plugin.
+#. translators: %s: the setting's name in the other plugin.
+#: includes/importers/source-debloat.php:99
+#: includes/importers/source-flyingpress.php:106
+#: includes/importers/source-perfmatters.php:214
+#: includes/importers/source-powered-cache.php:180
+#: includes/importers/source-super-page-cache.php:209
+msgid "Remove Unused CSS"
+msgstr "移除未使用的 CSS"
+
+#: includes/importers/source-ewww-image-optimizer.php:42
+#: includes/importers/source-shortpixel-image-optimiser.php:37
+msgid "Optimize media on upload"
+msgstr "上传时优化媒体"
+
+#: includes/importers/source-ewww-image-optimizer.php:44
+#: includes/importers/source-ewww-image-optimizer.php:48
+msgid "WebP Conversion"
+msgstr "WebP 转换"
+
+#: includes/importers/source-ewww-image-optimizer.php:55
+#: includes/importers/source-imagify.php:43
+#: includes/importers/source-shortpixel-image-optimiser.php:48
+#: includes/importers/source-wp-smushit.php:60
+msgid "Resize larger images"
+msgstr "调整较大图片的尺寸"
+
+#: includes/importers/source-ewww-image-optimizer.php:59
+#: includes/importers/source-powered-cache.php:191
+#: includes/importers/source-speedycache.php:245
+#: includes/importers/source-speedycache.php:246
+#: includes/importers/source-speedycache.php:249
+#: includes/importers/source-speedycache.php:251
+#: includes/importers/source-super-page-cache.php:145
+#: includes/importers/source-wp-fastest-cache.php:254
+#: includes/importers/source-wp-smushit.php:66
+msgid "Lazy Load"
+msgstr "延迟加载"
+
+#: includes/importers/source-fast-velocity-minify.php:47
+#: includes/importers/source-powered-cache.php:176
+#: includes/importers/source-speedycache.php:93
+#: includes/importers/source-super-page-cache.php:118
+#: includes/importers/source-swift.php:98
+#: includes/importers/source-wp-fastest-cache.php:310
+#: includes/importers/source-xspeed.php:223
+msgid "Minify HTML"
+msgstr "压缩 HTML"
+
+#: includes/importers/source-fast-velocity-minify.php:50
+#: includes/importers/source-flyingpress.php:196
+#: includes/importers/source-perfmatters.php:84
+#: includes/importers/source-siteground.php:209
+#: includes/importers/source-speedycache.php:229
+#: includes/importers/source-swift.php:181
+#: includes/importers/source-wp-fastest-cache.php:313
+msgid "Disable Emojis"
+msgstr "禁用表情符号"
+
+#: includes/importers/source-fast-velocity-minify.php:54
+msgid "Header cleanup"
+msgstr "清理页头"
+
+#: includes/importers/source-fast-velocity-minify.php:69
+#: includes/importers/source-perfmatters.php:206
+msgid "Excluded from Minification"
+msgstr "不压缩的文件"
+
+#: includes/importers/source-fast-velocity-minify.php:77
+msgid "Combine CSS and JavaScript files"
+msgstr "合并 CSS 和 JavaScript 文件"
+
+#: includes/importers/source-fast-velocity-minify.php:85
+msgid "Load CSS files asynchronously"
+msgstr "异步加载 CSS 文件"
+
+#: includes/importers/source-fast-velocity-minify.php:86
+msgid "Defer JavaScript files"
+msgstr "推迟 JavaScript 文件"
+
+#: includes/importers/source-fast-velocity-minify.php:87
+msgid "Delay third-party scripts"
+msgstr "延迟第三方脚本"
+
+#. translators: %s: list of settings in the other plugin.
+#: includes/importers/source-fast-velocity-minify.php:98
+#, php-format
+msgid "%s: not imported. The other plugin does it only with the files listed one by one; WPOptimizing does it with every file except the ones you exclude. Switch it on in Performance if you want it."
+msgstr "%s：未导入。另一个插件只对逐个列出的文件执行此操作；WPOptimizing 对除您排除的文件以外的所有文件执行。如有需要，请在「性能」中开启。"
+
+#. translators: %s: the other plugin's setting.
+#: includes/importers/source-fast-velocity-minify.php:109
+#: includes/importers/source-flyingpress.php:241
+#: includes/importers/source-litespeed.php:343
+#: includes/importers/source-litespeed.php:349
+#: includes/importers/source-perfmatters.php:313
+#: includes/importers/source-speedycache.php:290
+#: includes/importers/source-xspeed.php:440
+msgid "CDN URL"
+msgstr "CDN URL"
+
+#: includes/importers/source-flying-scripts.php:47
+#: includes/importers/source-flying-scripts.php:48
+#: includes/importers/source-flying-scripts.php:49
+msgid "Include Keywords"
+msgstr "包含关键词"
+
+#: includes/importers/source-flying-scripts.php:50
+msgid "Timeout"
+msgstr "超时"
+
+#: includes/importers/source-flying-scripts.php:59
+msgid "Disable on pages"
+msgstr "在页面上禁用"
+
 #: includes/importers/source-flyingpress.php:65
 msgid "Auto-refresh Cache"
 msgstr "自动刷新缓存"
@@ -15238,23 +15487,6 @@ msgstr "悬停时预加载链接"
 #: includes/importers/source-flyingpress.php:98
 msgid "Minify CSS and JavaScript"
 msgstr "压缩 CSS 和 JavaScript"
-
-#. translators: %s: the setting's name in the other plugin.
-#: includes/importers/source-flyingpress.php:105
-#: includes/importers/source-perfmatters.php:213
-#: includes/importers/source-super-page-cache.php:209
-#, php-format
-msgid "%s: not imported. WPOptimizing generates critical CSS on your server instead of removing unused CSS."
-msgstr "%s：未导入。WPOptimizing 会在你的服务器上生成关键 CSS，而不是移除未使用的 CSS。"
-
-#. translators: %s: setting name in the other plugin.
-#. translators: %s: the setting's name in the other plugin.
-#: includes/importers/source-flyingpress.php:106
-#: includes/importers/source-perfmatters.php:214
-#: includes/importers/source-powered-cache.php:180
-#: includes/importers/source-super-page-cache.php:209
-msgid "Remove Unused CSS"
-msgstr "移除未使用的 CSS"
 
 #: includes/importers/source-flyingpress.php:134
 msgid "Delay Specific Scripts on Interaction"
@@ -15320,15 +15552,6 @@ msgstr "禁用 XML-RPC"
 msgid "Disable RSS Feed"
 msgstr "禁用 RSS 订阅源"
 
-#: includes/importers/source-flyingpress.php:196
-#: includes/importers/source-perfmatters.php:84
-#: includes/importers/source-siteground.php:209
-#: includes/importers/source-speedycache.php:229
-#: includes/importers/source-swift.php:181
-#: includes/importers/source-wp-fastest-cache.php:313
-msgid "Disable Emojis"
-msgstr "禁用表情符号"
-
 #: includes/importers/source-flyingpress.php:197
 msgid "Remove Dashicons"
 msgstr "移除 Dashicons"
@@ -15373,16 +15596,6 @@ msgstr "%s：另一个插件会阻止 WordPress 保留更多修订版本；WPOpt
 #: includes/importers/source-xspeed.php:439
 msgid "Enable CDN"
 msgstr "启用 CDN"
-
-#. translators: %s: the other plugin's setting.
-#: includes/importers/source-flyingpress.php:241
-#: includes/importers/source-litespeed.php:343
-#: includes/importers/source-litespeed.php:349
-#: includes/importers/source-perfmatters.php:313
-#: includes/importers/source-speedycache.php:290
-#: includes/importers/source-xspeed.php:440
-msgid "CDN URL"
-msgstr "CDN URL"
 
 #: includes/importers/source-flyingpress.php:244
 msgid "FlyingCDN: FlyingPress's own paid CDN, not imported. If you keep it, enter its address as the CDN host in WPOptimizing."
@@ -15432,6 +15645,7 @@ msgstr "%s：另一个插件会删除所有修订版本；WPOptimizing 会按“
 
 #. translators: %s: the setting's name in the other plugin.
 #: includes/importers/source-flyingpress.php:308
+#: includes/importers/source-sqlite-object-cache.php:44
 #, php-format
 msgid "%s: not switched on by the import. Deactivate the other plugin first, then switch it on in Cache › Object cache."
 msgstr "%s：导入不会开启它。请先停用另一个插件，然后在“缓存 › 对象缓存”中开启。"
@@ -15443,15 +15657,21 @@ msgstr "%s：导入不会开启它。请先停用另一个插件，然后在“�
 #: includes/importers/source-speedycache.php:308
 #: includes/importers/source-speedycache.php:316
 #: includes/importers/source-speedycache.php:321
+#: includes/importers/source-sqlite-object-cache.php:45
 #: includes/importers/source-w3tc.php:365
 #: includes/importers/source-w3tc.php:369
 #: includes/importers/source-w3tc.php:370
 #: includes/importers/source-w3tc.php:373
 #: includes/importers/source-w3tc.php:378
+#: includes/importers/source-wp-redis.php:68
 #: includes/importers/source-xspeed.php:451
 #: includes/importers/source-xspeed.php:464
 msgid "Object Cache"
 msgstr "对象缓存"
+
+#: includes/importers/source-heartbeat-control.php:50
+msgid "Heartbeat Behavior"
+msgstr "Heartbeat 行为"
 
 #: includes/importers/source-hummingbird.php:83
 msgid "Clear cache at set intervals"
@@ -15603,6 +15823,22 @@ msgstr "%s：WPMU DEV 自有的 CDN，未导入。"
 msgid "Cloudflare: the credentials %s keeps are not copied. Connect Cloudflare in Cache › Cloudflare with an API token."
 msgstr "Cloudflare：%s 保存的凭据不会被复制。请在“缓存 › Cloudflare”中使用 API 令牌连接 Cloudflare。"
 
+#: includes/importers/source-imagify.php:37
+msgid "Auto-Optimize images on upload"
+msgstr "上传时自动优化图片"
+
+#: includes/importers/source-imagify.php:39
+#: includes/importers/source-shortpixel-image-optimiser.php:39
+#: includes/importers/source-wp-smushit.php:50
+#: includes/importers/source-wp-smushit.php:52
+msgid "Next-Gen image format"
+msgstr "新一代图片格式"
+
+#: includes/importers/source-imagify.php:46
+#: includes/importers/source-shortpixel-image-optimiser.php:53
+msgid "Display images in Next-Gen format on the site"
+msgstr "在网站上以新一代格式显示图片"
+
 #: includes/importers/source-jetpack-boost.php:85
 #: includes/importers/source-jetpack-boost.php:88
 msgid "Cache Site Pages"
@@ -15662,6 +15898,10 @@ msgstr "图片 CDN：未导入；这是 Jetpack 自己的图片服务。WPOptimi
 #: includes/importers/source-jetpack-boost.php:147
 msgid "Prerender Cornerstone Pages"
 msgstr "预渲染核心页面"
+
+#: includes/importers/source-lazy-load-for-videos.php:41
+msgid "Lazy Load for YouTube and Vimeo"
+msgstr "YouTube 和 Vimeo 延迟加载"
 
 #: includes/importers/source-litespeed.php:150
 msgid "This site runs on a LiteSpeed web server, which serves LiteSpeed Cache's page cache before WordPress even loads. Its page cache settings were imported, but the WPOptimizing page cache stays off: switch LiteSpeed Cache's page cache off before you turn it on."
@@ -15874,9 +16114,11 @@ msgid "Redis Database ID"
 msgstr "Redis 数据库 ID"
 
 #. translators: %s: the other plugin's setting.
+#. translators: %s: the setting's name in the other plugin.
 #: includes/importers/source-litespeed.php:405
 #: includes/importers/source-speedycache.php:321
 #: includes/importers/source-w3tc.php:378
+#: includes/importers/source-wp-redis.php:67
 #: includes/importers/source-xspeed.php:464
 #, php-format
 msgid "%s: the connection was imported, but not switched on and without any password. If the server needs one, type it again in Cache › Object cache."
@@ -15988,30 +16230,10 @@ msgstr "Heartbeat 频率"
 msgid "Defer Javascript"
 msgstr "推迟 JavaScript"
 
-#: includes/importers/source-perfmatters.php:164
-msgid "Excluded from Deferral"
-msgstr "不推迟的脚本"
-
 #: includes/importers/source-perfmatters.php:177
 #: includes/importers/source-perfmatters.php:185
 msgid "Delay Behavior"
 msgstr "延迟方式"
-
-#: includes/importers/source-perfmatters.php:179
-msgid "Delayed Scripts"
-msgstr "延迟的脚本"
-
-#: includes/importers/source-perfmatters.php:182
-msgid "Excluded from Delay"
-msgstr "不延迟执行的脚本"
-
-#: includes/importers/source-perfmatters.php:191
-msgid "Delay All Scripts"
-msgstr "延迟所有脚本"
-
-#: includes/importers/source-perfmatters.php:206
-msgid "Excluded from Minification"
-msgstr "不压缩的文件"
 
 #: includes/importers/source-perfmatters.php:219
 msgid "Add Header Code, Add Body Code, Add Footer Code: code snippets are not imported. If you still need them, move them to your theme or to a code snippets plugin before deactivating Perfmatters."
@@ -16210,11 +16432,6 @@ msgstr "排除的 CSS 文件"
 msgid "Excluded JavaScript Files"
 msgstr "排除的 JavaScript 文件"
 
-#: includes/importers/source-powered-cache.php:144
-#: includes/importers/source-xspeed.php:229
-msgid "Defer JavaScript"
-msgstr "推迟 JavaScript"
-
 #: includes/importers/source-powered-cache.php:145
 #: includes/importers/source-powered-cache.php:147
 msgid "Defer JavaScript Exclusions"
@@ -16236,25 +16453,6 @@ msgstr "后备关键 CSS"
 #: includes/importers/source-powered-cache.php:166
 msgid "Combine JavaScript"
 msgstr "合并 JavaScript"
-
-#: includes/importers/source-powered-cache.php:176
-#: includes/importers/source-speedycache.php:93
-#: includes/importers/source-super-page-cache.php:118
-#: includes/importers/source-swift.php:98
-#: includes/importers/source-wp-fastest-cache.php:310
-#: includes/importers/source-xspeed.php:223
-msgid "Minify HTML"
-msgstr "压缩 HTML"
-
-#: includes/importers/source-powered-cache.php:191
-#: includes/importers/source-speedycache.php:245
-#: includes/importers/source-speedycache.php:246
-#: includes/importers/source-speedycache.php:249
-#: includes/importers/source-speedycache.php:251
-#: includes/importers/source-super-page-cache.php:145
-#: includes/importers/source-wp-fastest-cache.php:254
-msgid "Lazy Load"
-msgstr "延迟加载"
 
 #: includes/importers/source-powered-cache.php:192
 msgid "YouTube Embeds"
@@ -16335,6 +16533,58 @@ msgstr "WP_REDIS_SCHEME“tls”：WPOptimizing 也会按 wp-config.php 的设�
 #: includes/importers/source-redis-cache.php:94
 msgid "Redis Object Cache: WPOptimizing reads the WP_REDIS_* constants of wp-config.php first, password included, so they keep working. After deactivating Redis Object Cache, install WPOptimizing's object cache in Cache › Object cache: its drop-in is not replaced by an import."
 msgstr "Redis Object Cache：WPOptimizing 会优先读取 wp-config.php 中的 WP_REDIS_* 常量（包括密码），因此它们会继续生效。停用 Redis Object Cache 后，请在 缓存 › 对象缓存 中安装 WPOptimizing 的对象缓存：导入不会替换其 drop-in。"
+
+#: includes/importers/source-rvg-optimize-database.php:40
+msgid "Scheduler"
+msgstr "计划程序"
+
+#: includes/importers/source-rvg-optimize-database.php:42
+msgid "Optimize Database"
+msgstr "优化数据库"
+
+#: includes/importers/source-rvg-optimize-database.php:44
+msgid "Delete trashed items"
+msgstr "删除回收站中的项目"
+
+#: includes/importers/source-rvg-optimize-database.php:45
+msgid "Delete spammed items"
+msgstr "删除垃圾项目"
+
+#: includes/importers/source-rvg-optimize-database.php:47
+msgid "Delete pingbacks and trackbacks"
+msgstr "删除 pingback 和 trackback"
+
+#: includes/importers/source-rvg-optimize-database.php:48
+msgid "Clear oEmbed cache"
+msgstr "清除 oEmbed 缓存"
+
+#: includes/importers/source-rvg-optimize-database.php:49
+msgid "Clear orphans"
+msgstr "清除孤立项目"
+
+#: includes/importers/source-rvg-optimize-database.php:59
+msgid "Delete transients"
+msgstr "删除瞬态数据"
+
+#: includes/importers/source-rvg-optimize-database.php:66
+msgid "Maximum number of - most recent - revisions to keep per post / page"
+msgstr "每篇文章/页面保留的最新修订版本最大数量"
+
+#: includes/importers/source-rvg-optimize-database.php:67
+msgid "Delete revisions older than"
+msgstr "删除早于以下时间的修订版本"
+
+#: includes/importers/source-rvg-optimize-database.php:72
+msgid "Revisions: the other plugin deleted those over the maximum number and also every one older than the days set. WPOptimizing deletes only the revisions that are both, so it may keep more."
+msgstr "修订版本：另一个插件会删除超出最大数量的版本，以及所有早于设定天数的版本。WPOptimizing 只删除同时符合两个条件的版本，因此可能会保留更多。"
+
+#: includes/importers/source-rvg-optimize-database.php:75
+msgid "Revisions: the other plugin left out some post types; WPOptimizing applies the same limit to all of them."
+msgstr "修订版本：另一个插件排除了某些文章类型；WPOptimizing 对所有类型应用相同的限制。"
+
+#: includes/importers/source-rvg-optimize-database.php:85
+msgid "Scheduler: the other plugin ran every five minutes; the most often WPOptimizing cleans is every hour."
+msgstr "计划程序：另一个插件每五分钟运行一次；WPOptimizing 最频繁每小时清理一次。"
 
 #: includes/importers/source-siteground.php:98
 msgid "Dynamic Caching: this is SiteGround's own server cache and only works on their hosting, so it was not turned into WPOptimizing's page cache. If the site is hosted at SiteGround, keep it on in their Site Tools."
@@ -16472,13 +16722,6 @@ msgstr "移动端例外"
 #: includes/importers/source-speedycache.php:90
 msgid "GZIP Compressions"
 msgstr "GZIP 压缩"
-
-#. translators: %s: the setting's name in the other plugin.
-#. translators: %s: the other plugin's setting.
-#: includes/importers/source-speedycache.php:102
-#: includes/importers/source-wp-fastest-cache.php:173
-msgid "Logged-in Users"
-msgstr "已登录用户"
 
 #: includes/importers/source-speedycache.php:111
 msgid "Browser Caching"
@@ -16860,6 +17103,24 @@ msgstr "对象缓存：W3 Total Cache 将其保存在磁盘文件中，而 WPOpt
 msgid "Database Cache"
 msgstr "数据库缓存"
 
+#: includes/importers/source-webp-converter-for-media.php:37
+msgid "Output formats"
+msgstr "输出格式"
+
+#: includes/importers/source-webp-converter-for-media.php:39
+#: includes/importers/source-webp-express.php:50
+msgid "Convert on upload"
+msgstr "上传时转换"
+
+#: includes/importers/source-webp-express.php:48
+msgid "Operation mode"
+msgstr "运行模式"
+
+#: includes/importers/source-webp-uploads.php:37
+#: includes/importers/source-webp-uploads.php:38
+msgid "Modern image format"
+msgstr "现代图片格式"
+
 #: includes/importers/source-wp-fastest-cache.php:155
 msgid "Timeout Rules: a rule for some pages only, or at a fixed time of day, was not imported. WPOptimizing has one lifetime for every page."
 msgstr "超时规则：仅针对部分页面或在每天固定时间执行的规则未导入。WPOptimizing 对所有页面使用同一个有效期。"
@@ -16967,6 +17228,11 @@ msgstr "数据库清理 › 自动清理"
 #: includes/importers/source-wp-fastest-cache.php:371
 msgid "Database Cleanup: WP Fastest Cache deleted every revision and every transient. WPOptimizing keeps the last two revisions of each post and deletes only expired transients; you can change both in General cleanup."
 msgstr "数据库清理：WP Fastest Cache 会删除所有修订版本和所有 transient。WPOptimizing 为每篇文章保留最近两个修订版本，只删除已过期的 transient；两者都可以在“常规清理”中更改。"
+
+#: includes/importers/source-wp-meteor.php:53
+#: includes/importers/source-wp-meteor.php:55
+msgid "Exclude scripts matching regexp from optimization"
+msgstr "将匹配正则表达式的脚本排除在优化之外"
 
 #: includes/importers/source-wp-optimize.php:80
 #: includes/importers/source-wp-rocket.php:48
@@ -17297,6 +17563,10 @@ msgstr "控制 Heartbeat"
 msgid "Cloudflare: WP Rocket uses your account's Global API Key, which WPOptimizing does not copy. Connect Cloudflare in Cache › Cloudflare with an API token."
 msgstr "Cloudflare：WP Rocket 使用你账户的 Global API Key，WPOptimizing 不会复制它。请在“缓存 › Cloudflare”中使用 API 令牌连接 Cloudflare。"
 
+#: includes/importers/source-wp-smushit.php:46
+msgid "Automatic Compression"
+msgstr "自动压缩"
+
 #: includes/importers/source-wp-super-cache.php:198
 msgid "Cache Timeout"
 msgstr "缓存超时"
@@ -17578,11 +17848,17 @@ msgstr "正在生成样式表的精简副本…"
 msgid "Settings for "
 msgstr "设置："
 
-#: includes/lifecycle.php:131
+#: includes/lifecycle.php:131 includes/lifecycle.php:146
 msgid "Delete with its data"
 msgstr "连同数据一起删除"
 
-#: includes/lifecycle.php:231
+#. translators: %s: comma-separated names of plugins.
+#: includes/lifecycle.php:186
+#, php-format
+msgid "Not included because they are active: %s. Deactivate them first."
+msgstr "未包含,因为它们处于启用状态:%s。请先停用它们。"
+
+#: includes/lifecycle.php:301
 msgid "Keep all revisions (exclude from WPOptimizing cleanup)"
 msgstr "保留所有修订版本（从 WPOptimizing 清理中排除）"
 

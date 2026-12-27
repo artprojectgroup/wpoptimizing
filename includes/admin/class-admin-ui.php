@@ -654,6 +654,7 @@ class WPOPT_Admin_UI {
 		}
 
 		if ( ! empty( $plugins ) || ! empty( $themes ) ) {
+			$names      = $this->project_names( $plugins, $themes ); // Before: afterwards nobody knows them.
 			$gone       = $this->uninstall_projects( $plugins, $themes );
 			$did_action = true;
 
@@ -663,6 +664,7 @@ class WPOPT_Admin_UI {
 				// its data.
 				$this->cascade_delete_associated( (array) ( $gone['plugins'] ?? array() ), (array) ( $gone['themes'] ?? array() ) );
 			}
+			$this->flash_uninstall_result( $names, $gone );
 		}
 
 		$deactivate_plugins = array();
@@ -1262,7 +1264,8 @@ class WPOPT_Admin_UI {
 			$asec = isset( $_REQUEST['asec'] ) ? sanitize_key( wp_unslash( $_REQUEST['asec'] ) ) : '';
 			$gsec = isset( $_REQUEST['wpopt_gc_section'] ) ? sanitize_key( wp_unslash( $_REQUEST['wpopt_gc_section'] ) ) : '';
 
-			$redirect = wp_get_referer() ?: admin_url( 'admin.php?page=wpoptimizing' );
+			// What the Plugins screen had ticked is done with: it is not ticked again.
+			$redirect = remove_query_arg( array( 'wpopt_pick', 'wpopt_with_data' ), wp_get_referer() ?: admin_url( 'admin.php?page=wpoptimizing' ) );
 			if ( '' !== $tab ) {
 				$redirect = add_query_arg( 'tab', $tab, $redirect );
 			}
@@ -2446,7 +2449,7 @@ class WPOPT_Admin_UI {
 		echo '</div>';
 
 		wp_print_inline_script_tag(
-			sprintf(
+			wpoptimizing_admin_js_helpers() . sprintf(
 				'(function(){
 				var url = %1$s;
 				var nonce = %2$s;
@@ -2456,7 +2459,7 @@ class WPOPT_Admin_UI {
 					data.set("nonce", nonce);
 					fetch(url, {method:"POST", credentials:"same-origin", headers:{"Content-Type":"application/x-www-form-urlencoded; charset=UTF-8"}, body:data.toString()})
 						.then(function(r){return r.json();})
-						.then(function(r){ var wz = document.getElementById("wpopt-wizard-overlay"); if(r && r.success && r.data && r.data.done && (!wz || wz.hidden)){ window.location.reload(); } })
+						.then(function(r){ var wz = document.getElementById("wpopt-wizard-overlay"); if(r && r.success && r.data && r.data.done && (!wz || wz.hidden)){ window.wpoptReload(); } })
 						.catch(function(){});
 				}
 				setInterval(check, 5000);

@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.1
+Stable tag: 0.2.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,7 +48,7 @@ Most cleanup plugins delete blindly. WPOptimizing attributes every option, post/
 * **Video and map facades** (opt-in): YouTube and Vimeo show the thumbnail and load the player only on click; Google Maps, if you choose it, waits behind a "Show map" button.
 * **Heartbeat control** by area (admin, editor, front end) and cached dashboard comment counts.
 * **Host and plugin cache coexistence**: detects WP Rocket, LiteSpeed, SiteGround Speed Optimizer, W3 Total Cache, WP Super Cache, Kinsta, Varnish and many more, and purges them after a cleanup and whenever content changes (WP Engine, Kinsta, SiteGround, Cloudways, Pressable, Nginx Helper, RunCloud, GridPane, Pantheon), plus a one-click "Clear all caches". What an old cache plugin left behind (.htaccess rules, its advanced-cache.php, a second WP_CACHE line) is cleaned up with a backup.
-* **Import from another plugin**: brings over the settings of WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Perfmatters, FlyingPress, Breeze, WP-Optimize, Powered Cache, xSpeed, Hummingbird, Autoptimize, Cache Enabler, Comet Cache, Swift Performance, SpeedyCache, Jetpack Boost, Super Page Cache and Redis Object Cache, with a preview and one-click undo; credentials are never copied and nothing is switched on that was not on there.
+* **Import from another plugin**: brings over the settings of WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Perfmatters, FlyingPress, Breeze, WP-Optimize, Powered Cache, xSpeed, Hummingbird, Autoptimize, Cache Enabler, Comet Cache, Swift Performance, SpeedyCache, Jetpack Boost, Super Page Cache, Redis Object Cache, WP Redis, SQLite Object Cache, Cachify, Fast Velocity Minify, Heartbeat Control, Disable Emojis and Lazy Load for Videos, with a preview and one-click undo; credentials are never copied and nothing is switched on that was not on there.
 * **Cloudflare purge** with your own API token: everything when the caches are flushed, only the affected pages when content changes.
 * **Browser cache and compression** through a managed .htaccess block.
 * **History**: baseline-vs-now metrics with inline sparklines, and PageSpeed Insights / Chrome UX Report scores on demand.
@@ -174,6 +174,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.2.2 =
+* Uninstalling plugins and themes: the page no longer reloads when a background task ends just as you confirm, which left them installed without a word.
+* Uninstalling plugins and themes: the notice now says which ones were uninstalled, which are still installed and why.
+* Import from another plugin: seven more, Heartbeat Control, Fast Velocity Minify, Cachify, WP Redis, SQLite Object Cache, Disable Emojis and Lazy Load for Videos; each one is deactivated after bringing its settings over.
+* Import from another plugin: when a plugin and its paid add-on are both active, both are deactivated.
 
 = 0.2.1 =
 * .htaccess: the browser cache can be switched on when the WordPress address and the site address have different domains.
