@@ -662,7 +662,11 @@ class WPOPT_Admin_UI {
 				// Also remove disposables associated with those slugs (from INACTIVE DB and FS) —
 				// only the ones whose folder is really gone: a failed or skipped uninstall keeps
 				// its data.
-				$this->cascade_delete_associated( (array) ( $gone['plugins'] ?? array() ), (array) ( $gone['themes'] ?? array() ) );
+				$gone_plugins = (array) ( $gone['plugins'] ?? array() );
+				$gone_themes  = (array) ( $gone['themes'] ?? array() );
+				$entries      = $this->cascade_delete_associated( $gone_plugins, $gone_themes );
+				// Every other site that ran them kept its own data.
+				$gone['network'] = wpoptimizing_net_cascade_add( $gone_plugins, $gone_themes, $entries );
 			}
 			$this->flash_uninstall_result( $names, $gone );
 		}
@@ -4152,6 +4156,7 @@ form.addEventListener("submit",function(e){
 				'type' => __( 'Plugin', 'wpoptimizing' ),
 				'name' => $plugin_names[ $slug ] ?? $slug,
 				'slug' => $slug,
+				'used' => $deactivate ? array() : wpoptimizing_network_used_on( 'plugin', $slug ),
 			);
 		}
 		foreach ( $themes as $slug ) {
@@ -4160,6 +4165,7 @@ form.addEventListener("submit",function(e){
 				'type' => __( 'Theme', 'wpoptimizing' ),
 				'name' => $theme_names[ $slug ] ?? $slug,
 				'slug' => $slug,
+				'used' => $deactivate ? array() : wpoptimizing_network_used_on( 'theme', $slug ),
 			);
 		}
 

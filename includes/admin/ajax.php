@@ -246,6 +246,7 @@ add_action( 'wp_ajax_wpoptimizing_set_share_consent', 'wpoptimizing_ajax_set_sha
 function wpoptimizing_record_query_types() {
 	return array(
 		'option',
+		'network_option',
 		'transient',
 		'transient_expired',
 		'post_meta',
@@ -319,6 +320,15 @@ function wpoptimizing_ajax_live_query() {
 			);
 			$columns = array( 'option_id', 'option_name', 'option_value', 'autoload' );
 			$rows    = (array) $results;
+			break;
+
+		case 'network_option':
+			if ( ! current_user_can( 'manage_network_options' ) ) {
+				wp_send_json_error( array( 'message' => 'forbidden' ), 403 );
+			}
+			$title   = sprintf( '%s WHERE meta_key = %s', $wpdb->sitemeta, $value );
+			$columns = array( 'meta_id', 'site_id', 'meta_key', 'meta_value' );
+			$rows    = wpoptimizing_network_option_rows( $value );
 			break;
 
 		case 'post_meta':

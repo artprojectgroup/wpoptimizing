@@ -208,6 +208,13 @@ trait WPOptimizing_Data_Ops_Trait {
 			$present[ $type ] = array_fill_keys( (array) $found, true );
 		}
 
+		// Network options.
+		foreach ( array_keys( $by['network_option'] ?? array() ) as $v ) {
+			if ( wpoptimizing_network_option_rows( (string) $v ) ) {
+				$present['network_option'][ $v ] = true;
+			}
+		}
+
 		// Custom tables.
 		if ( ! empty( $by['table'] ) ) {
 			$present['table'] = array();
@@ -220,7 +227,7 @@ trait WPOptimizing_Data_Ops_Trait {
 			}
 		}
 
-		$verifiable = array( 'option', 'transient', 'post_meta', 'user_meta', 'term_meta', 'table' );
+		$verifiable = array( 'option', 'network_option', 'transient', 'post_meta', 'user_meta', 'term_meta', 'table' );
 		$out        = array();
 		foreach ( $rows as $r ) {
 			$t = $this->normalize_db_type( (string) ( $r['type'] ?? '' ) );
@@ -791,6 +798,12 @@ trait WPOptimizing_Data_Ops_Trait {
 					delete_option( $valor );
 					break;
 
+				case 'network_option':
+					foreach ( wpoptimizing_network_option_rows( (string) $valor ) as $net ) {
+						delete_network_option( (int) $net['site_id'], (string) $valor );
+					}
+					break;
+
 				case 'transient':
 					$val = (string) $valor;
 					if ( '' === $val ) {
@@ -1155,7 +1168,9 @@ trait WPOptimizing_Data_Ops_Trait {
 			$tipo             = $this->normalize_db_type( (string) $tipo );
 			// usermeta is one table for the whole network: a sub-site administrator wiping a key
 			// in it wipes it for every site.
-			$network_only = ( 'user_meta' === $tipo && ! $can_network );
+			// The network's options are every site's too.
+			$network_only = ( in_array( $tipo, array( 'user_meta', 'network_option' ), true ) && ! $can_network )
+				|| ( 'network_option' === $tipo && wpoptimizing_network_option_is_core( $valor ) );
 			$core_table   = ( 'table' === $tipo && wpoptimizing_db_table_is_protected( $wpdb->prefix . preg_replace( '/[^A-Za-z0-9_]/', '', (string) $valor ) ) );
 
 			if ( $active || $network_only || $core_table ) {
@@ -1204,6 +1219,9 @@ trait WPOptimizing_Data_Ops_Trait {
 		switch ( $tipo ) {
 			case 'option':
 				return null !== $wpdb->get_var( $wpdb->prepare( "SELECT option_id FROM {$wpdb->options} WHERE option_name = %s LIMIT 1", $valor ) );
+
+			case 'network_option':
+				return (bool) wpoptimizing_network_option_rows( $valor );
 
 			case 'transient':
 				$names = ( 0 === strpos( $valor, '_transient_' ) || 0 === strpos( $valor, '_site_transient_' ) )
@@ -2091,6 +2109,25 @@ trait WPOptimizing_Data_Ops_Trait {
 		}
 		$themes = array_values( array_intersect( $themes, array_map( 'strval', array_keys( wp_get_themes() ) ) ) );
 		$errors = array();
+		$asked  = array(
+			'plugin' => $plugins,
+			'theme'  => $themes,
+		);
+		// One folder for the whole network: WordPress deletes it without asking whether another
+		// site has it active, and that site goes down with it.
+		wpoptimizing_network_usage( true );
+		foreach ( $asked as $origin => $slugs ) {
+			foreach ( $slugs as $slug ) {
+				$used = wpoptimizing_network_used_on( $origin, (string) $slug );
+				if ( $used ) {
+					/* translators: 1: plugin or theme folder, 2: names of the sites that use it. */
+					$errors[]         = sprintf( __( '%1$s is in use on %2$s.', 'wpoptimizing' ), (string) $slug, wpoptimizing_network_site_names( $used ) );
+					$asked[ $origin ] = array_values( array_diff( $asked[ $origin ], array( $slug ) ) );
+				}
+			}
+		}
+		$plugins = $asked['plugin'];
+		$themes  = $asked['theme'];
 
 		// Plugins
 		if ( ! empty( $plugins ) ) {
@@ -2218,6 +2255,15 @@ trait WPOptimizing_Data_Ops_Trait {
 			$msg[] = sprintf( __( 'Still installed: %s.', 'wpoptimizing' ), implode( ', ', $left ) );
 			$msg   = array_merge( $msg, array_map( 'wp_strip_all_tags', $gone['errors'] ) );
 		}
+		$net = (array) ( $gone['network'] ?? array() );
+		if ( ! empty( $net['queued'] ) ) {
+			/* translators: %d: number of sites. */
+			$msg[] = sprintf( _n( 'What they left on %d more site of the network is being deleted in the background.', 'What they left on %d more sites of the network is being deleted in the background.', (int) $net['queued'], 'wpoptimizing' ), (int) $net['queued'] );
+		}
+		if ( ! empty( $net['without'] ) ) {
+			/* translators: %d: number of sites. */
+			$msg[] = sprintf( _n( 'WPOptimizing is not active on %d site of the network: what they left there stays.', 'WPOptimizing is not active on %d sites of the network: what they left there stays.', (int) $net['without'], 'wpoptimizing' ), (int) $net['without'] );
+		}
 		// Told here with the names: on its own it said that nothing had been done.
 		$reason = wpoptimizing_backup_failure();
 		if ( '' !== $reason ) {
@@ -2324,11 +2370,13 @@ trait WPOptimizing_Data_Ops_Trait {
 	 *
 	 * @param string[] $plugin_slugs Plugin slugs whose folder is gone.
 	 * @param string[] $theme_slugs  Theme slugs whose folder is gone.
-	 * @return void
+	 * @param string[] $also         «type::name» entries another site of the network attributed to
+	 *                               them: deleted here too unless this site's analysis says otherwise.
+	 * @return string[] The database entries this site attributed to them.
 	 */
-	protected function cascade_delete_associated( array $plugin_slugs, array $theme_slugs ) {
+	protected function cascade_delete_associated( array $plugin_slugs, array $theme_slugs, array $also = array() ) {
 		if ( empty( $plugin_slugs ) && empty( $theme_slugs ) ) {
-			return;
+			return array();
 		}
 
 		// EN rows read from normalized CSV files.
@@ -2370,8 +2418,18 @@ trait WPOptimizing_Data_Ops_Trait {
 			},
 			$fs
 		);
-		if ( empty( $db_ids ) && empty( $fs_ids ) ) {
-			return;
+		// Users are the network's: the site of the uninstall deletes their data and keeps the backup.
+		$db_ids = array_values(
+			array_filter(
+				$db_ids,
+				static function ( $id ) use ( $also ) {
+					return 0 !== strpos( $id, 'user_meta::' ) || ! in_array( $id, $also, true );
+				}
+			)
+		);
+		$vetted = $this->cascade_entries_from_elsewhere( $also, $db_rows );
+		if ( empty( $db_ids ) && empty( $fs_ids ) && empty( $vetted ) ) {
+			return array();
 		}
 		// Their owner has just gone: the list says so, or the delete would refuse them as in use.
 		$this->prune_orphans_db_csv( $db_ids, null, 'orphan' );
@@ -2381,18 +2439,78 @@ trait WPOptimizing_Data_Ops_Trait {
 		$job = function_exists( 'wpoptimizing_bulk_launch_internal' )
 			? wpoptimizing_bulk_launch_internal(
 				array(
-					'db' => $db_ids,
-					'fs' => $fs_ids,
+					'db'        => $db_ids,
+					'db_vetted' => $vetted,
+					'fs'        => $fs_ids,
 				),
 				__( 'Deleting the leftovers of the uninstalled extensions', 'wpoptimizing' )
 			)
 			: new WP_Error( 'wpoptimizing_bulk_missing', 'no job piece' );
 		if ( ! is_wp_error( $job ) ) {
-			return;
+			return $db_ids;
 		}
 		// Another list action is still running: do it here and now, as before.
 		$this->delete_bd_items( $db_ids );
+		if ( $vetted ) {
+			$this->delete_bd_items( $vetted, false );
+		}
 		$this->delete_fs_paths( $fs_ids );
+		return $db_ids;
+	}
+
+	/**
+	 * The entries another site attributed to an uninstalled extension that this site has too and
+	 * its own analysis does not list (never analysed, or older than the extension's last use).
+	 * One it does list is decided by its row. What the whole network shares was already deleted
+	 * where the uninstall was made.
+	 *
+	 * @param string[] $entries «type::name» entries.
+	 * @param array[]  $db_rows This site's analysis.
+	 * @return string[]
+	 */
+	protected function cascade_entries_from_elsewhere( array $entries, array $db_rows ) {
+		$listed = array();
+		foreach ( $db_rows as $r ) {
+			$listed[ (string) ( $r['type'] ?? '' ) . '::' . (string) ( $r['value'] ?? '' ) ] = true;
+		}
+		$types = array( 'option', 'transient', 'post_meta', 'term_meta', 'cron', 'action_scheduler', 'role', 'capability', 'table' );
+		return array_values(
+			array_filter(
+				array_unique( array_map( 'strval', $entries ) ),
+				function ( $entry ) use ( $listed, $types ) {
+					[ $type, $value ] = array_pad( explode( '::', $entry, 2 ), 2, '' );
+					return ! isset( $listed[ $entry ] ) && in_array( $type, $types, true ) && $this->db_item_still_present( $type, $value );
+				}
+			)
+		);
+	}
+
+	/**
+	 * This site's part of an uninstall made from another site of the network.
+	 *
+	 * @param string[] $plugins Plugin slugs.
+	 * @param string[] $themes  Theme slugs.
+	 * @param string[] $entries What the other site attributed to them.
+	 * @return void
+	 */
+	public function cascade_from_network( array $plugins, array $themes, array $entries ) {
+		$gone = array();
+		foreach ( array(
+			'plugin' => $plugins,
+			'theme'  => $themes,
+		) as $origin => $slugs ) {
+			$gone[ $origin ] = array_values(
+				array_filter(
+					array_map( 'strval', $slugs ),
+					function ( $slug ) use ( $origin ) {
+						return ! $this->project_still_on_disk( $origin, $slug );
+					}
+				)
+			);
+		}
+		// The entries do not say which extension each one is from: with one of them back, none is taken.
+		$all = count( $gone['plugin'] ) + count( $gone['theme'] ) === count( $plugins ) + count( $themes );
+		$this->cascade_delete_associated( $gone['plugin'], $gone['theme'], $all ? $entries : array() );
 	}
 
 	/**

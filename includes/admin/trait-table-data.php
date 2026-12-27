@@ -44,6 +44,7 @@ trait WPOptimizing_Table_Data_Trait {
 	public function get_db_type_label( $type ) {
 		$labels = array(
 			'option'            => __( 'option', 'wpoptimizing' ),
+			'network_option'    => __( 'network option', 'wpoptimizing' ),
 			'transient'         => __( 'transient', 'wpoptimizing' ),
 			'transient_expired' => __( 'transient (expired)', 'wpoptimizing' ),
 			'post_type'         => __( 'post type', 'wpoptimizing' ),
@@ -669,6 +670,15 @@ trait WPOptimizing_Table_Data_Trait {
 		 */
 		if ( 'none' === $status && ! isset( $row['relative_path'] ) && 'capability' === strtolower( trim( (string) ( $row['type'] ?? '' ) ) ) ) {
 			return 'active';
+		}
+		// What the whole network shares is in use while any site uses its owner, even if this one
+		// does not (or the analysis was made from one that does not).
+		if ( 'active' !== $status && wpoptimizing_network_row_is_shared( $row ) ) {
+			foreach ( $this->get_row_project_pairs( $row ) as $pair ) {
+				if ( wpoptimizing_network_used_on( (string) ( $pair['origin'] ?? '' ), (string) ( $pair['slug'] ?? '' ) ) ) {
+					return 'active';
+				}
+			}
 		}
 		return $status;
 	}

@@ -75,6 +75,9 @@ class WPOPT_Code_Scanner {
 		'/\badd_site_option\s*\(/i'               => 'site_option',
 		'/\bupdate_site_option\s*\(/i'            => 'site_update_option',
 		'/\bdelete_site_option\s*\(/i'            => 'site_delete_option',
+		'/\badd_network_option\s*\(/i'            => 'network_option', // ( network, name ).
+		'/\bupdate_network_option\s*\(/i'         => 'network_option',
+		'/\bdelete_network_option\s*\(/i'         => 'network_option_delete',
 
 		// ---- Meta registration (CPT/Term/User) ----
 		'/\bregister_post_meta\s*\(/i'            => 'register_post_meta',
@@ -174,6 +177,8 @@ class WPOPT_Code_Scanner {
 		'site_option',        // Site-wide options added with add_site_option()
 		'site_update_option', // Site-wide options updated with update_site_option()
 		'site_delete_option', // Site-wide options deleted with delete_site_option()
+		'network_option',     // The same with add/update_network_option()
+		'network_option_delete',
 
 		// Meta registration:
 		'register_post_meta', // Post meta registered with register_post_meta()
@@ -604,10 +609,14 @@ class WPOPT_Code_Scanner {
 							=========================
 							 * Network/Site options
 							 * ========================= */
-							if ( in_array( $type, array( 'site_option', 'site_update_option', 'site_delete_option' ), true ) ) {
-								$opt = self::extract_first_arg_string_from_offset( $content, $offset );
+							if ( in_array( $type, array( 'site_option', 'site_update_option', 'site_delete_option', 'network_option', 'network_option_delete' ), true ) ) {
+								$opt = 0 === strpos( $type, 'network_option' )
+									? self::extract_nth_arg_string_from_offset( $content, $offset, 2 )
+									: self::extract_first_arg_string_from_offset( $content, $offset );
 								if ( '' !== $opt && $this->is_valid_slug( $opt ) ) {
-									$this->append_db_row( array( 'site_option', $this->origin, $slug, $status, sanitize_key( $opt ) ), $file, $type );
+									// A deletion keeps its verb: clearing a neighbour's option is not owning it.
+									$verb = false !== strpos( $type, 'delete' ) ? 'site_delete_option' : 'site_option';
+									$this->append_db_row( array( $verb, $this->origin, $slug, $status, sanitize_key( $opt ) ), $file, $type );
 								}
 								continue;
 							}

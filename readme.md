@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 
 License: GNU General Public License v3 or later
 
@@ -70,7 +70,7 @@ La mayoría de los limpiadores borran a ciegas. WPOptimizing atribuye cada opci�
 ### Herramientas y escala
 
 - **MainWP**: con el MainWP Child conectado, el sitio muestra su estado de WPOptimizing en el Dashboard de MainWP, que puede analizarlo y vaciar sus cachés.
-- **Multisitio**: cada sitio analiza y limpia sus propios datos. Pestaña **Documentación** dentro del plugin y menú en la barra superior (analizar, limpiar y vaciar).
+- **Multisitio**: cada sitio analiza y limpia sus propios datos, y un plugin o tema que usa cualquier sitio de la red no se puede desinstalar. Pestaña **Documentación** dentro del plugin y menú en la barra superior (analizar, limpiar y vaciar).
 - **Ayuda contextual** en cada pantalla, en la pestaña Ayuda nativa de WordPress: un panel por pestaña y sección de ajustes, cada uno enlazado a su apartado de la documentación, en español o en inglés.
 - **Pensado para bases de datos enormes**: el análisis se ejecuta en segundo plano y por etapas, cambia a consultas aproximadas rápidas en las instalaciones muy grandes y limita el tiempo de cada consulta.
 
@@ -171,6 +171,16 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.2.4
+
+- Redes: al desinstalar un plugin o tema con sus datos se borra también lo que dejó en todos los demás sitios, cada uno con su copia de seguridad.
+- Redes: ya no se puede desinstalar un plugin o tema que usa otro sitio, y la lista dice dónde está en uso.
+- Redes: los archivos, los datos de usuario y las opciones de red de una extensión que usa cualquier sitio salen como en uso.
+- Redes: las opciones de red (sitemeta) se analizan, se borran, se copian y se restauran como el resto de los datos.
+- Redes: «Borrar con sus datos» está también en la pantalla Plugins de la red.
+- Al desinstalar con los datos se borran también los metadatos de entrada y de usuario que escribe el propio código del plugin.
+- Las tareas nocturnas empiezan en un minuto distinto en cada sitio, para que las webs de un mismo servidor no arranquen todas a la vez.
 
 ### 0.2.3
 

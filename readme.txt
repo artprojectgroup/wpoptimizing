@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.3
+Stable tag: 0.2.4
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -62,7 +62,7 @@ Most cleanup plugins delete blindly. WPOptimizing attributes every option, post/
 = Tools & scale =
 
 * **MainWP**: with the MainWP Child connected, the site shows its WPOptimizing status in the MainWP Dashboard, which can analyse it and flush its caches.
-* **Multisite**: each site analyses and cleans its own data. An in-plugin **Documentation** tab and a toolbar menu (analyze / clean / flush).
+* **Multisite**: each site analyses and cleans its own data, and a plugin or theme that any site of the network uses cannot be uninstalled. An in-plugin **Documentation** tab and a toolbar menu (analyze / clean / flush).
 * **Contextual help** on every screen, in the native Help tab of WordPress: one panel per tab and settings section, each linking to its section of the documentation, in Spanish or English.
 * **Built for huge databases**: the analysis runs asynchronously in stages, switches the heaviest counts to fast approximate queries on very large installs and caps per-query time.
 
@@ -174,6 +174,15 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.2.4 =
+* Networks: uninstalling a plugin or theme with its data also deletes what it left on every other site, each one with its own backup.
+* Networks: a plugin or theme that another site uses can no longer be uninstalled, and the list says where it is in use.
+* Networks: files, user data and network options of an extension that any site uses are shown as in use.
+* Networks: the network options (sitemeta) are analyzed, deleted, backed up and restored like the rest of the data.
+* Networks: "Delete with its data" is also on the network's Plugins screen.
+* Uninstalling with data also removes the post and user meta that the plugin's own code writes.
+* The nightly tasks start at a different minute on each site, so the sites of one server do not all start at once.
 
 = 0.2.3 =
 * wp-config.php: deactivating another plugin no longer leaves a second WP_CACHE line that made PHP warn on every visit.

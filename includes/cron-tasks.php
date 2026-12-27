@@ -182,3 +182,20 @@ function wpoptimizing_cron_run_now( $hook, array $args = array() ) {
 	}
 	return true;
 }
+
+/**
+ * Move an event set on the hour to this site's own minute of it: with the defaults, every site of
+ * a server started its analysis at 02:00:00 and its cleanup at 03:00:00 (18 sites, 27/12/2026).
+ *
+ * @since 0.2.4
+ * @param string $hook     Hook.
+ * @param string $schedule Recurrence.
+ * @return void
+ */
+function wpoptimizing_spread_event( $hook, $schedule ) {
+	$next = wp_next_scheduled( $hook );
+	if ( $next && 0 === $next % HOUR_IN_SECONDS && 'hourly' !== $schedule ) {
+		wp_unschedule_event( $next, $hook );
+		wp_schedule_event( $next + MINUTE_IN_SECONDS * ( 1 + crc32( home_url( '/' ) ) % 59 ), $schedule, $hook );
+	}
+}

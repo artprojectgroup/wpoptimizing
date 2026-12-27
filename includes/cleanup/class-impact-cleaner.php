@@ -583,6 +583,8 @@ class WPOPT_Impact_Cleaner {
 			case 'option':
 			case 'update_option':
 			case 'delete_option':
+			case 'site_option': // On a single site, an option like any other.
+			case 'site_delete_option':
 				return 'options';
 			case 'transient':
 			case 'transient_set':
@@ -860,6 +862,12 @@ class WPOPT_Impact_Cleaner {
 			);
 			$output[] = $this->build_disposable_row( 'term_meta', $mk, 'term_meta', $stat['size'], $stat['count'] );
 		}
+
+		// Network options (main site only): shared by every site, owned like any other option.
+		foreach ( wpoptimizing_network_option_sizes() as $net ) {
+			$output[] = $this->build_disposable_row( 'network_option', $net['name'], 'options', $net['size'], $net['count'] );
+		}
+		$this->failed( 'network options' );
 
 		// Shortcodes used in content but not registered now. Scanned in keyset
 		// batches with a hard cap, so a site with millions of posts never loads all
@@ -1712,6 +1720,18 @@ class WPOPT_Impact_Cleaner {
 					$origin = 'unknown';
 				}
 				$confianza = $this->runtime_resolver->get_confianza_for_key( $tipo, $value );
+				// The map often names the owner by the prefix alone. When that owner's own code writes
+				// the key, two sources agree and the better one counts: with the prefix alone, an
+				// uninstall «with its data» left behind the post and user meta of the extension.
+				$agree = array_filter(
+					array_merge( $active, $inactive ),
+					static function ( $e ) use ( $runtime_slug ) {
+						return empty( $e['borra'] ) && strtolower( (string) $e['slug'] ) === strtolower( (string) $runtime_slug );
+					}
+				);
+				if ( $agree ) {
+					$confianza = wpoptimizing_confidence_best( array( $confianza, $this->best_confianza_from_det( $agree ) ) );
+				}
 				if ( in_array( $runtime_slug, $this->active_slugs, true ) ) {
 					return array( $csv_type, $value, 'keep', 'active', $origin, $runtime_slug, $size, $count, $confianza );
 				}

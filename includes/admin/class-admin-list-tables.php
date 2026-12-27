@@ -690,6 +690,9 @@ class WPOptimizing_Projects_List_Table extends WPOptimizing_Base_List_Table {
 		if ( ! $this->selectable ) {
 			return '';
 		}
+		if ( ! empty( $item['used'] ) ) {
+			return ''; // Another site of the network uses it: it cannot be uninstalled.
+		}
 		$kind          = isset( $item['kind'] ) ? (string) $item['kind'] : 'plugin';
 		$is_deactivate = ( 'deactivate' === $this->action_mode );
 		if ( 'theme' === $kind ) {
@@ -711,6 +714,10 @@ class WPOptimizing_Projects_List_Table extends WPOptimizing_Base_List_Table {
 	public function column_default( $item, $column_name ) {
 		if ( 'slug' === $column_name ) {
 			return '<code>' . esc_html( (string) ( $item['slug'] ?? '' ) ) . '</code>';
+		}
+		if ( 'name' === $column_name && ! empty( $item['used'] ) ) {
+			/* translators: %s: names of the sites of the network. */
+			return esc_html( (string) ( $item['name'] ?? '' ) ) . '<br><span class="wpopt-meta">' . esc_html( sprintf( __( 'In use on %s', 'wpoptimizing' ), wpoptimizing_network_site_names( (array) $item['used'] ) ) ) . '</span>';
 		}
 		if ( isset( $item[ $column_name ] ) ) {
 			return esc_html( (string) $item[ $column_name ] );

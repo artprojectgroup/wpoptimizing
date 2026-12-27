@@ -395,18 +395,19 @@ trait WPOptimizing_Remote_Maps_Trait {
 			}
 		}
 		$type_map = array(
-			'post_type'     => array( 'custom_type', 'post_type' ),
-			'taxonomy'      => array( 'taxonomy' ),
-			'role'          => array( 'role' ),
-			'option'        => array( 'option' ),
-			'update_option' => array( 'option' ),
-			'delete_option' => array( 'option' ),
-			'table'         => array( 'table' ),
-			'post_meta'     => array( 'post_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'user_meta'     => array( 'user_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'term_meta'     => array( 'term_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'meta_key'      => array( 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
-			'shortcode'     => array( 'shortcode' ),
+			'post_type'      => array( 'custom_type', 'post_type' ),
+			'taxonomy'       => array( 'taxonomy' ),
+			'role'           => array( 'role' ),
+			'option'         => array( 'option' ),
+			'network_option' => array( 'option' ),
+			'update_option'  => array( 'option' ),
+			'delete_option'  => array( 'option' ),
+			'table'          => array( 'table' ),
+			'post_meta'      => array( 'post_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'user_meta'      => array( 'user_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'term_meta'      => array( 'term_meta', 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'meta_key'       => array( 'meta_key' ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+			'shortcode'      => array( 'shortcode' ),
 		);
 		foreach ( $type_map[ $type ] ?? array() as $remote_type ) {
 			$hit = $this->remote_files_value_map[ $remote_type . '::' . $val ] ?? null;
@@ -670,6 +671,7 @@ trait WPOptimizing_Remote_Maps_Trait {
 			'post_type'          => 'post_type',
 			'taxonomy'           => 'taxonomy',
 			'option'             => 'option',
+			'network_option'     => 'option',
 			'shortcode'          => 'shortcode',
 			'role'               => 'role',
 			'widget'             => 'widget',

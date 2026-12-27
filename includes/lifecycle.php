@@ -132,6 +132,7 @@ function wpoptimizing_uninstall_with_data_link( $links, $file ) {
 	return $links;
 }
 add_filter( 'plugin_action_links', 'wpoptimizing_uninstall_with_data_link', 20, 2 );
+add_filter( 'network_admin_plugin_action_links', 'wpoptimizing_uninstall_with_data_link', 20, 2 ); // On a network, plugins are deleted from there.
 
 
 /**

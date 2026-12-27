@@ -4,7 +4,7 @@
 # Automatically generated, 2026.
 #
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing 1.0.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T14:52:51+00:00\nPO-Revision-Date: 2026-06-04 20:41+0200\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: wpoptimizing\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+msgstr "Project-Id-Version: WPOptimizing 1.0.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T15:46:29+00:00\nPO-Revision-Date: 2026-06-04 20:41+0200\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: wpoptimizing\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -26,11 +26,11 @@ msgstr ""
 msgid "https://wpoptimizing.com"
 msgstr ""
 
-#: includes/activity-log.php:41 includes/admin/class-admin-list-tables.php:1842
+#: includes/activity-log.php:41 includes/admin/class-admin-list-tables.php:1849
 msgid "Table"
 msgstr "Таблица"
 
-#: includes/activity-log.php:42 includes/admin/class-admin-list-tables.php:744
+#: includes/activity-log.php:42 includes/admin/class-admin-list-tables.php:751
 msgid "Option"
 msgstr "Опция"
 
@@ -46,8 +46,8 @@ msgstr "Мета пользователя"
 msgid "Cron event"
 msgstr "Событие cron"
 
-#: includes/activity-log.php:46 includes/admin/class-admin-list-tables.php:2134
-#: includes/admin/class-admin-ui.php:4594
+#: includes/activity-log.php:46 includes/admin/class-admin-list-tables.php:2141
+#: includes/admin/class-admin-ui.php:4598
 #: includes/admin/trait-cleanup-tab.php:280
 #: includes/admin/trait-performance.php:636
 #: includes/admin/trait-plugin-rules.php:99
@@ -56,8 +56,8 @@ msgstr "Событие cron"
 msgid "Plugin"
 msgstr "Плагин"
 
-#: includes/activity-log.php:47 includes/admin/class-admin-list-tables.php:2135
-#: includes/admin/class-admin-ui.php:4602
+#: includes/activity-log.php:47 includes/admin/class-admin-list-tables.php:2142
+#: includes/admin/class-admin-ui.php:4607
 #: includes/admin/trait-cleanup-tab.php:281
 #: includes/admin/trait-performance.php:637
 #: includes/admin/trait-settings.php:234
@@ -65,7 +65,7 @@ msgstr "Плагин"
 msgid "Theme"
 msgstr "Тема"
 
-#: includes/activity-log.php:48 includes/admin/class-admin-list-tables.php:1221
+#: includes/activity-log.php:48 includes/admin/class-admin-list-tables.php:1228
 msgid "File"
 msgstr "Файл"
 
@@ -95,8 +95,8 @@ msgstr "WPOptimizing"
 msgid "WPOptimizing — performance & cleanup"
 msgstr "WPOptimizing — производительность и очистка"
 
-#: includes/admin-bar.php:43 includes/admin/class-admin-ui.php:2645
-#: includes/admin/class-admin-ui.php:2771 includes/admin/class-help.php:691
+#: includes/admin-bar.php:43 includes/admin/class-admin-ui.php:2649
+#: includes/admin/class-admin-ui.php:2775 includes/admin/class-help.php:691
 #: includes/admin/screen.php:1205
 msgid "Analyze now"
 msgstr "Анализировать сейчас"
@@ -186,13 +186,13 @@ msgstr "Ваш лицензионный ключ деактивирован!"
 msgid "Scan interrupted. Please try again."
 msgstr "Сканирование прервано. Пожалуйста, попробуйте снова."
 
-#: includes/admin/ajax.php:796 includes/admin/class-help.php:787
+#: includes/admin/ajax.php:806 includes/admin/class-help.php:787
 #: includes/admin/network-settings-ui.php:35
 #: includes/admin/trait-cache.php:2197 includes/admin/trait-cache.php:2217
 msgid "Object cache"
 msgstr "Кэш объектов"
 
-#: includes/admin/ajax.php:823
+#: includes/admin/ajax.php:833
 msgid "Smart Assets needs an active Pro license."
 msgstr "Для Smart Assets нужна активная лицензия Pro."
 
@@ -284,10 +284,10 @@ msgstr "Продолжает работать в фоновом режиме."
 msgid "Save as PDF / Print"
 msgstr "Сохранить как PDF / Печать"
 
-#: includes/admin/chrome.php:283 includes/admin/class-admin-ui.php:3218
-#: includes/admin/class-admin-ui.php:3374
-#: includes/admin/class-admin-ui.php:4303
-#: includes/admin/class-admin-ui.php:4312 includes/admin/trait-cache.php:830
+#: includes/admin/chrome.php:283 includes/admin/class-admin-ui.php:3222
+#: includes/admin/class-admin-ui.php:3378
+#: includes/admin/class-admin-ui.php:4307
+#: includes/admin/class-admin-ui.php:4316 includes/admin/trait-cache.php:830
 msgid "Close"
 msgstr "Закрыть"
 
@@ -318,26 +318,26 @@ msgid "Filter"
 msgstr "Фильтровать"
 
 #: includes/admin/class-admin-list-tables.php:300
-#: includes/admin/class-admin-ui.php:4218
+#: includes/admin/class-admin-ui.php:4222
 msgid "Protected from deletion — click to unprotect"
 msgstr "Защищено от удаления — нажмите, чтобы снять защиту"
 
 #: includes/admin/class-admin-list-tables.php:301
-#: includes/admin/class-admin-ui.php:4219
+#: includes/admin/class-admin-ui.php:4223
 msgid "Protect from deletion"
 msgstr "Защитить от удаления"
 
 #: includes/admin/class-admin-list-tables.php:493
-#: includes/admin/class-admin-list-tables.php:2207
-#: includes/importers/importer.php:735
+#: includes/admin/class-admin-list-tables.php:2214
+#: includes/importers/importer.php:748
 msgid "Value"
 msgstr "Значение"
 
 #: includes/admin/class-admin-list-tables.php:494
 #: includes/admin/class-admin-list-tables.php:606
 #: includes/admin/class-admin-list-tables.php:680
-#: includes/admin/class-admin-list-tables.php:2007
-#: includes/admin/class-admin-list-tables.php:2209
+#: includes/admin/class-admin-list-tables.php:2014
+#: includes/admin/class-admin-list-tables.php:2216
 #: includes/admin/trait-activity.php:95 includes/admin/trait-settings.php:223
 #: includes/admin/trait-settings.php:267
 msgid "Type"
@@ -351,10 +351,10 @@ msgstr "Записи"
 
 #: includes/admin/class-admin-list-tables.php:496
 #: includes/admin/class-admin-list-tables.php:607
-#: includes/admin/class-admin-list-tables.php:907
-#: includes/admin/class-admin-list-tables.php:1222
-#: includes/admin/class-admin-list-tables.php:1397
-#: includes/admin/class-admin-list-tables.php:1845
+#: includes/admin/class-admin-list-tables.php:914
+#: includes/admin/class-admin-list-tables.php:1229
+#: includes/admin/class-admin-list-tables.php:1404
+#: includes/admin/class-admin-list-tables.php:1852
 #: includes/admin/trait-backups.php:177
 #: includes/admin/trait-media-audit.php:237 includes/admin/trait-media.php:1163
 #: includes/admin/trait-settings.php:225
@@ -362,13 +362,13 @@ msgid "Size"
 msgstr "Размер"
 
 #: includes/admin/class-admin-list-tables.php:497
-#: includes/admin/class-admin-list-tables.php:2211
+#: includes/admin/class-admin-list-tables.php:2218
 msgid "Confidence"
 msgstr "Достоверность"
 
 #: includes/admin/class-admin-list-tables.php:503
 #: includes/admin/class-admin-list-tables.php:613
-#: includes/admin/class-admin-list-tables.php:2213
+#: includes/admin/class-admin-list-tables.php:2220
 #: includes/admin/trait-settings.php:222
 msgid "Extension"
 msgstr "Расширение"
@@ -393,29 +393,35 @@ msgstr "Имя"
 msgid "Slug"
 msgstr "Ярлык"
 
-#: includes/admin/class-admin-list-tables.php:745
+#. translators: %s: names of the sites of the network.
+#: includes/admin/class-admin-list-tables.php:720
+#, php-format
+msgid "In use on %s"
+msgstr "Используется на: %s"
+
+#: includes/admin/class-admin-list-tables.php:752
 msgid "Attribution"
 msgstr "Атрибуция"
 
-#: includes/admin/class-admin-list-tables.php:746
+#: includes/admin/class-admin-list-tables.php:753
 msgid "Crowd"
 msgstr "Сообщество"
 
-#: includes/admin/class-admin-list-tables.php:747
+#: includes/admin/class-admin-list-tables.php:754
 #: includes/admin/trait-media.php:856 includes/admin/trait-media.php:893
 msgid "Weight"
 msgstr "Вес"
 
-#: includes/admin/class-admin-list-tables.php:750
+#: includes/admin/class-admin-list-tables.php:757
 msgid "Read on"
 msgstr "Прочитано"
 
-#: includes/admin/class-admin-list-tables.php:818
+#: includes/admin/class-admin-list-tables.php:825
 msgid "Other sites confirm this autoloaded option belongs to an uninstalled extension — likely safe to disable."
 msgstr "Другие сайты подтверждают, что эта опция автозагрузки принадлежит удалённому расширению — скорее всего, её можно безопасно отключить."
 
 #. translators: %s: number of sites
-#: includes/admin/class-admin-list-tables.php:821
+#: includes/admin/class-admin-list-tables.php:828
 #, php-format
 msgid "orphan · %s site"
 msgid_plural "orphan · %s sites"
@@ -423,82 +429,82 @@ msgstr[0] "сирота · сайт %s"
 msgstr[1] "сироты · сайта %s"
 msgstr[2] "сироты · сайтов %s"
 
-#: includes/admin/class-admin-list-tables.php:837
-#: includes/admin/class-admin-list-tables.php:1786
-#: includes/admin/class-admin-list-tables.php:2039
-#: includes/admin/class-admin-list-tables.php:2137
+#: includes/admin/class-admin-list-tables.php:844
+#: includes/admin/class-admin-list-tables.php:1793
+#: includes/admin/class-admin-list-tables.php:2046
+#: includes/admin/class-admin-list-tables.php:2144
 #: includes/admin/trait-cache.php:3097 includes/admin/trait-settings.php:235
 #: includes/admin/trait-tables.php:183
 #: includes/resolvers/attribution-origins.php:102
 msgid "WordPress core"
 msgstr "Ядро WordPress"
 
-#: includes/admin/class-admin-list-tables.php:840
+#: includes/admin/class-admin-list-tables.php:847
 msgid "Transient"
 msgstr "Транзиент"
 
-#: includes/admin/class-admin-list-tables.php:851
-#: includes/admin/class-admin-list-tables.php:2244
+#: includes/admin/class-admin-list-tables.php:858
+#: includes/admin/class-admin-list-tables.php:2251
 #: includes/admin/trait-settings.php:208
 msgid "Orphan"
 msgstr "Осиротевший"
 
-#: includes/admin/class-admin-list-tables.php:855
+#: includes/admin/class-admin-list-tables.php:862
 msgid "No installed plugin or theme, the scan or other sites claim this option. It may be left over from something uninstalled, or belong to code WPOptimizing cannot see."
 msgstr "Ни установленный плагин или тема, ни сканирование, ни другие сайты не претендуют на эту опцию. Она может остаться от удалённого расширения или принадлежать коду, который WPOptimizing не видит."
 
-#: includes/admin/class-admin-list-tables.php:856
+#: includes/admin/class-admin-list-tables.php:863
 #: includes/admin/trait-autoload.php:82 includes/admin/trait-autoload.php:190
 #: includes/admin/trait-tables.php:1007
 msgid "Unattributed"
 msgstr "Без атрибуции"
 
-#: includes/admin/class-admin-list-tables.php:860
+#: includes/admin/class-admin-list-tables.php:867
 msgid "Likely orphan"
 msgstr "Вероятно осиротевший"
 
-#: includes/admin/class-admin-list-tables.php:898
-#: includes/admin/class-admin-list-tables.php:1219
-#: includes/admin/class-admin-list-tables.php:1393
+#: includes/admin/class-admin-list-tables.php:905
+#: includes/admin/class-admin-list-tables.php:1226
+#: includes/admin/class-admin-list-tables.php:1400
 #: includes/admin/trait-performance.php:1999
 msgid "Preview"
 msgstr "Предпросмотр"
 
-#: includes/admin/class-admin-list-tables.php:899
+#: includes/admin/class-admin-list-tables.php:906
 msgid "File (relative to uploads)"
 msgstr "Файл (относительно uploads)"
 
-#: includes/admin/class-admin-list-tables.php:902
-#: includes/admin/class-admin-list-tables.php:1847
+#: includes/admin/class-admin-list-tables.php:909
+#: includes/admin/class-admin-list-tables.php:1854
 msgid "Suspected owner"
 msgstr "Предполагаемый владелец"
 
-#: includes/admin/class-admin-list-tables.php:905
+#: includes/admin/class-admin-list-tables.php:912
 msgid "Why it is here"
 msgstr "Почему он здесь"
 
-#: includes/admin/class-admin-list-tables.php:974
+#: includes/admin/class-admin-list-tables.php:981
 msgid "In use, cannot be deleted here"
 msgstr "Используется, здесь удалить нельзя"
 
-#: includes/admin/class-admin-list-tables.php:982
+#: includes/admin/class-admin-list-tables.php:989
 msgid "The library uses:"
 msgstr "Медиатека использует:"
 
-#: includes/admin/class-admin-list-tables.php:1014
+#: includes/admin/class-admin-list-tables.php:1021
 msgid "Kept"
 msgstr "Сохранено"
 
-#: includes/admin/class-admin-list-tables.php:1015
+#: includes/admin/class-admin-list-tables.php:1022
 msgid "File to keep (lowest ID)"
 msgstr "Файл для сохранения (наименьший ID)"
 
-#: includes/admin/class-admin-list-tables.php:1016
+#: includes/admin/class-admin-list-tables.php:1023
 #: includes/admin/trait-cache.php:2874
 msgid "Duplicates"
 msgstr "Дубликаты"
 
-#: includes/admin/class-admin-list-tables.php:1017
+#: includes/admin/class-admin-list-tables.php:1024
 #: includes/admin/class-network-dashboard.php:272
 #: includes/admin/class-network-dashboard.php:290
 #: includes/admin/class-network-dashboard.php:1613
@@ -507,13 +513,13 @@ msgstr "Дубликаты"
 msgid "Reclaimable"
 msgstr "Высвобождаемо"
 
-#: includes/admin/class-admin-list-tables.php:1108
-#: includes/admin/class-admin-list-tables.php:1132
+#: includes/admin/class-admin-list-tables.php:1115
+#: includes/admin/class-admin-list-tables.php:1139
 msgid "edit"
 msgstr "изменить"
 
 #. translators: %s: number of duplicate copies in the set.
-#: includes/admin/class-admin-list-tables.php:1140
+#: includes/admin/class-admin-list-tables.php:1147
 #, php-format
 msgid "%s copy"
 msgid_plural "%s copies"
@@ -521,76 +527,76 @@ msgstr[0] "%s копия"
 msgstr[1] "%s копии"
 msgstr[2] "%s копий"
 
-#: includes/admin/class-admin-list-tables.php:1220
-#: includes/admin/class-admin-list-tables.php:1394
+#: includes/admin/class-admin-list-tables.php:1227
+#: includes/admin/class-admin-list-tables.php:1401
 msgid "ID"
 msgstr "ID"
 
-#: includes/admin/class-admin-list-tables.php:1306
+#: includes/admin/class-admin-list-tables.php:1313
 msgid "No matching attachments."
 msgstr "Подходящих вложений нет."
 
-#: includes/admin/class-admin-list-tables.php:1323
+#: includes/admin/class-admin-list-tables.php:1330
 #: includes/admin/trait-media.php:2627
 msgid "Edit attachment"
 msgstr "Редактировать вложение"
 
-#: includes/admin/class-admin-list-tables.php:1395
+#: includes/admin/class-admin-list-tables.php:1402
 msgid "Image"
 msgstr "Изображение"
 
-#: includes/admin/class-admin-list-tables.php:1396
+#: includes/admin/class-admin-list-tables.php:1403
 #: includes/admin/trait-media.php:1163
 msgid "Dimensions"
 msgstr "Размеры"
 
-#: includes/admin/class-admin-list-tables.php:1398
+#: includes/admin/class-admin-list-tables.php:1405
 msgid "What would help"
 msgstr "Что поможет"
 
-#: includes/admin/class-admin-list-tables.php:1399
+#: includes/admin/class-admin-list-tables.php:1406
 msgid "Est. saving"
 msgstr "Прибл. экономия"
 
-#: includes/admin/class-admin-list-tables.php:1500
+#: includes/admin/class-admin-list-tables.php:1507
 #: includes/admin/trait-media.php:2190
 msgid "View image"
 msgstr "Просмотреть изображение"
 
-#: includes/admin/class-admin-list-tables.php:1510
+#: includes/admin/class-admin-list-tables.php:1517
 msgid "No images need attention."
 msgstr "Нет изображений, требующих внимания."
 
-#: includes/admin/class-admin-list-tables.php:1564
+#: includes/admin/class-admin-list-tables.php:1571
 msgid "Oversized"
 msgstr "Слишком большая"
 
-#: includes/admin/class-admin-list-tables.php:1567
+#: includes/admin/class-admin-list-tables.php:1574
 msgid "No WebP"
 msgstr "Без WebP"
 
-#: includes/admin/class-admin-list-tables.php:1570
+#: includes/admin/class-admin-list-tables.php:1577
 msgid "No AVIF"
 msgstr "Без AVIF"
 
-#: includes/admin/class-admin-list-tables.php:1573
+#: includes/admin/class-admin-list-tables.php:1580
 msgid "Large file"
 msgstr "Большой файл"
 
-#: includes/admin/class-admin-list-tables.php:1629
+#: includes/admin/class-admin-list-tables.php:1636
 msgid "Hook"
 msgstr "Хук"
 
-#: includes/admin/class-admin-list-tables.php:1630
+#: includes/admin/class-admin-list-tables.php:1637
 msgid "Schedule"
 msgstr "Расписание"
 
-#: includes/admin/class-admin-list-tables.php:1631
+#: includes/admin/class-admin-list-tables.php:1638
 msgid "Next run"
 msgstr "Следующий запуск"
 
-#: includes/admin/class-admin-list-tables.php:1632
-#: includes/admin/class-admin-list-tables.php:2208
+#: includes/admin/class-admin-list-tables.php:1639
+#: includes/admin/class-admin-list-tables.php:2215
 #: includes/admin/trait-cache.php:2234 includes/admin/trait-cache.php:2397
 #: includes/admin/trait-cache.php:2731 includes/admin/trait-media-audit.php:599
 #: includes/admin/trait-settings.php:204 includes/admin/trait-settings.php:226
@@ -598,30 +604,30 @@ msgstr "Следующий запуск"
 msgid "Status"
 msgstr "Статус"
 
-#: includes/admin/class-admin-list-tables.php:1701
+#: includes/admin/class-admin-list-tables.php:1708
 msgid "No scheduled events."
 msgstr "Нет запланированных событий."
 
-#: includes/admin/class-admin-list-tables.php:1734
+#: includes/admin/class-admin-list-tables.php:1741
 #: includes/admin/class-help.php:983
 msgid "Run now"
 msgstr "Выполнить сейчас"
 
-#: includes/admin/class-admin-list-tables.php:1738
+#: includes/admin/class-admin-list-tables.php:1745
 msgid "Resume"
 msgstr "Возобновить"
 
-#: includes/admin/class-admin-list-tables.php:1739
+#: includes/admin/class-admin-list-tables.php:1746
 #: includes/admin/class-help.php:984
 msgid "Pause"
 msgstr "Приостановить"
 
-#: includes/admin/class-admin-list-tables.php:1765
+#: includes/admin/class-admin-list-tables.php:1772
 msgid "One-time"
 msgstr "Однократно"
 
 #. translators: %s: human-readable time difference.
-#: includes/admin/class-admin-list-tables.php:1774
+#: includes/admin/class-admin-list-tables.php:1781
 #, php-format
 msgid "in %s"
 msgstr "через %s"
@@ -629,22 +635,22 @@ msgstr "через %s"
 #. translators: %s: human-readable time difference.
 #. translators: %s: human time difference
 #. translators: %s: human time diff
-#: includes/admin/class-admin-list-tables.php:1776
+#: includes/admin/class-admin-list-tables.php:1783
 #: includes/admin/class-network-dashboard.php:1678
 #: includes/admin/class-network-dashboard.php:2038
 #, php-format
 msgid "%s ago"
 msgstr "%s назад"
 
-#: includes/admin/class-admin-list-tables.php:1780
+#: includes/admin/class-admin-list-tables.php:1787
 msgid "Paused"
 msgstr "Приостановлено"
 
-#: includes/admin/class-admin-list-tables.php:1783
+#: includes/admin/class-admin-list-tables.php:1790
 msgid "Orphaned"
 msgstr "Осиротевший"
 
-#: includes/admin/class-admin-list-tables.php:1788
+#: includes/admin/class-admin-list-tables.php:1795
 #: includes/admin/class-network-dashboard.php:302
 #: includes/admin/class-network-dashboard.php:1684
 #: includes/admin/screen.php:854 includes/admin/screen.php:855
@@ -657,46 +663,46 @@ msgstr "Осиротевший"
 msgid "Active"
 msgstr "Активные"
 
-#: includes/admin/class-admin-list-tables.php:1843
+#: includes/admin/class-admin-list-tables.php:1850
 msgid "Engine"
 msgstr "Движок"
 
-#: includes/admin/class-admin-list-tables.php:1844
+#: includes/admin/class-admin-list-tables.php:1851
 msgid "Rows"
 msgstr "Строки"
 
-#: includes/admin/class-admin-list-tables.php:1846
+#: includes/admin/class-admin-list-tables.php:1853
 msgid "Overhead"
 msgstr "Накладные расходы"
 
-#: includes/admin/class-admin-list-tables.php:1922
+#: includes/admin/class-admin-list-tables.php:1929
 msgid "No tables found."
 msgstr "Таблицы не найдены."
 
-#: includes/admin/class-admin-list-tables.php:1970
+#: includes/admin/class-admin-list-tables.php:1977
 msgid "Manage in Orphans"
 msgstr "Управлять в «Сиротах»"
 
-#: includes/admin/class-admin-list-tables.php:2004
+#: includes/admin/class-admin-list-tables.php:2011
 msgid "Don't load"
 msgstr "Не загружать"
 
-#: includes/admin/class-admin-list-tables.php:2005
+#: includes/admin/class-admin-list-tables.php:2012
 msgid "Handle"
 msgstr "Идентификатор"
 
-#: includes/admin/class-admin-list-tables.php:2006
-#: includes/admin/class-admin-list-tables.php:2112
+#: includes/admin/class-admin-list-tables.php:2013
+#: includes/admin/class-admin-list-tables.php:2119
 #: includes/frontend-assets.php:1751
 msgid "Owner"
 msgstr "Владелец"
 
-#: includes/admin/class-admin-list-tables.php:2019
+#: includes/admin/class-admin-list-tables.php:2026
 msgid "Protected — cannot be disabled"
 msgstr "Защищено — нельзя отключить"
 
 #. translators: %d: number of sites that report this owner.
-#: includes/admin/class-admin-list-tables.php:2067
+#: includes/admin/class-admin-list-tables.php:2074
 #, php-format
 msgid "Not resolved on this site. %d site sharing its registry attributes this handle to this extension."
 msgid_plural "Not resolved on this site. %d sites sharing their registry attribute this handle to this extension."
@@ -704,86 +710,86 @@ msgstr[0] "Не определено на этом сайте. %d сайт, по
 msgstr[1] "Не определено на этом сайте. %d сайта, поделившихся своими реестрами, связывают этот идентификатор с этим расширением."
 msgstr[2] "Не определено на этом сайте. %d сайтов, поделившихся своими реестрами, связывают этот идентификатор с этим расширением."
 
-#: includes/admin/class-admin-list-tables.php:2077
+#: includes/admin/class-admin-list-tables.php:2084
 msgid "shared data"
 msgstr "общие данные"
 
-#: includes/admin/class-admin-list-tables.php:2083
+#: includes/admin/class-admin-list-tables.php:2090
 msgid "The sites sharing their registry attribute this handle to more than one extension, so its owner cannot be established. Check what uses it before unloading it."
 msgstr "Сайты, поделившиеся своими реестрами, связывают этот идентификатор более чем с одним расширением, поэтому его владельца установить нельзя. Проверьте, что его использует, прежде чем отключать."
 
-#: includes/admin/class-admin-list-tables.php:2084
+#: includes/admin/class-admin-list-tables.php:2091
 msgid "conflicting"
 msgstr "конфликт"
 
-#: includes/admin/class-admin-list-tables.php:2091
+#: includes/admin/class-admin-list-tables.php:2098
 msgid "Style"
 msgstr "Стиль"
 
-#: includes/admin/class-admin-list-tables.php:2091
+#: includes/admin/class-admin-list-tables.php:2098
 msgid "Script"
 msgstr "Скрипт"
 
-#: includes/admin/class-admin-list-tables.php:2111
+#: includes/admin/class-admin-list-tables.php:2118
 msgid "Match"
 msgstr "Совпадение"
 
-#: includes/admin/class-admin-list-tables.php:2126
+#: includes/admin/class-admin-list-tables.php:2133
 msgid "exact"
 msgstr "точное"
 
-#: includes/admin/class-admin-list-tables.php:2126
+#: includes/admin/class-admin-list-tables.php:2133
 msgid "contains"
 msgstr "содержит"
 
-#: includes/admin/class-admin-list-tables.php:2136
+#: includes/admin/class-admin-list-tables.php:2143
 #: includes/admin/trait-settings.php:236
 msgid "Library"
 msgstr "Библиотека"
 
-#: includes/admin/class-admin-list-tables.php:2152
+#: includes/admin/class-admin-list-tables.php:2159
 #: includes/admin/trait-cleanup-tab.php:427
 msgid "Remove"
 msgstr "Удалить"
 
-#: includes/admin/class-admin-list-tables.php:2210
+#: includes/admin/class-admin-list-tables.php:2217
 #: includes/admin/trait-cleanup-tab.php:822 includes/admin/trait-docs.php:400
 msgid "Empty records"
 msgstr "Пустые записи"
 
-#: includes/admin/class-admin-list-tables.php:2242
-#: includes/admin/class-admin-ui.php:2369
-#: includes/admin/class-admin-ui.php:2478 includes/admin/class-help.php:1073
+#: includes/admin/class-admin-list-tables.php:2249
+#: includes/admin/class-admin-ui.php:2373
+#: includes/admin/class-admin-ui.php:2482 includes/admin/class-help.php:1073
 #: includes/admin/trait-tables.php:1006
 msgid "In use"
 msgstr "Используются"
 
-#: includes/admin/class-admin-list-tables.php:2243
-#: includes/admin/class-admin-ui.php:2367
-#: includes/admin/class-admin-ui.php:2476 includes/admin/class-help.php:1071
+#: includes/admin/class-admin-list-tables.php:2250
+#: includes/admin/class-admin-ui.php:2371
+#: includes/admin/class-admin-ui.php:2480 includes/admin/class-help.php:1071
 #: includes/admin/trait-docs.php:444 includes/admin/trait-settings.php:209
 msgid "Inactive"
 msgstr "Неактивные"
 
-#: includes/admin/class-admin-list-tables.php:2245
-#: includes/admin/class-admin-ui.php:1596
-#: includes/admin/class-admin-ui.php:1597
-#: includes/admin/class-admin-ui.php:2366
-#: includes/admin/class-admin-ui.php:2474 includes/admin/class-help.php:1070
+#: includes/admin/class-admin-list-tables.php:2252
+#: includes/admin/class-admin-ui.php:1600
+#: includes/admin/class-admin-ui.php:1601
+#: includes/admin/class-admin-ui.php:2370
+#: includes/admin/class-admin-ui.php:2478 includes/admin/class-help.php:1070
 #: includes/admin/class-network-dashboard.php:1646
 #: includes/admin/trait-docs.php:389
 msgid "To identify"
 msgstr "Требует определения"
 
-#: includes/admin/class-admin-list-tables.php:2250
+#: includes/admin/class-admin-list-tables.php:2257
 msgid "read-only"
 msgstr "только чтение"
 
-#: includes/admin/class-admin-list-tables.php:2320
+#: includes/admin/class-admin-list-tables.php:2327
 msgid "No snapshots match these filters."
 msgstr "Нет снимков, соответствующих этим фильтрам."
 
-#: includes/admin/class-admin-list-tables.php:2346
+#: includes/admin/class-admin-list-tables.php:2353
 msgid "No backups match the current filter."
 msgstr "Ни одна резервная копия не соответствует текущему фильтру."
 
@@ -870,59 +876,59 @@ msgid "No option meets the Smart Activation rule (read on at least %1$d%% of the
 msgstr "Ни одна опция не соответствует правилу умной активации (читается как минимум в %1$d%% измеренных запросов и занимает не более %2$d КБ). %3$d кандидатов из списка можно включить по одному."
 
 #. translators: %s: table name.
-#: includes/admin/class-admin-ui.php:801
+#: includes/admin/class-admin-ui.php:805
 #, php-format
 msgid "%s: AUTO_INCREMENT restored."
 msgstr "%s: AUTO_INCREMENT восстановлен."
 
 #. translators: 1: table name, 2: reason.
-#: includes/admin/class-admin-ui.php:803
+#: includes/admin/class-admin-ui.php:807
 #, php-format
 msgid "%1$s was not changed: %2$s."
 msgstr "%1$s не изменена: %2$s."
 
-#: includes/admin/class-admin-ui.php:1071
+#: includes/admin/class-admin-ui.php:1075
 msgid "Timeline retention updated."
 msgstr "Срок хранения хронологии обновлён."
 
-#: includes/admin/class-admin-ui.php:1123
+#: includes/admin/class-admin-ui.php:1127
 msgid "You do not have permission to change the WP-Cron setting."
 msgstr "У вас нет прав изменять настройку WP-Cron."
 
-#: includes/admin/class-admin-ui.php:1134
+#: includes/admin/class-admin-ui.php:1138
 msgid "wp-config.php could not be located, so WP-Cron was left unchanged."
 msgstr "Не удалось найти wp-config.php, поэтому WP-Cron остался без изменений."
 
-#: includes/admin/class-admin-ui.php:1135
+#: includes/admin/class-admin-ui.php:1139
 msgid "wp-config.php is not writable. Add the constant manually using the snippet shown below."
 msgstr "Файл wp-config.php недоступен для записи. Добавьте константу вручную с помощью фрагмента, показанного ниже."
 
-#: includes/admin/class-admin-ui.php:1136
+#: includes/admin/class-admin-ui.php:1140
 msgid "wp-config.php has an unexpected format, so it was left untouched. Add the constant manually."
 msgstr "wp-config.php имеет неожиданный формат, поэтому он не был изменён. Добавьте константу вручную."
 
-#: includes/admin/class-admin-ui.php:1137
+#: includes/admin/class-admin-ui.php:1141
 msgid "Could not save wp-config.php. Check file permissions and try again."
 msgstr "Не удалось сохранить wp-config.php. Проверьте права доступа к файлу и повторите попытку."
 
-#: includes/admin/class-admin-ui.php:1142
+#: includes/admin/class-admin-ui.php:1146
 msgid "WP-Cron disabled. Now add the system-cron line shown below so scheduled tasks keep running."
 msgstr "WP-Cron отключён. Теперь добавьте показанную ниже строку системного cron, чтобы запланированные задачи продолжали выполняться."
 
-#: includes/admin/class-admin-ui.php:1143
+#: includes/admin/class-admin-ui.php:1147
 msgid "WP-Cron re-enabled — WordPress will run scheduled tasks on page loads again."
 msgstr "WP-Cron снова включён — WordPress снова будет выполнять запланированные задачи при загрузке страниц."
 
-#: includes/admin/class-admin-ui.php:1146
+#: includes/admin/class-admin-ui.php:1150
 msgid "WP-Cron was left unchanged."
 msgstr "WP-Cron остался без изменений."
 
-#: includes/admin/class-admin-ui.php:1174
+#: includes/admin/class-admin-ui.php:1178
 msgid "No reclaimable overhead was found — nothing to optimize."
 msgstr "Восстановимые излишки не найдены — оптимизировать нечего."
 
 #. translators: %d: number of tables optimized.
-#: includes/admin/class-admin-ui.php:1184
+#: includes/admin/class-admin-ui.php:1188
 #, php-format
 msgid "%d table optimized — overhead reclaimed."
 msgid_plural "%d tables optimized — overhead reclaimed."
@@ -930,108 +936,108 @@ msgstr[0] "%d таблица оптимизирована — излишки о�
 msgstr[1] "%d таблицы оптимизированы — излишки освобождены."
 msgstr[2] "%d таблиц оптимизировано — излишки освобождены."
 
-#: includes/admin/class-admin-ui.php:1206
+#: includes/admin/class-admin-ui.php:1210
 msgid "Local Google Fonts removed — the site will use the original Google-hosted fonts again."
 msgstr "Локальные Google Fonts удалены — сайт снова будет использовать шрифты, размещённые в Google."
 
-#: includes/admin/class-admin-ui.php:1224
+#: includes/admin/class-admin-ui.php:1228
 msgid "Activity log cleared. Tracking continues from now."
 msgstr "Журнал активности очищен. Отслеживание продолжается с этого момента."
 
-#: includes/admin/class-admin-ui.php:1254
+#: includes/admin/class-admin-ui.php:1258
 msgid "Thank you! Data sharing is now on — your attribution metadata helps everyone, and your site now receives the shared dataset too."
 msgstr "Спасибо! Обмен данными теперь включён — ваши метаданные атрибуции помогают всем, и ваш сайт теперь тоже получает общий набор данных."
 
-#: includes/admin/class-admin-ui.php:1295
+#: includes/admin/class-admin-ui.php:1299
 msgid "nothing to download"
 msgstr "нечего загружать"
 
 #. translators: %d: number of knowledge-base layers downloaded.
-#: includes/admin/class-admin-ui.php:1299
+#: includes/admin/class-admin-ui.php:1303
 #, php-format
 msgid "all %d layers"
 msgstr "все %d слоёв"
 
 #. translators: 1: layers downloaded, 2: total layers, 3: list of layers that did not arrive, with the reason.
-#: includes/admin/class-admin-ui.php:1305
+#: includes/admin/class-admin-ui.php:1309
 #, php-format
 msgid "%1$d of %2$d layers. Did not arrive — %3$s"
 msgstr "%1$d из %2$d слоёв. Не получены: %3$s"
 
-#: includes/admin/class-admin-ui.php:1312
+#: includes/admin/class-admin-ui.php:1316
 msgid "Data sharing is off, so nothing was uploaded."
 msgstr "Обмен данными выключен, поэтому ничего не было загружено."
 
 #. translators: %s: download result.
-#: includes/admin/class-admin-ui.php:1315
+#: includes/admin/class-admin-ui.php:1319
 #, php-format
 msgid "Download: %s."
 msgstr "Скачивание: %s."
 
-#: includes/admin/class-admin-ui.php:1320
+#: includes/admin/class-admin-ui.php:1324
 msgid "database"
 msgstr "база данных"
 
-#: includes/admin/class-admin-ui.php:1321 includes/admin/trait-backups.php:520
-#: includes/admin/trait-table-data.php:56
-#: includes/admin/trait-table-data.php:76
+#: includes/admin/class-admin-ui.php:1325 includes/admin/trait-backups.php:520
+#: includes/admin/trait-table-data.php:57
+#: includes/admin/trait-table-data.php:77
 msgid "files"
 msgstr "Файлы"
 
-#: includes/admin/class-admin-ui.php:1322
+#: includes/admin/class-admin-ui.php:1326
 msgid "assets"
 msgstr "ресурсы"
 
-#: includes/admin/class-admin-ui.php:1323
+#: includes/admin/class-admin-ui.php:1327
 msgid "autoload"
 msgstr "автозагрузка"
 
-#: includes/admin/class-admin-ui.php:1328
+#: includes/admin/class-admin-ui.php:1332
 msgid "paused after repeated failures"
 msgstr "приостановлено после повторных сбоев"
 
-#: includes/admin/class-admin-ui.php:1329
+#: includes/admin/class-admin-ui.php:1333
 msgid "daily limit reached, it goes out tomorrow"
 msgstr "дневной лимит исчерпан; отправка завтра"
 
 #. translators: 1: per-layer upload result, 2: download result.
-#: includes/admin/class-admin-ui.php:1338
+#: includes/admin/class-admin-ui.php:1342
 #, php-format
 msgid "Shared dataset synced. Upload — %1$s. Download: %2$s."
 msgstr "Общий набор данных синхронизирован. Загрузка — %1$s. Скачивание: %2$s."
 
-#: includes/admin/class-admin-ui.php:1339
+#: includes/admin/class-admin-ui.php:1343
 msgid "nothing to send"
 msgstr "нечего отправлять"
 
-#: includes/admin/class-admin-ui.php:1402
+#: includes/admin/class-admin-ui.php:1406
 msgid "Cleanup profile applied."
 msgstr "Профиль очистки применён."
 
-#: includes/admin/class-admin-ui.php:1402 includes/integrations/mainwp.php:525
+#: includes/admin/class-admin-ui.php:1406 includes/integrations/mainwp.php:525
 msgid "Unknown cleanup profile."
 msgstr "Неизвестный профиль очистки."
 
-#: includes/admin/class-admin-ui.php:1482
+#: includes/admin/class-admin-ui.php:1486
 msgid "You do not have sufficient permissions."
 msgstr "У вас недостаточно прав."
 
 #. translators: %d: row limit
-#: includes/admin/class-admin-ui.php:1607
+#: includes/admin/class-admin-ui.php:1611
 #, php-format
 msgid "<strong>Large installation:</strong> Results are limited to %d rows to prevent memory exhaustion. To raise the limit, add this line to wp-config.php:"
 msgstr "<strong>Большая установка:</strong> результаты ограничены %d строками, чтобы не исчерпать память. Чтобы поднять лимит, добавьте эту строку в wp-config.php:"
 
-#: includes/admin/class-admin-ui.php:1632
+#: includes/admin/class-admin-ui.php:1636
 msgid "WPOptimizing sections"
 msgstr "Разделы WPOptimizing"
 
-#: includes/admin/class-admin-ui.php:1634 includes/admin/trait-settings.php:352
+#: includes/admin/class-admin-ui.php:1638 includes/admin/trait-settings.php:352
 msgid "Menu"
 msgstr "Меню"
 
-#: includes/admin/class-admin-ui.php:1658
-#: includes/admin/class-admin-ui.php:1659 includes/admin/class-help.php:798
+#: includes/admin/class-admin-ui.php:1662
+#: includes/admin/class-admin-ui.php:1663 includes/admin/class-help.php:798
 #: includes/admin/class-help.php:1026 includes/admin/screen.php:746
 #: includes/admin/screen.php:747 includes/admin/trait-cache.php:2210
 #: includes/admin/trait-cleanup-tab.php:1179 includes/admin/trait-docs.php:494
@@ -1040,128 +1046,128 @@ msgstr "Меню"
 msgid "Settings"
 msgstr "Настройки"
 
-#: includes/admin/class-admin-ui.php:1661
+#: includes/admin/class-admin-ui.php:1665
 msgid "Collapse or expand the menu"
 msgstr "Свернуть или развернуть меню"
 
-#: includes/admin/class-admin-ui.php:1661
+#: includes/admin/class-admin-ui.php:1665
 msgid "Collapse menu"
 msgstr "Свернуть меню"
 
-#: includes/admin/class-admin-ui.php:1714
-#: includes/admin/class-admin-ui.php:1722
-#: includes/admin/class-admin-ui.php:1901
-#: includes/admin/class-admin-ui.php:1911
-#: includes/admin/class-admin-ui.php:2098
-#: includes/admin/class-admin-ui.php:2107 includes/admin/screen.php:887
+#: includes/admin/class-admin-ui.php:1718
+#: includes/admin/class-admin-ui.php:1726
+#: includes/admin/class-admin-ui.php:1905
+#: includes/admin/class-admin-ui.php:1915
+#: includes/admin/class-admin-ui.php:2102
+#: includes/admin/class-admin-ui.php:2111 includes/admin/screen.php:887
 #: includes/admin/trait-cleanup-tab.php:649
 #: includes/admin/trait-cleanup-tab.php:656
 #: includes/cleanup/class-general-cleanup.php:1886
 msgid "Database"
 msgstr "База данных"
 
-#: includes/admin/class-admin-ui.php:1715
-#: includes/admin/class-admin-ui.php:1802
-#: includes/admin/class-admin-ui.php:1902
-#: includes/admin/class-admin-ui.php:1989
-#: includes/admin/class-admin-ui.php:2099
-#: includes/admin/class-admin-ui.php:2182 includes/admin/trait-backups.php:269
+#: includes/admin/class-admin-ui.php:1719
+#: includes/admin/class-admin-ui.php:1806
+#: includes/admin/class-admin-ui.php:1906
+#: includes/admin/class-admin-ui.php:1993
+#: includes/admin/class-admin-ui.php:2103
+#: includes/admin/class-admin-ui.php:2186 includes/admin/trait-backups.php:269
 #: includes/admin/trait-cleanup-tab.php:650
 #: includes/admin/trait-cleanup-tab.php:736
 #: includes/admin/trait-media-audit.php:236
 msgid "Files"
 msgstr "Файлы"
 
-#: includes/admin/class-admin-ui.php:1723
+#: includes/admin/class-admin-ui.php:1727
 msgid "Entries confirmed as belonging to extensions that are no longer installed. Nothing on the site uses them; delete them unless you plan to reinstall that extension and keep its settings (a backup is made first)."
 msgstr "Записи, подтверждённо принадлежащие расширениям, которые больше не установлены. Ничто на сайте их не использует; удалите их, если не собираетесь переустанавливать это расширение и сохранять его настройки (сначала создаётся резервная копия)."
 
-#: includes/admin/class-admin-ui.php:1734
-#: includes/admin/class-admin-ui.php:1815
+#: includes/admin/class-admin-ui.php:1738
+#: includes/admin/class-admin-ui.php:1819
 msgid "Nothing was left behind by uninstalled extensions. If you no longer use a plugin or theme, uninstall it from the Inactive tab and re-run the analysis."
 msgstr "Удалённые расширения ничего не оставили. Если вы больше не пользуетесь плагином или темой, удалите их на вкладке «Неактивные» и запустите анализ заново."
 
-#: includes/admin/class-admin-ui.php:1803
+#: includes/admin/class-admin-ui.php:1807
 msgid "Files and folders confirmed as belonging to extensions that are no longer installed. Nothing on the site uses them; delete them unless you plan to reinstall that extension and keep its data (a backup is made first)."
 msgstr "Файлы и папки, подтверждённо принадлежащие расширениям, которые больше не установлены. Ничто на сайте их не использует; удалите их, если не собираетесь переустанавливать это расширение и сохранять его данные (сначала создаётся резервная копия)."
 
-#: includes/admin/class-admin-ui.php:1903
-#: includes/admin/class-admin-ui.php:2069
-#: includes/admin/class-admin-ui.php:2100
-#: includes/admin/class-admin-ui.php:2249
+#: includes/admin/class-admin-ui.php:1907
+#: includes/admin/class-admin-ui.php:2073
+#: includes/admin/class-admin-ui.php:2104
+#: includes/admin/class-admin-ui.php:2253
 msgid "Plugins & Themes"
 msgstr "Плагины и темы"
 
-#: includes/admin/class-admin-ui.php:1912
+#: includes/admin/class-admin-ui.php:1916
 msgid "This section lists options, tables, user roles, data types, and taxonomies that belong to installed but currently inactive plugins or themes. These items are not required for the site to run now, though they may be needed again if those extensions are reactivated."
 msgstr "В этом разделе перечислены опции, таблицы, роли пользователей, типы данных и таксономии, принадлежащие установленным, но в данный момент неактивным плагинам или темам. Эти элементы не нужны для работы сайта сейчас, но могут снова понадобиться, если эти расширения будут повторно активированы."
 
-#: includes/admin/class-admin-ui.php:1919
-#: includes/admin/class-admin-ui.php:1997
+#: includes/admin/class-admin-ui.php:1923
+#: includes/admin/class-admin-ui.php:2001
 msgid "You can select or deselect all rows from the header checkbox, or manually mark and unmark the ones you want to keep or remove. Once you have reviewed your selection, click <strong>Delete</strong> to apply the changes."
 msgstr "Вы можете выбрать или снять выбор со всех строк с помощью флажка в заголовке либо вручную отмечать и снимать отметки с тех, которые хотите сохранить или удалить. После проверки выбора нажмите <strong>Удалить</strong>, чтобы применить изменения."
 
-#: includes/admin/class-admin-ui.php:1927
-#: includes/admin/class-admin-ui.php:2005
+#: includes/admin/class-admin-ui.php:1931
+#: includes/admin/class-admin-ui.php:2009
 msgid "Nothing here belongs to inactive extensions. If you stopped using a plugin or theme, uninstall it from the Plugins & Themes list so WPOptimizing can flag anything it leaves behind."
 msgstr "Здесь нет ничего от неактивных расширений. Если вы перестали пользоваться плагином или темой, удалите его в списке «Плагины и темы», чтобы WPOptimizing отметил оставшееся."
 
-#: includes/admin/class-admin-ui.php:1990
+#: includes/admin/class-admin-ui.php:1994
 msgid "This section lists files and folders that belong to installed but currently inactive plugins or themes. These items are not required for the site to run now, though they may be needed again if those extensions are reactivated."
 msgstr "В этом разделе перечислены файлы и папки, принадлежащие установленным, но в данный момент неактивным плагинам или темам. Эти элементы не нужны для работы сайта сейчас, но могут снова понадобиться, если эти расширения будут повторно активированы."
 
-#: includes/admin/class-admin-ui.php:2070
+#: includes/admin/class-admin-ui.php:2074
 msgid "This section lists installed plugins and themes that are currently inactive. You can select them to uninstall directly and, if you want, check the option to also remove all associated disposable items."
 msgstr "В этом разделе перечислены установленные плагины и темы, которые в данный момент неактивны. Вы можете выбрать их для непосредственной деинсталляции и, при желании, отметить опцию для удаления всех связанных ненужных элементов."
 
-#: includes/admin/class-admin-ui.php:2078
+#: includes/admin/class-admin-ui.php:2082
 msgid "No inactive plugins or themes — everything installed is in use. Check Orphans for leftovers from extensions you have already removed."
 msgstr "Нет неактивных плагинов или тем — всё установленное используется. Проверьте «Осиротевшие» на остатки уже удалённых расширений."
 
-#: includes/admin/class-admin-ui.php:2079
-#: includes/admin/class-admin-ui.php:2756 includes/admin/screen.php:892
+#: includes/admin/class-admin-ui.php:2083
+#: includes/admin/class-admin-ui.php:2760 includes/admin/screen.php:892
 msgid "Review orphans"
 msgstr "Проверить осиротевшие"
 
-#: includes/admin/class-admin-ui.php:2108
+#: includes/admin/class-admin-ui.php:2112
 msgid "Records currently associated with active plugins or themes. You cannot delete these, but if one is attributed to the wrong extension you can select it and reassign it to the correct owner below."
 msgstr "Записи, в настоящее время связанные с активными плагинами или темами. Их нельзя удалить, но если какая-то запись отнесена не к тому расширению, вы можете выбрать её и переназначить правильному владельцу ниже."
 
-#: includes/admin/class-admin-ui.php:2119
+#: includes/admin/class-admin-ui.php:2123
 msgid "This informational view lists database records attributed to your active extensions; it fills in after an analysis runs."
 msgstr "Это информационное представление показывает записи БД, отнесённые к вашим активным расширениям; оно заполняется после анализа."
 
-#: includes/admin/class-admin-ui.php:2183
+#: includes/admin/class-admin-ui.php:2187
 msgid "This section lists files and folders currently associated with active plugins or themes. It is informational and does not allow deletion."
 msgstr "В этом разделе перечислены файлы и папки, в данный момент связанные с активными плагинами или темами. Раздел информационный и не позволяет удаление."
 
-#: includes/admin/class-admin-ui.php:2194
+#: includes/admin/class-admin-ui.php:2198
 msgid "This informational view lists files attributed to your active extensions; it fills in after an analysis runs."
 msgstr "Это информационное представление показывает файлы, отнесённые к вашим активным расширениям; оно заполняется после анализа."
 
-#: includes/admin/class-admin-ui.php:2250
+#: includes/admin/class-admin-ui.php:2254
 msgid "This section lists active plugins and themes. You can select items to deactivate."
 msgstr "В этом разделе перечислены активные плагины и темы. Вы можете выбрать элементы для деактивации."
 
-#: includes/admin/class-admin-ui.php:2336
-#: includes/admin/class-admin-ui.php:2440 includes/admin/class-help.php:706
+#: includes/admin/class-admin-ui.php:2340
+#: includes/admin/class-admin-ui.php:2444 includes/admin/class-help.php:706
 msgid "Home"
 msgstr "Главная"
 
-#: includes/admin/class-admin-ui.php:2337
+#: includes/admin/class-admin-ui.php:2341
 msgid "Where your site stands and what to do next. Nothing on this page changes your site: each suggestion opens the screen that does it, where you confirm it."
 msgstr "Состояние вашего сайта и что делать дальше. Ничто на этой странице не меняет сайт: каждая подсказка открывает экран, где это делается и подтверждается."
 
-#: includes/admin/class-admin-ui.php:2348 includes/admin/class-help.php:713
+#: includes/admin/class-admin-ui.php:2352 includes/admin/class-help.php:713
 msgid "What the analysis found"
 msgstr "Что нашёл анализ"
 
-#: includes/admin/class-admin-ui.php:2349
+#: includes/admin/class-admin-ui.php:2353
 msgid "Records and files the last analysis attributed, by state. Open one to review it."
 msgstr "Записи и файлы, атрибутированные последним анализом, по состоянию. Откройте любое, чтобы проверить."
 
-#: includes/admin/class-admin-ui.php:2365
-#: includes/admin/class-admin-ui.php:2475 includes/admin/class-help.php:1007
+#: includes/admin/class-admin-ui.php:2369
+#: includes/admin/class-admin-ui.php:2479 includes/admin/class-help.php:1007
 #: includes/admin/class-help.php:1069
 #: includes/admin/class-network-dashboard.php:270
 #: includes/admin/class-network-dashboard.php:288
@@ -1171,101 +1177,101 @@ msgstr "Записи и файлы, атрибутированные после�
 msgid "Orphans"
 msgstr "Осиротевшие"
 
-#: includes/admin/class-admin-ui.php:2365
+#: includes/admin/class-admin-ui.php:2369
 msgid "Left behind by extensions that are no longer installed. Attributed with evidence: you can delete them (a backup is made first)."
 msgstr "Остались от расширений, которые больше не установлены. Атрибуция подтверждена: их можно удалить (сначала создаётся резервная копия)."
 
-#: includes/admin/class-admin-ui.php:2366
+#: includes/admin/class-admin-ui.php:2370
 msgid "No owner could be identified. They may belong to something still in use: review them one by one before deleting anything."
 msgstr "Владельца определить не удалось. Они могут принадлежать чему-то, что ещё используется: проверьте их по одному, прежде чем что-либо удалять."
 
-#: includes/admin/class-admin-ui.php:2367
+#: includes/admin/class-admin-ui.php:2371
 msgid "They belong to plugins or themes that are installed but deactivated. Delete them only if you will not use those extensions again."
 msgstr "Принадлежат установленным, но отключённым плагинам или темам. Удаляйте их, только если больше не будете использовать эти расширения."
 
-#: includes/admin/class-admin-ui.php:2368
-#: includes/admin/class-admin-ui.php:2477 includes/admin/class-help.php:1072
+#: includes/admin/class-admin-ui.php:2372
+#: includes/admin/class-admin-ui.php:2481 includes/admin/class-help.php:1072
 msgid "Empty"
 msgstr "Пустые"
 
-#: includes/admin/class-admin-ui.php:2368
+#: includes/admin/class-admin-ui.php:2372
 msgid "Records with no value stored. The Status column says whose they are; those of active extensions or WordPress are read-only."
 msgstr "Записи без сохранённого значения. Столбец «Статус» показывает, чьи они; записи активных расширений и WordPress доступны только для чтения."
 
-#: includes/admin/class-admin-ui.php:2369
+#: includes/admin/class-admin-ui.php:2373
 msgid "They belong to active extensions or WordPress. Read-only: fix a wrong owner or protect a record, but nothing is deleted here."
 msgstr "Принадлежат активным расширениям или WordPress. Только просмотр: можно исправить неверного владельца или защитить запись, но здесь ничего не удаляется."
 
-#: includes/admin/class-admin-ui.php:2371
+#: includes/admin/class-admin-ui.php:2375
 msgid "Filter the results by state"
 msgstr "Фильтр результатов по состоянию"
 
-#: includes/admin/class-admin-ui.php:2444
+#: includes/admin/class-admin-ui.php:2448
 msgid "Diagnose"
 msgstr "Диагностика"
 
-#: includes/admin/class-admin-ui.php:2446 includes/admin/class-help.php:728
+#: includes/admin/class-admin-ui.php:2450 includes/admin/class-help.php:728
 #: includes/admin/screen.php:1807 includes/admin/screen.php:2064
 #: includes/admin/trait-cache.php:3074 includes/admin/trait-docs.php:32
 #: includes/admin/trait-performance.php:821
 msgid "Performance"
 msgstr "Производительность"
 
-#: includes/admin/class-admin-ui.php:2447 includes/admin/class-help.php:757
+#: includes/admin/class-admin-ui.php:2451 includes/admin/class-help.php:757
 #: includes/admin/trait-docs.php:464
 msgid "History"
 msgstr "История"
 
-#: includes/admin/class-admin-ui.php:2451
+#: includes/admin/class-admin-ui.php:2455
 msgid "Speed"
 msgstr "Скорость"
 
-#: includes/admin/class-admin-ui.php:2453 includes/admin/screen.php:897
+#: includes/admin/class-admin-ui.php:2457 includes/admin/screen.php:897
 #: includes/admin/trait-cache.php:2162 includes/admin/trait-cache.php:2303
 #: includes/admin/trait-cache.php:2701 includes/admin/trait-docs.php:226
 msgid "Cache"
 msgstr "Кэш"
 
-#: includes/admin/class-admin-ui.php:2454
+#: includes/admin/class-admin-ui.php:2458
 msgid "Page & browser"
 msgstr "Страница и браузер"
 
-#: includes/admin/class-admin-ui.php:2455 includes/admin/class-help.php:881
+#: includes/admin/class-admin-ui.php:2459 includes/admin/class-help.php:881
 #: includes/admin/trait-docs.php:333 includes/admin/trait-settings.php:2016
 #: includes/admin/trait-settings.php:2035 includes/frontend-assets.php:1697
 msgid "Smart Assets"
 msgstr "Умные ресурсы"
 
-#: includes/admin/class-admin-ui.php:2456 includes/admin/class-help.php:911
+#: includes/admin/class-admin-ui.php:2460 includes/admin/class-help.php:911
 #: includes/admin/class-network-dashboard.php:1648
 #: includes/admin/screen.php:877 includes/admin/trait-docs.php:252
 msgid "Autoload"
 msgstr "Автозагрузка"
 
-#: includes/admin/class-admin-ui.php:2460
+#: includes/admin/class-admin-ui.php:2464
 msgid "Clean up"
 msgstr "Очистка"
 
-#: includes/admin/class-admin-ui.php:2462 includes/admin/class-help.php:932
+#: includes/admin/class-admin-ui.php:2466 includes/admin/class-help.php:932
 #: includes/admin/network-settings-ui.php:48
 #: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:352
 #: includes/background-tasks.php:546
 msgid "General cleanup"
 msgstr "Общая очистка"
 
-#: includes/admin/class-admin-ui.php:2463 includes/admin/class-help.php:954
+#: includes/admin/class-admin-ui.php:2467 includes/admin/class-help.php:954
 #: includes/admin/trait-docs.php:264 includes/admin/trait-history.php:432
 #: includes/admin/trait-tables.php:934
 #: includes/importers/source-perfmatters.php:330
 msgid "Tables"
 msgstr "Таблицы"
 
-#: includes/admin/class-admin-ui.php:2464 includes/admin/class-help.php:977
+#: includes/admin/class-admin-ui.php:2468 includes/admin/class-help.php:977
 #: includes/admin/trait-cron.php:449 includes/admin/trait-docs.php:276
 msgid "Cron jobs"
 msgstr "Задачи cron"
 
-#: includes/admin/class-admin-ui.php:2465 includes/admin/class-help.php:1003
+#: includes/admin/class-admin-ui.php:2469 includes/admin/class-help.php:1003
 #: includes/admin/class-network-dashboard.php:273
 #: includes/admin/class-network-dashboard.php:291
 #: includes/admin/class-network-dashboard.php:1649
@@ -1273,63 +1279,63 @@ msgstr "Задачи cron"
 msgid "Media"
 msgstr "Медиа"
 
-#: includes/admin/class-admin-ui.php:2469
+#: includes/admin/class-admin-ui.php:2473
 msgid "Review the analysis"
 msgstr "Проверка анализа"
 
-#: includes/admin/class-admin-ui.php:2472 includes/admin/class-help.php:1065
+#: includes/admin/class-admin-ui.php:2476 includes/admin/class-help.php:1065
 msgid "Analysis results"
 msgstr "Результаты анализа"
 
-#: includes/admin/class-admin-ui.php:2482
+#: includes/admin/class-admin-ui.php:2486
 msgid "History & recovery"
 msgstr "История и восстановление"
 
-#: includes/admin/class-admin-ui.php:2484 includes/admin/class-help.php:1122
+#: includes/admin/class-admin-ui.php:2488 includes/admin/class-help.php:1122
 msgid "Activity"
 msgstr "Активность"
 
-#: includes/admin/class-admin-ui.php:2485 includes/admin/class-help.php:1140
+#: includes/admin/class-admin-ui.php:2489 includes/admin/class-help.php:1140
 #: includes/admin/trait-tasks.php:24
 msgid "Background tasks"
 msgstr "Фоновые задачи"
 
-#: includes/admin/class-admin-ui.php:2486 includes/admin/class-help.php:1160
+#: includes/admin/class-admin-ui.php:2490 includes/admin/class-help.php:1160
 #: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:484
 #: includes/admin/trait-settings.php:365 includes/admin/trait-settings.php:1417
 msgid "Backups"
 msgstr "Резервные копии"
 
-#: includes/admin/class-admin-ui.php:2490
-#: includes/admin/class-admin-ui.php:3199
+#: includes/admin/class-admin-ui.php:2494
+#: includes/admin/class-admin-ui.php:3203
 msgid "Help"
 msgstr "Помощь"
 
-#: includes/admin/class-admin-ui.php:2492 includes/admin/class-help.php:600
+#: includes/admin/class-admin-ui.php:2496 includes/admin/class-help.php:600
 #: includes/admin/class-help.php:1180 includes/admin/trait-docs.php:24
 msgid "Documentation"
 msgstr "Документация"
 
-#: includes/admin/class-admin-ui.php:2641 includes/admin/screen.php:1232
+#: includes/admin/class-admin-ui.php:2645 includes/admin/screen.php:1232
 msgid "No analysis has been completed yet."
 msgstr "Ни один анализ ещё не выполнен."
 
-#: includes/admin/class-admin-ui.php:2655
+#: includes/admin/class-admin-ui.php:2659
 msgid "Please wait while we analyze your ecosystem."
 msgstr "Пожалуйста, подождите, пока мы анализируем вашу экосистему."
 
-#: includes/admin/class-admin-ui.php:2694
+#: includes/admin/class-admin-ui.php:2698
 msgid "Great news! There is nothing to display in this section."
 msgstr "Отличные новости! В этом разделе нечего показывать."
 
 #. translators: 1: number of database records, 2: number of files.
-#: includes/admin/class-admin-ui.php:2733
+#: includes/admin/class-admin-ui.php:2737
 #, php-format
 msgid "%1$d in the database and %2$d files, left by uninstalled plugins, can be reviewed and cleaned."
 msgstr "%1$d в базе данных и %2$d файлов, оставленных удалёнными плагинами, можно просмотреть и очистить."
 
 #. translators: %d: number of files.
-#: includes/admin/class-admin-ui.php:2740
+#: includes/admin/class-admin-ui.php:2744
 #, php-format
 msgid "%d file left by an uninstalled plugin can be reviewed and cleaned."
 msgid_plural "%d files left by uninstalled plugins can be reviewed and cleaned."
@@ -1338,7 +1344,7 @@ msgstr[1] "%d файла, оставленных удалёнными плаги
 msgstr[2] "%d файлов, оставленных удалёнными плагинами, можно просмотреть и очистить."
 
 #. translators: %d: number of orphaned records.
-#: includes/admin/class-admin-ui.php:2746
+#: includes/admin/class-admin-ui.php:2750
 #, php-format
 msgid "%d record left by an uninstalled plugin can be reviewed and cleaned."
 msgid_plural "%d records left by uninstalled plugins can be reviewed and cleaned."
@@ -1346,54 +1352,54 @@ msgstr[0] "%d запись, оставленная удалённым плаги
 msgstr[1] "%d записи, оставленные удалёнными плагинами, могут быть просмотрены и очищены."
 msgstr[2] "%d записей, оставленных удалёнными плагинами, могут быть просмотрены и очищены."
 
-#: includes/admin/class-admin-ui.php:2753
+#: includes/admin/class-admin-ui.php:2757
 msgid "Orphaned records found"
 msgstr "Найдены осиротевшие записи"
 
-#: includes/admin/class-admin-ui.php:2767
+#: includes/admin/class-admin-ui.php:2771
 msgid "Analysis is out of date"
 msgstr "Анализ устарел"
 
 #. translators: %s: human-readable time difference, e.g. "3 weeks".
-#: includes/admin/class-admin-ui.php:2769
+#: includes/admin/class-admin-ui.php:2773
 #, php-format
 msgid "Last analyzed %s ago — re-run it to refresh the findings."
 msgstr "Последний анализ %s назад — запустите его снова, чтобы обновить результаты."
 
-#: includes/admin/class-admin-ui.php:2781
+#: includes/admin/class-admin-ui.php:2785
 msgid "Autoloaded options are heavy"
 msgstr "Автозагружаемые опции слишком тяжёлые"
 
 #. translators: %s: human-readable size, e.g. "1.2 MB".
-#: includes/admin/class-admin-ui.php:2783
+#: includes/admin/class-admin-ui.php:2787
 #, php-format
 msgid "%s of options load on every page request. Review what can be disabled."
 msgstr "%s опций загружается при каждом запросе страницы. Проверьте, что можно отключить."
 
-#: includes/admin/class-admin-ui.php:2785
+#: includes/admin/class-admin-ui.php:2789
 msgid "Review autoload"
 msgstr "Просмотреть автозагрузку"
 
-#: includes/admin/class-admin-ui.php:2802
+#: includes/admin/class-admin-ui.php:2806
 msgid "Reclaimable media space"
 msgstr "Освобождаемое место в медиа"
 
 #. translators: %s: human-readable size, e.g. "12 MB".
-#: includes/admin/class-admin-ui.php:2804
+#: includes/admin/class-admin-ui.php:2808
 #, php-format
 msgid "About %s in duplicate or potentially-unused attachments."
 msgstr "Около %s в дублирующихся или потенциально неиспользуемых вложениях."
 
-#: includes/admin/class-admin-ui.php:2806
+#: includes/admin/class-admin-ui.php:2810
 msgid "Review media"
 msgstr "Просмотреть медиа"
 
-#: includes/admin/class-admin-ui.php:2821
+#: includes/admin/class-admin-ui.php:2825
 msgid "Orphaned scheduled tasks"
 msgstr "Осиротевшие запланированные задачи"
 
 #. translators: %d: number of orphaned cron events.
-#: includes/admin/class-admin-ui.php:2824
+#: includes/admin/class-admin-ui.php:2828
 #, php-format
 msgid "%d scheduled event left by an uninstalled plugin."
 msgid_plural "%d scheduled events left by uninstalled plugins."
@@ -1401,143 +1407,143 @@ msgstr[0] "%d запланированное событие оставлено �
 msgstr[1] "%d запланированных события оставлены удалёнными плагинами."
 msgstr[2] "%d запланированных событий оставлено удалёнными плагинами."
 
-#: includes/admin/class-admin-ui.php:2828
+#: includes/admin/class-admin-ui.php:2832
 msgid "Review cron jobs"
 msgstr "Просмотреть задачи cron"
 
-#: includes/admin/class-admin-ui.php:2842
+#: includes/admin/class-admin-ui.php:2846
 msgid "Analytics never receives cookie consent"
 msgstr "Analytics не получает согласие на cookies"
 
 #. translators: 1: consent banner plugin, e.g. "Complianz"; 2: analytics plugin, e.g. "Google Analytics for WooCommerce".
-#: includes/admin/class-admin-ui.php:2845
+#: includes/admin/class-admin-ui.php:2849
 #, php-format
 msgid "%2$s only learns that visitors accepted cookies in %1$s through the WP Consent API plugin, which is not installed: Google receives every visit as without consent and they do not appear in Realtime."
 msgstr "%2$s узнаёт, что посетители приняли cookies в %1$s, только через плагин WP Consent API, который не установлен: Google получает каждое посещение как без согласия, и они не видны в отчёте «В реальном времени»."
 
-#: includes/admin/class-admin-ui.php:2857
+#: includes/admin/class-admin-ui.php:2861
 msgid "Install WP Consent API"
 msgstr "Установить WP Consent API"
 
-#: includes/admin/class-admin-ui.php:2899
-#: includes/admin/class-admin-ui.php:3011 includes/maintenance-report.php:102
+#: includes/admin/class-admin-ui.php:2903
+#: includes/admin/class-admin-ui.php:3015 includes/maintenance-report.php:102
 msgid "Excellent"
 msgstr "Отлично"
 
-#: includes/admin/class-admin-ui.php:2900
-#: includes/admin/class-admin-ui.php:3012 includes/admin/screen.php:907
+#: includes/admin/class-admin-ui.php:2904
+#: includes/admin/class-admin-ui.php:3016 includes/admin/screen.php:907
 #: includes/admin/trait-cache.php:2778 includes/admin/trait-performance.php:227
 #: includes/admin/trait-performance.php:2443
 #: includes/maintenance-report.php:105
 msgid "Good"
 msgstr "Хорошо"
 
-#: includes/admin/class-admin-ui.php:2901
-#: includes/admin/class-admin-ui.php:3013 includes/maintenance-report.php:108
+#: includes/admin/class-admin-ui.php:2905
+#: includes/admin/class-admin-ui.php:3017 includes/maintenance-report.php:108
 msgid "Fair"
 msgstr "Удовлетворительно"
 
-#: includes/admin/class-admin-ui.php:2902
-#: includes/admin/class-admin-ui.php:3014
+#: includes/admin/class-admin-ui.php:2906
+#: includes/admin/class-admin-ui.php:3018
 msgid "Needs work"
 msgstr "Требует доработки"
 
-#: includes/admin/class-admin-ui.php:2908
+#: includes/admin/class-admin-ui.php:2912
 msgid "Reduce autoload weight"
 msgstr "Снизить вес автозагрузки"
 
-#: includes/admin/class-admin-ui.php:2909
+#: includes/admin/class-admin-ui.php:2913
 msgid "Remove orphaned items"
 msgstr "Удалить осиротевшие элементы"
 
-#: includes/admin/class-admin-ui.php:2910
+#: includes/admin/class-admin-ui.php:2914
 msgid "Reclaim media space"
 msgstr "Освободить место медиафайлов"
 
-#: includes/admin/class-admin-ui.php:2911
+#: includes/admin/class-admin-ui.php:2915
 #: includes/admin/trait-cleanup-tab.php:1194
-#: includes/admin/trait-settings.php:584 includes/importers/importer.php:675
+#: includes/admin/trait-settings.php:584 includes/importers/importer.php:688
 msgid "Delete expired transients"
 msgstr "Удалять просроченные транзиенты"
 
-#: includes/admin/class-admin-ui.php:2912
+#: includes/admin/class-admin-ui.php:2916
 msgid "Trim the options table"
 msgstr "Уменьшить таблицу опций"
 
 #. translators: %d: 0-100 health score.
-#: includes/admin/class-admin-ui.php:2933
+#: includes/admin/class-admin-ui.php:2937
 #, php-format
 msgid "Optimization health score: %d out of 100"
 msgstr "Оценка оптимизации: %d из 100"
 
-#: includes/admin/class-admin-ui.php:2937 includes/admin/class-help.php:711
+#: includes/admin/class-admin-ui.php:2941 includes/admin/class-help.php:711
 msgid "Optimization health"
 msgstr "Оценка оптимизации"
 
-#: includes/admin/class-admin-ui.php:2940 includes/admin/trait-cache.php:2785
+#: includes/admin/class-admin-ui.php:2944 includes/admin/trait-cache.php:2785
 msgid "Server TTFB (avg)"
 msgstr "TTFB сервера (среднее)"
 
-#: includes/admin/class-admin-ui.php:2943
+#: includes/admin/class-admin-ui.php:2947
 msgid "Your site is in great shape. Keep it that way with a periodic analysis."
 msgstr "Ваш сайт в отличной форме. Поддерживайте её регулярным анализом."
 
-#: includes/admin/class-admin-ui.php:2945
+#: includes/admin/class-admin-ui.php:2949
 msgid "Top ways to raise your score:"
 msgstr "Лучшие способы повысить оценку:"
 
-#: includes/admin/class-admin-ui.php:3020
+#: includes/admin/class-admin-ui.php:3024
 msgid "Optimization health — open the dashboard for details"
 msgstr "Состояние оптимизации — откройте панель для подробностей"
 
-#: includes/admin/class-admin-ui.php:3033 includes/admin/class-help.php:712
+#: includes/admin/class-admin-ui.php:3037 includes/admin/class-help.php:712
 #: includes/maintenance-report.php:110
 msgid "Needs attention"
 msgstr "Требует внимания"
 
-#: includes/admin/class-admin-ui.php:3045
+#: includes/admin/class-admin-ui.php:3049
 msgid "Warning:"
 msgstr "Внимание:"
 
-#: includes/admin/class-admin-ui.php:3045
+#: includes/admin/class-admin-ui.php:3049
 msgid "Heads up:"
 msgstr "Обратите внимание:"
 
-#: includes/admin/class-admin-ui.php:3222
+#: includes/admin/class-admin-ui.php:3226
 msgid "More info"
 msgstr "Подробнее"
 
-#: includes/admin/class-admin-ui.php:3373
+#: includes/admin/class-admin-ui.php:3377
 msgid "Unlock this with Pro"
 msgstr "Разблокировать с Pro"
 
-#: includes/admin/class-admin-ui.php:3382
+#: includes/admin/class-admin-ui.php:3386
 msgid "Without an active license, the plugin analyzes everything and shows up to 25 records in each list. Activate your license to act on them — clean orphans, disable autoload, optimize media and more. Those deletions, like the general cleanup, are backed up first and restorable."
 msgstr "Без активной лицензии плагин анализирует всё и показывает до 25 записей в каждом списке. Активируйте лицензию, чтобы действовать по ним: удалять осиротевшие записи, отключать автозагрузку, оптимизировать медиафайлы и не только. Такие удаления, как и общая очистка, резервируются заранее и восстановимы."
 
-#: includes/admin/class-admin-ui.php:3388
+#: includes/admin/class-admin-ui.php:3392
 msgid "Upgrade to Pro"
 msgstr "Перейти на Pro"
 
-#: includes/admin/class-admin-ui.php:3554 includes/admin/class-help.php:1057
+#: includes/admin/class-admin-ui.php:3558 includes/admin/class-help.php:1057
 #: includes/admin/trait-media-audit.php:494
 #: includes/admin/trait-media-audit.php:614 includes/admin/trait-media.php:1684
 #: includes/admin/trait-media.php:1889 includes/admin/trait-media.php:2109
 msgid "Delete selected"
 msgstr "Удалить выбранное"
 
-#: includes/admin/class-admin-ui.php:3557 includes/admin/class-help.php:1060
+#: includes/admin/class-admin-ui.php:3561 includes/admin/class-help.php:1060
 #: includes/admin/trait-media.php:1685 includes/admin/trait-media.php:1890
 #: includes/admin/trait-media.php:2110
 msgid "Delete all"
 msgstr "Удалить все"
 
-#: includes/admin/class-admin-ui.php:3558
+#: includes/admin/class-admin-ui.php:3562
 msgid "A backup is created before deletion."
 msgstr "Перед удалением создаётся резервная копия."
 
 #. translators: %d: number of selected items.
-#: includes/admin/class-admin-ui.php:3560
+#: includes/admin/class-admin-ui.php:3564
 #, php-format
 msgid "Delete the %d selected item? A backup is created first."
 msgid_plural "Delete the %d selected items? A backup is created first."
@@ -1546,7 +1552,7 @@ msgstr[1] "Удалить выбранные элементы (%d)? Сначал
 msgstr[2] "Удалить выбранные элементы (%d)? Сначала создаётся резервная копия."
 
 #. translators: %d: number of filtered items.
-#: includes/admin/class-admin-ui.php:3562
+#: includes/admin/class-admin-ui.php:3566
 #, php-format
 msgid "Delete the %d filtered item? A backup is created first."
 msgid_plural "Delete ALL %d filtered items? A backup is created first."
@@ -1554,230 +1560,230 @@ msgstr[0] "Удалить отфильтрованный элемент (%d)? С
 msgstr[1] "Удалить ВСЕ отфильтрованные элементы (%d)? Сначала создаётся резервная копия."
 msgstr[2] "Удалить ВСЕ отфильтрованные элементы (%d)? Сначала создаётся резервная копия."
 
-#: includes/admin/class-admin-ui.php:3583
+#: includes/admin/class-admin-ui.php:3587
 msgid "This plugin deletes one item at a time, backing it up first. Pro deletes as many as you select, or all of them at once."
 msgstr "Этот плагин удаляет элементы по одному, предварительно сохранив резервную копию. Pro удаляет сколько угодно выбранных или все сразу."
 
-#: includes/admin/class-admin-ui.php:3623
+#: includes/admin/class-admin-ui.php:3627
 #: includes/admin/trait-cleanup-tab.php:969 includes/admin/trait-media.php:1093
 msgid "WPOptimizing — Working…"
 msgstr "WPOptimizing — Выполнение…"
 
-#: includes/admin/class-admin-ui.php:3628 includes/admin/class-help.php:1146
+#: includes/admin/class-admin-ui.php:3632 includes/admin/class-help.php:1146
 #: includes/admin/trait-media.php:1099 includes/background-tasks.php:635
 msgid "Stop"
 msgstr "Остановить"
 
-#: includes/admin/class-admin-ui.php:3636
+#: includes/admin/class-admin-ui.php:3640
 msgid "Also delete the content of orphaned custom post types and the terms of orphaned taxonomies (backed up and restorable)."
 msgstr "Также удалить содержимое осиротевших произвольных типов записей и элементы осиротевших таксономий (резервируются и восстанавливаемы)."
 
-#: includes/admin/class-admin-ui.php:3669
-#: includes/admin/class-admin-ui.php:3750
+#: includes/admin/class-admin-ui.php:3673
+#: includes/admin/class-admin-ui.php:3754
 msgid "Select the items to delete"
 msgstr "Выберите элементы для удаления"
 
 #. translators: 1: the button's label (e.g. «Delete all»), 2: most items one run takes.
-#: includes/admin/class-admin-ui.php:3715
+#: includes/admin/class-admin-ui.php:3719
 #, php-format
 msgid "«%1$s» takes %2$s items per run; repeat to continue."
 msgstr "«%1$s» обрабатывает %2$s элементов за проход; повторите, чтобы продолжить."
 
-#: includes/admin/class-admin-ui.php:3748
+#: includes/admin/class-admin-ui.php:3752
 msgid "Select at least one item first."
 msgstr "Сначала выберите хотя бы один элемент."
 
-#: includes/admin/class-admin-ui.php:3749
+#: includes/admin/class-admin-ui.php:3753
 msgid "This scan was bounded, so acting on everything is not offered. Tick the items you have checked yourself."
 msgstr "Этот анализ был ограничен, поэтому действие над всем списком не предлагается. Отметьте элементы, которые вы проверили сами."
 
-#: includes/admin/class-admin-ui.php:3751
+#: includes/admin/class-admin-ui.php:3755
 msgid "This plugin deletes one item at a time. Select just one; Pro deletes as many as you select."
 msgstr "Этот плагин удаляет элементы по одному. Выберите только один; Pro удаляет сколько угодно выбранных."
 
 #. translators: 1: processed count, 2: total count.
-#: includes/admin/class-admin-ui.php:3753
+#: includes/admin/class-admin-ui.php:3757
 #, php-format
 msgid "Processing %1$s of %2$s…"
 msgstr "Обработка %1$s из %2$s…"
 
 #. translators: %s: total processed.
-#: includes/admin/class-admin-ui.php:3755
+#: includes/admin/class-admin-ui.php:3759
 #, php-format
 msgid "Done — %s processed. Reloading…"
 msgstr "Готово — обработано %s. Перезагрузка…"
 
-#: includes/admin/class-admin-ui.php:3756
+#: includes/admin/class-admin-ui.php:3760
 msgid "Stopped. Reloading…"
 msgstr "Остановлено. Перезагрузка…"
 
-#: includes/admin/class-admin-ui.php:3757 includes/background-tasks.php:571
+#: includes/admin/class-admin-ui.php:3761 includes/background-tasks.php:571
 msgid "Stopping after the current batch…"
 msgstr "Остановка после текущей партии…"
 
-#: includes/admin/class-admin-ui.php:3758
+#: includes/admin/class-admin-ui.php:3762
 msgid "The action could not start."
 msgstr "Не удалось запустить действие."
 
 #. translators: %s: server load in percent, e.g. "73%".
 #. translators: %s: CPU load, with its percent sign (for example 72%).
-#: includes/admin/class-admin-ui.php:3760 includes/admin/trait-media.php:1106
+#: includes/admin/class-admin-ui.php:3764 includes/admin/trait-media.php:1106
 #: includes/background-tasks.php:570
 #, php-format
 msgid "The server is busy (CPU at %s): waiting for it to calm down…"
 msgstr "Сервер загружен (ЦП на %s): ожидание, пока нагрузка снизится…"
 
-#: includes/admin/class-admin-ui.php:3761 includes/admin/trait-media.php:1107
+#: includes/admin/class-admin-ui.php:3765 includes/admin/trait-media.php:1107
 msgid "It runs in the background: you can close this page and it will go on."
 msgstr "Работа идёт в фоновом режиме: можно закрыть эту страницу, она продолжится."
 
-#: includes/admin/class-admin-ui.php:3762
+#: includes/admin/class-admin-ui.php:3766
 msgid "One or more selected items are attributed by heuristic or are unknown — they may belong to an active plugin. Continue?"
 msgstr "Один или несколько выбранных элементов атрибутированы эвристически или неизвестны — они могут принадлежать активному плагину. Продолжить?"
 
 #. translators: %d: number of low-confidence items in the filtered set.
-#: includes/admin/class-admin-ui.php:3764
+#: includes/admin/class-admin-ui.php:3768
 #, php-format
 msgid "%d of the items to process are attributed by heuristic or are unknown — they may belong to an active plugin. Review them, or filter by confidence first. Continue anyway?"
 msgstr "%d из обрабатываемых элементов приписаны эвристически или неизвестны — они могут принадлежать активному плагину. Проверьте их или сначала отфильтруйте по достоверности. Всё равно продолжить?"
 
 #. translators: 1: number shown, 2: total found.
-#: includes/admin/class-admin-ui.php:3893
+#: includes/admin/class-admin-ui.php:3897
 #, php-format
 msgid "<strong>Without a license:</strong> showing %1$s of %2$s records found."
 msgstr "<strong>Без лицензии:</strong> показано %1$s из %2$s найденных записей."
 
 #. translators: %s: number of records found.
-#: includes/admin/class-admin-ui.php:3902
+#: includes/admin/class-admin-ui.php:3906
 #, php-format
 msgid "<strong>Without a license:</strong> all %s records found are shown. Deleting them needs an active license."
 msgstr "<strong>Без лицензии:</strong> показаны все найденные записи (%s). Для их удаления нужна активная лицензия."
 
-#: includes/admin/class-admin-ui.php:3984
-#: includes/admin/class-admin-ui.php:3987
+#: includes/admin/class-admin-ui.php:3988
+#: includes/admin/class-admin-ui.php:3991
 msgid "Search"
 msgstr "Поиск"
 
-#: includes/admin/class-admin-ui.php:4001
+#: includes/admin/class-admin-ui.php:4005
 msgid "When uninstalling, also remove any unnecessary files or data associated with the selected plugins or themes."
 msgstr "При деинсталляции также удалить любые ненужные файлы или данные, связанные с выбранными плагинами или темами."
 
-#: includes/admin/class-admin-ui.php:4011
+#: includes/admin/class-admin-ui.php:4015
 msgid "Deleted records are removed from the scan immediately. Low-confidence selections are confirmed first."
 msgstr "Удалённые записи немедленно убираются из результатов сканирования. Выбор с низкой достоверностью сначала подтверждается."
 
-#: includes/admin/class-admin-ui.php:4013 includes/admin/trait-media.php:1892
+#: includes/admin/class-admin-ui.php:4017 includes/admin/trait-media.php:1892
 msgid "A copy is saved to the Backups tab before deletion."
 msgstr "Перед удалением копия сохраняется на вкладке «Резервные копии»."
 
-#: includes/admin/class-admin-ui.php:4025
+#: includes/admin/class-admin-ui.php:4029
 #: includes/admin/trait-cleanup-tab.php:295
 msgid "Attribute selected"
 msgstr "Атрибутировать выбранные"
 
-#: includes/admin/class-admin-ui.php:4037 includes/admin/class-help.php:1096
+#: includes/admin/class-admin-ui.php:4041 includes/admin/class-help.php:1096
 msgid "Protect selected"
 msgstr "Защитить выбранные"
 
-#: includes/admin/class-admin-ui.php:4038
+#: includes/admin/class-admin-ui.php:4042
 msgid "Unprotect selected"
 msgstr "Снять защиту с выбранных"
 
-#: includes/admin/class-admin-ui.php:4046
+#: includes/admin/class-admin-ui.php:4050
 msgid "Select records to reassign a wrong attribution, or to protect them from future cleanups. Active records are never deleted here."
 msgstr "Выберите записи, чтобы переназначить неверную атрибуцию или защитить их от будущих очисток. Активные записи здесь никогда не удаляются."
 
-#: includes/admin/class-admin-ui.php:4051 includes/admin/class-help.php:1165
+#: includes/admin/class-admin-ui.php:4055 includes/admin/class-help.php:1165
 #: includes/admin/trait-backups.php:155
 msgid "Delete"
 msgstr "Удалить"
 
-#: includes/admin/class-admin-ui.php:4056
+#: includes/admin/class-admin-ui.php:4060
 msgid "Select at least one plugin or theme first."
 msgstr "Сначала выберите хотя бы один плагин или тему."
 
-#: includes/admin/class-admin-ui.php:4057
+#: includes/admin/class-admin-ui.php:4061
 msgid "These plugins and themes will be uninstalled: their files are deleted from the server. This cannot be undone from WPOptimizing."
 msgstr "Эти плагины и темы будут удалены: их файлы удаляются с сервера. Это нельзя отменить из WPOptimizing."
 
-#: includes/admin/class-admin-ui.php:4058
+#: includes/admin/class-admin-ui.php:4062
 msgid "Their data and files found by the analysis will also be deleted (a copy is saved to Backups)."
 msgstr "Также будут удалены их данные и файлы, найденные анализом (копия сохраняется в разделе «Резервные копии»)."
 
-#: includes/admin/class-admin-ui.php:4059
+#: includes/admin/class-admin-ui.php:4063
 msgid "These plugins and themes will be deactivated. You can activate them again from the Plugins screen."
 msgstr "Эти плагины и темы будут деактивированы. Их можно снова активировать на странице «Плагины»."
 
-#: includes/admin/class-admin-ui.php:4084
+#: includes/admin/class-admin-ui.php:4088
 msgid "One or more selected items are attributed by heuristic or are unknown — they may belong to an active plugin. Are you sure you want to delete them?"
 msgstr "Один или несколько выбранных элементов атрибутированы эвристически или неизвестны — они могут принадлежать активному плагину. Вы уверены, что хотите их удалить?"
 
-#: includes/admin/class-admin-ui.php:4117
+#: includes/admin/class-admin-ui.php:4121
 msgid "Confidence:"
 msgstr "Достоверность:"
 
-#: includes/admin/class-admin-ui.php:4281
+#: includes/admin/class-admin-ui.php:4285
 msgid "View its content in the database"
 msgstr "Показать содержимое в базе данных"
 
-#: includes/admin/class-admin-ui.php:4311
+#: includes/admin/class-admin-ui.php:4315
 msgid "Full content"
 msgstr "Полное содержимое"
 
-#: includes/admin/class-admin-ui.php:4366
+#: includes/admin/class-admin-ui.php:4370
 msgid "Query failed."
 msgstr "Запрос не выполнен."
 
-#: includes/admin/class-admin-ui.php:4372
+#: includes/admin/class-admin-ui.php:4376
 msgid "No rows found."
 msgstr "Строки не найдены."
 
-#: includes/admin/class-admin-ui.php:4385
+#: includes/admin/class-admin-ui.php:4389
 msgid "Click to view the full content"
 msgstr "Нажмите, чтобы увидеть полное содержимое"
 
-#: includes/admin/class-admin-ui.php:4394
+#: includes/admin/class-admin-ui.php:4398
 msgid "Showing first 50 rows."
 msgstr "Показаны первые 50 строк."
 
-#: includes/admin/class-admin-ui.php:4400
+#: includes/admin/class-admin-ui.php:4404
 msgid "Request failed."
 msgstr "Запрос не выполнен."
 
-#: includes/admin/class-admin-ui.php:4499 includes/importers/importer.php:651
+#: includes/admin/class-admin-ui.php:4503 includes/importers/importer.php:664
 msgid "Test mode: apply only for logged-in administrators"
 msgstr "Тестовый режим: применять только для вошедших администраторов"
 
-#: includes/admin/class-admin-ui.php:4500
+#: includes/admin/class-admin-ui.php:4504
 msgid "While test mode is on, only you (a logged-in user who can manage WPOptimizing) get the change; visitors get the page as before. Check your key pages, then switch test mode off to apply it to everyone."
 msgstr "Пока тестовый режим включён, изменение видите только вы (вошедший пользователь, который может управлять WPOptimizing); посетители видят страницу как раньше. Проверьте ключевые страницы, затем выключите тестовый режим, чтобы применить изменение для всех."
 
-#: includes/admin/class-admin-ui.php:4518
+#: includes/admin/class-admin-ui.php:4522
 msgid "Unsaved changes"
 msgstr "Несохранённые изменения"
 
-#: includes/admin/class-admin-ui.php:4609
+#: includes/admin/class-admin-ui.php:4615
 msgid "No related active extensions."
 msgstr "Нет связанных активных расширений."
 
-#: includes/admin/class-admin-ui.php:4609
+#: includes/admin/class-admin-ui.php:4615
 msgid "No related inactive extensions."
 msgstr "Нет связанных неактивных расширений."
 
-#: includes/admin/class-admin-ui.php:4697
+#: includes/admin/class-admin-ui.php:4703
 msgid "Deactivate selected"
 msgstr "Деактивировать выбранные"
 
-#: includes/admin/class-admin-ui.php:4700 includes/admin/class-help.php:1097
+#: includes/admin/class-admin-ui.php:4706 includes/admin/class-help.php:1097
 msgid "Uninstall selected"
 msgstr "Удалить выбранные"
 
-#: includes/admin/class-admin-ui.php:4701
+#: includes/admin/class-admin-ui.php:4707
 msgid "This plugin uninstalls one extension at a time: if you tick several, only the first is uninstalled. Pro uninstalls every one you select."
 msgstr "Этот плагин удаляет расширения по одному: если отметить несколько, удалится только первое. Pro удаляет все выбранные."
 
 #. translators: %d: number of attachments marked as known.
-#: includes/admin/class-admin-ui.php:4853
+#: includes/admin/class-admin-ui.php:4859
 #, php-format
 msgid "%d attachment marked as known; it will no longer appear as unused."
 msgid_plural "%d attachments marked as known; they will no longer appear as unused."
@@ -1786,7 +1792,7 @@ msgstr[1] "%d вложения отмечены как известные; он�
 msgstr[2] "%d вложений отмечено как известные; они больше не будут показываться как неиспользуемые."
 
 #. translators: %d: number of unscheduled events.
-#: includes/admin/class-admin-ui.php:4879
+#: includes/admin/class-admin-ui.php:4885
 #, php-format
 msgid "%d orphaned scheduled event unscheduled."
 msgid_plural "%d orphaned scheduled events unscheduled."
@@ -1795,7 +1801,7 @@ msgstr[1] "%d осиротевших запланированных событи
 msgstr[2] "%d осиротевших запланированных событий отменено."
 
 #. translators: %d: number of tables optimized.
-#: includes/admin/class-admin-ui.php:4900
+#: includes/admin/class-admin-ui.php:4906
 #, php-format
 msgid "%d table optimized."
 msgid_plural "%d tables optimized."
@@ -1804,7 +1810,7 @@ msgstr[1] "%d таблицы оптимизированы."
 msgstr[2] "%d таблиц оптимизировано."
 
 #. translators: 1: number of tables checked, 2: number of them repaired.
-#: includes/admin/class-admin-ui.php:4923
+#: includes/admin/class-admin-ui.php:4929
 #, php-format
 msgid "%1$d table checked, %2$d repaired."
 msgid_plural "%1$d tables checked, %2$d repaired."
@@ -1813,7 +1819,7 @@ msgstr[1] "Проверено %1$d таблицы, восстановлено: %
 msgstr[2] "Проверено %1$d таблиц, восстановлено: %2$d."
 
 #. translators: %d: number of tables converted to InnoDB.
-#: includes/admin/class-admin-ui.php:4944
+#: includes/admin/class-admin-ui.php:4950
 #, php-format
 msgid "%d table converted to InnoDB."
 msgid_plural "%d tables converted to InnoDB."
@@ -1822,29 +1828,29 @@ msgstr[1] "%d таблицы преобразованы в InnoDB."
 msgstr[2] "%d таблиц преобразовано в InnoDB."
 
 #. translators: 1: recompressed count, 2: WebP copies, 3: AVIF copies.
-#: includes/admin/class-admin-ui.php:4971
+#: includes/admin/class-admin-ui.php:4977
 #, php-format
 msgid "Images optimized: %1$d recompressed/resized, %2$d WebP and %3$d AVIF copies created."
 msgstr "Изображения оптимизированы: %1$d пересжато/изменён размер, создано %2$d копий WebP и %3$d AVIF."
 
-#: includes/admin/class-admin-ui.php:5063
+#: includes/admin/class-admin-ui.php:5069
 msgid "The action was stopped before changing anything."
 msgstr "Действие остановлено до каких-либо изменений."
 
-#: includes/admin/class-admin-ui.php:5064
+#: includes/admin/class-admin-ui.php:5070
 msgid "The action was stopped part-way. Part of it may have been applied: check the list, and run it again for the rest."
 msgstr "Действие остановлено на полпути. Часть могла быть уже применена: проверьте список и запустите его снова для остальных."
 
-#: includes/admin/class-admin-ui.php:5067
+#: includes/admin/class-admin-ui.php:5073
 msgid "The action stopped before changing anything. Please try again."
 msgstr "Действие остановилось, ничего не изменив. Попробуйте ещё раз."
 
-#: includes/admin/class-admin-ui.php:5068
+#: includes/admin/class-admin-ui.php:5074
 msgid "The action stopped part-way because a batch failed. Part of it may have been applied: check the list, and run it again for the rest."
 msgstr "Действие остановилось на полпути из-за ошибки пакета. Часть изменений могла примениться: проверьте список и запустите его снова для остального."
 
 #. translators: %s: number of options.
-#: includes/admin/class-admin-ui.php:5111
+#: includes/admin/class-admin-ui.php:5117
 #, php-format
 msgid "Autoload turned off for %s option."
 msgid_plural "Autoload turned off for %s options."
@@ -1853,7 +1859,7 @@ msgstr[1] "Автозагрузка отключена для %s опций."
 msgstr[2] "Автозагрузка отключена для %s опций."
 
 #. translators: %s: number of records.
-#: includes/admin/class-admin-ui.php:5114
+#: includes/admin/class-admin-ui.php:5120
 #, php-format
 msgid "%s record deleted."
 msgid_plural "%s records deleted."
@@ -1862,7 +1868,7 @@ msgstr[1] "Удалены %s записи."
 msgstr[2] "Удалено %s записей."
 
 #. translators: %s: number of records.
-#: includes/admin/class-admin-ui.php:5117
+#: includes/admin/class-admin-ui.php:5123
 #, php-format
 msgid "%s could not be removed and stays in the list."
 msgid_plural "%s could not be removed and stay in the list."
@@ -1871,7 +1877,7 @@ msgstr[1] "%s не удалось удалить, они остаются в с�
 msgstr[2] "%s не удалось удалить, они остаются в списке."
 
 #. translators: %s: number of files and folders.
-#: includes/admin/class-admin-ui.php:5125
+#: includes/admin/class-admin-ui.php:5131
 #, php-format
 msgid "%s file or folder processed."
 msgid_plural "%s files and folders processed."
@@ -1880,7 +1886,7 @@ msgstr[1] "Обработано %s файла и папки."
 msgstr[2] "Обработано %s файлов и папок."
 
 #. translators: %s: number of items.
-#: includes/admin/class-admin-ui.php:5129
+#: includes/admin/class-admin-ui.php:5135
 #, php-format
 msgid "%s item processed."
 msgid_plural "%s items processed."
@@ -1888,32 +1894,32 @@ msgstr[0] "Обработан %s элемент."
 msgstr[1] "Обработаны %s элемента."
 msgstr[2] "Обработано %s элементов."
 
-#: includes/admin/class-admin-ui.php:5132
+#: includes/admin/class-admin-ui.php:5138
 msgid "The action was stopped part-way."
 msgstr "Действие остановлено на полпути."
 
-#: includes/admin/class-admin-ui.php:5132
+#: includes/admin/class-admin-ui.php:5138
 msgid "The action stopped part-way because a batch failed."
 msgstr "Действие остановилось на полпути из-за ошибки пакета."
 
-#: includes/admin/class-admin-ui.php:5133
+#: includes/admin/class-admin-ui.php:5139
 msgid "The rest was not touched; you can run it again."
 msgstr "Остальное не затронуто; его можно запустить снова."
 
-#: includes/admin/class-admin-ui.php:5137
+#: includes/admin/class-admin-ui.php:5143
 msgid "You can undo it below, or from the Autoload tab at any time."
 msgstr "Это можно отменить ниже или в любой момент на вкладке «Autoload»."
 
-#: includes/admin/class-admin-ui.php:5138
+#: includes/admin/class-admin-ui.php:5144
 msgid "A backup was made first: you can undo it below, or from Backups at any time."
 msgstr "Перед этим была сделана резервная копия: это можно отменить ниже или в любой момент в разделе «Резервные копии»."
 
-#: includes/admin/class-admin-ui.php:5169
+#: includes/admin/class-admin-ui.php:5175
 msgid "That action can no longer be undone from here. Its backup, if any, is still in Backups."
 msgstr "Это действие больше нельзя отменить отсюда. Его резервная копия, если она есть, по-прежнему в разделе «Резервные копии»."
 
 #. translators: %s: number of options.
-#: includes/admin/class-admin-ui.php:5179
+#: includes/admin/class-admin-ui.php:5185
 #, php-format
 msgid "Undone: autoload turned back on for %s option."
 msgid_plural "Undone: autoload turned back on for %s options."
@@ -2251,7 +2257,7 @@ msgstr "отдаёт минифицированные копии ваших со
 #: includes/admin/class-help.php:837 includes/admin/network-settings-ui.php:42
 #: includes/admin/trait-performance.php:56
 #: includes/admin/trait-performance.php:2165
-#: includes/importers/importer.php:650 includes/importers/source-debloat.php:69
+#: includes/importers/importer.php:663 includes/importers/source-debloat.php:69
 #: includes/importers/source-hummingbird.php:154
 #: includes/importers/source-hummingbird.php:161
 #: includes/importers/source-perfmatters.php:173
@@ -2316,7 +2322,7 @@ msgid "How the page reaches the visitor. All optional and off by default."
 msgstr "Как страница доходит до посетителя. Всё необязательно и по умолчанию выключено."
 
 #: includes/admin/class-help.php:849 includes/admin/trait-settings.php:1138
-#: includes/importers/importer.php:656
+#: includes/importers/importer.php:669
 msgid "Speculative loading"
 msgstr "Спекулятивная загрузка"
 
@@ -2325,7 +2331,7 @@ msgid "the browser prepares the next page on click (conservative) or on hover (e
 msgstr "браузер готовит следующую страницу по щелчку (conservative) или при наведении (eager). Админка, вход, корзина и оформление заказа исключены."
 
 #: includes/admin/class-help.php:850 includes/admin/trait-settings.php:1150
-#: includes/importers/importer.php:657
+#: includes/importers/importer.php:670
 msgid "Image loading"
 msgstr "Загрузка изображений"
 
@@ -2342,7 +2348,7 @@ msgid "the background images of sections and columns below the top of the page l
 msgstr "фоновые изображения секций и колонок ниже верхней части страницы загружаются, когда посетитель приближается к ним. Первая секция, шапка и главное изображение всегда загружаются вместе со страницей; без JavaScript всё загружается как обычно."
 
 #: includes/admin/class-help.php:853 includes/admin/trait-settings.php:1226
-#: includes/importers/importer.php:661
+#: includes/importers/importer.php:674
 msgid "Preload key resources"
 msgstr "Предзагрузка ключевых ресурсов"
 
@@ -2351,7 +2357,7 @@ msgid "the featured image and any address you add."
 msgstr "изображение записи и любой добавленный вами адрес."
 
 #: includes/admin/class-help.php:855 includes/admin/trait-settings.php:1189
-#: includes/importers/importer.php:663
+#: includes/importers/importer.php:676
 msgid "Lazy embeds"
 msgstr "Отложенные встраивания"
 
@@ -2376,7 +2382,7 @@ msgid "a header with the time the server took, to read in the developer tools of
 msgstr "заголовок со временем работы сервера, который можно посмотреть в инструментах разработчика браузера."
 
 #: includes/admin/class-help.php:858 includes/admin/trait-settings.php:1206
-#: includes/importers/importer.php:660
+#: includes/importers/importer.php:673
 msgid "Resource hints"
 msgstr "Подсказки ресурсов"
 
@@ -2386,7 +2392,7 @@ msgstr "автоматически: preconnect для источников Googl
 
 #. translators: %s: the other plugin's setting.
 #: includes/admin/class-help.php:860 includes/admin/trait-settings.php:1234
-#: includes/importers/importer.php:664
+#: includes/importers/importer.php:677
 #: includes/importers/source-wp-fastest-cache.php:255
 #: includes/importers/source-wp-fastest-cache.php:282
 msgid "Google Fonts"
@@ -2405,8 +2411,8 @@ msgid "avatars and the Google tag script are downloaded in the background and se
 msgstr "аватары и скрипт тега Google загружаются в фоне и отдаются с вашего сайта; пока копии нет, остаётся исходный адрес. Данные измерений по-прежнему уходят в Google."
 
 #: includes/admin/class-help.php:862 includes/admin/trait-settings.php:1270
-#: includes/compat/registry.php:83 includes/importers/importer.php:637
-#: includes/importers/importer.php:638
+#: includes/compat/registry.php:83 includes/importers/importer.php:650
+#: includes/importers/importer.php:651
 msgid "CDN rewriting"
 msgstr "Переписывание на CDN"
 
@@ -2423,7 +2429,7 @@ msgid "The CSS and JavaScript loaded on your public pages, with the plugin or th
 msgstr "CSS и JavaScript, загружаемые на ваших публичных страницах, с плагином или темой, к которым относится каждый файл. Каждое изменение сохраняется сразу."
 
 #: includes/admin/class-help.php:888 includes/admin/trait-settings.php:2053
-#: includes/importers/importer.php:625 includes/importers/importer.php:626
+#: includes/importers/importer.php:638 includes/importers/importer.php:639
 msgid "Manual unloading"
 msgstr "Ручная выгрузка"
 
@@ -2440,7 +2446,7 @@ msgid "stops loading the assets of a plugin or theme on the pages where it is no
 msgstr "прекращает загрузку ресурсов плагина или темы на страницах, где они не используются, по данным базы знаний."
 
 #: includes/admin/class-help.php:892 includes/admin/trait-settings.php:2096
-#: includes/importers/importer.php:626
+#: includes/importers/importer.php:639
 msgid "Test mode"
 msgstr "Тестовый режим"
 
@@ -3147,7 +3153,7 @@ msgid "Cleanup options"
 msgstr "Параметры очистки"
 
 #: includes/admin/class-help.php:1247 includes/admin/trait-cleanup-tab.php:1183
-#: includes/admin/trait-settings.php:555 includes/importers/importer.php:666
+#: includes/admin/trait-settings.php:555 includes/importers/importer.php:679
 msgid "Revisions to keep per post"
 msgstr "Сколько редакций сохранять на запись"
 
@@ -3189,7 +3195,7 @@ msgid "daily by default, only inside the low-traffic window (02:00 to 06:00, sit
 msgstr "по умолчанию ежедневно, только в окне низкой нагрузки (с 02:00 до 06:00 по времени сайта). Ручной анализ всегда запускается сразу."
 
 #: includes/admin/class-help.php:1253 includes/admin/trait-settings.php:703
-#: includes/admin/trait-settings.php:710 includes/importers/importer.php:665
+#: includes/admin/trait-settings.php:710 includes/importers/importer.php:678
 msgid "Automatic maintenance"
 msgstr "Автоматическое обслуживание"
 
@@ -3198,7 +3204,7 @@ msgid "runs the general cleanup on a schedule, from hourly to monthly. Manual on
 msgstr "запускает общую очистку по расписанию, от ежечасного до ежемесячного. По умолчанию только вручную."
 
 #: includes/admin/class-help.php:1254 includes/admin/trait-settings.php:790
-#: includes/importers/importer.php:685
+#: includes/importers/importer.php:698
 msgid "Per-task frequency (advanced)"
 msgstr "Частота по задачам (расширенно)"
 
@@ -3443,7 +3449,7 @@ msgstr "Бесплатный"
 #: includes/admin/class-network-dashboard.php:306
 #: includes/admin/class-network-dashboard.php:1675
 #: includes/admin/trait-cache.php:2705 includes/admin/trait-settings.php:30
-#: includes/admin/trait-settings.php:787 includes/importers/importer.php:541
+#: includes/admin/trait-settings.php:787 includes/importers/importer.php:554
 msgid "Never"
 msgstr "Никогда"
 
@@ -4377,7 +4383,7 @@ msgstr "ч осталось"
 #: includes/admin/screen.php:1684 includes/admin/trait-cleanup-tab.php:916
 #: includes/admin/trait-settings.php:769
 #: includes/cleanup/class-general-cleanup.php:1816
-#: includes/importers/importer.php:685
+#: includes/importers/importer.php:698
 #: includes/importers/source-hummingbird.php:207
 msgid "Post revisions"
 msgstr "Редакции записей"
@@ -5306,7 +5312,7 @@ msgstr "Восстановление остановлено на полпути:
 
 #. translators: %d: number of items that could not be restored.
 #. translators: %d: number of files or folders that could not be restored.
-#: includes/admin/trait-backups.php:966 includes/admin/trait-backups.php:1522
+#: includes/admin/trait-backups.php:966 includes/admin/trait-backups.php:1528
 #, php-format
 msgid "The restore finished, but %d item could not be written back. Check the permissions of the backup folder and of wp-content, then restore again."
 msgid_plural "The restore finished, but %d items could not be written back. Check the permissions of the backup folder and of wp-content, then restore again."
@@ -5327,36 +5333,36 @@ msgstr[0] "%d запись копии останавливала PHP при ка
 msgstr[1] "%d записи копии останавливали PHP при каждой записи и были пропущены."
 msgstr[2] "%d записей копии останавливали PHP при каждой записи и были пропущены."
 
-#: includes/admin/trait-backups.php:1560
+#: includes/admin/trait-backups.php:1566
 msgid "Creating the backup"
 msgstr "Создание резервной копии"
 
-#: includes/admin/trait-backups.php:1568
+#: includes/admin/trait-backups.php:1574
 msgid "A backup is still being created. Wait for it to finish, then try again."
 msgstr "Резервная копия ещё создаётся. Дождитесь окончания и попробуйте снова."
 
-#: includes/admin/trait-backups.php:1569
+#: includes/admin/trait-backups.php:1575
 msgid "The backup is being created in the background. You can follow it here, or leave this page: it goes on."
 msgstr "Резервная копия создаётся в фоне. Можно следить за этим здесь или покинуть страницу: работа продолжится."
 
-#: includes/admin/trait-backups.php:1740
+#: includes/admin/trait-backups.php:1746
 msgid "The backup was stopped part-way: what it had copied stays in the Backups tab. Create it again for a whole copy."
 msgstr "Создание резервной копии остановлено на полпути: уже скопированное остаётся на вкладке «Резервные копии». Создайте её снова для полной копии."
 
-#: includes/admin/trait-backups.php:1743
+#: includes/admin/trait-backups.php:1749
 msgid "A new analysis rewrote the lists while the backup was being created, so the backup may be incomplete. Create it again."
 msgstr "Новый анализ переписал списки во время создания копии, поэтому она может быть неполной. Создайте её снова."
 
-#: includes/admin/trait-backups.php:1746
+#: includes/admin/trait-backups.php:1752
 msgid "The backup was created, but part of it could not be written. Check the free space and the permissions of the backup folder."
 msgstr "Резервная копия создана, но часть не удалось записать. Проверьте свободное место и права папки резервных копий."
 
-#: includes/admin/trait-backups.php:1749 includes/admin/trait-backups.php:1817
+#: includes/admin/trait-backups.php:1755 includes/admin/trait-backups.php:1823
 msgid "Backup created."
 msgstr "Резервная копия создана."
 
 #. translators: %d: number of entries left out of the backup.
-#: includes/admin/trait-backups.php:1754
+#: includes/admin/trait-backups.php:1760
 #, php-format
 msgid "%d entry stopped PHP every time it was copied and was left out."
 msgid_plural "%d entries stopped PHP every time they were copied and were left out."
@@ -5364,15 +5370,15 @@ msgstr[0] "%d элемент останавливал PHP при каждом к
 msgstr[1] "%d элемента останавливали PHP при каждом копировании и были пропущены."
 msgstr[2] "%d элементов останавливали PHP при каждом копировании и были пропущены."
 
-#: includes/admin/trait-backups.php:2060
+#: includes/admin/trait-backups.php:2066
 msgid "Test report sent to the notification address."
 msgstr "Тестовый отчёт отправлен на адрес уведомлений."
 
-#: includes/admin/trait-backups.php:2060
+#: includes/admin/trait-backups.php:2066
 msgid "Could not send the test report — check the notification email and that a scan has run."
 msgstr "Не удалось отправить тестовый отчёт — проверьте адрес уведомлений и что сканирование выполнялось."
 
-#: includes/admin/trait-backups.php:2094
+#: includes/admin/trait-backups.php:2100
 #: includes/admin/trait-performance.php:1983
 msgid "Settings saved."
 msgstr "Настройки сохранены."
@@ -5403,7 +5409,7 @@ msgstr[0] "%d не удалось удалить, он остаётся в сп�
 msgstr[1] "%d не удалось удалить, они остаются в списке."
 msgstr[2] "%d не удалось удалить, они остаются в списке."
 
-#: includes/admin/trait-cache.php:68 includes/page-cache.php:3363
+#: includes/admin/trait-cache.php:68 includes/page-cache.php:3368
 #: includes/storage/background-data.php:1057
 msgid "another plugin"
 msgstr "другим плагином"
@@ -5916,7 +5922,7 @@ msgstr "Cloudflare отказался создать правило: %s. Ток�
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
 #: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1387
 #: includes/admin/trait-cache.php:1419 includes/admin/trait-cache.php:1460
-#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3610
+#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3615
 msgid "You do not have permission to manage the page cache."
 msgstr "У вас нет прав для управления кэшем страниц."
 
@@ -6166,12 +6172,12 @@ msgstr "Срок жизни страниц"
 msgid "How long a cached page is served before it is built again. Forms, «add to cart» and many buttons carry WordPress security tokens that stop working after 12 to 24 hours, so pages are never kept longer than 12 hours: older copies would show forms and buttons that fail. Saving empties the cache."
 msgstr "Как долго страница отдаётся из кэша, прежде чем будет создана заново. Формы, кнопка «В корзину» и многие другие кнопки содержат токены безопасности WordPress, которые перестают действовать через 12–24 часа, поэтому страницы никогда не хранятся дольше 12 часов: более старые копии показывали бы неработающие формы и кнопки. При сохранении кэш очищается."
 
-#: includes/admin/trait-cache.php:1723 includes/importers/importer.php:691
+#: includes/admin/trait-cache.php:1723 includes/importers/importer.php:704
 msgid "Rebuild cached pages after"
 msgstr "Пересоздавать страницы в кэше через"
 
 #. translators: %d: number of hours.
-#: includes/admin/trait-cache.php:1727 includes/importers/importer.php:519
+#: includes/admin/trait-cache.php:1727 includes/importers/importer.php:532
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -6199,7 +6205,7 @@ msgstr "Сжатие"
 msgid "A compressed copy of each page is stored next to the normal one and sent to every browser that accepts it: smaller pages, sent faster, at no cost per visit. Turn it off only if the server already compresses pages on its own and something looks wrong."
 msgstr "Рядом с обычной копией каждой страницы хранится сжатая, которая отдаётся всем браузерам, поддерживающим сжатие: страницы меньше, передаются быстрее, без затрат на каждое посещение. Отключайте это, только если сервер уже сам сжимает страницы и что-то работает не так."
 
-#: includes/admin/trait-cache.php:1761 includes/importers/importer.php:692
+#: includes/admin/trait-cache.php:1761 includes/importers/importer.php:705
 msgid "Store compressed copies (gzip)"
 msgstr "Хранить сжатые копии (gzip)"
 
@@ -6231,7 +6237,7 @@ msgstr "Также очищать эти страницы"
 msgid "Pages purged every time any page is purged, for example a page that lists the latest posts or products in a way WPOptimizing cannot see. They go to Cloudflare, Varnish and the hosting's cache too, also with the page cache off. One per line: a path or a full address of this site."
 msgstr "Страницы, которые очищаются каждый раз при очистке любой страницы, например страница со списком последних записей или товаров, который WPOptimizing не может отследить. Они очищаются также в Cloudflare, в Varnish и в кэше хостинга, даже при выключенном кэше страниц. По одной в строке: путь или полный адрес этого сайта."
 
-#: includes/admin/trait-cache.php:1782 includes/importers/importer.php:693
+#: includes/admin/trait-cache.php:1782 includes/importers/importer.php:706
 msgid "Purge also these URLs every time any page is purged"
 msgstr "Также очищать эти URL при каждой очистке любой страницы"
 
@@ -6732,7 +6738,7 @@ msgstr "Страницы, которые не удалось предзагру�
 msgid "%1$s (HTTP %2$s)"
 msgstr "%1$s (HTTP %2$s)"
 
-#: includes/admin/trait-cache.php:2503 includes/importers/importer.php:694
+#: includes/admin/trait-cache.php:2503 includes/importers/importer.php:707
 msgid "Rebuild pages automatically after they are cleared"
 msgstr "Автоматически пересобирать страницы после очистки"
 
@@ -6748,7 +6754,7 @@ msgstr "Также предзагружать страницы из карты �
 msgid "Extra rules on top of the automatic ones (which can never be removed). One entry per line."
 msgstr "Дополнительные правила поверх автоматических (которые нельзя удалить). По одной записи в строке."
 
-#: includes/admin/trait-cache.php:2521 includes/importers/importer.php:695
+#: includes/admin/trait-cache.php:2521 includes/importers/importer.php:708
 msgid "Never cache these URL paths"
 msgstr "Никогда не кэшировать эти пути URL"
 
@@ -6756,7 +6762,7 @@ msgstr "Никогда не кэшировать эти пути URL"
 msgid "e.g. /my-dynamic-page/"
 msgstr "напр. /my-dynamic-page/"
 
-#: includes/admin/trait-cache.php:2522 includes/importers/importer.php:696
+#: includes/admin/trait-cache.php:2522 includes/importers/importer.php:709
 msgid "Never cache when these cookies are present"
 msgstr "Никогда не кэшировать при наличии этих cookie"
 
@@ -6764,7 +6770,7 @@ msgstr "Никогда не кэшировать при наличии этих 
 msgid "cookie name fragment, e.g. my_membership_"
 msgstr "фрагмент имени cookie, напр. my_membership_"
 
-#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:697
+#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:710
 msgid "Still cache with these query parameters"
 msgstr "Всё равно кэшировать с этими параметрами запроса"
 
@@ -6772,7 +6778,7 @@ msgstr "Всё равно кэшировать с этими параметра�
 msgid "parameter name, e.g. currency"
 msgstr "имя параметра, напр. currency"
 
-#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:698
+#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:711
 msgid "Also ignore these tracking parameters (the page is cached as if they were not there)"
 msgstr "Также игнорировать эти параметры отслеживания (страница кэшируется так, как будто их нет)"
 
@@ -6780,7 +6786,7 @@ msgstr "Также игнорировать эти параметры отсле
 msgid "parameter name, e.g. ref"
 msgstr "имя параметра, например ref"
 
-#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:699
+#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:712
 msgid "Never cache for these browsers or bots"
 msgstr "Никогда не кэшировать для этих браузеров или ботов"
 
@@ -6816,7 +6822,7 @@ msgstr "Мобильные устройства"
 msgid "Turn this on only if your theme shows phones a different page, for example another menu or fewer sections. Pages are then cached twice, once for phones and once for computers."
 msgstr "Включайте, только если ваша тема показывает телефонам другую страницу, например другое меню или меньше разделов. Тогда страницы кэшируются дважды: для телефонов и для компьютеров."
 
-#: includes/admin/trait-cache.php:2554 includes/importers/importer.php:700
+#: includes/admin/trait-cache.php:2554 includes/importers/importer.php:713
 msgid "Separate cache for mobile devices"
 msgstr "Отдельный кэш для мобильных устройств"
 
@@ -6828,7 +6834,7 @@ msgstr "Минификация HTML"
 msgid "Removes ordinary HTML comments, spaces at the end of lines and repeated empty lines from the cached copy. The spaces between tags, attributes, scripts, styles and preformatted text are never touched, and the page is stored as it was if anything looks unusual."
 msgstr "Удаляет из кэшированной копии обычные HTML-комментарии, пробелы в конце строк и повторяющиеся пустые строки. Пробелы между тегами, атрибуты, скрипты, стили и предварительно отформатированный текст никогда не затрагиваются, а если что-то выглядит необычно, страница сохраняется как есть."
 
-#: includes/admin/trait-cache.php:2569 includes/importers/importer.php:701
+#: includes/admin/trait-cache.php:2569 includes/importers/importer.php:714
 msgid "Minify the HTML of cached pages"
 msgstr "Минифицировать HTML кэшированных страниц"
 
@@ -7093,7 +7099,7 @@ msgstr "Настройки кэша"
 msgid "Choose the cache backend (and the Redis/Memcached connection), plus safe admin-side optimizations."
 msgstr "Выберите бэкенд кэша (и подключение Redis/Memcached), а также безопасные оптимизации админки."
 
-#: includes/admin/trait-cache.php:3000 includes/importers/importer.php:627
+#: includes/admin/trait-cache.php:3000 includes/importers/importer.php:640
 msgid "Backend"
 msgstr "Бэкенд"
 
@@ -7109,8 +7115,8 @@ msgstr "Авто (рекомендуется)"
 msgid "not available"
 msgstr "недоступно"
 
-#: includes/admin/trait-cache.php:3026 includes/importers/importer.php:628
-#: includes/importers/importer.php:629
+#: includes/admin/trait-cache.php:3026 includes/importers/importer.php:641
+#: includes/importers/importer.php:642
 msgid "Redis host / port"
 msgstr "Хост / порт Redis"
 
@@ -7122,7 +7128,7 @@ msgstr "Пароль Redis"
 msgid "Remove the saved password"
 msgstr "Удалить сохранённый пароль"
 
-#: includes/admin/trait-cache.php:3043 includes/importers/importer.php:630
+#: includes/admin/trait-cache.php:3043 includes/importers/importer.php:643
 #: includes/importers/source-xspeed.php:459
 msgid "Redis database"
 msgstr "База данных Redis"
@@ -7131,8 +7137,8 @@ msgstr "База данных Redis"
 msgid "Numeric index (0–255). Leave 0 unless your Redis uses a dedicated database."
 msgstr "Числовой индекс (0–255). Оставьте 0, если ваш Redis не использует выделенную базу данных."
 
-#: includes/admin/trait-cache.php:3049 includes/importers/importer.php:631
-#: includes/importers/importer.php:632
+#: includes/admin/trait-cache.php:3049 includes/importers/importer.php:644
+#: includes/importers/importer.php:645
 msgid "Memcached host / port"
 msgstr "Хост / порт Memcached"
 
@@ -7149,8 +7155,8 @@ msgid "Cache dashboard comment counts (At a Glance / menu bubble). Refreshed ins
 msgstr "Кэшировать счётчики комментариев на консоли («На виду» / значок меню). Мгновенно обновляются при изменении комментариев."
 
 #: includes/admin/trait-cache.php:3074 includes/admin/trait-performance.php:498
-#: includes/importers/importer.php:633 includes/importers/importer.php:634
-#: includes/importers/importer.php:635
+#: includes/importers/importer.php:646 includes/importers/importer.php:647
+#: includes/importers/importer.php:648
 msgid "Heartbeat by area"
 msgstr "Heartbeat по областям"
 
@@ -7542,33 +7548,33 @@ msgid "Remove unapproved comments"
 msgstr "Удалять неодобренные комментарии"
 
 #: includes/admin/trait-cleanup-tab.php:1192
-#: includes/admin/trait-settings.php:582 includes/importers/importer.php:673
+#: includes/admin/trait-settings.php:582 includes/importers/importer.php:686
 msgid "Delete pingbacks"
 msgstr "Удалять уведомления (pingback)"
 
 #: includes/admin/trait-cleanup-tab.php:1193
-#: includes/admin/trait-settings.php:583 includes/importers/importer.php:674
+#: includes/admin/trait-settings.php:583 includes/importers/importer.php:687
 msgid "Delete trackbacks"
 msgstr "Удалять обратные ссылки (trackback)"
 
 #: includes/admin/trait-cleanup-tab.php:1195
-#: includes/admin/trait-settings.php:585 includes/importers/importer.php:676
+#: includes/admin/trait-settings.php:585 includes/importers/importer.php:689
 msgid "Delete all transients, including those that have not expired yet"
 msgstr "Удалять все транзиенты, включая те, срок действия которых ещё не истёк"
 
 #: includes/admin/trait-cleanup-tab.php:1196
-#: includes/admin/trait-settings.php:586 includes/importers/importer.php:677
+#: includes/admin/trait-settings.php:586 includes/importers/importer.php:690
 msgid "Delete oEmbed cache"
 msgstr "Удалять кэш oEmbed"
 
 #: includes/admin/trait-cleanup-tab.php:1197
-#: includes/admin/trait-settings.php:587 includes/importers/importer.php:678
+#: includes/admin/trait-settings.php:587 includes/importers/importer.php:691
 #: includes/importers/source-rvg-optimize-database.php:46
 msgid "Delete unused tags"
 msgstr "Удалять неиспользуемые метки"
 
 #: includes/admin/trait-cleanup-tab.php:1198
-#: includes/admin/trait-settings.php:588 includes/importers/importer.php:679
+#: includes/admin/trait-settings.php:588 includes/importers/importer.php:692
 msgid "Delete orphan elements"
 msgstr "Удалять осиротевшие элементы"
 
@@ -7595,7 +7601,7 @@ msgid "Orphaned product variations"
 msgstr "Осиротевшие вариации товара"
 
 #: includes/admin/trait-cleanup-tab.php:1211
-#: includes/admin/trait-settings.php:594 includes/importers/importer.php:684
+#: includes/admin/trait-settings.php:594 includes/importers/importer.php:697
 #: includes/importers/source-wp-optimize.php:225
 msgid "Optimize database tables"
 msgstr "Оптимизировать таблицы базы данных"
@@ -7802,8 +7808,8 @@ msgstr "Остановлено: сбой резервного копирован
 msgid "Waiting: server busy"
 msgstr "Ожидание: сервер занят"
 
-#: includes/admin/trait-cron.php:397 includes/admin/trait-data-ops.php:744
-#: includes/admin/trait-data-ops.php:1358
+#: includes/admin/trait-cron.php:397 includes/admin/trait-data-ops.php:751
+#: includes/admin/trait-data-ops.php:1376
 msgid "Nothing was deleted: a backup could not be created (check disk space and folder permissions). Please try again."
 msgstr "Ничего не удалено: не удалось создать резервную копию (проверьте место на диске и права доступа к папкам). Повторите попытку."
 
@@ -7960,25 +7966,25 @@ msgid "wp-config.php is not writable. Add this line by hand, just after its open
 msgstr "Файл wp-config.php недоступен для записи. Добавьте эту строку вручную, сразу после открывающего тега <?php:"
 
 #. translators: 1: table name, 2: its size, e.g. "2.7 GB".
-#: includes/admin/trait-data-ops.php:663
+#: includes/admin/trait-data-ops.php:670
 #, php-format
 msgid "The table %1$s was not deleted: it takes %2$s, too much to back up and drop from here. Your hosting provider can back it up and drop it."
 msgstr "Таблица %1$s не удалена: она занимает %2$s, слишком много, чтобы создать её резервную копию и удалить её отсюда. Ваш хостинг-провайдер может создать копию и удалить её."
 
 #. translators: 1: entry name, 2: number of rows.
-#: includes/admin/trait-data-ops.php:672
+#: includes/admin/trait-data-ops.php:679
 #, php-format
 msgid "%1$s was not deleted: it has %2$s rows, too many to back up and delete from here. Your hosting provider can back them up and delete them."
 msgstr "%1$s не удалено: в нём %2$s строк, слишком много, чтобы создать их резервную копию и удалить их отсюда. Ваш хостинг-провайдер может создать копию и удалить их."
 
 #. translators: %d: number of entries.
-#: includes/admin/trait-data-ops.php:1035
+#: includes/admin/trait-data-ops.php:1048
 #, php-format
 msgid "%d selected entries were still there after deleting them, so they stay in the list. The backup taken before the delete is kept."
 msgstr "Выбранных записей, оставшихся после удаления: %d. Они остаются в списке. Резервная копия, сделанная перед удалением, сохраняется."
 
 #. translators: %d: number of entries.
-#: includes/admin/trait-data-ops.php:1057
+#: includes/admin/trait-data-ops.php:1070
 #, php-format
 msgid "%d entry is too large to delete in one go: it is being backed up and deleted in the background. It stays in the list until it is gone."
 msgid_plural "%d entries are too large to delete in one go: they are being backed up and deleted in the background. They stay in the list until they are gone."
@@ -7986,28 +7992,28 @@ msgstr[0] "%d элемент слишком велик, чтобы удалит�
 msgstr[1] "%d элемента слишком велики, чтобы удалить их за раз: они сохраняются в копии и удаляются в фоне. Они остаются в списке, пока не исчезнут."
 msgstr[2] "%d элементов слишком велики, чтобы удалить их за раз: они сохраняются в копии и удаляются в фоне. Они остаются в списке, пока не исчезнут."
 
-#: includes/admin/trait-data-ops.php:1078
+#: includes/admin/trait-data-ops.php:1091
 msgid "Some selected entries were not removed: deleting orphaned post-type content or taxonomy terms needs the \"also delete content\" checkbox. Other entries (such as REST namespaces) are inventory only and have nothing to remove from the database."
 msgstr "Некоторые выбранные записи не были удалены: удаление содержимого осиротевших типов записей или элементов таксономий требует флажка «также удалить содержимое». Другие записи (например, пространства имён REST) — это только инвентаризация, и удалять из базы данных нечего."
 
-#: includes/admin/trait-data-ops.php:1079
+#: includes/admin/trait-data-ops.php:1092
 msgid "Some selected entries are inventory only (such as REST namespaces) and have nothing to remove from the database, so they were left in place."
 msgstr "Некоторые выбранные записи — это только инвентаризация (например, пространства имён REST), и удалять из базы данных нечего, поэтому они оставлены без изменений."
 
-#: includes/admin/trait-data-ops.php:1180
+#: includes/admin/trait-data-ops.php:1195
 msgid "Some selected entries were kept because they are protected here: in use by an active plugin or theme, part of WordPress or of WPOptimizing, reserved to the network administrator, or no longer in the latest analysis."
 msgstr "Некоторые выбранные записи сохранены, потому что здесь они защищены: используются активным плагином или темой, относятся к WordPress или WPOptimizing, доступны только администратору сети или отсутствуют в последнем анализе."
 
-#: includes/admin/trait-data-ops.php:1429
+#: includes/admin/trait-data-ops.php:1447
 msgid "Some selected rows were kept: empty records owned by an active extension or by WordPress core are read-only here, as they may be empty on purpose."
 msgstr "Некоторые выбранные строки были сохранены: пустые записи активного расширения или ядра WordPress здесь доступны только для чтения, так как они могут быть пустыми намеренно."
 
-#: includes/admin/trait-data-ops.php:1638
+#: includes/admin/trait-data-ops.php:1656
 msgid "Deletion aborted: the backup could not be created, so nothing was deleted. Check filesystem permissions."
 msgstr "Удаление прервано: не удалось создать резервную копию, поэтому ничего не было удалено. Проверьте права доступа к файловой системе."
 
 #. translators: %d: number of items.
-#: includes/admin/trait-data-ops.php:1775
+#: includes/admin/trait-data-ops.php:1793
 #, php-format
 msgid "%d item was still there after deleting it, usually because of file permissions, so it stays in the list. The backup taken before the delete is kept."
 msgid_plural "%d items were still there after deleting them, usually because of file permissions, so they stay in the list. The backup taken before the delete is kept."
@@ -8016,7 +8022,7 @@ msgstr[1] "%d элемента остались после удаления, о�
 msgstr[2] "%d элементов остались после удаления, обычно из-за прав доступа к файлам, поэтому они остаются в списке. Резервная копия, сделанная перед удалением, сохранена."
 
 #. translators: %d: number of items kept.
-#: includes/admin/trait-data-ops.php:1790
+#: includes/admin/trait-data-ops.php:1808
 #, php-format
 msgid "Kept %d item because its backup could not be verified — it was not deleted. Check filesystem permissions and retry."
 msgid_plural "Kept %d items because their backup could not be verified — they were not deleted. Check filesystem permissions and retry."
@@ -8025,7 +8031,7 @@ msgstr[1] "Сохранено %d элемента: не удалось пров�
 msgstr[2] "Сохранено %d элементов: не удалось проверить их резервную копию, поэтому они не удалены. Проверьте права доступа к файлам и повторите попытку."
 
 #. translators: %d: number of items kept.
-#: includes/admin/trait-data-ops.php:1804
+#: includes/admin/trait-data-ops.php:1822
 #, php-format
 msgid "Kept %d item because another plugin protects it, for example because a site of the network still uses it. It was not deleted."
 msgid_plural "Kept %d items because another plugin protects them, for example because a site of the network still uses them. Nothing of those was deleted."
@@ -8034,24 +8040,48 @@ msgstr[1] "Сохранено %d элемента: их защищает дру�
 msgstr[2] "Сохранено %d элементов: их защищает другой плагин, например потому что их ещё использует сайт сети. Ничего из них не удалено."
 
 #. translators: %s: comma-separated plugin files.
-#: includes/admin/trait-data-ops.php:2051
+#: includes/admin/trait-data-ops.php:2069
 #, php-format
 msgid "These plugins are still active: %s. A plugin active across the network can only be deactivated by a network administrator, from the network admin."
 msgstr "Эти плагины всё ещё активны: %s. Плагин, активный во всей сети, может отключить только администратор сети в консоли сети."
 
+#. translators: 1: plugin or theme folder, 2: names of the sites that use it.
+#: includes/admin/trait-data-ops.php:2124
+#, php-format
+msgid "%1$s is in use on %2$s."
+msgstr "%1$s используется на: %2$s."
+
 #. translators: %s: comma-separated names of plugins and themes.
-#: includes/admin/trait-data-ops.php:2214
+#: includes/admin/trait-data-ops.php:2251
 #, php-format
 msgid "Uninstalled: %s."
 msgstr "Удалены: %s."
 
 #. translators: %s: comma-separated names of plugins and themes.
-#: includes/admin/trait-data-ops.php:2218
+#: includes/admin/trait-data-ops.php:2255
 #, php-format
 msgid "Still installed: %s."
 msgstr "Остались установленными: %s."
 
-#: includes/admin/trait-data-ops.php:2387
+#. translators: %d: number of sites.
+#: includes/admin/trait-data-ops.php:2261
+#, php-format
+msgid "What they left on %d more site of the network is being deleted in the background."
+msgid_plural "What they left on %d more sites of the network is being deleted in the background."
+msgstr[0] "Оставшиеся данные ещё на %d сайте сети удаляются в фоновом режиме."
+msgstr[1] "Оставшиеся данные ещё на %d сайтах сети удаляются в фоновом режиме."
+msgstr[2] "Оставшиеся данные ещё на %d сайтах сети удаляются в фоновом режиме."
+
+#. translators: %d: number of sites.
+#: includes/admin/trait-data-ops.php:2265
+#, php-format
+msgid "WPOptimizing is not active on %d site of the network: what they left there stays."
+msgid_plural "WPOptimizing is not active on %d sites of the network: what they left there stays."
+msgstr[0] "WPOptimizing не активен на %d сайте сети: оставшиеся там данные сохраняются."
+msgstr[1] "WPOptimizing не активен на %d сайтах сети: оставшиеся там данные сохраняются."
+msgstr[2] "WPOptimizing не активен на %d сайтах сети: оставшиеся там данные сохраняются."
+
+#: includes/admin/trait-data-ops.php:2446
 msgid "Deleting the leftovers of the uninstalled extensions"
 msgstr "Удаление остатков удалённых расширений"
 
@@ -9530,8 +9560,8 @@ msgstr "По одному в строке, относительно папки �
 msgid "One per line, relative to the uploads folder: a folder (everything inside it), a file name, or a pattern with * such as *-print.jpg. These images are never recompressed or converted, in bulk or on upload. Private folders of shops and forms are always left alone."
 msgstr "По одному в строке, относительно папки загрузок: папка (всё внутри), имя файла или шаблон со *, например *-print.jpg. Эти изображения никогда не пережимаются и не конвертируются — ни пакетно, ни при загрузке. Закрытые папки магазинов и форм не трогаются никогда."
 
-#: includes/admin/trait-media.php:504 includes/importers/importer.php:686
-#: includes/importers/importer.php:687
+#: includes/admin/trait-media.php:504 includes/importers/importer.php:699
+#: includes/importers/importer.php:700
 msgid "Max dimensions (px)"
 msgstr "Макс. размеры (px)"
 
@@ -9545,7 +9575,7 @@ msgstr "Уменьшает изображения, превышающие эти
 
 #. translators: %d: pixels.
 #. translators: %d: size in pixels.
-#: includes/admin/trait-media.php:523 includes/importers/importer.php:549
+#: includes/admin/trait-media.php:523 includes/importers/importer.php:562
 #, php-format
 msgid "%d px"
 msgstr "%d пикс."
@@ -9600,7 +9630,7 @@ msgstr "Удалять метаданные (EXIF, комментарии) дл�
 msgid "Optimize new uploads: resize oversized images in the same file, recompress them and strip their metadata — a copy of the original is kept"
 msgstr "Оптимизировать новые загрузки: уменьшать слишком большие изображения в том же файле, пересжимать их и удалять метаданные — копия оригинала сохраняется"
 
-#: includes/admin/trait-media.php:557 includes/importers/importer.php:689
+#: includes/admin/trait-media.php:557 includes/importers/importer.php:702
 msgid "Serve WebP/AVIF on the front-end (as <picture> sources, falling back to the original)"
 msgstr "Отдавать WebP/AVIF на фронтенде (как источники <picture> с откатом к оригиналу)"
 
@@ -9608,7 +9638,7 @@ msgstr "Отдавать WebP/AVIF на фронтенде (как источн�
 msgid "Also backgrounds and theme images: on pages saved by the page cache, inline CSS backgrounds get their WebP/AVIF through image-set() and images outside the content get <picture> sources (the original stays as the fallback)"
 msgstr "Также фоны и изображения темы: на страницах, которые сохраняет кэш страниц, встроенные CSS-фоны получают свой WebP/AVIF через image-set(), а изображения вне контента — источники <picture> (оригинал остаётся запасным вариантом)"
 
-#: includes/admin/trait-media.php:562 includes/importers/importer.php:690
+#: includes/admin/trait-media.php:562 includes/importers/importer.php:703
 msgid "Generate a WebP copy on upload — new images get their copy immediately, without waiting for the bulk pass. AVIF stays a bulk action (too slow per upload)."
 msgstr "Создавать копию WebP при загрузке: новые изображения получают свою копию сразу, не дожидаясь пакетной обработки. AVIF остаётся пакетным действием (слишком медленно на каждую загрузку)."
 
@@ -10483,31 +10513,31 @@ msgstr "OPcache включён"
 msgid "How often the browser calls admin-ajax.php in each area. In the editor it is autosave and the edit lock, so it can be slowed (up to 120 seconds, before locks expire) but not switched off."
 msgstr "Как часто браузер обращается к admin-ajax.php в каждой области. В редакторе это автосохранение и блокировка редактирования, поэтому его можно замедлить (до 120 секунд, пока блокировки не истекли), но не выключить."
 
-#: includes/admin/trait-performance.php:507 includes/importers/importer.php:633
+#: includes/admin/trait-performance.php:507 includes/importers/importer.php:646
 msgid "Admin screens"
 msgstr "Экраны админки"
 
-#: includes/admin/trait-performance.php:508 includes/importers/importer.php:634
+#: includes/admin/trait-performance.php:508 includes/importers/importer.php:647
 msgid "Editor (posts, pages and Site Editor)"
 msgstr "Редактор (записи, страницы и редактор сайта)"
 
-#: includes/admin/trait-performance.php:509 includes/importers/importer.php:635
+#: includes/admin/trait-performance.php:509 includes/importers/importer.php:648
 msgid "Front end (logged-in users)"
 msgstr "Публичная часть (вошедшие пользователи)"
 
-#: includes/admin/trait-performance.php:512 includes/importers/importer.php:530
+#: includes/admin/trait-performance.php:512 includes/importers/importer.php:543
 msgid "Default"
 msgstr "По умолчанию"
 
 #: includes/admin/trait-performance.php:514
-#: includes/admin/trait-settings.php:1141 includes/importers/importer.php:527
-#: includes/importers/importer.php:584 includes/maintenance-report.php:33
+#: includes/admin/trait-settings.php:1141 includes/importers/importer.php:540
+#: includes/importers/importer.php:597 includes/maintenance-report.php:33
 msgid "Off"
 msgstr "Выключено"
 
 #. translators: %d: number of seconds between two Heartbeat requests.
 #. translators: %d: number of seconds.
-#: includes/admin/trait-performance.php:525 includes/importers/importer.php:524
+#: includes/admin/trait-performance.php:525 includes/importers/importer.php:537
 #, php-format
 msgid "Every %d seconds"
 msgstr "Каждые %d с"
@@ -11160,7 +11190,7 @@ msgid "Another asset optimizer is active (%s). WPOptimizing minification stays o
 msgstr "Активен другой оптимизатор ресурсов (%s). Минификация WPOptimizing остаётся отключённой во избежание конфликтов."
 
 #: includes/admin/trait-performance.php:1599
-#: includes/importers/importer.php:617
+#: includes/importers/importer.php:630
 #: includes/importers/source-asset-cleanup.php:216
 #: includes/importers/source-debloat.php:49
 #: includes/importers/source-fast-velocity-minify.php:60
@@ -11173,7 +11203,7 @@ msgid "Minify CSS"
 msgstr "Минифицировать CSS"
 
 #: includes/admin/trait-performance.php:1600
-#: includes/importers/importer.php:618
+#: includes/importers/importer.php:631
 #: includes/importers/source-asset-cleanup.php:219
 #: includes/importers/source-debloat.php:53
 #: includes/importers/source-fast-velocity-minify.php:61
@@ -11184,17 +11214,17 @@ msgid "Minify JavaScript"
 msgstr "Минифицировать JavaScript"
 
 #: includes/admin/trait-performance.php:1603
-#: includes/importers/importer.php:619
+#: includes/importers/importer.php:632
 msgid "Exclude these handles or URL fragments (one per line)"
 msgstr "Исключить эти идентификаторы или фрагменты URL (по одному в строке)"
 
 #: includes/admin/trait-performance.php:1611
-#: includes/importers/importer.php:620
+#: includes/importers/importer.php:633
 msgid "Defer JavaScript (load local scripts after the page renders; jQuery stays eager)"
 msgstr "Отложить JavaScript (загружать локальные скрипты после отрисовки страницы; jQuery остаётся немедленным)"
 
 #: includes/admin/trait-performance.php:1613
-#: includes/importers/importer.php:621
+#: includes/importers/importer.php:634
 msgid "Do not defer these handles or URL fragments (one per line)"
 msgstr "Не откладывать эти идентификаторы или фрагменты URL (по одному в строке)"
 
@@ -11207,7 +11237,7 @@ msgid "jQuery is in the list of scripts not to defer, so it stays eager. Remove 
 msgstr "jQuery есть в списке скриптов, которые не откладываются, поэтому он по-прежнему загружается сразу. Уберите его из этого списка, чтобы настройка заработала."
 
 #: includes/admin/trait-performance.php:1620
-#: includes/importers/importer.php:622
+#: includes/importers/importer.php:635
 msgid "Load CSS asynchronously (non-blocking render; only on pages that have critical CSS, so they never paint unstyled)"
 msgstr "Загружать CSS асинхронно (не блокирует отрисовку; только на страницах с критическим CSS, чтобы они никогда не показывались без стилей)"
 
@@ -11216,7 +11246,7 @@ msgid "Keep these stylesheets render-blocking (your critical/above-the-fold CSS;
 msgstr "Оставить эти таблицы стилей блокирующими (ваш критический CSS/над сгибом; по одной в строке)"
 
 #: includes/admin/trait-performance.php:1624
-#: includes/importers/importer.php:623
+#: includes/importers/importer.php:636
 msgid "Critical CSS (inlined in the head, before the async stylesheets, to remove the flash)"
 msgstr "Критический CSS (встраивается в head, перед асинхронными таблицами стилей, чтобы убрать вспышку)"
 
@@ -11489,7 +11519,7 @@ msgid "Delaying JavaScript until the first interaction is a Pro feature."
 msgstr "Откладывание JavaScript до первого взаимодействия — функция Pro."
 
 #: includes/admin/trait-performance.php:2169
-#: includes/importers/importer.php:652
+#: includes/importers/importer.php:665
 msgid "What to delay"
 msgstr "Что откладывать"
 
@@ -11518,7 +11548,7 @@ msgid "Nothing is delayed except the scripts you list in \"Also delay these\" be
 msgstr "Ничего не откладывается, кроме скриптов, указанных ниже в поле «Откладывать также эти». Удобно, чтобы сохранить список, который вы использовали в другом плагине."
 
 #: includes/admin/trait-performance.php:2192
-#: includes/importers/importer.php:653
+#: includes/importers/importer.php:666
 msgid "Run anyway after"
 msgstr "Всё равно выполнить через"
 
@@ -11567,12 +11597,12 @@ msgid "The usual suspects when something stops working after delaying \"all scri
 msgstr "Обычные подозреваемые, когда после откладывания «всех скриптов» что-то перестаёт работать: отметьте те, что использует ваш сайт."
 
 #: includes/admin/trait-performance.php:2222
-#: includes/importers/importer.php:654
+#: includes/importers/importer.php:667
 msgid "Never delay these (one handle or URL fragment per line)"
 msgstr "Никогда не откладывать эти (по одному идентификатору или фрагменту URL в строке)"
 
 #: includes/admin/trait-performance.php:2225
-#: includes/importers/importer.php:655
+#: includes/importers/importer.php:668
 msgid "Also delay these (one handle or URL fragment per line)"
 msgstr "Откладывать также эти (по одному идентификатору или фрагменту URL в строке)"
 
@@ -12514,7 +12544,7 @@ msgstr "спекулятивная загрузка"
 msgid "General cleanup options"
 msgstr "Параметры общей очистки"
 
-#: includes/admin/trait-settings.php:558 includes/importers/importer.php:667
+#: includes/admin/trait-settings.php:558 includes/importers/importer.php:680
 msgid "Delete revisions older than (days)"
 msgstr "Удалять редакции старше (дней)"
 
@@ -12538,31 +12568,31 @@ msgstr "Используется, когда «Сколько авточерно
 msgid "Posts and comments sent to the trash or marked as spam more recently than this are left alone, so a mistake can still be undone. 0 empties them whatever their age."
 msgstr "Записи и комментарии, отправленные в корзину или отмеченные как спам позже этого срока, не трогаются, чтобы ошибку ещё можно было исправить. 0 очищает их независимо от возраста."
 
-#: includes/admin/trait-settings.php:577 includes/importers/importer.php:668
+#: includes/admin/trait-settings.php:577 includes/importers/importer.php:681
 msgid "Delete auto-drafts"
 msgstr "Удалять авточерновики"
 
-#: includes/admin/trait-settings.php:578 includes/importers/importer.php:669
+#: includes/admin/trait-settings.php:578 includes/importers/importer.php:682
 msgid "Delete trashed posts"
 msgstr "Удалять записи из корзины"
 
-#: includes/admin/trait-settings.php:579 includes/importers/importer.php:670
+#: includes/admin/trait-settings.php:579 includes/importers/importer.php:683
 msgid "Delete spam comments"
 msgstr "Удалять спам-комментарии"
 
-#: includes/admin/trait-settings.php:580 includes/importers/importer.php:671
+#: includes/admin/trait-settings.php:580 includes/importers/importer.php:684
 msgid "Delete trashed comments"
 msgstr "Удалять комментарии из корзины"
 
-#: includes/admin/trait-settings.php:581 includes/importers/importer.php:672
+#: includes/admin/trait-settings.php:581 includes/importers/importer.php:685
 msgid "Delete unapproved comments (includes those awaiting moderation, not just spam)"
 msgstr "Удалить неодобренные комментарии (включая ожидающие модерации, не только спам)"
 
-#: includes/admin/trait-settings.php:589 includes/importers/importer.php:680
+#: includes/admin/trait-settings.php:589 includes/importers/importer.php:693
 msgid "Delete duplicate metadata (keeps the oldest copy)"
 msgstr "Удалять дублирующиеся метаданные (сохраняя самую старую копию)"
 
-#: includes/admin/trait-settings.php:590 includes/importers/importer.php:681
+#: includes/admin/trait-settings.php:590 includes/importers/importer.php:694
 msgid "Delete finished Action Scheduler logs (completed/failed/canceled, 30+ days)"
 msgstr "Удалять завершённые журналы Action Scheduler (завершённые/неудачные/отменённые, 30+ дней)"
 
@@ -12570,11 +12600,11 @@ msgstr "Удалять завершённые журналы Action Scheduler (�
 msgid "Delete old logs of other plugins (404s, redirects, sent emails, activity)"
 msgstr "Удалять старые журналы других плагинов (404, перенаправления, отправленные письма, активность)"
 
-#: includes/admin/trait-settings.php:592 includes/importers/importer.php:682
+#: includes/admin/trait-settings.php:592 includes/importers/importer.php:695
 msgid "WooCommerce: delete expired customer sessions"
 msgstr "WooCommerce: удалять просроченные сессии покупателей"
 
-#: includes/admin/trait-settings.php:593 includes/importers/importer.php:683
+#: includes/admin/trait-settings.php:593 includes/importers/importer.php:696
 msgid "WooCommerce: delete orphaned product variations (their product no longer exists)"
 msgstr "WooCommerce: удалять осиротевшие вариации товара (их товара больше нет)"
 
@@ -12615,19 +12645,19 @@ msgid "Off (manual only)"
 msgstr "Выключено (только вручную)"
 
 #: includes/admin/trait-settings.php:668 includes/admin/trait-settings.php:716
-#: includes/admin/trait-settings.php:784 includes/importers/importer.php:538
+#: includes/admin/trait-settings.php:784 includes/importers/importer.php:551
 #: includes/maintenance-report.php:34
 msgid "Daily"
 msgstr "Ежедневно"
 
 #: includes/admin/trait-settings.php:669 includes/admin/trait-settings.php:717
-#: includes/admin/trait-settings.php:785 includes/importers/importer.php:539
+#: includes/admin/trait-settings.php:785 includes/importers/importer.php:552
 #: includes/maintenance-report.php:35
 msgid "Weekly"
 msgstr "Еженедельно"
 
 #: includes/admin/trait-settings.php:670 includes/admin/trait-settings.php:718
-#: includes/admin/trait-settings.php:786 includes/importers/importer.php:540
+#: includes/admin/trait-settings.php:786 includes/importers/importer.php:553
 #: includes/maintenance-report.php:37
 msgid "Monthly"
 msgstr "Ежемесячно"
@@ -12656,15 +12686,15 @@ msgstr "Очистка по расписанию (от ежечасной до �
 msgid "Scheduled cleanup and automatic cleanup when the database grows are part of Pro and need an active license. Your schedule is kept and comes back with the license."
 msgstr "Очистка по расписанию и автоматическая очистка при росте базы данных входят в Pro и требуют активной лицензии. Ваше расписание сохраняется и вернётся вместе с лицензией."
 
-#: includes/admin/trait-settings.php:713 includes/importers/importer.php:535
+#: includes/admin/trait-settings.php:713 includes/importers/importer.php:548
 msgid "Manual only"
 msgstr "Только вручную"
 
-#: includes/admin/trait-settings.php:714 includes/importers/importer.php:536
+#: includes/admin/trait-settings.php:714 includes/importers/importer.php:549
 msgid "Hourly"
 msgstr "Ежечасно"
 
-#: includes/admin/trait-settings.php:715 includes/importers/importer.php:537
+#: includes/admin/trait-settings.php:715 includes/importers/importer.php:550
 msgid "Twice daily"
 msgstr "Дважды в день"
 
@@ -12906,7 +12936,7 @@ msgstr "Загружать фоновые изображения секций к
 msgid "Give the first image of the content high fetch priority (the likely LCP image); it is never lazy-loaded"
 msgstr "Давать высокий приоритет загрузки первому изображению контента (вероятному изображению LCP); оно никогда не загружается отложенно"
 
-#: includes/admin/trait-settings.php:1159 includes/importers/importer.php:658
+#: includes/admin/trait-settings.php:1159 includes/importers/importer.php:671
 msgid "Images never lazy-loaded at the top of the page"
 msgstr "Изображения в верхней части страницы, которые никогда не загружаются отложенно"
 
@@ -12914,7 +12944,7 @@ msgstr "Изображения в верхней части страницы, к
 msgid "Automatic (the first image of the content; the first three of the whole page)"
 msgstr "Автоматически (первое изображение контента; первые три на всей странице)"
 
-#: includes/admin/trait-settings.php:1166 includes/importers/importer.php:659
+#: includes/admin/trait-settings.php:1166 includes/importers/importer.php:672
 msgid "Never lazy-load images whose class or file name contains (one per line)"
 msgstr "Никогда не загружать отложенно изображения, класс или имя файла которых содержит (по одному в строке)"
 
@@ -12978,7 +13008,7 @@ msgstr "Другие параметры доставки"
 msgid "Preload the featured image (likely LCP) on posts and pages so it starts downloading sooner"
 msgstr "Предзагружать изображение записи (вероятный LCP) на записях и страницах, чтобы оно начинало загружаться раньше"
 
-#: includes/admin/trait-settings.php:1230 includes/importers/importer.php:662
+#: includes/admin/trait-settings.php:1230 includes/importers/importer.php:675
 msgid "Also preload these URLs (one per line): above-the-fold fonts or a hero image"
 msgstr "Также предзагружать эти URL (по одному в строке): шрифты верхней части страницы или главное изображение"
 
@@ -13020,19 +13050,19 @@ msgstr "Скрипт загружается раз в день и отдаётс
 msgid "Stored now: %1$s avatars and %2$s copies of gtag.js; %3$s avatars waiting to be downloaded."
 msgstr "Сейчас сохранено: аватаров — %1$s, копий gtag.js — %2$s; ждут загрузки аватаров — %3$s."
 
-#: includes/admin/trait-settings.php:1271 includes/importers/importer.php:636
+#: includes/admin/trait-settings.php:1271 includes/importers/importer.php:649
 msgid "Serve static files (images, CSS, JS) from a CDN"
 msgstr "Отдавать статические файлы (изображения, CSS, JS) с CDN"
 
-#: includes/admin/trait-settings.php:1274 includes/importers/importer.php:553
+#: includes/admin/trait-settings.php:1274 includes/importers/importer.php:566
 msgid "Uploads (media library)"
 msgstr "Загрузки (медиабиблиотека)"
 
-#: includes/admin/trait-settings.php:1275 includes/importers/importer.php:554
+#: includes/admin/trait-settings.php:1275 includes/importers/importer.php:567
 msgid "wp-content (themes and plugins)"
 msgstr "wp-content (темы и плагины)"
 
-#: includes/admin/trait-settings.php:1276 includes/importers/importer.php:555
+#: includes/admin/trait-settings.php:1276 includes/importers/importer.php:568
 msgid "wp-includes (WordPress core assets)"
 msgstr "wp-includes (ресурсы ядра WordPress)"
 
@@ -13247,7 +13277,7 @@ msgstr "CSS и JavaScript, реально загружаемые на ваших
 msgid "No assets recorded yet. WPOptimizing samples public page loads in the background (sharing must be enabled); check back after some front-end visits."
 msgstr "Ресурсы пока не зафиксированы. WPOptimizing выборочно фиксирует загрузки публичных страниц в фоне (должен быть включён обмен); зайдите снова после нескольких посещений фронтенда."
 
-#: includes/admin/trait-settings.php:2054 includes/importers/importer.php:624
+#: includes/admin/trait-settings.php:2054 includes/importers/importer.php:637
 msgid "Stop loading the ticked assets on the front-end (applies site-wide)"
 msgstr "Прекратить загрузку отмеченных ресурсов на фронтенде (применяется ко всему сайту)"
 
@@ -13366,119 +13396,123 @@ msgid "option"
 msgstr "опция"
 
 #: includes/admin/trait-table-data.php:47
+msgid "network option"
+msgstr "параметр сети"
+
+#: includes/admin/trait-table-data.php:48
 msgid "transient"
 msgstr "транзиент"
 
-#: includes/admin/trait-table-data.php:48
+#: includes/admin/trait-table-data.php:49
 msgid "transient (expired)"
 msgstr "транзиент (просроченный)"
 
-#: includes/admin/trait-table-data.php:49
+#: includes/admin/trait-table-data.php:50
 msgid "post type"
 msgstr "тип записи"
 
-#: includes/admin/trait-table-data.php:50
+#: includes/admin/trait-table-data.php:51
 msgid "post type content"
 msgstr "содержимое типа записи"
 
-#: includes/admin/trait-table-data.php:51
+#: includes/admin/trait-table-data.php:52
 msgid "taxonomy"
 msgstr "таксономия"
 
-#: includes/admin/trait-table-data.php:52
+#: includes/admin/trait-table-data.php:53
 msgid "taxonomy terms"
 msgstr "элементы таксономии"
 
-#: includes/admin/trait-table-data.php:53
+#: includes/admin/trait-table-data.php:54
 msgid "role"
 msgstr "роль"
 
-#: includes/admin/trait-table-data.php:54
+#: includes/admin/trait-table-data.php:55
 msgid "capability"
 msgstr "право доступа"
 
-#: includes/admin/trait-table-data.php:55
+#: includes/admin/trait-table-data.php:56
 msgid "table"
 msgstr "таблица"
 
-#: includes/admin/trait-table-data.php:57
+#: includes/admin/trait-table-data.php:58
 msgid "post meta"
 msgstr "мета-данные записи"
 
-#: includes/admin/trait-table-data.php:58
+#: includes/admin/trait-table-data.php:59
 msgid "user meta"
 msgstr "мета-данные пользователя"
 
-#: includes/admin/trait-table-data.php:59
+#: includes/admin/trait-table-data.php:60
 msgid "term meta"
 msgstr "мета-данные элемента"
 
-#: includes/admin/trait-table-data.php:60
+#: includes/admin/trait-table-data.php:61
 msgid "shortcode"
 msgstr "шорткод"
 
-#: includes/admin/trait-table-data.php:61
+#: includes/admin/trait-table-data.php:62
 msgid "REST namespace"
 msgstr "пространство имён REST"
 
-#: includes/admin/trait-table-data.php:62
+#: includes/admin/trait-table-data.php:63
 msgid "widget"
 msgstr "виджет"
 
-#: includes/admin/trait-table-data.php:63
+#: includes/admin/trait-table-data.php:64
 msgid "plugin page"
 msgstr "страница плагина"
 
-#: includes/admin/trait-table-data.php:64
+#: includes/admin/trait-table-data.php:65
 msgid "cron"
 msgstr "cron"
 
-#: includes/admin/trait-table-data.php:65
+#: includes/admin/trait-table-data.php:66
 msgid "Action Scheduler action"
 msgstr "действие Action Scheduler"
 
-#: includes/admin/trait-table-data.php:66
+#: includes/admin/trait-table-data.php:67
 msgid "i18n"
 msgstr "i18n"
 
-#: includes/admin/trait-table-data.php:67
+#: includes/admin/trait-table-data.php:68
 msgid "post"
 msgstr "запись"
 
-#: includes/admin/trait-table-data.php:68
+#: includes/admin/trait-table-data.php:69
 msgid "revision"
 msgstr "редакция"
 
-#: includes/admin/trait-table-data.php:69
+#: includes/admin/trait-table-data.php:70
 msgid "product variation"
 msgstr "вариация товара"
 
-#: includes/admin/trait-table-data.php:70
+#: includes/admin/trait-table-data.php:71
 msgid "comment"
 msgstr "комментарий"
 
-#: includes/admin/trait-table-data.php:71
+#: includes/admin/trait-table-data.php:72
 msgid "comment meta"
 msgstr "мета-данные комментария"
 
-#: includes/admin/trait-table-data.php:72
+#: includes/admin/trait-table-data.php:73
 msgid "term relationship"
 msgstr "связь элемента"
 
-#: includes/admin/trait-table-data.php:73
+#: includes/admin/trait-table-data.php:74
 msgid "term taxonomy row"
 msgstr "строка таксономии элемента"
 
-#: includes/admin/trait-table-data.php:74
+#: includes/admin/trait-table-data.php:75
 msgid "WooCommerce session"
 msgstr "сессия WooCommerce"
 
-#: includes/admin/trait-table-data.php:75
+#: includes/admin/trait-table-data.php:76
 msgid "autoload flag"
 msgstr "флаг автозагрузки"
 
 #. translators: %s: the plugin's own name, read from its header.
-#: includes/admin/trait-table-data.php:317
+#: includes/admin/trait-table-data.php:318
 #, php-format
 msgid "%s (in a folder WordPress does not load)"
 msgstr "%s (в папке, которую WordPress не загружает)"
@@ -14224,6 +14258,19 @@ msgstr "WooCommerce: удалено %d осиротевших вариаций �
 msgid "Table optimization finished."
 msgstr "Оптимизация таблиц завершена."
 
+#: includes/cleanup/network-data.php:120
+msgid "the whole network"
+msgstr "вся сеть"
+
+#. translators: 1: names of sites, 2: number of further sites.
+#: includes/cleanup/network-data.php:131
+#, php-format
+msgid "%1$s and %2$d more"
+msgid_plural "%1$s and %2$d more"
+msgstr[0] "%1$s и ещё %2$d"
+msgstr[1] "%1$s и ещё %2$d"
+msgstr[2] "%1$s и ещё %2$d"
+
 #: includes/cleanup/plugin-logs.php:33 includes/cleanup/plugin-logs.php:47
 msgid "404 log"
 msgstr "Журнал 404"
@@ -14362,7 +14409,7 @@ msgstr "Очистка журналов Action Scheduler"
 msgid "Post revision cleanup"
 msgstr "Очистка редакций записей"
 
-#: includes/core-tweaks.php:74 includes/importers/importer.php:639
+#: includes/core-tweaks.php:74 includes/importers/importer.php:652
 #: includes/importers/source-xspeed.php:344
 msgid "Disable emojis"
 msgstr "Отключить эмодзи"
@@ -14371,7 +14418,7 @@ msgstr "Отключить эмодзи"
 msgid "Removes the emoji detection script, inline styles and DNS prefetch. Modern browsers render emoji natively."
 msgstr "Удаляет скрипт определения эмодзи, встроенные стили и DNS-prefetch. Современные браузеры отображают эмодзи нативно."
 
-#: includes/core-tweaks.php:79 includes/importers/importer.php:640
+#: includes/core-tweaks.php:79 includes/importers/importer.php:653
 msgid "Remove WordPress version meta"
 msgstr "Удалить мета-тег версии WordPress"
 
@@ -14379,7 +14426,7 @@ msgstr "Удалить мета-тег версии WordPress"
 msgid "Removes the generator meta tag that exposes your WordPress version in the page head and feeds."
 msgstr "Удаляет мета-тег generator, раскрывающий вашу версию WordPress в заголовке страницы и лентах."
 
-#: includes/core-tweaks.php:84 includes/importers/importer.php:641
+#: includes/core-tweaks.php:84 includes/importers/importer.php:654
 #: includes/importers/source-xspeed.php:348
 msgid "Remove RSD link"
 msgstr "Удалить ссылку RSD"
@@ -14388,7 +14435,7 @@ msgstr "Удалить ссылку RSD"
 msgid "Removes the Really Simple Discovery link, used only by some legacy remote-publishing clients."
 msgstr "Удаляет ссылку Really Simple Discovery, используемую лишь некоторыми устаревшими клиентами удалённой публикации."
 
-#: includes/core-tweaks.php:89 includes/importers/importer.php:642
+#: includes/core-tweaks.php:89 includes/importers/importer.php:655
 msgid "Remove WLW manifest link"
 msgstr "Удалить ссылку манифеста WLW"
 
@@ -14396,7 +14443,7 @@ msgstr "Удалить ссылку манифеста WLW"
 msgid "Removes the Windows Live Writer manifest link, for a long-discontinued desktop editor."
 msgstr "Удаляет ссылку манифеста Windows Live Writer — для давно прекращённого настольного редактора."
 
-#: includes/core-tweaks.php:94 includes/importers/importer.php:643
+#: includes/core-tweaks.php:94 includes/importers/importer.php:656
 msgid "Remove shortlink tag"
 msgstr "Удалить тег shortlink"
 
@@ -14404,7 +14451,7 @@ msgstr "Удалить тег shortlink"
 msgid "Removes the shortlink <link> in the head and its HTTP Link header."
 msgstr "Удаляет «<link>» shortlink в заголовке и его HTTP-заголовок Link."
 
-#: includes/core-tweaks.php:99 includes/importers/importer.php:644
+#: includes/core-tweaks.php:99 includes/importers/importer.php:657
 #: includes/importers/source-xspeed.php:352
 msgid "Disable self-pingbacks"
 msgstr "Отключить самопингбэки"
@@ -14413,7 +14460,7 @@ msgstr "Отключить самопингбэки"
 msgid "Stops WordPress from pinging your own site when you link to your own posts."
 msgstr "Не даёт WordPress пинговать ваш собственный сайт, когда вы ссылаетесь на свои записи."
 
-#: includes/core-tweaks.php:105 includes/importers/importer.php:645
+#: includes/core-tweaks.php:105 includes/importers/importer.php:658
 #: includes/importers/source-perfmatters.php:88
 #: includes/importers/source-xspeed.php:347
 msgid "Remove jQuery Migrate"
@@ -14423,7 +14470,7 @@ msgstr "Удалить jQuery Migrate"
 msgid "Drops the jquery-migrate compatibility script on the front end. Disable if an old theme or plugin misbehaves."
 msgstr "Убирает скрипт совместимости jquery-migrate в публичной части. Отключите, если старая тема или плагин ведёт себя некорректно."
 
-#: includes/core-tweaks.php:110 includes/importers/importer.php:646
+#: includes/core-tweaks.php:110 includes/importers/importer.php:659
 msgid "Remove Dashicons on the front end"
 msgstr "Удалить Dashicons в публичной части"
 
@@ -14431,7 +14478,7 @@ msgstr "Удалить Dashicons в публичной части"
 msgid "Dequeues the Dashicons icon font for logged-out visitors. Kept for logged-in users (admin bar needs it)."
 msgstr "Убирает шрифт значков Dashicons для неавторизованных посетителей. Сохраняется для авторизованных (нужен панели администратора)."
 
-#: includes/core-tweaks.php:115 includes/importers/importer.php:647
+#: includes/core-tweaks.php:115 includes/importers/importer.php:660
 msgid "Disable oEmbed extras"
 msgstr "Отключить дополнения oEmbed"
 
@@ -14447,7 +14494,7 @@ msgstr "Отключить удалённые паттерны блоков"
 msgid "Stops the block editor from fetching the remote pattern directory from WordPress.org."
 msgstr "Не даёт блочному редактору загружать удалённый каталог паттернов с WordPress.org."
 
-#: includes/core-tweaks.php:125 includes/importers/importer.php:648
+#: includes/core-tweaks.php:125 includes/importers/importer.php:661
 msgid "Remove REST API head links"
 msgstr "Удалить ссылки REST API в заголовке"
 
@@ -14455,7 +14502,7 @@ msgstr "Удалить ссылки REST API в заголовке"
 msgid "Removes the REST API discovery <link> and Link header from the front end. The REST API keeps working."
 msgstr "Удаляет «<link>» обнаружения REST API и заголовок Link из публичной части. REST API продолжает работать."
 
-#: includes/core-tweaks.php:130 includes/importers/importer.php:649
+#: includes/core-tweaks.php:130 includes/importers/importer.php:662
 msgid "Load WooCommerce cart fragments only with a cart"
 msgstr "Загружать фрагменты корзины WooCommerce, только если есть корзина"
 
@@ -14656,7 +14703,7 @@ msgid "%s: not imported, this edition of WPOptimizing does not have it."
 msgstr "%s: не импортировано, в этой редакции WPOptimizing этого нет."
 
 #. translators: %d: number of seconds.
-#: includes/importers/importer.php:567
+#: includes/importers/importer.php:580
 #, php-format
 msgid "%d second"
 msgid_plural "%d seconds"
@@ -14665,7 +14712,7 @@ msgstr[1] "%d секунды"
 msgstr[2] "%d секунд"
 
 #. translators: 1: number of rules, 2: some of them.
-#: includes/importers/importer.php:581
+#: includes/importers/importer.php:594
 #, php-format
 msgid "%1$d rule: %2$s"
 msgid_plural "%1$d rules: %2$s"
@@ -14673,43 +14720,43 @@ msgstr[0] "%1$d правило: %2$s"
 msgstr[1] "%1$d правила: %2$s"
 msgstr[2] "%1$d правил: %2$s"
 
-#: includes/importers/importer.php:584
+#: includes/importers/importer.php:597
 msgid "On"
 msgstr "Вкл."
 
-#: includes/importers/importer.php:628 includes/importers/importer.php:631
-#: includes/importers/importer.php:637
+#: includes/importers/importer.php:641 includes/importers/importer.php:644
+#: includes/importers/importer.php:650
 #: includes/importers/source-litespeed.php:394
 #: includes/importers/source-speedycache.php:310
 #: includes/importers/source-xspeed.php:453
 msgid "Host"
 msgstr "Хост"
 
-#: includes/importers/importer.php:629 includes/importers/importer.php:632
+#: includes/importers/importer.php:642 includes/importers/importer.php:645
 #: includes/importers/source-litespeed.php:397
 #: includes/importers/source-speedycache.php:313
 #: includes/importers/source-xspeed.php:456
 msgid "Port"
 msgstr "Порт"
 
-#: includes/importers/importer.php:686
+#: includes/importers/importer.php:699
 msgid "Width"
 msgstr "Ширина"
 
-#: includes/importers/importer.php:687
+#: includes/importers/importer.php:700
 msgid "Height"
 msgstr "Высота"
 
-#: includes/importers/importer.php:688
+#: includes/importers/importer.php:701
 msgid "Scale down oversized uploads to the max dimensions — the full-size original is preserved"
 msgstr "Уменьшать слишком большие загрузки до максимальных размеров; оригинал в полном размере сохраняется"
 
-#: includes/importers/importer.php:717
+#: includes/importers/importer.php:730
 msgid "Its settings have nothing WPOptimizing can bring over."
 msgstr "В его настройках нет ничего, что WPOptimizing может перенести."
 
 #. translators: %d: number of settings.
-#: includes/importers/importer.php:723
+#: includes/importers/importer.php:736
 #, php-format
 msgid "%d setting would be imported"
 msgid_plural "%d settings would be imported"
@@ -14717,22 +14764,22 @@ msgstr[0] "Будет импортирована %d настройка"
 msgstr[1] "Будут импортированы %d настройки"
 msgstr[2] "Будет импортировано %d настроек"
 
-#: includes/importers/importer.php:728
+#: includes/importers/importer.php:741
 msgid "In the other plugin"
 msgstr "В другом плагине"
 
 #. translators: %s: the other plugin's name.
-#: includes/importers/importer.php:730
+#: includes/importers/importer.php:743
 #, php-format
 msgid "In %s"
 msgstr "В %s"
 
-#: includes/importers/importer.php:734
+#: includes/importers/importer.php:747
 msgid "In WPOptimizing"
 msgstr "В WPOptimizing"
 
 #. translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»).
-#: includes/importers/importer.php:925
+#: includes/importers/importer.php:938
 #, php-format
 msgid "%s has been deactivated (not deleted): you can switch it on again from Plugins."
 msgid_plural "%s have been deactivated (not deleted): you can switch them on again from Plugins."
@@ -14741,43 +14788,43 @@ msgstr[1] "%s отключены (не удалены): их можно снов
 msgstr[2] "%s отключены (не удалены): их можно снова включить в разделе «Плагины»."
 
 #. translators: %s: plugin name, or several («WP Rocket and Redis Object Cache»).
-#: includes/importers/importer.php:1311
+#: includes/importers/importer.php:1325
 #, php-format
 msgid "Settings imported from %s. You can undo the import in Settings."
 msgstr "Настройки импортированы из %s. Отменить импорт можно в настройках."
 
 #. translators: %s: plugin name.
-#: includes/importers/importer.php:1321
+#: includes/importers/importer.php:1335
 #, php-format
 msgid "%s was not deactivated: only a network administrator can do it, because it is active for the whole network."
 msgstr "%s не деактивирован: это может сделать только администратор сети, так как он активен во всей сети."
 
-#: includes/importers/importer.php:1327
+#: includes/importers/importer.php:1341
 msgid "What it left in .htaccess, wp-config.php or wp-content, and switching the WPOptimizing page cache on, are for whoever manages the network: Speed › Cache."
 msgstr "Убрать то, что он оставил в .htaccess, wp-config.php или wp-content, и включить кэш страниц WPOptimizing может тот, кто управляет сетью: «Скорость › Кэш»."
 
-#: includes/importers/importer.php:1396
+#: includes/importers/importer.php:1410
 msgid "What the old plugin left behind (rules in .htaccess, its advanced-cache.php, a WP_CACHE line) has been removed; the previous files are in Backups."
 msgstr "То, что оставил прежний плагин (правила в .htaccess, его advanced-cache.php, строка WP_CACHE), удалено; прежние файлы находятся в разделе «Резервные копии»."
 
-#: includes/importers/importer.php:1397
+#: includes/importers/importer.php:1411
 msgid "Part of what the old plugin left behind could not be removed (a file not writable, or its backup failed), so it was left as it was: see Speed › Cache."
 msgstr "Часть того, что оставил прежний плагин, удалить не удалось (файл недоступен для записи или не удалось сделать его копию), поэтому она оставлена как была: см. «Скорость › Кэш»."
 
-#: includes/importers/importer.php:1404
+#: includes/importers/importer.php:1418
 msgid "Its cache folders are being deleted; the largest ones go on in the background."
 msgstr "Его папки кэша удаляются; самые большие продолжают удаляться в фоновом режиме."
 
-#: includes/importers/importer.php:1405
+#: includes/importers/importer.php:1419
 msgid "Its cache folders have been deleted."
 msgstr "Его папки кэша удалены."
 
-#: includes/importers/importer.php:1426
+#: includes/importers/importer.php:1440
 msgid "that site has no Pro license"
 msgstr "у этого сайта нет лицензии Pro"
 
 #. translators: %d: number of sites.
-#: includes/importers/importer.php:1434
+#: includes/importers/importer.php:1448
 #, php-format
 msgid "The old plugin was serving the pages, so the WPOptimizing page cache has been switched on in its place on %d site."
 msgid_plural "The old plugin was serving the pages, so the WPOptimizing page cache has been switched on in its place on %d sites."
@@ -14785,28 +14832,28 @@ msgstr[0] "Прежний плагин отдавал страницы, поэт
 msgstr[1] "Прежний плагин отдавал страницы, поэтому вместо него включён кэш страниц WPOptimizing на %d сайтах."
 msgstr[2] "Прежний плагин отдавал страницы, поэтому вместо него включён кэш страниц WPOptimizing на %d сайтах."
 
-#: includes/importers/importer.php:1435
+#: includes/importers/importer.php:1449
 msgid "The old plugin was serving your pages, so the WPOptimizing page cache has been switched on in its place."
 msgstr "Прежний плагин отдавал ваши страницы, поэтому вместо него включён кэш страниц WPOptimizing."
 
 #. translators: %s: reason code(s).
-#: includes/importers/importer.php:1439
+#: includes/importers/importer.php:1453
 #, php-format
 msgid "The WPOptimizing page cache could not be switched on in place of the old plugin (%s): see Speed › Cache."
 msgstr "Не удалось включить кэш страниц WPOptimizing вместо прежнего плагина (%s): см. «Скорость › Кэш»."
 
 #. translators: 1: setting name, 2: list of patterns.
-#: includes/importers/importer.php:1635
+#: includes/importers/importer.php:1649
 #, php-format
 msgid "%1$s: these patterns use wildcards or regular expressions in the middle, which WPOptimizing does not read, so they were not imported. Add them again as plain text: %2$s"
 msgstr "%1$s: эти шаблоны содержат подстановочные знаки или регулярные выражения в середине, которые WPOptimizing не читает, поэтому они не импортированы. Добавьте их снова как обычный текст: %2$s"
 
-#: includes/importers/importer.php:1717
+#: includes/importers/importer.php:1731
 msgid "Page lifetime: the other plugin kept pages for longer than 12 hours (or for ever). Forms and «add to cart» buttons stop working on pages that old, so it was set to 10 hours."
 msgstr "Срок жизни страниц: другой плагин хранил страницы дольше 12 часов (или бессрочно). На таких старых страницах формы и кнопки «В корзину» перестают работать, поэтому установлено 10 часов."
 
 #. translators: 1: whole hours set, 2: minutes the other plugin used.
-#: includes/importers/importer.php:1725
+#: includes/importers/importer.php:1739
 #, php-format
 msgid "Page lifetime: WPOptimizing keeps pages for whole hours, from 1 to 12, so the other plugin's %2$d minutes became %1$d hour."
 msgid_plural "Page lifetime: WPOptimizing keeps pages for whole hours, from 1 to 12, so the other plugin's %2$d minutes became %1$d hours."
@@ -14815,43 +14862,43 @@ msgstr[1] "Срок жизни страниц: WPOptimizing хранит стр�
 msgstr[2] "Срок жизни страниц: WPOptimizing хранит страницы целыми часами, от 1 до 12, поэтому %2$d мин. другого плагина превратились в %1$d часов."
 
 #. translators: %s: the setting's name in the other plugin.
-#: includes/importers/importer.php:1767
+#: includes/importers/importer.php:1781
 #, php-format
 msgid "%s: one area could not be copied as it was. WPOptimizing never switches the Heartbeat off in the editor, where it autosaves drafts and keeps the edit lock, and keeps intervals between 15 seconds and 120 (editor) or 300 (elsewhere); the nearest of those was set. Check Performance › Server."
 msgstr "%s: одну из областей не удалось перенести как есть. WPOptimizing никогда не выключает Heartbeat в редакторе, где он автоматически сохраняет черновики и удерживает блокировку редактирования, и держит интервалы от 15 секунд до 120 (редактор) или 300 (остальные области); установлено ближайшее допустимое значение. Проверьте раздел Производительность › Сервер."
 
 #. translators: 1: the setting's name in the other plugin, 2: the entries left out.
-#: includes/importers/importer.php:1812
+#: includes/importers/importer.php:1826
 #, php-format
 msgid "%1$s: WPOptimizing excludes images by a part of their class or file name; these entries name another attribute and were not imported: %2$s"
 msgstr "%1$s: WPOptimizing исключает изображения по части их класса или имени файла; эти записи относятся к другому атрибуту и не импортированы: %2$s"
 
 #. translators: 1: the setting's name in the other plugin, 2: the CDN host.
-#: includes/importers/importer.php:1944
+#: includes/importers/importer.php:1958
 #, php-format
 msgid "%1$s: not switched on. The other plugin sent only some files to %2$s (by folder, file type or exclusion list), and WPOptimizing's CDN cannot be limited that way. If that host can serve every static file of the site, set it up in WPOptimizing's CDN settings."
 msgstr "%1$s: не включено. Другой плагин отправлял на %2$s только часть файлов (по папке, типу файла или списку исключений), а CDN WPOptimizing так ограничить нельзя. Если этот хост может отдавать все статические файлы сайта, настройте его в параметрах CDN WPOptimizing."
 
 #. translators: %s: the setting's name in the other plugin.
-#: includes/importers/importer.php:1980
+#: includes/importers/importer.php:1994
 #, php-format
 msgid "%s: the other plugin waited for the visitor to interact, however long it took. WPOptimizing always runs the delayed scripts after a while, 60 seconds at most, so it was set to 60."
 msgstr "%s: другой плагин ждал действия посетителя сколь угодно долго. WPOptimizing всегда запускает отложенные скрипты через некоторое время, не позднее чем через 60 секунд, поэтому установлено значение 60."
 
 #. translators: 1: the setting's name in the other plugin, 2: the entries left out.
-#: includes/importers/importer.php:2024
+#: includes/importers/importer.php:2038
 #, php-format
 msgid "%1$s: WPOptimizing compares a part of the handle or of the address, not patterns; these entries were not imported: %2$s"
 msgstr "%1$s: WPOptimizing сравнивает часть идентификатора или адреса, а не шаблоны; эти записи не импортированы: %2$s"
 
 #. translators: %s: plugin name.
-#: includes/importers/importer.php:2047
+#: includes/importers/importer.php:2061
 #, php-format
 msgid "%s: the images it already optimized stay as they are. WPOptimizing serves the WebP and AVIF copies saved next to each image (photo.jpg.webp or photo.webp) and does not find those kept elsewhere: check Media › Images and generate the ones missing."
 msgstr "%s: уже оптимизированные изображения остаются как есть. WPOptimizing отдаёт копии WebP и AVIF, сохранённые рядом с каждым изображением (photo.jpg.webp или photo.webp), и не находит те, что лежат в другом месте: проверьте Медиафайлы › Изображения и создайте недостающие."
 
 #. translators: %s: plugin name.
-#: includes/importers/importer.php:2057
+#: includes/importers/importer.php:2071
 #, php-format
 msgid "%s: it optimized new images in its online service. WPOptimizing does it on your own server, without quotas or keys, so its API key was not copied."
 msgstr "%s: новые изображения оптимизировались в его онлайн-сервисе. WPOptimizing делает это на вашем сервере, без квот и ключей, поэтому ключ API не скопирован."
@@ -15189,7 +15236,7 @@ msgstr "Кэшировать строки запроса"
 #. translators: %s: the setting's name in the other plugin.
 #. translators: %s: the other plugin's setting.
 #: includes/importers/source-breeze.php:111
-#: includes/importers/source-cachify.php:63
+#: includes/importers/source-cachify.php:67
 #: includes/importers/source-comet-cache.php:112
 #: includes/importers/source-flyingpress.php:86
 #: includes/importers/source-litespeed.php:173
@@ -15308,7 +15355,7 @@ msgstr "Список скриптов без задержки"
 #: includes/importers/source-flyingpress.php:142
 #: includes/importers/source-perfmatters.php:190
 #: includes/importers/source-speedycache.php:221
-#: includes/importers/source-wp-meteor.php:45
+#: includes/importers/source-wp-meteor.php:49
 #: includes/importers/source-xspeed.php:251
 #, php-format
 msgid "%s: imported with «Test mode: apply only for logged-in administrators» on, because delaying every script can break menus, sliders and carts. Check your key pages, then switch test mode off in Delay JavaScript."
@@ -15413,13 +15460,13 @@ msgstr "Строки запроса"
 
 #. translators: 1: the setting's name in the other plugin, 2: list of post IDs.
 #: includes/importers/source-cache-enabler.php:85
-#: includes/importers/source-cachify.php:52
+#: includes/importers/source-cachify.php:56
 #, php-format
 msgid "%1$s (%2$s): not imported; WPOptimizing excludes pages by their address. Add those pages' paths to «Never cache these URL paths»."
 msgstr "%1$s (%2$s): не импортировано; WPOptimizing исключает страницы по их адресу. Добавьте пути этих страниц в «Никогда не кэшировать эти пути URL»."
 
 #: includes/importers/source-cache-enabler.php:86
-#: includes/importers/source-cachify.php:53
+#: includes/importers/source-cachify.php:57
 msgid "Post IDs"
 msgstr "ID записей"
 
@@ -15431,21 +15478,21 @@ msgstr "Создавать кэшированную версию с поддер
 msgid "Clearing: not needed. WPOptimizing clears the pages each change affects on its own, and the whole cache when plugins or the theme change."
 msgstr "Очистка: не нужна. WPOptimizing сам очищает страницы, затронутые каждым изменением, и весь кэш при смене плагинов или темы."
 
-#: includes/importers/source-cachify.php:38
+#: includes/importers/source-cachify.php:42
 msgid "Cache expiration"
 msgstr "Срок действия кеша"
 
-#: includes/importers/source-cachify.php:41
+#: includes/importers/source-cachify.php:45
 msgid "Cache minify"
 msgstr "Минификация кеша"
 
-#: includes/importers/source-cachify.php:45
+#: includes/importers/source-cachify.php:49
 msgid "Browser User Agents"
 msgstr "User-Agent браузеров"
 
 #. translators: %s: the setting's name in the other plugin.
 #. translators: %s: the other plugin's setting.
-#: includes/importers/source-cachify.php:64
+#: includes/importers/source-cachify.php:68
 #: includes/importers/source-speedycache.php:102
 #: includes/importers/source-wp-fastest-cache.php:173
 msgid "Logged-in Users"
@@ -17352,11 +17399,11 @@ msgstr "Объектный кэш: W3 Total Cache хранил его в фай�
 msgid "Database Cache"
 msgstr "Кэш базы данных"
 
-#: includes/importers/source-webp-converter-for-media.php:37
+#: includes/importers/source-webp-converter-for-media.php:41
 msgid "Output formats"
 msgstr "Выходные форматы"
 
-#: includes/importers/source-webp-converter-for-media.php:39
+#: includes/importers/source-webp-converter-for-media.php:43
 #: includes/importers/source-webp-express.php:50
 msgid "Convert on upload"
 msgstr "Преобразовывать при загрузке"
@@ -17478,8 +17525,8 @@ msgstr "Очистка базы данных › Автоочистка"
 msgid "Database Cleanup: WP Fastest Cache deleted every revision and every transient. WPOptimizing keeps the last two revisions of each post and deletes only expired transients; you can change both in General cleanup."
 msgstr "Очистка базы данных: WP Fastest Cache удалял все ревизии и все транзиенты. WPOptimizing сохраняет две последние ревизии каждой записи и удаляет только просроченные транзиенты; и то и другое можно изменить в «Общей очистке»."
 
-#: includes/importers/source-wp-meteor.php:53
-#: includes/importers/source-wp-meteor.php:55
+#: includes/importers/source-wp-meteor.php:57
+#: includes/importers/source-wp-meteor.php:59
 msgid "Exclude scripts matching regexp from optimization"
 msgstr "Исключить из оптимизации скрипты, соответствующие регулярному выражению"
 
@@ -18097,17 +18144,17 @@ msgstr "Создание сокращённых копий таблиц стил
 msgid "Settings for "
 msgstr "Настройки для "
 
-#: includes/lifecycle.php:131 includes/lifecycle.php:146
+#: includes/lifecycle.php:131 includes/lifecycle.php:147
 msgid "Delete with its data"
 msgstr "Удалить вместе с данными"
 
 #. translators: %s: comma-separated names of plugins.
-#: includes/lifecycle.php:186
+#: includes/lifecycle.php:188
 #, php-format
 msgid "Not included because they are active: %s. Deactivate them first."
 msgstr "Не включены, потому что активны: %s. Сначала деактивируйте их."
 
-#: includes/lifecycle.php:301
+#: includes/lifecycle.php:304
 msgid "Keep all revisions (exclude from WPOptimizing cleanup)"
 msgstr "Сохранять все редакции (исключить из очистки WPOptimizing)"
 
@@ -18292,7 +18339,7 @@ msgid "Go to the Nginx rules"
 msgstr "Перейти к правилам Nginx"
 
 #. translators: %s: plugin name, e.g. WP Rocket.
-#: includes/page-cache.php:3369
+#: includes/page-cache.php:3374
 #, php-format
 msgid "%s replaced WPOptimizing's page cache file, so pages are now cached by it. WPOptimizing's page cache has been switched off so the two do not get in each other's way."
 msgstr "%s заменил файл кэша страниц WPOptimizing, поэтому теперь страницы кэширует он. Кэш страниц WPOptimizing отключён, чтобы они не мешали друг другу."
@@ -19152,11 +19199,11 @@ msgstr "Открыть настройки лицензии"
 msgid "Sent by WPOptimizing."
 msgstr "Отправлено WPOptimizing."
 
-#: wpoptimizing.php:3169
+#: wpoptimizing.php:3170
 msgid "Once Weekly"
 msgstr "Раз в неделю"
 
-#: wpoptimizing.php:3175
+#: wpoptimizing.php:3176
 msgid "Once Monthly"
 msgstr "Раз в месяц"
 

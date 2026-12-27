@@ -371,6 +371,8 @@ class WPOPT_FS_Scanner {
 					break;
 				}
 			}
+			// The folder is the network's: another site may be using it.
+			$is_active = $is_active || wpoptimizing_network_used_on( 'plugin', $slug );
 
 			return array(
 				'origins'        => 'plugin',
@@ -387,7 +389,7 @@ class WPOPT_FS_Scanner {
 
 			// Current theme (child) and template (parent) are both "active".
 			$active_theme_slugs = array( get_stylesheet(), get_template() );
-			$is_active          = in_array( $slug, $active_theme_slugs, true );
+			$is_active          = in_array( $slug, $active_theme_slugs, true ) || wpoptimizing_network_used_on( 'theme', $slug );
 
 			return array(
 				'origins'        => 'theme',

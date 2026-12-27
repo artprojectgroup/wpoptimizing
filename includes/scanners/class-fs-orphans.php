@@ -114,8 +114,24 @@ class WPOPT_FS_Orphans {
 		$this->content_path = untrailingslashit( WP_CONTENT_DIR );
 		$this->load_natives();
 		$this->load_fs_map();
-		$this->active_slugs            = $this->get_active_project_slugs();
-		$this->installed_slugs         = $this->get_installed_project_slugs();
+		$this->active_slugs    = $this->get_active_project_slugs();
+		$this->installed_slugs = $this->get_installed_project_slugs();
+		// One wp-content for the whole network: what another site uses is in use.
+		$used                          = wpoptimizing_network_usage();
+		$used                          = $used['plugin'] + $used['theme'];
+		$this->active_slugs            = array_values(
+			array_unique(
+				array_merge(
+					$this->active_slugs,
+					array_filter(
+						$this->installed_slugs,
+						static function ( $slug ) use ( $used ) {
+							return isset( $used[ strtolower( (string) $slug ) ] );
+						}
+					)
+				)
+			)
+		);
 		$this->inactive_slugs          = array_values( array_diff( $this->installed_slugs, $this->active_slugs ) );
 		$this->installed_slug_patterns = $this->build_installed_slug_patterns( $this->installed_slugs );
 		$this->extra_protected_paths   = $this->build_active_fs_paths( $this->active_slugs );

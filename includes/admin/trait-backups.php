@@ -98,8 +98,8 @@ trait WPOptimizing_Backups_Trait {
 			$bk_tr = '';
 		}
 
-		$needle       = strtolower( $bk_q );
-		$rows         = array();
+		$needle = strtolower( $bk_q );
+		$rows   = array();
 		foreach ( $backups as $b ) {
 			$trigger = (string) ( $b['trigger'] ?? '' );
 			if ( '' !== $bk_tr && $trigger !== $bk_tr ) {
@@ -1233,6 +1233,12 @@ trait WPOptimizing_Backups_Trait {
 				$restored_options[] = (string) $rec['name'];
 				continue;
 			}
+			if ( 'network_option' === $rtype && ! empty( $rec['row'] ) && is_array( $rec['row'] ) ) {
+				if ( current_user_can( 'manage_network_options' ) ) {
+					wpoptimizing_network_option_restore( $rec['row'] );
+				}
+				continue;
+			}
 			if ( in_array( $rtype, array( 'post_meta', 'user_meta', 'term_meta', 'comment_meta' ), true ) && ! empty( $rec['row'] ) && is_array( $rec['row'] ) ) {
 				$put_meta( $rtype, $rec['row'] );
 				continue;
@@ -2135,6 +2141,20 @@ trait WPOptimizing_Backups_Trait {
 						'name'     => $row['option_name'],
 						'value'    => $row['option_value'],
 						'autoload' => $row['autoload'],
+					);
+					$all_ok = $this->append_jsonl( $this->backup_db_file_path( $tipo ), $rec ) && $all_ok;
+				}
+				continue;
+			}
+
+			if ( 'network_option' === $tipo ) {
+				$rows   = wpoptimizing_network_option_rows( $valor );
+				$all_ok = $query_ok() && $all_ok;
+				foreach ( $rows as $row ) {
+					$rec    = array(
+						'ts'   => $now,
+						'type' => $tipo,
+						'row'  => $row,
 					);
 					$all_ok = $this->append_jsonl( $this->backup_db_file_path( $tipo ), $rec ) && $all_ok;
 				}

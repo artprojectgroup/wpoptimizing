@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.2.3
+ * Version:     0.2.4
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.2.3' );
+	define( 'WPOPTIMIZING_VERSION', '0.2.4' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -1008,6 +1008,7 @@ function wpoptimizing_load_engine() {
 	require_once __DIR__ . '/includes/resolvers/namespace-learning.php'; // icl_*, WPML(…) son de WPML aunque no digan su carpeta.
 	require_once __DIR__ . '/includes/resolvers/attribution-shields.php'; // Los cuatro escudos, para los dos puntos que atribuyen.
 	require_once __DIR__ . '/includes/cleanup/content-cleanup.php';
+	require_once __DIR__ . '/includes/cleanup/network-data.php';
 	require_once __DIR__ . '/includes/cleanup/delete-safety.php';    // Backup escaping, cron capture, own paths, symlinks: the delete guards.
 	require_once __DIR__ . '/includes/cleanup/backup-store.php';     // Backup-first: the one writer every change of site data goes through.
 	require_once __DIR__ . '/includes/cleanup/protected-items.php';
@@ -2405,10 +2406,9 @@ function wpoptimizing_sync_general_cleanup_schedule() {
 	if ( ! $next ) {
 		wp_schedule_event( time() + HOUR_IN_SECONDS, $schedule, $hook );
 	}
+	wpoptimizing_spread_event( $hook, $schedule );
 }
 add_action( 'init', 'wpoptimizing_sync_general_cleanup_schedule' );
-
-
 
 /**
  * Next Unix timestamp at the off-peak start hour in the site timezone (so a recurring scan
@@ -2470,6 +2470,7 @@ function wpoptimizing_sync_scan_schedule( $force = false ) {
 	if ( ! wp_next_scheduled( $hook ) ) {
 		wp_schedule_event( wpoptimizing_next_offpeak_timestamp(), $schedule, $hook ); // daily|weekly|monthly: all registered (cron_schedules above).
 	}
+	wpoptimizing_spread_event( $hook, $schedule );
 }
 add_action( 'init', 'wpoptimizing_sync_scan_schedule' );
 
