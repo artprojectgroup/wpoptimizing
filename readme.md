@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.2.1
+
+- .htaccess: la caché de navegador ya se puede activar cuando la dirección de WordPress y la del sitio tienen dominios distintos.
+- Caché de página: ya se guardan las páginas en las que Facebook for WooCommerce pone su cookie de visitante.
+- Velocidad › Caché: WP_CACHE ya no aparece como no definida justo después de activar la caché de página.
+- MainWP: el archivo que dejó otro plugin de caché ya no figura como caché de página activa.
 
 ### 0.2.0
 

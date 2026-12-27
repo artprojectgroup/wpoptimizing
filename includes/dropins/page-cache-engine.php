@@ -1384,16 +1384,21 @@ function wpopt_pc_buffer_phase_ok( $phase ) {
 
 /**
  * Cookies that say nothing about the visitor's page, so setting one does not stop it from being
- * stored. Only names whose code has been read: both are sent to every visitor and read back only
- * on the admin screen that creates a booking or an appointment by hand, to preselect the
- * currency (WooCommerce Multilingual for Bookings, WooCommerce Appointments for its own). With
- * them, no page but the home page of a shop was ever stored (26/12/2026).
+ * stored. Only names whose code has been read. The two currency ones are sent to every visitor
+ * and read back only on the admin screen that creates a booking or an appointment by hand, to
+ * preselect the currency (WooCommerce Multilingual for Bookings, WooCommerce Appointments for its
+ * own). With them, no page but the home page of a shop was ever stored (26/12/2026).
+ *
+ * _fbp is the browser id Facebook for WooCommerce hands out from PHP on every first visit: it never
+ * reaches the HTML, and the pixel's own script sets it when it is missing. No page of a shop
+ * was ever stored because of it (27/12/2026). _fbc is not here: it ties the visit to the ad
+ * clicked, so that response is left alone.
  *
  * @since 0.1.12
  * @return string[]
  */
 function wpopt_pc_harmless_cookies() {
-	return array( '_wcml_appointment_currency', '_wcml_booking_currency' );
+	return array( '_wcml_appointment_currency', '_wcml_booking_currency', '_fbp' );
 }
 
 /**

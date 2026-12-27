@@ -89,10 +89,7 @@ function wpoptimizing_browser_cache_rules() {
  * @return string
  */
 function wpoptimizing_browser_cache_htaccess_path() {
-	if ( ! function_exists( 'get_home_path' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-	}
-	return get_home_path() . '.htaccess';
+	return wpoptimizing_home_dir() . '.htaccess';
 }
 
 /**

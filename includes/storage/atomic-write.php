@@ -59,6 +59,58 @@ function wpoptimizing_atomic_tmp_path( $path ) {
 }
 
 /**
+ * The folder the site is served from, worked out from the two addresses of the site. Pure.
+ *
+ * Only the paths of the addresses are compared, never the hosts: see wpoptimizing_home_dir().
+ *
+ * @since 0.2.1
+ * @param string $abspath ABSPATH.
+ * @param string $home    Site address.
+ * @param string $siteurl WordPress address.
+ * @return string Folder with its trailing slash; '' when the addresses do not settle it.
+ */
+function wpoptimizing_home_dir_from_urls( $abspath, $home, $siteurl ) {
+	$abspath = rtrim( str_replace( '\\', '/', (string) $abspath ), '/' ) . '/';
+	$home    = trim( (string) wp_parse_url( (string) $home, PHP_URL_PATH ), '/' );
+	$site    = trim( (string) wp_parse_url( (string) $siteurl, PHP_URL_PATH ), '/' );
+	if ( 0 === strcasecmp( $home, $site ) ) {
+		return $abspath;
+	}
+	if ( '' !== $home && 0 !== stripos( $site . '/', $home . '/' ) ) {
+		return '';
+	}
+	$below = '/' . trim( substr( $site, strlen( $home ) ), '/' ) . '/'; // WordPress in a folder of its own.
+	return 0 === strcasecmp( substr( $abspath, -strlen( $below ) ), $below )
+		? substr( $abspath, 0, -strlen( $below ) ) . '/'
+		: '';
+}
+
+/**
+ * The folder the site is served from, where its .htaccess lives, with its trailing slash.
+ *
+ * WordPress's get_home_path() answers "/" when the WordPress address and the site address have
+ * different domains (a shop, 27/12/2026: siteurl on .es, home on .com), and every rule was
+ * being written to /.htaccess, which no site may touch. It also depends on SCRIPT_FILENAME, which
+ * is another file under WP-CLI. It is only asked when the addresses do not settle the answer, and
+ * believed only when WordPress is inside the folder it gives.
+ *
+ * @since 0.2.1
+ * @return string
+ */
+function wpoptimizing_home_dir() {
+	$dir = wpoptimizing_home_dir_from_urls( ABSPATH, (string) get_option( 'home' ), (string) get_option( 'siteurl' ) );
+	if ( '' !== $dir ) {
+		return $dir;
+	}
+	$abspath = rtrim( str_replace( '\\', '/', ABSPATH ), '/' ) . '/';
+	if ( ! function_exists( 'get_home_path' ) && is_readable( ABSPATH . 'wp-admin/includes/file.php' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/file.php';
+	}
+	$dir = function_exists( 'get_home_path' ) ? (string) get_home_path() : '';
+	return '' !== trim( $dir, '/' ) && 0 === strpos( $abspath, $dir ) ? $dir : $abspath;
+}
+
+/**
  * Run a write on a file its owner left read-only, and leave its permissions as they were.
  *
  * Solid Security (now Kadence Security) recommends 0444 for .htaccess and wp-config.php: nothing

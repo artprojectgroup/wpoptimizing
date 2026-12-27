@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.2.0
+Stable tag: 0.2.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.2.1 =
+* .htaccess: the browser cache can be switched on when the WordPress address and the site address have different domains.
+* Page cache: pages where Facebook for WooCommerce sets its visitor cookie are now stored.
+* Speed › Cache: WP_CACHE no longer shows as not defined right after enabling the page cache.
+* MainWP: a file left behind by another cache plugin is no longer reported as an active page cache.
 
 = 0.2.0 =
 * Welcome wizard: a new installation is left more complete, now also with the browser cache in .htaccess and, when the first analysis ends, only the essential options in autoload.

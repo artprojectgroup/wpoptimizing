@@ -521,12 +521,8 @@ function wpoptimizing_uninstall_purge_global() {
 	// The rules that served cached pages without PHP (Pro's page-cache-static.php), by their
 	// marker: the cache folder they point at is gone above, and a site that went from Pro to
 	// Lite has no code left to take them out.
-	if ( ! function_exists( 'get_home_path' ) && is_readable( ABSPATH . 'wp-admin/includes/file.php' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-	}
-	// get_home_path(), WordPress's own answer for where .htaccess lives (it may not be ABSPATH).
-	$htaccess = function_exists( 'get_home_path' ) ? get_home_path() . '.htaccess' : '';
-	if ( '' !== $htaccess && is_file( $htaccess ) && is_readable( $htaccess ) ) {
+	$htaccess = wpoptimizing_home_dir() . '.htaccess';
+	if ( is_file( $htaccess ) && is_readable( $htaccess ) ) {
 		$old = (string) file_get_contents( $htaccess ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 		$new = (string) preg_replace( '/# BEGIN WPOptimizing Page Cache.*?# END WPOptimizing Page Cache\R(\R)?/s', '', $old );
 		if ( $new !== $old ) {

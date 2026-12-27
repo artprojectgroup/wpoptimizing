@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T13:16:37+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Español\nLanguage: es_ES\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Loco-Version: 2.8.1; wp-6.9.1; php-8.4.10\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T13:30:59+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Español\nLanguage: es_ES\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\nX-Loco-Version: 2.8.1; wp-6.9.1; php-8.4.10\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -641,10 +641,9 @@ msgstr "Huérfano"
 #: includes/admin/class-network-dashboard.php:1684
 #: includes/admin/screen.php:854 includes/admin/screen.php:855
 #: includes/admin/screen.php:866 includes/admin/screen.php:867
-#: includes/admin/trait-cache.php:1076 includes/admin/trait-cache.php:2230
-#: includes/admin/trait-cache.php:2393 includes/admin/trait-cache.php:2729
-#: includes/admin/trait-docs.php:453 includes/admin/trait-media-audit.php:953
-#: includes/admin/trait-media.php:603 includes/admin/trait-performance.php:382
+#: includes/admin/trait-cache.php:1076 includes/admin/trait-docs.php:453
+#: includes/admin/trait-media-audit.php:953 includes/admin/trait-media.php:603
+#: includes/admin/trait-performance.php:382
 #: includes/admin/trait-performance.php:400
 #: includes/admin/trait-settings.php:210
 msgid "Active"
@@ -996,7 +995,7 @@ msgstr "nada que enviar"
 msgid "Cleanup profile applied."
 msgstr "Perfil de limpieza aplicado."
 
-#: includes/admin/class-admin-ui.php:1400 includes/integrations/mainwp.php:522
+#: includes/admin/class-admin-ui.php:1400 includes/integrations/mainwp.php:525
 msgid "Unknown cleanup profile."
 msgstr "Perfil de limpieza desconocido."
 
@@ -5857,7 +5856,7 @@ msgstr "Cloudflare no ha querido crear la regla: %s. El token necesita el permis
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
 #: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1387
 #: includes/admin/trait-cache.php:1419 includes/admin/trait-cache.php:1460
-#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3606
+#: includes/admin/trait-cache.php:2058 includes/page-cache.php:3616
 msgid "You do not have permission to manage the page cache."
 msgstr "No tienes permiso para gestionar la caché de página."
 
@@ -6504,6 +6503,12 @@ msgstr "Configurar Cloudflare"
 #: includes/admin/trait-cache.php:2218
 msgid "A persistent object cache stores the results of expensive database queries in memory (or on disk). It uses your server cache (Redis or Memcached) when available, APCu if you choose it, and a self-contained SQLite store otherwise."
 msgstr "Una caché de objetos persistente almacena en memoria (o en disco) los resultados de consultas costosas a la base de datos. Usa la caché de tu servidor (Redis o Memcached) cuando está disponible, APCu si lo eliges, y un almacén SQLite autónomo en caso contrario."
+
+#: includes/admin/trait-cache.php:2230 includes/admin/trait-cache.php:2393
+#: includes/admin/trait-cache.php:2729
+msgctxt "state of a cache"
+msgid "Active"
+msgstr "Activa"
 
 #: includes/admin/trait-cache.php:2233 includes/admin/trait-cache.php:2396
 #: includes/admin/trait-cache.php:2730
@@ -17611,71 +17616,71 @@ msgstr "Acción de WPOptimizing desconocida."
 msgid "This is a WPOptimizing Pro feature; it is not included in this plugin."
 msgstr "Es una función de WPOptimizing Pro; no está incluida en este plugin."
 
-#: includes/integrations/mainwp.php:383
+#: includes/integrations/mainwp.php:386
 msgid "Unknown cache scope."
 msgstr "Ámbito de caché desconocido."
 
-#: includes/integrations/mainwp.php:389
+#: includes/integrations/mainwp.php:392
 msgid "The caches could not be cleared."
 msgstr "No se han podido vaciar las cachés."
 
-#: includes/integrations/mainwp.php:399
+#: includes/integrations/mainwp.php:402
 msgid "Caches cleared."
 msgstr "Cachés vaciadas."
 
-#: includes/integrations/mainwp.php:426 includes/integrations/mainwp.php:442
+#: includes/integrations/mainwp.php:429 includes/integrations/mainwp.php:445
 msgid "Analysis queued."
 msgstr "Análisis en cola."
 
-#: includes/integrations/mainwp.php:432 includes/integrations/mainwp.php:436
+#: includes/integrations/mainwp.php:435 includes/integrations/mainwp.php:439
 msgid "An analysis is already running or queued."
 msgstr "Ya hay un análisis en marcha o en cola."
 
-#: includes/integrations/mainwp.php:439
+#: includes/integrations/mainwp.php:442
 msgid "The analysis could not be started."
 msgstr "No se ha podido iniciar el análisis."
 
-#: includes/integrations/mainwp.php:493
+#: includes/integrations/mainwp.php:496
 msgid "This is a WPOptimizing Pro feature and needs an active license."
 msgstr "Es una función de WPOptimizing Pro y necesita una licencia activa."
 
-#: includes/integrations/mainwp.php:514 includes/integrations/mainwp.php:585
+#: includes/integrations/mainwp.php:517 includes/integrations/mainwp.php:588
 msgid "This site does not allow cleanup from MainWP. Turn on “Allow cleanup from MainWP” in WPOptimizing › Settings on the site."
 msgstr "Este sitio no permite la limpieza desde MainWP. Activa «Permitir la limpieza desde MainWP» en WPOptimizing › Ajustes, en el sitio."
 
-#: includes/integrations/mainwp.php:518
+#: includes/integrations/mainwp.php:521
 msgid "The cleanup engine is not available."
 msgstr "El motor de limpieza no está disponible."
 
-#: includes/integrations/mainwp.php:535
+#: includes/integrations/mainwp.php:538
 msgid "The cleanup did not run."
 msgstr "La limpieza no se ha ejecutado."
 
-#: includes/integrations/mainwp.php:539
+#: includes/integrations/mainwp.php:542
 msgid "Another cleanup is running on this site."
 msgstr "Hay otra limpieza en marcha en este sitio."
 
-#: includes/integrations/mainwp.php:542
+#: includes/integrations/mainwp.php:545
 msgid "The cleanup stopped before finishing. Its report is on the site, under Cleanup."
 msgstr "La limpieza se ha detenido antes de terminar. Su informe está en el sitio, en Limpieza."
 
-#: includes/integrations/mainwp.php:555
+#: includes/integrations/mainwp.php:558
 msgid "Cleanup started; it continues in the background on the site."
 msgstr "Limpieza iniciada; continúa en segundo plano en el sitio."
 
-#: includes/integrations/mainwp.php:556
+#: includes/integrations/mainwp.php:559
 msgid "Cleanup completed."
 msgstr "Limpieza completada."
 
-#: includes/integrations/mainwp.php:582
+#: includes/integrations/mainwp.php:585
 msgid "Each schedule must be off, daily, weekly or monthly."
 msgstr "Cada programación debe ser off, daily, weekly o monthly."
 
-#: includes/integrations/mainwp.php:588
+#: includes/integrations/mainwp.php:591
 msgid "The scheduler is not available."
 msgstr "El programador no está disponible."
 
-#: includes/integrations/mainwp.php:609
+#: includes/integrations/mainwp.php:612
 msgid "Schedule saved."
 msgstr "Programación guardada."
 
@@ -17867,15 +17872,15 @@ msgstr "El OPcache recompila más de lo que debería"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "No hay nada mal configurado a la vista —la caché no está llena, no se ha reiniciado y lleva funcionando el tiempo suficiente para juzgarla—, así que esto es para vigilarlo, no para actuar ya. Si sigue bajo, la causa habitual son ficheros que cambian en disco durante el tráfico normal."
 
-#: includes/page-cache-static.php:946
+#: includes/page-cache-static.php:934
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing: se puede descargar el archivo de ajustes de la caché de página."
 
-#: includes/page-cache-static.php:947
+#: includes/page-cache-static.php:935
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "El servidor web entrega como archivo el config.php de la carpeta de la caché. Si el sitio funciona con Nginx, vuelve a copiar las reglas de la caché de página en su configuración y recarga Nginx; este aviso desaparece tras la siguiente comprobación diaria."
 
-#: includes/page-cache-static.php:949
+#: includes/page-cache-static.php:937
 msgid "Go to the Nginx rules"
 msgstr "Ir a las reglas de Nginx"
 

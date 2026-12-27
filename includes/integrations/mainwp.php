@@ -279,7 +279,10 @@ function wpoptimizing_mainwp_page_cache() {
 		if ( ! empty( $co['caches'] ) ) {
 			$provider = (string) reset( $co['caches'] );
 		} elseif ( ! empty( $co['foreign_dropin'] ) && function_exists( 'wpoptimizing_dropin_owner' ) ) {
-			$provider = (string) wpoptimizing_dropin_owner( WPOPT_ADVCACHE_DEST )['name'];
+			// What a plugin that is gone or switched off left behind caches nothing: a shop was
+			// reported as cached by LiteSpeed Cache because of a file from 2019 (27/12/2026).
+			$owner    = wpoptimizing_dropin_owner( WPOPT_ADVCACHE_DEST );
+			$provider = false === $owner['active'] ? '' : (string) $owner['name'];
 		}
 	}
 	return array(

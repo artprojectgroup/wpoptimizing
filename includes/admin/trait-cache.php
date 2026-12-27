@@ -1405,7 +1405,7 @@ trait WPOptimizing_Cache_Trait {
 
 			$persistent = $st['using_ext'] && $st['dropin_ours'];
 			$state_html = $persistent
-			? '<span class="wpopt-ok">' . esc_html__( 'Active', 'wpoptimizing' ) . '</span>'
+			? '<span class="wpopt-ok">' . esc_html_x( 'Active', 'state of a cache', 'wpoptimizing' ) . '</span>'
 			: ( $st['dropin_foreign']
 				? '<span class="wpopt-warn">' . esc_html( $this->managed_by_label( 'object' ) ) . '</span>'
 				: '<span class="wpopt-muted">' . esc_html__( 'Not active', 'wpoptimizing' ) . '</span>' );
@@ -1565,7 +1565,7 @@ trait WPOptimizing_Cache_Trait {
 
 			echo '<table class="widefat striped wpopt-table-full"><tbody>';
 			$state_html = $active
-				? '<span class="wpopt-ok">' . esc_html__( 'Active', 'wpoptimizing' ) . '</span>'
+				? '<span class="wpopt-ok">' . esc_html_x( 'Active', 'state of a cache', 'wpoptimizing' ) . '</span>'
 				: ( ! empty( $co['foreign_dropin'] )
 					? '<span class="wpopt-warn">' . esc_html( $this->managed_by_label( 'page' ) ) . '</span>'
 					: '<span class="wpopt-muted">' . esc_html__( 'Not active', 'wpoptimizing' ) . '</span>' );
@@ -1762,7 +1762,7 @@ trait WPOptimizing_Cache_Trait {
 			);
 			echo '<table class="widefat striped wpopt-table-full"><tbody>';
 			$bc_state = ! empty( $bc['active'] )
-				? '<span class="wpopt-ok">' . esc_html__( 'Active', 'wpoptimizing' ) . '</span>'
+				? '<span class="wpopt-ok">' . esc_html_x( 'Active', 'state of a cache', 'wpoptimizing' ) . '</span>'
 				: '<span class="wpopt-muted">' . esc_html__( 'Not active', 'wpoptimizing' ) . '</span>';
 			printf( '<tr><th class="wpopt-th-label" scope="row">%s</th><td>%s</td></tr>', esc_html__( 'Status', 'wpoptimizing' ), $bc_state ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-escaped above.
 			echo '</tbody></table>';

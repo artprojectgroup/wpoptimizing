@@ -2213,10 +2213,7 @@ function wpoptimizing_page_cache_pro_leftovers() {
 	if ( empty( $opt['static'] ) ) {
 		return;
 	}
-	if ( ! function_exists( 'get_home_path' ) ) {
-		require_once ABSPATH . 'wp-admin/includes/file.php';
-	}
-	$path    = get_home_path() . '.htaccess';
+	$path    = wpoptimizing_home_dir() . '.htaccess';
 	$current = is_readable( $path ) ? (string) file_get_contents( $path ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 	$new     = wpoptimizing_pc_static_strip( $current );
 	if ( $new !== $current ) {
@@ -2260,10 +2257,17 @@ add_action( 'admin_init', 'wpoptimizing_page_cache_pro_leftovers', 5 );
  */
 function wpoptimizing_page_cache_status() {
 	$installed = file_exists( WPOPT_ADVCACHE_DEST );
+	$wp_cache  = defined( 'WP_CACHE' ) && WP_CACHE;
+	if ( ! $wp_cache && $installed && function_exists( 'wpoptimizing_wpconfig_path' ) ) {
+		// Just enabled: this request started without it (WordPress defines it as false), the next will have it.
+		$config   = (string) wpoptimizing_wpconfig_path();
+		$wp_cache = '' !== $config && is_readable( $config )
+			&& wpoptimizing_wpconfig_has_block( (string) file_get_contents( $config ), wpoptimizing_page_cache_block_name() ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
+	}
 	return array(
 		'installed'   => $installed,
 		'ours'        => $installed && wpoptimizing_page_cache_is_ours( WPOPT_ADVCACHE_DEST ),
-		'wp_cache'    => defined( 'WP_CACHE' ) && WP_CACHE,
+		'wp_cache'    => $wp_cache,
 		'coexistence' => wpoptimizing_page_cache_coexistence(),
 		'unwritable'  => wpoptimizing_page_cache_unwritable(),
 	);
