@@ -136,6 +136,43 @@ add_filter( 'network_admin_plugin_action_links', 'wpoptimizing_uninstall_with_da
 
 
 /**
+ * Whether a plugin folder holds another copy of WPOptimizing, not the running one.
+ *
+ * @since 0.3.1
+ * @param string $dir Folder name inside the plugins folder.
+ * @return bool
+ */
+function wpoptimizing_is_twin_folder( $dir ) {
+	$dir = (string) $dir;
+	if ( '' === $dir || '.' === $dir || false !== strpos( $dir, '/' ) || false !== strpos( $dir, '..' ) ) {
+		return false;
+	}
+	$path = WP_PLUGIN_DIR . '/' . $dir;
+	return is_file( $path . '/includes/uninstall-cleanup.php' ) && is_file( $path . '/wpoptimizing.php' )
+		&& realpath( $path ) !== realpath( dirname( WPOPTIMIZING_FILE ) );
+}
+
+/**
+ * Deleting another copy of WPOptimizing must not dismantle this one.
+ *
+ * Up to 0.3.0 its uninstall.php removed our drop-ins and must-use plugins, and only a fatal error
+ * (functions declared twice) kept it from deleting every setting too (wpoptimizing.com, 27/12/2026).
+ * That file cannot be corrected any more on the sites that have it, so it goes just before
+ * WordPress would run it: its whole folder is being deleted anyway.
+ *
+ * @since 0.3.1
+ * @param string $plugin Plugin file, relative to the plugins folder.
+ * @return void
+ */
+function wpoptimizing_disarm_twin_uninstall( $plugin ) {
+	$dir = dirname( plugin_basename( (string) $plugin ) );
+	if ( wpoptimizing_is_twin_folder( $dir ) && is_file( WP_PLUGIN_DIR . '/' . $dir . '/uninstall.php' ) ) {
+		wp_delete_file( WP_PLUGIN_DIR . '/' . $dir . '/uninstall.php' );
+	}
+}
+add_action( 'pre_uninstall_plugin', 'wpoptimizing_disarm_twin_uninstall' );
+
+/**
  * Plugin activation hook.
  *
  * On a network-wide multisite activation, set up every existing subsite so each

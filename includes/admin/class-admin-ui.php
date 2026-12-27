@@ -655,6 +655,7 @@ class WPOPT_Admin_UI {
 
 		if ( ! empty( $plugins ) || ! empty( $themes ) ) {
 			$names      = $this->project_names( $plugins, $themes ); // Before: afterwards nobody knows them.
+			$twins      = array_filter( $plugins, 'wpoptimizing_is_twin_folder' ); // Another copy of ours: its data is this one's.
 			$gone       = $this->uninstall_projects( $plugins, $themes );
 			$did_action = true;
 
@@ -663,6 +664,7 @@ class WPOPT_Admin_UI {
 				// only the ones whose folder is really gone: a failed or skipped uninstall keeps
 				// its data.
 				$gone_plugins = (array) ( $gone['plugins'] ?? array() );
+				$gone_plugins = array_values( array_diff( $gone_plugins, $twins ) );
 				$gone_themes  = (array) ( $gone['themes'] ?? array() );
 				$entries      = $this->cascade_delete_associated( $gone_plugins, $gone_themes );
 				// Every other site that ran them kept its own data.

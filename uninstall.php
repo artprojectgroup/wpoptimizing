@@ -16,6 +16,13 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 	exit;
 }
 
+// Another copy of WPOptimizing is running from its own folder (Lite deleted after moving to Pro, or a
+// folder renamed by hand): the settings, the drop-ins and the must-use plugins are that copy's. Only
+// this folder goes. Loading the cleanup here also declared its functions twice, a fatal error.
+if ( defined( 'WPOPTIMIZING_FILE' ) && wp_normalize_path( dirname( WPOPTIMIZING_FILE ) ) !== wp_normalize_path( __DIR__ ) ) {
+	return;
+}
+
 require_once __DIR__ . '/includes/uninstall-cleanup.php';
 
 // Honour the opt-out. Absent option (fresh installs that never saved settings) means
