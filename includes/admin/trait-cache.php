@@ -1765,7 +1765,10 @@ trait WPOptimizing_Cache_Trait {
 			);
 			echo '<table class="widefat striped wpopt-table-full"><tbody>';
 			$bc_ignored = ! empty( $bc['active'] ) && 'ignored' === wpoptimizing_browser_cache_check();
-			if ( $bc_ignored ) {
+			// Nginx never reads .htaccess: nothing to switch on there, only a block to take out. A server
+			// with a name of its own ('other') keeps the button: it may well be an Apache.
+			$bc_nginx = 'nginx' === wpoptimizing_current_web_server();
+			if ( $bc_ignored || ( $bc_nginx && ! empty( $bc['active'] ) ) ) {
 				$bc_state = '<span class="wpopt-warn">' . esc_html__( 'Present, but the server does not apply it', 'wpoptimizing' ) . '</span>';
 			} else {
 				$bc_state = ! empty( $bc['active'] )
@@ -1781,19 +1784,18 @@ trait WPOptimizing_Cache_Trait {
 						: esc_html__( 'Your server does not use .htaccess (e.g. Nginx). Add equivalent expires and gzip rules to your server config instead.', 'wpoptimizing' ) )
 					. '</p></div>';
 			}
-			echo '<form method="post" action="' . esc_url( $base_url ) . '" class="wpopt-prose">';
-			echo '<input type="hidden" name="' . esc_attr( $this->nonce_field ) . '" value="' . esc_attr( $nonce ) . '" />';
-			echo '<input type="hidden" name="tab" value="cache" />';
-			echo '<input type="hidden" name="csec" value="browser" />';
-			if ( $this->can_manage_dropin() ) {
+			if ( $this->can_manage_dropin() && ( ! empty( $bc['active'] ) || ! $bc_nginx ) ) {
+				echo '<form method="post" action="' . esc_url( $base_url ) . '" class="wpopt-prose">';
+				echo '<input type="hidden" name="' . esc_attr( $this->nonce_field ) . '" value="' . esc_attr( $nonce ) . '" />';
+				echo '<input type="hidden" name="tab" value="cache" />';
+				echo '<input type="hidden" name="csec" value="browser" />';
 				if ( ! empty( $bc['active'] ) ) {
 					submit_button( __( 'Disable browser cache', 'wpoptimizing' ), 'secondary', 'wpopt_browsercache_remove', false );
 				} else {
 					submit_button( __( 'Enable browser cache & compression', 'wpoptimizing' ), 'primary', 'wpopt_browsercache_apply', false );
 				}
+				echo '</form>';
 			}
-			echo '</form>';
-
 		} // end Browser & server section
 
 
