@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:21:13+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: German\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:41:22+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: German\nLanguage: de_DE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -6073,8 +6073,8 @@ msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess
 msgstr "Dieser Server ist OpenLiteSpeed. Er ignoriert die Header-Regeln der .htaccess, die nötig sind, damit Browser die Seiten nicht speichern. Es gibt kein Modul, das man aktivieren könnte. Mit LiteSpeed Enterprise, Apache und Nginx funktioniert es."
 
 #: includes/admin/trait-cache.php:1634
-msgid "The web server sends the compressed copies without saying that they are compressed, and browsers would show unreadable characters instead of the page. It ignores the AddEncoding rules of .htaccess: whoever manages the server can enable them."
-msgstr "Der Webserver sendet die komprimierten Kopien, ohne anzugeben, dass sie komprimiert sind, und Browser würden statt der Seite unlesbare Zeichen anzeigen. Er ignoriert die AddEncoding-Regeln der .htaccess: Wer den Server verwaltet, kann sie aktivieren."
+msgid "The web server does not send the compressed copies properly (it compresses them again or does not say that they are compressed), and browsers would show unreadable characters instead of the page."
+msgstr "Der Webserver sendet die komprimierten Kopien nicht korrekt (er komprimiert sie erneut oder gibt nicht an, dass sie komprimiert sind), und Browser würden statt der Seite unlesbare Zeichen anzeigen."
 
 #: includes/admin/trait-cache.php:1636
 msgid "The web server refuses to read the cache folder (wp-content/cache/wpopt-page): a rule in the server's configuration or a security plugin closes it. Ask your host to allow reading the .html files in that folder."
@@ -18245,15 +18245,15 @@ msgstr "OPcache kompiliert mehr neu als nötig"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "Es ist nichts offensichtlich falsch konfiguriert — der Cache ist nicht voll, wurde nicht neu gestartet und läuft lange genug für ein Urteil —, das hier ist also eher zu beobachten als sofort zu ändern. Bleibt es niedrig, liegt es meist an Dateien, die sich im laufenden Betrieb auf der Festplatte ändern."
 
-#: includes/page-cache-static.php:1056
+#: includes/page-cache-static.php:1103
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing: Die Einstellungsdatei des Seiten-Caches kann heruntergeladen werden."
 
-#: includes/page-cache-static.php:1057
+#: includes/page-cache-static.php:1104
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "Der Webserver liefert die config.php des Cache-Ordners als Datei aus. Wenn die Website mit Nginx läuft, kopiere die Regeln des Seiten-Caches erneut in seine Konfiguration und lade Nginx neu; dieser Hinweis verschwindet nach der nächsten täglichen Prüfung."
 
-#: includes/page-cache-static.php:1059
+#: includes/page-cache-static.php:1106
 msgid "Go to the Nginx rules"
 msgstr "Zu den Nginx-Regeln"
 

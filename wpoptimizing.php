@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.3.4
+ * Version:     0.3.5
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.3.4' );
+	define( 'WPOPTIMIZING_VERSION', '0.3.5' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -288,7 +288,8 @@ if ( ! defined( 'WPOPT_DROPIN_VERSION' ) ) {
 	// memcached flush really invalidates (generation in every key) and long TTLs survive, and
 	// the key salt is bound to the install so a staging clone stops sharing production's keys.
 	// v17: the analytics journal has a private name (Nginx ignores the folder's .htaccess).
-	define( 'WPOPT_DROPIN_VERSION', '17' );
+	// v18: a visit halfway through a plugin update no longer deletes it.
+	define( 'WPOPT_DROPIN_VERSION', '18' );
 }
 // Same idea for the db.php (query-dedup) drop-in: "WPOPT_DB_DROPIN vN".
 // Bump in lockstep with the "APG_WPOPT_RUNTIME vN" signature in the mu-plugin.
@@ -326,7 +327,8 @@ if ( ! defined( 'WPOPT_DB_DROPIN_VERSION' ) ) {
 	// v13: a memoised result lives one second at most; a long process kept reading what other
 	// processes had already changed (APG Backup Suite's state, lock and cancel flag).
 	// v14: journal with a private name, and the duplicate-query sample without its values.
-	define( 'WPOPT_DB_DROPIN_VERSION', '14' );
+	// v15: a visit halfway through a plugin update no longer deletes it.
+	define( 'WPOPT_DB_DROPIN_VERSION', '15' );
 }
 
 /**

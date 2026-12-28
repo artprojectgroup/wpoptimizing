@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:21:13+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:41:22+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -6021,8 +6021,8 @@ msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess
 msgstr "此服务器为 OpenLiteSpeed，它会忽略 .htaccess 中的标头规则，而这些规则用于告知浏览器不要保留页面。没有可启用的模块。该功能适用于 LiteSpeed Enterprise、Apache 和 Nginx。"
 
 #: includes/admin/trait-cache.php:1634
-msgid "The web server sends the compressed copies without saying that they are compressed, and browsers would show unreadable characters instead of the page. It ignores the AddEncoding rules of .htaccess: whoever manages the server can enable them."
-msgstr "Web 服务器发送压缩副本时没有说明它们已压缩，浏览器会显示无法辨认的字符而不是页面。它忽略了 .htaccess 中的 AddEncoding 规则：服务器管理员可以启用这些规则。"
+msgid "The web server does not send the compressed copies properly (it compresses them again or does not say that they are compressed), and browsers would show unreadable characters instead of the page."
+msgstr "Web 服务器没有正确发送压缩副本（再次压缩它们，或没有说明它们已压缩），浏览器会显示无法辨认的字符而不是页面。"
 
 #: includes/admin/trait-cache.php:1636
 msgid "The web server refuses to read the cache folder (wp-content/cache/wpopt-page): a rule in the server's configuration or a security plugin closes it. Ask your host to allow reading the .html files in that folder."
@@ -18116,15 +18116,15 @@ msgstr "OPcache 重新编译的次数偏多"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "没有明显的配置错误——缓存没满、没有重启过，运行时间也足够长可以判断——所以这件事值得观察，而不是立刻动手。如果持续偏低，通常的原因是正常流量期间磁盘上的文件在发生变化。"
 
-#: includes/page-cache-static.php:1056
+#: includes/page-cache-static.php:1103
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing：页面缓存的设置文件可以被下载。"
 
-#: includes/page-cache-static.php:1057
+#: includes/page-cache-static.php:1104
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "Web 服务器把缓存文件夹中的 config.php 作为文件发送出去。如果站点运行在 Nginx 上，请把页面缓存规则重新复制到它的配置中并重新加载 Nginx；下一次每日检查后此提示会消失。"
 
-#: includes/page-cache-static.php:1059
+#: includes/page-cache-static.php:1106
 msgid "Go to the Nginx rules"
 msgstr "前往 Nginx 规则"
 

@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: WPOptimizing - Desarrollo 0.3.4\n"
+"Project-Id-Version: WPOptimizing - Desarrollo 0.3.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-28T19:21:13+00:00\n"
+"POT-Creation-Date: 2026-12-28T19:41:22+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wpoptimizing\n"
@@ -6434,7 +6434,7 @@ msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess
 msgstr ""
 
 #: includes/admin/trait-cache.php:1634
-msgid "The web server sends the compressed copies without saying that they are compressed, and browsers would show unreadable characters instead of the page. It ignores the AddEncoding rules of .htaccess: whoever manages the server can enable them."
+msgid "The web server does not send the compressed copies properly (it compresses them again or does not say that they are compressed), and browsers would show unreadable characters instead of the page."
 msgstr ""
 
 #: includes/admin/trait-cache.php:1636
@@ -18760,15 +18760,15 @@ msgstr ""
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr ""
 
-#: includes/page-cache-static.php:1056
+#: includes/page-cache-static.php:1103
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr ""
 
-#: includes/page-cache-static.php:1057
+#: includes/page-cache-static.php:1104
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr ""
 
-#: includes/page-cache-static.php:1059
+#: includes/page-cache-static.php:1106
 msgid "Go to the Nginx rules"
 msgstr ""
 

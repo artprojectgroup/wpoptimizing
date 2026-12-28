@@ -7,7 +7,7 @@
  *              non-persistent in-memory array. It NEVER fatals: any backend error
  *              degrades safely.
  *
- * WPOPT_OBJECT_CACHE v17  (signature — do not remove: WPOptimizing uses it to
+ * WPOPT_OBJECT_CACHE v18  (signature — do not remove: WPOptimizing uses it to
  * recognise and safely manage/uninstall its own drop-in.)
  *
  * This file is a self-contained WordPress drop-in. It loads before plugins, so it
@@ -1750,6 +1750,38 @@ function wp_cache_switch_to_blog( $blog_id ) {
 	$GLOBALS['wp_object_cache']->switch_to_blog( $blog_id );
 }
 
+if ( ! function_exists( 'wpopt_dropin_owner_updating' ) ) {
+	/**
+	 * Is the plugin folder missing only because it is being updated?
+	 *
+	 * An update takes the old folder away and then puts the new one in its place. A visit in
+	 * between finds no plugin, and used to delete the drop-in for good: the cache was off after
+	 * updating and nobody had switched it off. Two things tell an update from a deletion:
+	 * WordPress still lists the plugin as active (replacing it with an uploaded ZIP), or its old
+	 * folder waits in upgrade-temp-backup (the update button, which deactivates it first).
+	 * Deleted by FTP, it leaves the list as soon as somebody opens the Plugins screen.
+	 * Identical copies live in db.php and object-cache.php: keep them in step.
+	 *
+	 * @return bool
+	 */
+	function wpopt_dropin_owner_updating() {
+		if ( glob( WP_CONTENT_DIR . '/upgrade-temp-backup/plugins/*/wpoptimizing.php' ) ) {
+			return true;
+		}
+		$active = (array) get_option( 'active_plugins', array() );
+		if ( is_multisite() ) {
+			// Active on the main site only, this site's own list does not mention it.
+			$active = array_merge( $active, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ), (array) get_blog_option( get_main_site_id(), 'active_plugins', array() ) );
+		}
+		foreach ( $active as $plugin ) {
+			if ( is_string( $plugin ) && 'wpoptimizing.php' === basename( $plugin ) ) {
+				return true;
+			}
+		}
+		return false;
+	}
+}
+
 /**
  * Stand down when the plugin that installed this file is gone.
  *
@@ -1760,8 +1792,8 @@ function wp_cache_switch_to_blog( $blog_id ) {
  * The check costs nothing on the normal path: WPOptimizing defines WPOPTIMIZING_VERSION when
  * it loads, so a single defined() answers "my owner is here" for every ordinary request. Only
  * when that constant is missing does this look at the filesystem at all — and an absent
- * constant is also what an update looks like for an instant, so it confirms with a glob before
- * doing anything, and a merely deactivated (but installed) plugin is left alone.
+ * constant is also what an update looks like for an instant, so it confirms with a glob and with
+ * wpopt_dropin_owner_updating(), and a merely deactivated (but installed) plugin is left alone.
  *
  * Removing the file rather than skipping instantiation is deliberate: skipping would mean
  * paying for the check on every request forever, while removing it fixes the problem for good
@@ -1776,9 +1808,9 @@ function wpopt_oc_stand_down_if_orphaned() {
 	if ( ! defined( 'WP_PLUGIN_DIR' ) ) {
 		return;
 	}
-	// Installed but deactivated, or mid-update: the folder is still there. Leave it be.
+	// Installed but deactivated, or halfway through an update. Leave it be.
 	$found = glob( WP_PLUGIN_DIR . '/*/wpoptimizing.php' );
-	if ( ! empty( $found ) ) {
+	if ( ! empty( $found ) || wpopt_dropin_owner_updating() ) {
 		return;
 	}
 	// Only ever remove a file carrying our own signature.

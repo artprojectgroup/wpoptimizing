@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:21:13+00:00\nPO-Revision-Date: 2026-02-19 09:33+0000\nLast-Translator: Art Project Group\nLanguage-Team: Portuguese (Portugal)\nLanguage: pt_PT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:41:22+00:00\nPO-Revision-Date: 2026-02-19 09:33+0000\nLast-Translator: Art Project Group\nLanguage-Team: Portuguese (Portugal)\nLanguage: pt_PT\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -6073,8 +6073,8 @@ msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess
 msgstr "Este servidor é OpenLiteSpeed, que ignora as regras de cabeçalhos do .htaccess, necessárias para indicar aos navegadores que não guardem as páginas. Não há nenhum módulo para ativar. Funciona com LiteSpeed Enterprise, Apache e Nginx."
 
 #: includes/admin/trait-cache.php:1634
-msgid "The web server sends the compressed copies without saying that they are compressed, and browsers would show unreadable characters instead of the page. It ignores the AddEncoding rules of .htaccess: whoever manages the server can enable them."
-msgstr "O servidor web envia as cópias comprimidas sem indicar que o estão, e os navegadores mostrariam caracteres ilegíveis em vez da página. Ignora as regras AddEncoding do .htaccess: quem gere o servidor pode ativá-las."
+msgid "The web server does not send the compressed copies properly (it compresses them again or does not say that they are compressed), and browsers would show unreadable characters instead of the page."
+msgstr "O servidor web não envia corretamente as cópias comprimidas (volta a comprimi-las ou não indica que o estão), e os navegadores mostrariam caracteres ilegíveis em vez da página."
 
 #: includes/admin/trait-cache.php:1636
 msgid "The web server refuses to read the cache folder (wp-content/cache/wpopt-page): a rule in the server's configuration or a security plugin closes it. Ask your host to allow reading the .html files in that folder."
@@ -18245,15 +18245,15 @@ msgstr "O OPcache recompila mais do que devia"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "Não há nada obviamente mal configurado — a cache não está cheia, não reiniciou e está a funcionar há tempo suficiente para ser avaliada — por isso isto é para vigiar, não para corrigir já. Se se mantiver baixo, a causa habitual são ficheiros que mudam em disco durante o tráfego normal."
 
-#: includes/page-cache-static.php:1056
+#: includes/page-cache-static.php:1103
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing: o ficheiro de definições da cache de página pode ser descarregado."
 
-#: includes/page-cache-static.php:1057
+#: includes/page-cache-static.php:1104
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "O servidor web entrega como ficheiro o config.php da pasta da cache. Se o site funciona com Nginx, volte a copiar as regras da cache de página para a configuração dele e recarregue o Nginx; este aviso desaparece após a próxima verificação diária."
 
-#: includes/page-cache-static.php:1059
+#: includes/page-cache-static.php:1106
 msgid "Go to the Nginx rules"
 msgstr "Ir para as regras do Nginx"
 

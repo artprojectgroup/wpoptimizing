@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.4
+Stable tag: 0.3.5
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,9 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.3.5 =
+* Object cache and query deduplication: they no longer switch themselves off when a visit arrives halfway through a plugin update.
 
 = 0.3.4 =
 * Browser cache: on Nginx the button to switch it on no longer appears, because it does nothing there; rules already in .htaccess can still be removed.

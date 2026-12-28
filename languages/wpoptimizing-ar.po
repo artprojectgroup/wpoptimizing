@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:21:13+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=6; plural=n==0?0:n==1?1:n==2?2:n%100>=3 && n%100<=10?3:n%100>=11 && n%100<=99?4:5;\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:41:22+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Arabic\nLanguage: ar\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=6; plural=n==0?0:n==1?1:n==2?2:n%100>=3 && n%100<=10?3:n%100>=11 && n%100<=99?4:5;\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -6281,8 +6281,8 @@ msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess
 msgstr "هذا الخادم هو OpenLiteSpeed، وهو يتجاهل قواعد الترويسات في ‎.htaccess، وهي لازمة لإخبار المتصفحات بعدم الاحتفاظ بالصفحات. لا توجد وحدة لتفعيلها. تعمل الميزة مع LiteSpeed Enterprise وApache وNginx."
 
 #: includes/admin/trait-cache.php:1634
-msgid "The web server sends the compressed copies without saying that they are compressed, and browsers would show unreadable characters instead of the page. It ignores the AddEncoding rules of .htaccess: whoever manages the server can enable them."
-msgstr "يرسل خادم الويب النسخ المضغوطة دون الإشارة إلى أنها مضغوطة، فتعرض المتصفحات رموزًا غير مقروءة بدلًا من الصفحة. وهو يتجاهل قواعد AddEncoding في ‎.htaccess: يمكن لمن يدير الخادم تفعيلها."
+msgid "The web server does not send the compressed copies properly (it compresses them again or does not say that they are compressed), and browsers would show unreadable characters instead of the page."
+msgstr "لا يرسل خادم الويب النسخ المضغوطة بشكل صحيح (إذ يعيد ضغطها أو لا يشير إلى أنها مضغوطة)، فتعرض المتصفحات رموزًا غير مقروءة بدلًا من الصفحة."
 
 #: includes/admin/trait-cache.php:1636
 msgid "The web server refuses to read the cache folder (wp-content/cache/wpopt-page): a rule in the server's configuration or a security plugin closes it. Ask your host to allow reading the .html files in that folder."
@@ -18761,15 +18761,15 @@ msgstr "تعيد OPcache الترجمة أكثر مما ينبغي"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "لا يوجد خطأ واضح في الإعداد — الذاكرة ليست ممتلئة ولم تُعد التشغيل وتعمل منذ وقت كافٍ للحكم عليها — لذا هذا للمراقبة لا للتصرف فورًا. إذا بقي منخفضًا فالسبب المعتاد ملفات تتغير على القرص أثناء حركة المرور العادية."
 
-#: includes/page-cache-static.php:1056
+#: includes/page-cache-static.php:1103
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing: يمكن تنزيل ملف إعدادات ذاكرة التخزين المؤقت للصفحات."
 
-#: includes/page-cache-static.php:1057
+#: includes/page-cache-static.php:1104
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "يسلّم خادم الويب ملف config.php الموجود في مجلد ذاكرة التخزين المؤقت كملف. إذا كان الموقع يعمل على Nginx، فانسخ قواعد ذاكرة التخزين المؤقت للصفحات مرة أخرى إلى إعداداته وأعد تحميل Nginx؛ يختفي هذا التنبيه بعد الفحص اليومي التالي."
 
-#: includes/page-cache-static.php:1059
+#: includes/page-cache-static.php:1106
 msgid "Go to the Nginx rules"
 msgstr "الانتقال إلى قواعد Nginx"
 
