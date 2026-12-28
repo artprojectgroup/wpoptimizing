@@ -399,7 +399,7 @@ class WPOptimizing_Help {
 				'doc'   => 'google-fonts-cdn-and-browser-cache',
 				'items' => array(
 					__( 'Caches in front of your site', 'wpoptimizing' ) => __( 'requests the home page twice as a visitor and reads the headers to see whether your host or a CDN keeps a copy. When it finds Varnish, it can purge it too, unless Proxy Cache Purge already does.', 'wpoptimizing' ),
-					__( 'Browser cache & compression', 'wpoptimizing' )  => __( 'adds a block to .htaccess, after a copy of the file, so browsers keep your static files and the server compresses them. Not available on Nginx, and not added while another plugin handles it.', 'wpoptimizing' ),
+					__( 'Browser cache & compression', 'wpoptimizing' )  => __( 'adds a block to .htaccess, after a copy of the file, so browsers keep your static files and the server compresses them. Not available on Nginx, and not added while another plugin handles it.', 'wpoptimizing' ) . ' ' . __( 'On OpenLiteSpeed it depends on the server: when you switch it on, a file is requested to check it and, if the rules have no effect, they are taken out again and you are told.', 'wpoptimizing' ),
 				),
 			),
 		);
@@ -743,7 +743,7 @@ class WPOptimizing_Help {
 				'title' => __( 'Quick profile', 'wpoptimizing' ),
 				'doc'   => 'quick-profiles',
 				'items' => array(
-					__( 'Apply a preset', 'wpoptimizing' ) => __( 'Safe, Blog, WooCommerce, Membership or Agency (maximum), with the one that suits your site marked as recommended. Applying it sets the cleanup tasks, front-end performance, core tweaks and Heartbeat, and turns on the object cache and query deduplication. The cleanup schedule is not changed.', 'wpoptimizing' ),
+					__( 'Apply a preset', 'wpoptimizing' ) => __( 'Recommended, Safe, Blog, WooCommerce, Membership or Agency (maximum); the one that suits your site is marked as recommended for it. Applying it sets the cleanup tasks, front-end performance, core tweaks and Heartbeat, and turns on the object cache and query deduplication. Agency (maximum) also deletes the comments waiting for approval. The cleanup schedule is not changed.', 'wpoptimizing' ),
 				),
 			),
 			'cleanup'  => array(

@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -174,6 +174,11 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.3.3 =
+* Server detection: OpenLiteSpeed and LiteSpeed are recognised even when the server signs with another name, so the Nginx lines no longer appear there.
+* Browser cache: on OpenLiteSpeed it checks whether the server applies the rules; if not, it says so and does not leave them in .htaccess.
+* Help and documentation: corrected texts on the quick profiles, the general cleanup, the core tweaks and OpenLiteSpeed.
 
 = 0.3.2 =
 * Security: on OpenLiteSpeed the plugin's private folders could be read from outside by whoever knew a file's name; now they are closed there too.

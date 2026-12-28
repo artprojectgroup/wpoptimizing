@@ -462,7 +462,8 @@ function wpoptimizing_psi_setting_active( $setting ) {
 		case 'loading':
 			return function_exists( 'wpoptimizing_frontend_perf_settings' ) ? ! empty( wpoptimizing_frontend_perf_settings()['image_opt'] ) : null;
 		case 'browser':
-			return function_exists( 'wpoptimizing_browser_cache_active' ) ? wpoptimizing_browser_cache_active() : null;
+			// A block the server ignores is not something done. The last answer only: no request here.
+			return function_exists( 'wpoptimizing_browser_cache_active' ) ? 'ignored' !== get_transient( 'wpoptimizing_browser_cache_check' ) && wpoptimizing_browser_cache_active() : null;
 		case 'pagecache':
 			return function_exists( 'wpoptimizing_page_cache_is_active' ) ? (bool) wpoptimizing_page_cache_is_active() : null;
 	}

@@ -135,15 +135,13 @@ function wpoptimizing_browser_cache_htaccess_path() {
 
 /**
  * Is the server Apache/LiteSpeed (so .htaccess is honoured)?
+ * On OpenLiteSpeed that is only known by asking: wpoptimizing_browser_cache_check().
  *
  * @return bool
  */
 function wpoptimizing_browser_cache_supported() {
-	$server = isset( $_SERVER['SERVER_SOFTWARE'] ) ? strtolower( sanitize_text_field( wp_unslash( $_SERVER['SERVER_SOFTWARE'] ) ) ) : '';
-	if ( '' === $server ) {
-		return true; // Unknown (e.g. CLI): allow; writing the block is harmless on Nginx.
-	}
-	return ( false !== strpos( $server, 'apache' ) || false !== strpos( $server, 'litespeed' ) );
+	// '' is unknown (e.g. CLI): allow; writing the block is harmless on Nginx.
+	return in_array( wpoptimizing_current_web_server(), array( '', 'apache', 'litespeed', 'openlitespeed' ), true );
 }
 
 /**
@@ -182,6 +180,92 @@ function wpoptimizing_browser_cache_apply( $enable ) {
 		'ok'   => 'done' === $code,
 		'code' => $code,
 	);
+}
+
+/**
+ * Whether a Cache-Control header carries the year the block gives to scripts. Pure.
+ *
+ * @since 0.3.3
+ * @param string $header Cache-Control header.
+ * @return bool
+ */
+function wpoptimizing_browser_cache_has_expiry( $header ) {
+	return 1 === preg_match( '/(?:^|[\s,])max-age=(\d+)/i', (string) $header, $m ) && (int) $m[1] >= 31536000;
+}
+
+/**
+ * Does the server apply the block? OpenLiteSpeed only obeys the rewrite rules of a .htaccess, but
+ * some hosts add a module for the rest: comparing two of them (28/12/2026), one gave our lifetimes
+ * and the other did not. So one of WordPress' own scripts is asked for. The other servers are not
+ * asked: what they do is known.
+ *
+ * @since 0.3.3
+ * @param bool $fresh Ask again instead of using the last answer (kept for 12 hours).
+ * @return string applied|ignored|unknown, or '' on a server that needs no check.
+ */
+function wpoptimizing_browser_cache_check( $fresh = false ) {
+	if ( 'openlitespeed' !== wpoptimizing_current_web_server() ) {
+		return '';
+	}
+	$last = $fresh ? false : get_transient( 'wpoptimizing_browser_cache_check' );
+	if ( is_string( $last ) && '' !== $last ) {
+		return $last;
+	}
+	$result = 'unknown';
+	// A fresh .htaccess may take a few seconds to be read, as in wpoptimizing_pc_static_probe().
+	foreach ( $fresh ? array( 0, 1, 2, 3 ) : array( 0 ) as $wait ) {
+		if ( $wait ) {
+			sleep( $wait );
+		}
+		$response = ( function_exists( 'wpoptimizing_loopback_get' ) ? 'wpoptimizing_loopback_get' : 'wp_remote_get' )(
+			add_query_arg( 'wpopt', wp_rand(), includes_url( 'js/jquery/jquery.min.js' ) ),
+			array(
+				'timeout'     => 5,
+				'redirection' => 0,
+				'sslverify'   => false,
+				'cookies'     => array(),
+			)
+		);
+		if ( is_wp_error( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
+			$result = 'unknown';
+			break;
+		}
+		$header = wp_remote_retrieve_header( $response, 'cache-control' );
+		$result = wpoptimizing_browser_cache_has_expiry( implode( ', ', (array) $header ) ) ? 'applied' : 'ignored';
+		if ( 'applied' === $result ) {
+			break;
+		}
+	}
+	set_transient( 'wpoptimizing_browser_cache_check', $result, 'unknown' === $result ? HOUR_IN_SECONDS : 12 * HOUR_IN_SECONDS );
+	return $result;
+}
+
+/**
+ * Switch the block on, and take it out again if the server ignores it.
+ *
+ * @since 0.3.3
+ * @return array As wpoptimizing_browser_cache_apply(), plus the code 'ignored'.
+ */
+function wpoptimizing_browser_cache_enable() {
+	$r = wpoptimizing_browser_cache_apply( true );
+	if ( ! empty( $r['ok'] ) && 'ignored' === wpoptimizing_browser_cache_check( true ) ) {
+		wpoptimizing_browser_cache_apply( false );
+		return array(
+			'ok'   => false,
+			'code' => 'ignored',
+		);
+	}
+	return $r;
+}
+
+/**
+ * What to say when the server ignores the block.
+ *
+ * @since 0.3.3
+ * @return string
+ */
+function wpoptimizing_browser_cache_ignored_message() {
+	return __( 'This server is OpenLiteSpeed and does not apply these .htaccess rules: a test file came back without its expiry. Whoever manages the server can set expiry and compression in its own configuration.', 'wpoptimizing' );
 }
 
 /**

@@ -16,6 +16,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/storage/atomic-write.php';
+require_once __DIR__ . '/web-server.php';
 
 /**
  * Remove a whole managed block (markers included) from .htaccess contents. Pure.

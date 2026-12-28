@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.3.2
+Stable tag: 0.3.3
 
 License: GNU General Public License v3 or later
 
@@ -171,6 +171,12 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.3.3
+
+- Detección del servidor: reconoce OpenLiteSpeed y LiteSpeed aunque el servidor se presente con otro nombre, así que ya no salen allí las líneas de Nginx.
+- Caché del navegador: en OpenLiteSpeed comprueba si el servidor aplica las reglas; si no, lo dice y no las deja en .htaccess.
+- Ayuda y documentación: textos corregidos en los perfiles rápidos, la limpieza general, los ajustes del núcleo y OpenLiteSpeed.
 
 ### 0.3.2
 

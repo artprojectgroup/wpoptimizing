@@ -1174,7 +1174,7 @@ class WPOPT_General_Cleanup {
 			),
 			'aggressive'  => array(
 				'label'       => __( 'Agency (maximum)', 'wpoptimizing' ),
-				'description' => __( 'Most thorough: also unapproved comments, unused tags and orphaned metadata. Still never deletes non-expired transients.', 'wpoptimizing' ),
+				'description' => __( 'Most thorough: keeps 2 revisions and also removes unapproved comments, pingbacks and trackbacks, unused post tags, orphaned and duplicate metadata, and old task and plugin logs. Still never deletes non-expired transients.', 'wpoptimizing' ),
 			),
 		);
 

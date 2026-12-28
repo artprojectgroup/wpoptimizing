@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-27T22:13:10+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-28T19:01:14+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -45,7 +45,7 @@ msgstr "Cron 事件"
 #: includes/admin/class-admin-ui.php:4582
 #: includes/admin/trait-cleanup-tab.php:280
 #: includes/admin/trait-performance.php:643
-#: includes/admin/trait-plugin-rules.php:99
+#: includes/admin/trait-plugin-rules.php:114
 #: includes/admin/trait-settings.php:233 includes/admin/trait-tables.php:210
 #: includes/resolvers/attribution-origins.php:105
 msgid "Plugin"
@@ -160,7 +160,7 @@ msgstr "现在重新生成所有模板的关键 CSS？在新的准备好之前�
 msgid "Working…"
 msgstr "正在处理…"
 
-#: includes/admin-bar.php:147 includes/admin/trait-cache.php:2716
+#: includes/admin-bar.php:147 includes/admin/trait-cache.php:2719
 #: includes/admin/trait-cleanup-tab.php:1618
 msgid "Failed"
 msgstr "失败"
@@ -183,7 +183,7 @@ msgstr "扫描已中断。请重试。"
 
 #: includes/admin/ajax.php:806 includes/admin/class-help.php:835
 #: includes/admin/network-settings-ui.php:35
-#: includes/admin/trait-cache.php:2199 includes/admin/trait-cache.php:2219
+#: includes/admin/trait-cache.php:2202 includes/admin/trait-cache.php:2222
 #: includes/admin/trait-docs.php:289 includes/admin/trait-docs.php:291
 msgid "Object cache"
 msgstr "对象缓存"
@@ -425,7 +425,7 @@ msgstr[0] "孤立 · %s 站点"
 #: includes/admin/class-admin-list-tables.php:1793
 #: includes/admin/class-admin-list-tables.php:2046
 #: includes/admin/class-admin-list-tables.php:2144
-#: includes/admin/trait-cache.php:3099 includes/admin/trait-settings.php:235
+#: includes/admin/trait-cache.php:3109 includes/admin/trait-settings.php:235
 #: includes/admin/trait-tables.php:183
 #: includes/resolvers/attribution-origins.php:102
 msgid "WordPress core"
@@ -492,7 +492,7 @@ msgid "File to keep (lowest ID)"
 msgstr "保留的文件（最小 ID）"
 
 #: includes/admin/class-admin-list-tables.php:1023
-#: includes/admin/trait-cache.php:2876
+#: includes/admin/trait-cache.php:2886
 msgid "Duplicates"
 msgstr "重复项"
 
@@ -587,8 +587,8 @@ msgstr "下次运行"
 
 #: includes/admin/class-admin-list-tables.php:1639
 #: includes/admin/class-admin-list-tables.php:2215
-#: includes/admin/trait-cache.php:2236 includes/admin/trait-cache.php:2399
-#: includes/admin/trait-cache.php:2733 includes/admin/trait-media-audit.php:602
+#: includes/admin/trait-cache.php:2239 includes/admin/trait-cache.php:2402
+#: includes/admin/trait-cache.php:2741 includes/admin/trait-media-audit.php:602
 #: includes/admin/trait-settings.php:204 includes/admin/trait-settings.php:226
 #: includes/cleanup/class-general-cleanup.php:1892
 msgid "Status"
@@ -1019,7 +1019,7 @@ msgstr "菜单"
 #: includes/admin/class-admin-ui.php:1664
 #: includes/admin/class-admin-ui.php:1665 includes/admin/class-help.php:846
 #: includes/admin/class-help.php:1074 includes/admin/screen.php:746
-#: includes/admin/screen.php:747 includes/admin/trait-cache.php:2212
+#: includes/admin/screen.php:747 includes/admin/trait-cache.php:2215
 #: includes/admin/trait-cleanup-tab.php:1179 includes/admin/trait-docs.php:356
 #: includes/admin/trait-docs.php:737 includes/admin/trait-media.php:1503
 #: includes/admin/trait-settings.php:337 includes/lifecycle.php:89
@@ -1192,7 +1192,7 @@ msgstr "诊断"
 
 #: includes/admin/class-admin-ui.php:2452 includes/admin/class-help.php:776
 #: includes/admin/screen.php:1807 includes/admin/screen.php:2064
-#: includes/admin/trait-cache.php:3076 includes/admin/trait-docs.php:107
+#: includes/admin/trait-cache.php:3086 includes/admin/trait-docs.php:107
 #: includes/admin/trait-performance.php:828
 msgid "Performance"
 msgstr "性能"
@@ -1207,8 +1207,8 @@ msgid "Speed"
 msgstr "速度"
 
 #: includes/admin/class-admin-ui.php:2459 includes/admin/screen.php:897
-#: includes/admin/trait-cache.php:2164 includes/admin/trait-cache.php:2305
-#: includes/admin/trait-cache.php:2703 includes/admin/trait-docs.php:281
+#: includes/admin/trait-cache.php:2167 includes/admin/trait-cache.php:2308
+#: includes/admin/trait-cache.php:2706 includes/admin/trait-docs.php:281
 msgid "Cache"
 msgstr "缓存"
 
@@ -1406,7 +1406,7 @@ msgstr "优秀"
 
 #: includes/admin/class-admin-ui.php:2906
 #: includes/admin/class-admin-ui.php:3018 includes/admin/screen.php:907
-#: includes/admin/trait-cache.php:2780 includes/admin/trait-performance.php:234
+#: includes/admin/trait-cache.php:2790 includes/admin/trait-performance.php:234
 #: includes/admin/trait-performance.php:2450
 #: includes/maintenance-report.php:105
 msgid "Good"
@@ -1454,7 +1454,7 @@ msgstr "优化健康评分：%d/100"
 msgid "Optimization health"
 msgstr "优化健康度"
 
-#: includes/admin/class-admin-ui.php:2946 includes/admin/trait-cache.php:2787
+#: includes/admin/class-admin-ui.php:2946 includes/admin/trait-cache.php:2797
 msgid "Server TTFB (avg)"
 msgstr "服务器 TTFB（平均）"
 
@@ -1998,7 +1998,7 @@ msgstr "往返缓存"
 msgid "reads your home page and the scripts of your site it loads, and lists what keeps the browser from restoring it instantly when the visitor goes back: a «Cache-Control: no-store» header, an «unload» listener or a WebSocket, each with the plugin or theme it comes from. Read-only: it changes nothing."
 msgstr "读取您的首页及其加载的本站脚本，列出阻止浏览器在访客返回时立即恢复页面的原因：«Cache-Control: no-store» 标头、«unload» 监听器或 WebSocket，并注明各自来自哪个插件或主题。只读：不做任何更改。"
 
-#: includes/admin/class-help.php:788 includes/admin/trait-cache.php:3076
+#: includes/admin/class-help.php:788 includes/admin/trait-cache.php:3086
 #: includes/admin/trait-docs.php:221 includes/admin/trait-performance.php:189
 msgid "Server"
 msgstr "服务器"
@@ -2067,14 +2067,14 @@ msgid "keeps the results of database queries in Redis, Memcached, APCu or a SQLi
 msgstr "将数据库查询结果保存在 Redis、Memcached、APCu 或 SQLite 文件中。启用后会写入 wp-content/object-cache.php。"
 
 #: includes/admin/class-help.php:836 includes/admin/network-settings-ui.php:52
-#: includes/admin/trait-cache.php:2200 includes/admin/trait-cache.php:2360
-#: includes/admin/trait-cache.php:2385 includes/admin/trait-docs.php:298
+#: includes/admin/trait-cache.php:2203 includes/admin/trait-cache.php:2363
+#: includes/admin/trait-cache.php:2388 includes/admin/trait-docs.php:298
 #: includes/admin/trait-docs.php:300 includes/compat/registry.php:67
 #: includes/importers/source-xspeed.php:140
 msgid "Page cache"
 msgstr "页面缓存"
 
-#: includes/admin/class-help.php:838 includes/admin/trait-cache.php:2472
+#: includes/admin/class-help.php:838 includes/admin/trait-cache.php:2475
 #: includes/admin/trait-docs.php:300
 #: includes/importers/source-perfmatters.php:235
 #: includes/importers/source-perfmatters.php:236
@@ -2092,11 +2092,11 @@ msgid "Serve straight from the web server"
 msgstr "直接由 Web 服务器提供"
 
 #: includes/admin/class-help.php:839
-msgid "adds rules to .htaccess, after a copy of it, so cached pages are served without starting PHP; on Nginx it gives the lines to paste into the server block instead. Once a day it checks that the cache folder does not hand out its config.php, and warns on the dashboard if it does: copy the Nginx lines again. OpenLiteSpeed does not apply the header rules it needs: there it stays off."
-msgstr "在备份 .htaccess 后向其中添加规则，使缓存页面无需启动 PHP 即可提供；在 Nginx 上则给出需要粘贴到 server 块中的配置行。每天检查一次缓存文件夹不会发送其 config.php，如有则在仪表盘中提示：请重新复制 Nginx 配置行。OpenLiteSpeed 不会应用所需的标头规则，因此在该服务器上保持关闭。"
+msgid "adds rules to .htaccess, after a copy of it, so cached pages are served without starting PHP; on Nginx it gives the lines to paste into the server block instead. Once a day it checks that the cache folder does not hand out its config.php, and warns on the dashboard if it does: copy the Nginx lines again. On OpenLiteSpeed it only works if the server applies the header rules of .htaccess: it is checked when you switch it on, and otherwise it stays off."
+msgstr "在备份 .htaccess 后向其中添加规则，使缓存页面无需启动 PHP 即可提供；在 Nginx 上则给出需要粘贴到 server 块中的配置行。每天检查一次缓存文件夹不会发送其 config.php，如有则在仪表盘中提示：请重新复制 Nginx 配置行。在 OpenLiteSpeed 上，仅当服务器应用 .htaccess 的标头规则时才有效：启用时会进行检查，否则保持关闭。"
 
-#: includes/admin/class-help.php:840 includes/admin/trait-cache.php:1800
-#: includes/admin/trait-cache.php:1828 includes/admin/trait-cache.php:2206
+#: includes/admin/class-help.php:840 includes/admin/trait-cache.php:1803
+#: includes/admin/trait-cache.php:1831 includes/admin/trait-cache.php:2209
 #: includes/admin/trait-docs.php:307 includes/admin/trait-docs.php:309
 msgid "Hit diagnostics"
 msgstr "命中诊断"
@@ -2105,7 +2105,7 @@ msgstr "命中诊断"
 msgid "why pages are served from the cache or not, by reason, with the header, domain or parameter behind it. New tracking parameters are ignored on their own; the rest are one click away."
 msgstr "页面为何从缓存提供或未从缓存提供，按原因列出，并给出背后的头部、域名或参数。新的跟踪参数会被自动忽略；其余的只需点击一下。"
 
-#: includes/admin/class-help.php:841 includes/admin/trait-cache.php:1648
+#: includes/admin/class-help.php:841 includes/admin/trait-cache.php:1651
 #: includes/admin/trait-docs.php:300
 msgid "Logged-in users"
 msgstr "已登录用户"
@@ -2114,7 +2114,7 @@ msgstr "已登录用户"
 msgid "one private copy per session for the roles you pick, never served to anyone else. It expires before its security tokens and is deleted on logout, a role or password change, or when the page changes. Not on multisite networks yet."
 msgstr "为你选择的角色按会话保存一份私有副本，绝不会提供给其他人。它在其安全令牌之前过期，并在注销、更改角色或密码、或页面变化时删除。暂不支持多站点网络。"
 
-#: includes/admin/class-help.php:843 includes/admin/trait-cache.php:2519
+#: includes/admin/class-help.php:843 includes/admin/trait-cache.php:2522
 #: includes/admin/trait-docs.php:300
 msgid "Custom exclusions"
 msgstr "自定义排除项"
@@ -2123,8 +2123,8 @@ msgstr "自定义排除项"
 msgid "paths, cookies and query parameters on top of the automatic rules, and a separate cache for mobile devices."
 msgstr "在自动规则之外排除的路径、Cookie 和查询参数，以及面向移动设备的单独缓存。"
 
-#: includes/admin/class-help.php:844 includes/admin/trait-cache.php:2202
-#: includes/admin/trait-cache.php:2932 includes/admin/trait-docs.php:338
+#: includes/admin/class-help.php:844 includes/admin/trait-cache.php:2205
+#: includes/admin/trait-cache.php:2942 includes/admin/trait-docs.php:338
 #: includes/admin/trait-docs.php:340 includes/admin/trait-performance.php:404
 msgid "Query deduplication"
 msgstr "查询去重"
@@ -2133,7 +2133,7 @@ msgstr "查询去重"
 msgid "writes wp-content/db.php, which answers identical read queries of the same request from memory. Any write clears it."
 msgstr "写入 wp-content/db.php，它会从内存中响应同一请求内相同的读取查询。任何写入都会清空它。"
 
-#: includes/admin/class-help.php:845 includes/admin/trait-cache.php:2203
+#: includes/admin/class-help.php:845 includes/admin/trait-cache.php:2206
 #: includes/admin/trait-docs.php:348
 msgid "Analytics"
 msgstr "分析"
@@ -2174,12 +2174,12 @@ msgstr "Cloudflare 上的 llms.txt"
 msgid "Cloudflare does not keep .txt files by default, so llms.txt reaches your server on every request. When the daily check sees it, this section shows the Cache Rule to add, and creates it if the token has Zone › Cache Rules › Edit."
 msgstr "Cloudflare 默认不缓存 .txt 文件，因此对 llms.txt 的每个请求都会到达你的服务器。每日检查发现这种情况时，本节会显示需要添加的 Cache Rule；如果令牌具有 Zone › Cache Rules › Edit 权限，还会直接创建它。"
 
-#: includes/admin/class-help.php:861 includes/admin/trait-cache.php:2201
-#: includes/admin/trait-cache.php:2645 includes/admin/trait-docs.php:315
+#: includes/admin/class-help.php:861 includes/admin/trait-cache.php:2204
+#: includes/admin/trait-cache.php:2648 includes/admin/trait-docs.php:315
 msgid "Browser & server"
 msgstr "浏览器与服务器"
 
-#: includes/admin/class-help.php:864 includes/admin/trait-cache.php:2656
+#: includes/admin/class-help.php:864 includes/admin/trait-cache.php:2659
 msgid "Caches in front of your site"
 msgstr "网站前面的缓存"
 
@@ -2187,13 +2187,17 @@ msgstr "网站前面的缓存"
 msgid "requests the home page twice as a visitor and reads the headers to see whether your host or a CDN keeps a copy. When it finds Varnish, it can purge it too, unless Proxy Cache Purge already does."
 msgstr "以访客身份请求首页两次并读取响应头，以判断你的主机或 CDN 是否保存了副本。发现 Varnish 时也可以清除它，除非 Proxy Cache Purge 已经在做。"
 
-#: includes/admin/class-help.php:865 includes/admin/trait-cache.php:2726
+#: includes/admin/class-help.php:865 includes/admin/trait-cache.php:2729
 msgid "Browser cache & compression"
 msgstr "浏览器缓存与压缩"
 
 #: includes/admin/class-help.php:865
 msgid "adds a block to .htaccess, after a copy of the file, so browsers keep your static files and the server compresses them. Not available on Nginx, and not added while another plugin handles it."
 msgstr "在备份文件后向 .htaccess 添加一段规则，让浏览器保留你的静态文件，并让服务器压缩它们。在 Nginx 上不可用，并且在其他插件处理此事时不会添加。"
+
+#: includes/admin/class-help.php:865 includes/admin/trait-docs.php:319
+msgid "On OpenLiteSpeed it depends on the server: when you switch it on, a file is requested to check it and, if the rules have no effect, they are taken out again and you are told."
+msgstr "在 OpenLiteSpeed 上取决于服务器：启用时会请求一个文件进行检查，如果规则不起作用，则会将其移除并通知您。"
 
 #: includes/admin/class-help.php:879 includes/admin/trait-docs.php:362
 #: includes/admin/trait-performance.php:109
@@ -2228,7 +2232,7 @@ msgstr "提供你自己的 CSS 和 JavaScript 的压缩副本；已压缩、外�
 #: includes/importers/source-xspeed.php:242
 #: includes/importers/source-xspeed.php:246
 #: includes/importers/source-xspeed.php:252
-#: includes/importers/source-xspeed.php:269 includes/pagespeed-monitor.php:978
+#: includes/importers/source-xspeed.php:269 includes/pagespeed-monitor.php:979
 msgid "Delay JavaScript"
 msgstr "延迟 JavaScript"
 
@@ -2243,7 +2247,7 @@ msgstr "在访客移动鼠标、点按、滚动或输入之前暂缓执行脚本
 #: includes/importers/source-autoptimize.php:147
 #: includes/importers/source-hummingbird.php:177
 #: includes/importers/source-speedycache.php:259
-#: includes/pagespeed-monitor.php:1002
+#: includes/pagespeed-monitor.php:1003
 msgid "Critical CSS"
 msgstr "关键 CSS"
 
@@ -2274,6 +2278,11 @@ msgstr "按 URL 加载插件"
 #: includes/admin/class-help.php:888
 msgid "stops a plugin from loading where it does nothing, or loads it only where it is needed. Only for visitors. Every rule is tested on real pages before it is saved, and every rule switches itself off if a visit ends in a fatal error. Saving writes a must-use plugin and clears the page cache."
 msgstr "阻止插件在不起作用的地方加载，或只在需要的地方加载它。仅对访客生效。每条规则在保存前都会在真实页面上测试，如果某次访问以致命错误结束，每条规则都会自动关闭。保存时会写入一个必用插件并清除页面缓存。"
+
+#: includes/admin/class-help.php:888 includes/admin/trait-docs.php:413
+#: includes/admin/trait-plugin-rules.php:149
+msgid "A plugin file that is missing for a moment, as in the middle of an update, does not switch them off; if it is still missing ten minutes later, it does."
+msgstr "如果插件的某个文件只是暂时缺失（例如正在更新时），规则不会关闭；如果十分钟后仍然缺失，规则就会关闭。"
 
 #: includes/admin/class-help.php:893 includes/admin/trait-docs.php:466
 #: includes/admin/trait-performance.php:61
@@ -3116,8 +3125,8 @@ msgid "Apply a preset"
 msgstr "应用预设"
 
 #: includes/admin/class-help.php:1288
-msgid "Safe, Blog, WooCommerce, Membership or Agency (maximum), with the one that suits your site marked as recommended. Applying it sets the cleanup tasks, front-end performance, core tweaks and Heartbeat, and turns on the object cache and query deduplication. The cleanup schedule is not changed."
-msgstr "安全、博客、WooCommerce、会员或代理机构（最高），适合你站点的那一个会被标为推荐。应用后会设置清理任务、前端性能、核心调整和 Heartbeat，并开启对象缓存和查询去重。清理计划不会改变。"
+msgid "Recommended, Safe, Blog, WooCommerce, Membership or Agency (maximum); the one that suits your site is marked as recommended for it. Applying it sets the cleanup tasks, front-end performance, core tweaks and Heartbeat, and turns on the object cache and query deduplication. Agency (maximum) also deletes the comments waiting for approval. The cleanup schedule is not changed."
+msgstr "推荐、安全、博客、WooCommerce、会员或代理机构（最大化）；适合您站点的那一个会被标为推荐。应用后会设置清理任务、前端性能、核心调整和 Heartbeat，并开启对象缓存和查询去重。代理机构（最大化）还会删除等待审核的评论。清理计划不会改变。"
 
 #: includes/admin/class-help.php:1292 includes/admin/trait-settings.php:1426
 msgid "Cleanup options"
@@ -3418,7 +3427,7 @@ msgstr "免费"
 
 #: includes/admin/class-network-dashboard.php:306
 #: includes/admin/class-network-dashboard.php:1675
-#: includes/admin/trait-cache.php:2707 includes/admin/trait-settings.php:30
+#: includes/admin/trait-cache.php:2710 includes/admin/trait-settings.php:30
 #: includes/admin/trait-settings.php:789 includes/importers/importer.php:554
 msgid "Never"
 msgstr "从不"
@@ -3718,8 +3727,8 @@ msgid "Alert when a site has more than this much autoloaded data (1024 KB = 1 MB
 msgstr "当某个网站的自动加载数据超过此数值时提醒（1024 KB = 1 MB 是常见上限）。设为 0 可禁用。"
 
 #: includes/admin/class-network-dashboard.php:1792
-#: includes/admin/trait-cache.php:2619 includes/admin/trait-cache.php:2687
-#: includes/admin/trait-cache.php:3078 includes/admin/trait-media.php:567
+#: includes/admin/trait-cache.php:2622 includes/admin/trait-cache.php:2690
+#: includes/admin/trait-cache.php:3088 includes/admin/trait-media.php:567
 #: includes/admin/trait-media.php:697 includes/admin/trait-performance.php:91
 #: includes/admin/trait-performance.php:544
 #: includes/admin/trait-performance.php:1084
@@ -3911,7 +3920,7 @@ msgid_plural "%s more did not fit in this run: select them and run the action ag
 msgstr[0] "还有 %s 张未能在本轮处理：请选中后再次运行该操作。"
 
 #: includes/admin/network-settings-ui.php:26 includes/compat/registry.php:69
-#: includes/pagespeed-monitor.php:979
+#: includes/pagespeed-monitor.php:980
 msgid "CSS and JavaScript minification"
 msgstr "CSS 和 JavaScript 压缩"
 
@@ -4216,7 +4225,7 @@ msgstr "对象缓存已关闭"
 msgid "Warming up"
 msgstr "预热中"
 
-#: includes/admin/screen.php:868 includes/admin/trait-cache.php:2911
+#: includes/admin/screen.php:868 includes/admin/trait-cache.php:2921
 msgid "Hit rate"
 msgstr "命中率"
 
@@ -5624,7 +5633,7 @@ msgstr "你域名的“概述”页面，右侧“API”下。"
 msgid "Enter the token again"
 msgstr "重新输入令牌"
 
-#: includes/admin/trait-cache.php:892 includes/admin/trait-cache.php:3040
+#: includes/admin/trait-cache.php:892 includes/admin/trait-cache.php:3050
 msgid "Saved — leave empty to keep it"
 msgstr "已保存——留空以保留"
 
@@ -5644,11 +5653,11 @@ msgstr "WPOptimizing 清空缓存时清除全部（清理之后以及通过“�
 msgid "Purge the affected pages when a post, page or comment changes"
 msgstr "文章、页面或评论变化时清除受影响的页面"
 
-#: includes/admin/trait-cache.php:908 includes/admin/trait-cache.php:2710
+#: includes/admin/trait-cache.php:908 includes/admin/trait-cache.php:2713
 msgid "everything"
 msgstr "全部"
 
-#: includes/admin/trait-cache.php:914 includes/admin/trait-cache.php:2703
+#: includes/admin/trait-cache.php:914 includes/admin/trait-cache.php:2706
 msgid "Last purge"
 msgstr "上次清除"
 
@@ -5704,7 +5713,7 @@ msgstr "Cloudflare 默认只缓存特定扩展名的文件，.txt 不在其中�
 msgid "Create the rule in Cloudflare"
 msgstr "在 Cloudflare 中创建规则"
 
-#: includes/admin/trait-cache.php:989 includes/admin/trait-cache.php:2691
+#: includes/admin/trait-cache.php:989 includes/admin/trait-cache.php:2694
 msgid "Check again"
 msgstr "再次检查"
 
@@ -5766,7 +5775,7 @@ msgstr "Cloudflare 默认不保存 HTML。此功能会在你的区域中添加�
 msgid "Visits from campaigns (utm_*, gclid, fbclid and the other parameters the page cache ignores) are served from the edge too: a Transform Rule takes those parameters off before Cloudflare looks for the page, only when they are the only ones. Analytics still sees them, because it reads the address in the browser. For this the token needs Zone › Transform Rules › Edit; without it, the edge works as before."
 msgstr "来自营销活动的访问（utm_*、gclid、fbclid 以及页面缓存忽略的其他参数）也会从边缘提供：一条 Transform Rule 会在 Cloudflare 查找页面之前去掉这些参数，但仅当查询中只有这些参数时。统计工具仍能看到它们，因为它读取的是浏览器中的地址。为此，令牌需要 Zone › Transform Rules › Edit 权限；没有该权限时，边缘缓存照常工作。"
 
-#: includes/admin/trait-cache.php:1077 includes/admin/trait-cache.php:2691
+#: includes/admin/trait-cache.php:1077 includes/admin/trait-cache.php:2694
 #: includes/admin/trait-media.php:604 includes/admin/trait-performance.php:679
 msgid "Check now"
 msgstr "立即检查"
@@ -5837,9 +5846,9 @@ msgid "Cloudflare refused to create the rule: %s. The token needs the Zone › C
 msgstr "Cloudflare 拒绝创建规则：%s。令牌需要 区域 › Cache Rules › 编辑 权限。"
 
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
-#: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1387
-#: includes/admin/trait-cache.php:1419 includes/admin/trait-cache.php:1460
-#: includes/admin/trait-cache.php:2060 includes/page-cache.php:3614
+#: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1389
+#: includes/admin/trait-cache.php:1422 includes/admin/trait-cache.php:1463
+#: includes/admin/trait-cache.php:2063 includes/page-cache.php:3614
 msgid "You do not have permission to manage the page cache."
 msgstr "您无权管理页面缓存。"
 
@@ -5847,7 +5856,7 @@ msgstr "您无权管理页面缓存。"
 msgid "Page cache enabled."
 msgstr "页面缓存已启用。"
 
-#: includes/admin/trait-cache.php:1218 includes/admin/trait-cache.php:2367
+#: includes/admin/trait-cache.php:1218 includes/admin/trait-cache.php:2370
 msgid "The page cache is not available on a multisite network."
 msgstr "多站点网络不提供页面缓存。"
 
@@ -5903,1189 +5912,1193 @@ msgstr "浏览器缓存与压缩已启用。"
 msgid "Browser cache and compression disabled."
 msgstr "浏览器缓存与压缩已停用。"
 
-#: includes/admin/trait-cache.php:1304
+#: includes/admin/trait-cache.php:1306
 msgid "Could not update .htaccess."
 msgstr "无法更新 .htaccess。"
 
 #. translators: %s: plugin name, e.g. WP Super Cache.
-#: includes/admin/trait-cache.php:1326
+#: includes/admin/trait-cache.php:1328
 #, php-format
 msgid "Rules from %s in .htaccess, which keep serving old pages before WordPress runs."
 msgstr "%s 在 .htaccess 中的规则，会在 WordPress 运行之前继续提供旧页面。"
 
 #. translators: %s: plugin name.
-#: includes/admin/trait-cache.php:1331
+#: includes/admin/trait-cache.php:1333
 #, php-format
 msgid "wp-content/advanced-cache.php from %s, which is no longer active but still loads on every visit."
 msgstr "来自 %s 的 wp-content/advanced-cache.php：该插件已停用，但每次访问仍会加载此文件。"
 
-#: includes/admin/trait-cache.php:1332
+#: includes/admin/trait-cache.php:1334
 msgid "wp-content/advanced-cache.php from a plugin that is no longer active, which still loads on every visit."
 msgstr "来自一个已停用插件的 wp-content/advanced-cache.php，每次访问仍会加载。"
 
-#: includes/admin/trait-cache.php:1335
+#: includes/admin/trait-cache.php:1337
 msgid "A second WP_CACHE line in wp-config.php, which makes PHP warn on every visit."
 msgstr "wp-config.php 中的第二行 WP_CACHE，会让 PHP 在每次访问时发出警告。"
 
-#: includes/admin/trait-cache.php:1337
+#: includes/admin/trait-cache.php:1339
 msgid "A page cache you no longer use left things behind"
 msgstr "你已不再使用的页面缓存留下了残留"
 
-#: includes/admin/trait-cache.php:1346
+#: includes/admin/trait-cache.php:1348
 msgid "Each file is copied to Backups before it is changed, so this can be undone."
 msgstr "每个文件在修改前都会复制到“备份”中，因此可以撤销。"
 
-#: includes/admin/trait-cache.php:1347
+#: includes/admin/trait-cache.php:1349
 msgid "Remove what was left behind"
 msgstr "清除残留"
 
-#: includes/admin/trait-cache.php:1360
+#: includes/admin/trait-cache.php:1362
 msgid "You do not have permission to change these files."
 msgstr "你没有修改这些文件的权限。"
 
-#: includes/admin/trait-cache.php:1365
+#: includes/admin/trait-cache.php:1367
 msgid "Removed what the old page cache left behind. The previous files are in Backups."
 msgstr "已清除旧页面缓存留下的残留。之前的文件保存在“备份”中。"
 
-#: includes/admin/trait-cache.php:1374
+#: includes/admin/trait-cache.php:1376
 msgid "Some of it could not be removed: the file is not writable or could not be backed up first, so it was left as it was."
 msgstr "有一部分无法清除：文件不可写，或无法事先备份，因此保持原样。"
 
-#: includes/admin/trait-cache.php:1394
+#: includes/admin/trait-cache.php:1397
 msgid "No cache found in front of the site."
 msgstr "网站前面没有发现缓存。"
 
 #. translators: %s: list of cache names.
-#: includes/admin/trait-cache.php:1397
+#: includes/admin/trait-cache.php:1400
 #, php-format
 msgid "Found in front of the site: %s."
 msgstr "网站前面有：%s。"
 
-#: includes/admin/trait-cache.php:1407 includes/admin/trait-cache.php:1446
-#: includes/admin/trait-cache.php:1560
+#: includes/admin/trait-cache.php:1410 includes/admin/trait-cache.php:1449
+#: includes/admin/trait-cache.php:1563
 msgid "Page cache settings saved."
 msgstr "页面缓存设置已保存。"
 
-#: includes/admin/trait-cache.php:1423
+#: includes/admin/trait-cache.php:1426
 msgid "The page cache needs an active Pro license."
 msgstr "页面缓存需要有效的 Pro 许可证。"
 
 #. translators: %s: number of pages.
-#: includes/admin/trait-cache.php:1431
+#: includes/admin/trait-cache.php:1434
 #, php-format
 msgid "%s page queued for preloading."
 msgid_plural "%s pages queued for preloading."
 msgstr[0] "已将 %s 个页面加入预加载队列。"
 
 #. translators: %s: list of the entries left out.
-#: includes/admin/trait-cache.php:1553
+#: includes/admin/trait-cache.php:1556
 #, php-format
 msgid "Page cache settings saved, except these addresses to purge too, which are not pages of this site: %s"
 msgstr "页面缓存设置已保存，但以下同时清除的地址除外，因为它们不是本站页面：%s"
 
-#: includes/admin/trait-cache.php:1586 includes/admin/trait-cache.php:2611
+#: includes/admin/trait-cache.php:1589 includes/admin/trait-cache.php:2614
 msgid "The page cache settings changed and the lines in the server's configuration no longer match them, so pages are served through PHP again. Replace them with these and tick the box below."
 msgstr "页面缓存设置已更改，服务器配置中的这些行已不再匹配，因此页面重新通过 PHP 提供。请用以下内容替换它们，然后勾选下面的复选框。"
 
-#: includes/admin/trait-cache.php:1604
+#: includes/admin/trait-cache.php:1607
 msgid "Too many sites of this network serve their pages without PHP: the shared .htaccess would grow too long. This site keeps being served through PHP, from the cache."
 msgstr "此网络中不经 PHP 提供页面的站点太多：共享的 .htaccess 会变得过长。本站点仍通过 PHP 从缓存提供。"
 
-#: includes/admin/trait-cache.php:1606
+#: includes/admin/trait-cache.php:1609
 msgid "On a multisite network this is only available with Apache or LiteSpeed. Pages keep being served through PHP, from the cache."
 msgstr "在多站点网络中，此功能仅适用于 Apache 或 LiteSpeed。页面仍通过 PHP 从缓存提供。"
 
-#: includes/admin/trait-cache.php:1608
+#: includes/admin/trait-cache.php:1611
 msgid "Could not write .htaccess. Check file permissions."
 msgstr "无法写入 .htaccess。请检查文件权限。"
 
-#: includes/admin/trait-cache.php:1624
+#: includes/admin/trait-cache.php:1627
 msgid "Pages keep being served through PHP, from the cache, as before."
 msgstr "页面仍像以前一样通过 PHP 从缓存提供。"
 
-#: includes/admin/trait-cache.php:1627
+#: includes/admin/trait-cache.php:1630
 msgid "The web server does not have the mod_headers module enabled, and it is needed to tell browsers not to keep the pages. In cPanel: Software › EasyApache 4 › Apache Modules › mod_headers. In Plesk: Tools & Settings › Apache Web Server › headers. Or ask your host: «Please enable the Apache module mod_headers for my site»."
 msgstr "Web 服务器未启用 mod_headers 模块，而告诉浏览器不要保存页面需要它。cPanel：Software › EasyApache 4 › Apache Modules › mod_headers。Plesk：工具与设置 › Apache Web 服务器 › headers。或请主机商：「请为我的网站启用 Apache 模块 mod_headers」。"
 
-#: includes/admin/trait-cache.php:1629
+#: includes/admin/trait-cache.php:1632
 msgid "This server is OpenLiteSpeed, which ignores the header rules of .htaccess, and they are needed to tell browsers not to keep the pages. There is no module to switch on. It works with LiteSpeed Enterprise, Apache and Nginx."
 msgstr "此服务器为 OpenLiteSpeed，它会忽略 .htaccess 中的标头规则，而这些规则用于告知浏览器不要保留页面。没有可启用的模块。该功能适用于 LiteSpeed Enterprise、Apache 和 Nginx。"
 
-#: includes/admin/trait-cache.php:1631
+#: includes/admin/trait-cache.php:1634
 msgid "The web server refuses to read the cache folder (wp-content/cache/wpopt-page): a rule in the server's configuration or a security plugin closes it. Ask your host to allow reading the .html files in that folder."
 msgstr "Web 服务器无法读取缓存文件夹（wp-content/cache/wpopt-page）：服务器配置中的规则或安全插件将其关闭。请主机商允许读取该文件夹中的 .html 文件。"
 
-#: includes/admin/trait-cache.php:1633
+#: includes/admin/trait-cache.php:1636
 msgid "The site could not reach itself to check the rules (a firewall, a security plugin or the hosting blocks it). Ask your host to allow the site to make requests to its own address."
 msgstr "网站无法访问自身来检查规则（被防火墙、安全插件或主机商阻止）。请主机商允许网站向自己的地址发送请求。"
 
-#: includes/admin/trait-cache.php:1635
+#: includes/admin/trait-cache.php:1638
 msgid "The web server is not applying the rules added to .htaccess (the hosting may not allow .htaccess overrides, or another rule answers first). Ask your host whether .htaccess rewrite rules are allowed for the site."
 msgstr "Web 服务器没有应用添加到 .htaccess 的规则（主机可能不允许使用 .htaccess，或其他规则先响应）。请询问主机商网站能否在 .htaccess 中使用重写规则。"
 
-#: includes/admin/trait-cache.php:1649
+#: includes/admin/trait-cache.php:1652
 msgid "Logged-in users always get pages rendered for them. Turn this on to keep a copy per session for the roles you pick, for sites where those users see the same page from one visit to the next (members, customers reading content). Each copy is private to its session, expires before the security tokens it carries, and is deleted when the user logs out, changes role or password, or the page changes. Carts, checkout, account pages and password-protected posts are still never cached."
 msgstr "已登录用户总是获得为其单独生成的页面。开启此项后，会为你选择的角色按会话保存一份副本，适用于这些用户每次访问都看到相同页面的网站（会员、阅读内容的客户）。每份副本仅属于其会话，在其携带的安全令牌之前过期，并在用户注销、更改角色或密码、或页面变化时删除。购物车、结账、账户页面和受密码保护的文章仍然永远不会被缓存。"
 
-#: includes/admin/trait-cache.php:1652
+#: includes/admin/trait-cache.php:1655
 msgid "Not available on a multisite network yet."
 msgstr "暂不支持多站点网络。"
 
-#: includes/admin/trait-cache.php:1655
+#: includes/admin/trait-cache.php:1658
 msgid "Cache pages for logged-in users of these roles"
 msgstr "为具有以下角色的已登录用户缓存页面"
 
-#: includes/admin/trait-cache.php:1658
+#: includes/admin/trait-cache.php:1661
 msgid "Roles"
 msgstr "角色"
 
-#: includes/admin/trait-cache.php:1658 includes/admin/trait-cache.php:1698
+#: includes/admin/trait-cache.php:1661 includes/admin/trait-cache.php:1701
 #: includes/admin/trait-settings.php:650
 msgid "None"
 msgstr "无"
 
 #. translators: %s: number of hours.
-#: includes/admin/trait-cache.php:1667
+#: includes/admin/trait-cache.php:1670
 #, php-format
 msgid "Each copy lives at most %s hour."
 msgid_plural "Each copy lives at most %s hours."
 msgstr[0] "每份副本最多保留 %s 小时。"
 
-#: includes/admin/trait-cache.php:1683
+#: includes/admin/trait-cache.php:1686
 msgid "Page types"
 msgstr "页面类型"
 
-#: includes/admin/trait-cache.php:1684
+#: includes/admin/trait-cache.php:1687
 msgid "Pages of the kinds ticked here are never cached. Saving empties the whole cache, so copies already stored stop being served at once."
 msgstr "此处勾选类型的页面永不缓存。保存时会清空整个缓存，已存储的副本会立即停止提供。"
 
-#: includes/admin/trait-cache.php:1687 includes/admin/trait-settings.php:2187
+#: includes/admin/trait-cache.php:1690 includes/admin/trait-settings.php:2187
 #: includes/scanners/css-critical.php:157
 #: includes/scanners/css-critical.php:190
 msgid "Front page"
 msgstr "首页"
 
-#: includes/admin/trait-cache.php:1688
+#: includes/admin/trait-cache.php:1691
 msgid "Posts page (the blog listing, when it is not the front page)"
 msgstr "文章页（博客列表，当它不是首页时）"
 
-#: includes/admin/trait-cache.php:1689
+#: includes/admin/trait-cache.php:1692
 msgid "Archives: categories, tags, authors, dates, custom taxonomies and content type listings"
 msgstr "归档：分类、标签、作者、日期、自定义分类法和内容类型列表"
 
-#: includes/admin/trait-cache.php:1690
+#: includes/admin/trait-cache.php:1693
 msgid "Second and later pages of any listing"
 msgstr "任何列表的第二页及之后的页面"
 
-#: includes/admin/trait-cache.php:1696
+#: includes/admin/trait-cache.php:1699
 msgid "Never cache single pages of these content types"
 msgstr "永不缓存这些内容类型的单个页面"
 
-#: includes/admin/trait-cache.php:1720
+#: includes/admin/trait-cache.php:1723
 msgid "Page lifetime"
 msgstr "页面有效期"
 
-#: includes/admin/trait-cache.php:1721
+#: includes/admin/trait-cache.php:1724
 msgid "How long a cached page is served before it is built again. Forms, «add to cart» and many buttons carry WordPress security tokens that stop working after 12 to 24 hours, so pages are never kept longer than 12 hours: older copies would show forms and buttons that fail. Saving empties the cache."
 msgstr "缓存页面在重新生成之前可提供多长时间。表单、“加入购物车”按钮和许多其他按钮都带有 WordPress 安全令牌，这些令牌会在 12 到 24 小时后失效，因此页面的保留时间绝不超过 12 小时：更旧的副本会显示无法使用的表单和按钮。保存时会清空缓存。"
 
-#: includes/admin/trait-cache.php:1725 includes/importers/importer.php:704
+#: includes/admin/trait-cache.php:1728 includes/importers/importer.php:704
 msgid "Rebuild cached pages after"
 msgstr "缓存页面重新生成间隔"
 
 #. translators: %d: number of hours.
-#: includes/admin/trait-cache.php:1729 includes/importers/importer.php:532
+#: includes/admin/trait-cache.php:1732 includes/importers/importer.php:532
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
 msgstr[0] "%d 小时"
 
 #. translators: %s: hours (may have decimals).
-#: includes/admin/trait-cache.php:1742
+#: includes/admin/trait-cache.php:1745
 #, php-format
 msgid "WordPress security tokens on this site are only guaranteed for %s hours, less than pages are kept: forms and buttons on older pages may fail. Choose a shorter lifetime."
 msgstr "此站点的 WordPress 安全令牌只能保证 %s 小时有效，短于页面的保留时间：较旧页面上的表单和按钮可能失效。请选择更短的有效期。"
 
 #. translators: 1: filter name, 2: lifetime in hours (may have decimals), or 0 for never.
-#: includes/admin/trait-cache.php:1751
+#: includes/admin/trait-cache.php:1754
 #, php-format
 msgid "Code on this site changes it through the %1$s filter: pages are kept for %2$s hours (0 means they never expire)."
 msgstr "本站有代码通过 %1$s 过滤器修改了此值：页面保留 %2$s 小时（0 表示永不过期）。"
 
-#: includes/admin/trait-cache.php:1760
+#: includes/admin/trait-cache.php:1763
 msgid "Compression"
 msgstr "压缩"
 
-#: includes/admin/trait-cache.php:1761
+#: includes/admin/trait-cache.php:1764
 msgid "A compressed copy of each page is stored next to the normal one and sent to every browser that accepts it: smaller pages, sent faster, at no cost per visit. Turn it off only if the server already compresses pages on its own and something looks wrong."
 msgstr "每个页面的普通副本旁会另存一份压缩副本，并发送给所有支持它的浏览器：页面更小、传输更快，且每次访问都没有额外开销。只有当服务器本身已压缩页面且出现异常时，才关闭此项。"
 
-#: includes/admin/trait-cache.php:1763 includes/importers/importer.php:705
+#: includes/admin/trait-cache.php:1766 includes/importers/importer.php:705
 msgid "Store compressed copies (gzip)"
 msgstr "存储压缩副本（gzip）"
 
-#: includes/admin/trait-cache.php:1769
+#: includes/admin/trait-cache.php:1772
 msgid "Also store Brotli copies (about 10–15% smaller than gzip)"
 msgstr "同时保存 Brotli 副本（比 gzip 小约 10–15%）"
 
-#: includes/admin/trait-cache.php:1769
+#: includes/admin/trait-cache.php:1772
 msgid "Sent to browsers that accept Brotli. Serving them without PHP on Nginx needs its brotli module."
 msgstr "发送给支持 Brotli 的浏览器。在 Nginx 上不经 PHP 提供这些副本需要其 brotli 模块。"
 
-#: includes/admin/trait-cache.php:1774
+#: includes/admin/trait-cache.php:1777
 msgid "Preload hints (experimental)"
 msgstr "预加载提示（实验性）"
 
-#: includes/admin/trait-cache.php:1775
+#: includes/admin/trait-cache.php:1778
 msgid "Each cached page is stored with up to three preload hints: its main image and up to two stylesheets from its head, so the browser can start downloading them before it reads the page. Cloudflare can turn them into 103 Early Hints if you switch Early Hints on there; other servers just send them with the page. Pages the web server sends without PHP go without them."
 msgstr "每个缓存页面在保存时最多附带三个预加载提示：其主图片，以及头部中最多两个样式表，这样浏览器可以在读取页面之前就开始下载它们。如果你在 Cloudflare 中开启 Early Hints，它可以将这些提示转换为 103 Early Hints；其他服务器只是随页面一起发送。Web 服务器不经 PHP 发送的页面不带这些提示。"
 
-#: includes/admin/trait-cache.php:1777
+#: includes/admin/trait-cache.php:1780
 msgid "Send preload hints for the main image and stylesheets of cached pages"
 msgstr "为缓存页面的主图片和样式表发送预加载提示"
 
-#: includes/admin/trait-cache.php:1780
+#: includes/admin/trait-cache.php:1783
 msgid "Purge also these pages"
 msgstr "同时清除这些页面"
 
-#: includes/admin/trait-cache.php:1781
+#: includes/admin/trait-cache.php:1784
 msgid "Pages purged every time any page is purged, for example a page that lists the latest posts or products in a way WPOptimizing cannot see. They go to Cloudflare, Varnish and the hosting's cache too, also with the page cache off. One per line: a path or a full address of this site."
 msgstr "每次清除任何页面时都会一并清除的页面，例如以 WPOptimizing 无法察觉的方式列出最新文章或产品的页面。即使页面缓存已关闭，它们也会在 Cloudflare、Varnish 和主机缓存中被清除。每行一个：本站的路径或完整地址。"
 
-#: includes/admin/trait-cache.php:1784 includes/importers/importer.php:706
+#: includes/admin/trait-cache.php:1787 includes/importers/importer.php:706
 msgid "Purge also these URLs every time any page is purged"
 msgstr "每次清除任何页面时同时清除这些 URL"
 
-#: includes/admin/trait-cache.php:1785
+#: includes/admin/trait-cache.php:1788
 msgid "e.g. /latest-news/"
 msgstr "例如 /latest-news/"
 
-#: includes/admin/trait-cache.php:1801
+#: includes/admin/trait-cache.php:1804
 msgid "Counts how each request was answered and, when a page was not served from the cache, why. Off by default: while it is on, every request PHP handles adds one byte to a counter file."
 msgstr "统计每个请求是如何响应的；当页面未从缓存提供时，记录原因。默认关闭：开启期间，PHP 处理的每个请求都会向计数文件写入一个字节。"
 
-#: includes/admin/trait-cache.php:1803
+#: includes/admin/trait-cache.php:1806
 msgid "Count cache hits and the reasons for misses"
 msgstr "统计缓存命中及未命中的原因"
 
-#: includes/admin/trait-cache.php:1813
+#: includes/admin/trait-cache.php:1816
 msgid "See the diagnostics"
 msgstr "查看诊断"
 
-#: includes/admin/trait-cache.php:1829
+#: includes/admin/trait-cache.php:1832
 msgid "How each request was answered and, when a page was not served from the cache, why. WPOptimizing fixes on its own what is safe to fix and tells you about the rest."
 msgstr "每个请求是如何响应的；当页面不是从缓存提供时，原因是什么。WPOptimizing 会自行修复可以安全修复的问题，并告诉你其余的问题。"
 
-#: includes/admin/trait-cache.php:1844
+#: includes/admin/trait-cache.php:1847
 msgid "The hit diagnostics are off. Turn them on in the page cache settings and come back after some visits."
 msgstr "命中诊断已关闭。请在页面缓存设置中开启，并在有一些访问后再回来查看。"
 
-#: includes/admin/trait-cache.php:1844 includes/admin/trait-cache.php:2048
+#: includes/admin/trait-cache.php:1847 includes/admin/trait-cache.php:2051
 msgid "Page cache settings"
 msgstr "页面缓存设置"
 
-#: includes/admin/trait-cache.php:1851
+#: includes/admin/trait-cache.php:1854
 msgid "No requests counted yet."
 msgstr "尚未统计到任何请求。"
 
-#: includes/admin/trait-cache.php:1857
+#: includes/admin/trait-cache.php:1860
 msgid "Hit rate, last 24 hours"
 msgstr "命中率（过去 24 小时）"
 
-#: includes/admin/trait-cache.php:1858
+#: includes/admin/trait-cache.php:1861
 msgid "Hit rate, last 7 days"
 msgstr "命中率（过去 7 天）"
 
 #. translators: %s: number of requests.
-#: includes/admin/trait-cache.php:1866
+#: includes/admin/trait-cache.php:1869
 #, php-format
 msgid "%s request"
 msgid_plural "%s requests"
 msgstr[0] "%s 个请求"
 
-#: includes/admin/trait-cache.php:1870
+#: includes/admin/trait-cache.php:1873
 msgid "Hits seen by PHP: pages the web server sends without PHP and pages served by a CDN never reach these counters, so the real share of hits is higher. The share is hits, stale copies and 304 answers over the requests a page cache can answer: the preload's own visits, logged-in users, the admin, files that are not pages and methods other than GET are counted apart."
 msgstr "PHP 统计到的命中：Web 服务器不经 PHP 直接发送的页面以及由 CDN 提供的页面永远不会进入这些计数器，因此实际命中比例更高。该比例为命中、过期副本和 304 响应占页面缓存能够应答的请求的比例：预加载自身的访问、已登录用户、后台、非页面文件以及 GET 以外的方法单独计数。"
 
-#: includes/admin/trait-cache.php:1882
+#: includes/admin/trait-cache.php:1885
 msgid "What WPOptimizing found"
 msgstr "WPOptimizing 发现的问题"
 
-#: includes/admin/trait-cache.php:1884
+#: includes/admin/trait-cache.php:1887
 msgid "Nothing to change: no reason that keeps pages out of the cache stands out."
 msgstr "无需更改：没有哪个让页面无法缓存的原因特别突出。"
 
-#: includes/admin/trait-cache.php:1894
+#: includes/admin/trait-cache.php:1897
 msgid "Changed by WPOptimizing"
 msgstr "WPOptimizing 所做的更改"
 
 #. translators: 1: date and time, 2: query parameter name.
-#: includes/admin/trait-cache.php:1902
+#: includes/admin/trait-cache.php:1905
 #, php-format
 msgid "%1$s: ignored the tracking parameter «%2$s». To undo it, take it out of the ignored parameters in the page cache settings."
 msgstr "%1$s：已忽略跟踪参数“%2$s”。如需撤销，请在页面缓存设置的忽略参数中将其删除。"
 
-#: includes/admin/trait-cache.php:1912
+#: includes/admin/trait-cache.php:1915
 msgid "Requests by outcome"
 msgstr "按结果统计的请求"
 
-#: includes/admin/trait-cache.php:1921
+#: includes/admin/trait-cache.php:1924
 msgid "Outcome"
 msgstr "结果"
 
-#: includes/admin/trait-cache.php:1921
+#: includes/admin/trait-cache.php:1924
 msgid "Last 24 hours"
 msgstr "过去 24 小时"
 
-#: includes/admin/trait-cache.php:1921
+#: includes/admin/trait-cache.php:1924
 msgid "Last 7 days"
 msgstr "过去 7 天"
 
-#: includes/admin/trait-cache.php:1936
+#: includes/admin/trait-cache.php:1939
 msgid "Samples by reason"
 msgstr "按原因的样本"
 
-#: includes/admin/trait-cache.php:1937
+#: includes/admin/trait-cache.php:1940
 msgid "Estimated from one request in every 20, so small numbers are rough. Only the path is recorded, never the query string; a parameter or a cookie by its name, never its value."
 msgstr "按每 20 个请求取 1 个估算，因此较小的数字只是大概。只记录路径，从不记录查询字符串；参数或 Cookie 只记录名称，从不记录值。"
 
 #. translators: 1: outcome, 2: estimated number of requests.
-#: includes/admin/trait-cache.php:1952
+#: includes/admin/trait-cache.php:1955
 #, php-format
 msgid "%1$s (about %2$s)"
 msgstr "%1$s（约 %2$s）"
 
-#: includes/admin/trait-cache.php:1958
+#: includes/admin/trait-cache.php:1961
 msgid "Cause"
 msgstr "原因"
 
-#: includes/admin/trait-cache.php:1959
+#: includes/admin/trait-cache.php:1962
 msgid "Path"
 msgstr "路径"
 
-#: includes/admin/trait-cache.php:1965
+#: includes/admin/trait-cache.php:1968
 msgid "Estimated requests"
 msgstr "估算请求数"
 
 #. translators: 1: query parameter name, 2: estimated number of requests.
-#: includes/admin/trait-cache.php:1993
+#: includes/admin/trait-cache.php:1996
 #, php-format
 msgid "The tracking parameter «%1$s» kept about %2$s requests out of the cache. WPOptimizing will ignore it at its next housekeeping, so links that carry it get the cached page."
 msgstr "跟踪参数“%1$s”使约 %2$s 个请求未能使用缓存。WPOptimizing 将在下次维护时忽略它，带有它的链接将获得缓存页面。"
 
 #. translators: 1: query parameter name, 2: estimated number of requests.
-#: includes/admin/trait-cache.php:1997
+#: includes/admin/trait-cache.php:2000
 #, php-format
 msgid "About %2$s requests carried the parameter «%1$s», which is not cached. If the page looks the same with and without it, ignore it; if it changes the page (a filter or a sort order), cache one copy per value."
 msgstr "约 %2$s 个请求带有参数“%1$s”，该参数不会被缓存。如果有无此参数页面都一样，请忽略它；如果它会改变页面（筛选或排序），请为每个值保存一份副本。"
 
-#: includes/admin/trait-cache.php:2002
+#: includes/admin/trait-cache.php:2005
 msgid "Ignore it"
 msgstr "忽略"
 
-#: includes/admin/trait-cache.php:2003
+#: includes/admin/trait-cache.php:2006
 msgid "Cache one copy per value"
 msgstr "每个值一份副本"
 
 #. translators: 1: host name, 2: estimated number of requests, 3: filter name.
-#: includes/admin/trait-cache.php:2009
+#: includes/admin/trait-cache.php:2012
 #, php-format
 msgid "About %2$s requests came for «%1$s», a name this site does not answer to as its own, and they were not cached. If that domain shows this site, add it with the filter %3$s."
 msgstr "约 %2$s 个请求访问的是“%1$s”，本站不将此名称视为自己的域名，因此未被缓存。如果该域名显示的是本站，请使用过滤器 %3$s 添加它。"
 
 #. translators: %s: estimated number of requests.
-#: includes/admin/trait-cache.php:2016
+#: includes/admin/trait-cache.php:2019
 #, php-format
 msgid "About %s requests came for the server's address instead of the site's name, usually bots trying it. Nothing to do."
 msgstr "约 %s 个请求访问的是服务器地址而不是网站名称，通常是机器人在尝试。无需处理。"
 
 #. translators: 1: Cache-Control header value, 2: estimated number of pages, 3: most frequent path.
-#: includes/admin/trait-cache.php:2021
+#: includes/admin/trait-cache.php:2024
 #, php-format
 msgid "About %2$s pages were not cached because they answer «Cache-Control: %1$s», which forbids shared caches. It usually comes from a plugin that starts a session on every page. The most frequent: %3$s"
 msgstr "约 %2$s 个页面未被缓存，因为它们返回“Cache-Control: %1$s”，禁止共享缓存。这通常来自在每个页面上开启会话的插件。最常见的：%3$s"
 
 #. translators: 1: cookie names, 2: estimated number of pages, 3: most frequent path.
-#: includes/admin/trait-cache.php:2031
+#: includes/admin/trait-cache.php:2034
 #, php-format
 msgid "About %2$s pages were not cached because they hand the visitor the cookie %1$s, and a page that does cannot be shared. The most frequent: %3$s"
 msgstr "约 %2$s 个页面未被缓存，因为它们向访客发送 Cookie %1$s，这样的页面无法共享。最常见的：%3$s"
 
 #. translators: 1: HTTP status code, 2: estimated number of pages.
-#: includes/admin/trait-cache.php:2039
+#: includes/admin/trait-cache.php:2042
 #, php-format
 msgid "About %2$s pages answered with error %1$s. An error is never cached, so every visitor waits for it again: look at the server's error log."
 msgstr "约 %2$s 个页面返回错误 %1$s。错误永远不会被缓存，因此每位访客都要再次等待：请查看服务器的错误日志。"
 
 #. translators: 1: preload visits, 2: visitors' requests.
-#: includes/admin/trait-cache.php:2044
+#: includes/admin/trait-cache.php:2047
 #, php-format
 msgid "The preload made %1$s visits in 7 days, more than twice the %2$s requests from visitors. A longer page lifetime or fewer preloaded pages would save the server that work."
 msgstr "预加载在 7 天内进行了 %1$s 次访问，超过访客请求数 %2$s 的两倍。延长页面有效期或减少预加载页面可以为服务器省下这些工作。"
 
 #. translators: %s: query parameter name.
-#: includes/admin/trait-cache.php:2069
+#: includes/admin/trait-cache.php:2072
 #, php-format
 msgid "The parameter «%s» is now ignored by the page cache."
 msgstr "页面缓存现在会忽略参数“%s”。"
 
 #. translators: %s: query parameter name.
-#: includes/admin/trait-cache.php:2069
+#: includes/admin/trait-cache.php:2072
 #, php-format
 msgid "The page cache now keeps one copy per value of «%s»."
 msgstr "页面缓存现在会为“%s”的每个值保存一份副本。"
 
-#: includes/admin/trait-cache.php:2075
+#: includes/admin/trait-cache.php:2078
 msgid "Nothing changed."
 msgstr "没有任何更改。"
 
-#: includes/admin/trait-cache.php:2087
+#: includes/admin/trait-cache.php:2090
 msgid "Served from the cache (HIT)"
 msgstr "从缓存提供（HIT）"
 
-#: includes/admin/trait-cache.php:2088
+#: includes/admin/trait-cache.php:2091
 msgid "Served an expired copy while it was rebuilt (STALE)"
 msgstr "重建期间提供了过期副本（STALE）"
 
-#: includes/admin/trait-cache.php:2089
+#: includes/admin/trait-cache.php:2092
 msgid "Browser copy still valid (304)"
 msgstr "浏览器副本仍然有效（304）"
 
-#: includes/admin/trait-cache.php:2090
+#: includes/admin/trait-cache.php:2093
 msgid "Rendered and stored (MISS)"
 msgstr "已生成并保存（MISS）"
 
-#: includes/admin/trait-cache.php:2091
+#: includes/admin/trait-cache.php:2094
 msgid "HEAD request with no copy yet"
 msgstr "HEAD 请求，尚无副本"
 
-#: includes/admin/trait-cache.php:2092
+#: includes/admin/trait-cache.php:2095
 msgid "Preload visits (not part of the share)"
 msgstr "预加载访问（不计入比例）"
 
-#: includes/admin/trait-cache.php:2093
+#: includes/admin/trait-cache.php:2096
 msgid "Not cached: method other than GET or HEAD"
 msgstr "未缓存：GET 或 HEAD 以外的方法"
 
-#: includes/admin/trait-cache.php:2094
+#: includes/admin/trait-cache.php:2097
 msgid "Not cached: logged-in user"
 msgstr "未缓存：已登录用户"
 
-#: includes/admin/trait-cache.php:2095
+#: includes/admin/trait-cache.php:2098
 msgid "Not cached: cookie that prevents caching (cart, password, commenter or your own list)"
 msgstr "未缓存：阻止缓存的 Cookie（购物车、密码、评论者或你自己的列表）"
 
-#: includes/admin/trait-cache.php:2096
+#: includes/admin/trait-cache.php:2099
 msgid "Not cached: excluded browser or bot"
 msgstr "未缓存：已排除的浏览器或机器人"
 
-#: includes/admin/trait-cache.php:2097
+#: includes/admin/trait-cache.php:2100
 msgid "Not cached: dynamic file (wp-cron.php, admin-ajax.php, sitemaps…)"
 msgstr "未缓存：动态文件（wp-cron.php、admin-ajax.php、站点地图…）"
 
-#: includes/admin/trait-cache.php:2098
+#: includes/admin/trait-cache.php:2101
 msgid "Not cached: excluded URL (feeds, REST API or your own list)"
 msgstr "未缓存：已排除的 URL（订阅源、REST API 或你自己的列表）"
 
-#: includes/admin/trait-cache.php:2099
+#: includes/admin/trait-cache.php:2102
 msgid "Not cached: query string not allowed"
 msgstr "未缓存：不允许的查询参数"
 
-#: includes/admin/trait-cache.php:2100
+#: includes/admin/trait-cache.php:2103
 msgid "Not cached: tracking parameters in the URL (the clean copy is still served)"
 msgstr "未缓存：URL 中包含跟踪参数（仍提供干净副本）"
 
-#: includes/admin/trait-cache.php:2101
+#: includes/admin/trait-cache.php:2104
 msgid "Not cached: host name this site does not answer to"
 msgstr "未缓存：本站点不响应的主机名"
 
-#: includes/admin/trait-cache.php:2102
+#: includes/admin/trait-cache.php:2105
 msgid "Not cached: currency or country cookie with an unknown value"
 msgstr "未缓存：值未知的货币或国家 Cookie"
 
-#: includes/admin/trait-cache.php:2103
+#: includes/admin/trait-cache.php:2106
 msgid "Not cached: the page was sent in pieces before it ended"
 msgstr "未缓存：页面在结束前已分段发送"
 
-#: includes/admin/trait-cache.php:2104
+#: includes/admin/trait-cache.php:2107
 msgid "Not cached: admin screen"
 msgstr "未缓存：后台页面"
 
-#: includes/admin/trait-cache.php:2105
+#: includes/admin/trait-cache.php:2108
 msgid "Not cached: page not found"
 msgstr "未缓存：页面未找到"
 
-#: includes/admin/trait-cache.php:2106
+#: includes/admin/trait-cache.php:2109
 msgid "Not cached: search results"
 msgstr "未缓存：搜索结果"
 
-#: includes/admin/trait-cache.php:2107
+#: includes/admin/trait-cache.php:2110
 msgid "Not cached: feed"
 msgstr "未缓存：订阅源"
 
-#: includes/admin/trait-cache.php:2108
+#: includes/admin/trait-cache.php:2111
 msgid "Not cached: the page asked not to be cached (DONOTCACHEPAGE)"
 msgstr "未缓存：页面要求不缓存（DONOTCACHEPAGE）"
 
-#: includes/admin/trait-cache.php:2109
+#: includes/admin/trait-cache.php:2112
 msgid "Not cached: excluded page"
 msgstr "未缓存：已排除的页面"
 
-#: includes/admin/trait-cache.php:2110
+#: includes/admin/trait-cache.php:2113
 msgid "Not cached: excluded page type"
 msgstr "未缓存：已排除的页面类型"
 
-#: includes/admin/trait-cache.php:2111
+#: includes/admin/trait-cache.php:2114
 msgid "Not cached: the response sets a cookie"
 msgstr "未缓存：响应设置了 Cookie"
 
-#: includes/admin/trait-cache.php:2112
+#: includes/admin/trait-cache.php:2115
 msgid "Not cached: the response forbids shared caches (private or no-store)"
 msgstr "未缓存：响应禁止共享缓存（private 或 no-store）"
 
-#: includes/admin/trait-cache.php:2113
+#: includes/admin/trait-cache.php:2116
 msgid "Not cached: HTTP status other than 200"
 msgstr "未缓存：HTTP 状态码不是 200"
 
-#: includes/admin/trait-cache.php:2114
+#: includes/admin/trait-cache.php:2117
 msgid "Not cached: not a complete HTML page"
 msgstr "未缓存：不是完整的 HTML 页面"
 
-#: includes/admin/trait-cache.php:2115
+#: includes/admin/trait-cache.php:2118
 msgid "Not cached: the settings changed while the page was rendered"
 msgstr "未缓存：页面生成期间设置发生了变化"
 
-#: includes/admin/trait-cache.php:2116
+#: includes/admin/trait-cache.php:2119
 msgid "Not cached: the page was cut short (the visitor left, the time limit or a fatal error)"
 msgstr "未缓存：页面中途中断（访客离开、超时或致命错误）"
 
-#: includes/admin/trait-cache.php:2117
+#: includes/admin/trait-cache.php:2120
 msgid "Not cached: the page was purged while it was rendered"
 msgstr "未缓存：页面在生成过程中被清除"
 
-#: includes/admin/trait-cache.php:2118
+#: includes/admin/trait-cache.php:2121
 msgid "Not cached: too many currency copies of the same URL"
 msgstr "未缓存：同一 URL 的货币副本过多"
 
-#: includes/admin/trait-cache.php:2119
+#: includes/admin/trait-cache.php:2122
 msgid "Not cached: other reason"
 msgstr "未缓存：其他原因"
 
-#: includes/admin/trait-cache.php:2162
+#: includes/admin/trait-cache.php:2165
 msgid "Speed up the admin and the front end with a persistent object cache and per-request query deduplication — safe, reversible and free. Full-page HTML caching is available too, but it is opt-in and off by default, so nothing ever serves a stale page unless you turn it on."
 msgstr "通过持久化对象缓存和每次请求的查询去重来加速后台和前台——安全、可撤销且免费。也提供整页 HTML 缓存，但需手动开启、默认关闭，因此除非您启用，否则绝不会提供过期页面。"
 
-#: includes/admin/trait-cache.php:2193
+#: includes/admin/trait-cache.php:2196
 msgid "This site is served through Cloudflare, which keeps its own copy of your pages and files. Connect it so WPOptimizing purges it along with the other caches."
 msgstr "本站通过 Cloudflare 提供服务，它会保留您页面和文件的副本。连接它，让 WPOptimizing 与其他缓存一起清除它。"
 
-#: includes/admin/trait-cache.php:2194
+#: includes/admin/trait-cache.php:2197
 msgid "Set up Cloudflare"
 msgstr "设置 Cloudflare"
 
-#: includes/admin/trait-cache.php:2220
+#: includes/admin/trait-cache.php:2223
 msgid "A persistent object cache stores the results of expensive database queries in memory (or on disk). It uses your server cache (Redis or Memcached) when available, APCu if you choose it, and a self-contained SQLite store otherwise."
 msgstr "持久对象缓存将开销较大的数据库查询结果存储在内存（或磁盘）中。可用时使用你服务器的缓存（Redis 或 Memcached），选择后可使用 APCu，否则使用自包含的 SQLite 存储。"
 
-#: includes/admin/trait-cache.php:2232 includes/admin/trait-cache.php:2395
-#: includes/admin/trait-cache.php:2731
+#: includes/admin/trait-cache.php:2235 includes/admin/trait-cache.php:2398
+#: includes/admin/trait-cache.php:2738
 msgctxt "state of a cache"
 msgid "Active"
 msgstr "已启用"
 
-#: includes/admin/trait-cache.php:2235 includes/admin/trait-cache.php:2398
-#: includes/admin/trait-cache.php:2732
+#: includes/admin/trait-cache.php:2238 includes/admin/trait-cache.php:2401
+#: includes/admin/trait-cache.php:2739
 msgid "Not active"
 msgstr "未启用"
 
-#: includes/admin/trait-cache.php:2241
+#: includes/admin/trait-cache.php:2244
 msgid "Active backend"
 msgstr "活动后端"
 
-#: includes/admin/trait-cache.php:2262
+#: includes/admin/trait-cache.php:2265
 msgid "Available backends"
 msgstr "可用后端"
 
-#: includes/admin/trait-cache.php:2275
+#: includes/admin/trait-cache.php:2278
 msgid "Hits / misses (this request)"
 msgstr "命中 / 未命中（本次请求）"
 
 #. translators: 1: hit count, 2: miss count, 3: hit ratio percentage.
-#: includes/admin/trait-cache.php:2279
+#: includes/admin/trait-cache.php:2282
 #, php-format
 msgid "%1$s hits · %2$s misses · %3$d%% hit rate"
 msgstr "%1$s 次命中 · %2$s 次未命中 · 命中率 %3$d%%"
 
-#: includes/admin/trait-cache.php:2299
+#: includes/admin/trait-cache.php:2302
 msgid "WPOptimizing detects your host or plugin page cache and purges it automatically after a cleanup (and from the toolbar “Clear all caches”), so visitors never see stale content. Its own page cache, in this tab, is optional and does not run alongside another one."
 msgstr "WPOptimizing 会检测你的主机或插件的页面缓存，并在清理后（以及通过工具栏的“清除所有缓存”按钮）自动清除，使访客永远不会看到过期内容。它自带的页面缓存位于此标签页，为可选功能，且不会与其他页面缓存同时运行。"
 
-#: includes/admin/trait-cache.php:2301
+#: includes/admin/trait-cache.php:2304
 msgid "Detected page caches"
 msgstr "检测到的页面缓存"
 
-#: includes/admin/trait-cache.php:2305
+#: includes/admin/trait-cache.php:2308
 msgid "Integration"
 msgstr "集成"
 
-#: includes/admin/trait-cache.php:2308
+#: includes/admin/trait-cache.php:2311
 msgid "Auto-purges on changes"
 msgstr "更改时自动清除"
 
-#: includes/admin/trait-cache.php:2309
+#: includes/admin/trait-cache.php:2312
 msgid "Purged after cleanup and from the toolbar"
 msgstr "清理后及从工具栏清除"
 
-#: includes/admin/trait-cache.php:2319
+#: includes/admin/trait-cache.php:2322
 msgid "A newer version of the object cache drop-in is available. Update to get the latest fixes and backends."
 msgstr "对象缓存 drop-in 有更新版本可用。请更新以获取最新修复和后端。"
 
-#: includes/admin/trait-cache.php:2334
+#: includes/admin/trait-cache.php:2337
 msgid "Only a network administrator can enable or disable the object cache on this multisite network."
 msgstr "在此多站点网络中，只有网络管理员才能启用或禁用对象缓存。"
 
-#: includes/admin/trait-cache.php:2338 includes/admin/trait-cache.php:2951
+#: includes/admin/trait-cache.php:2341 includes/admin/trait-cache.php:2961
 msgid "Update drop-in"
 msgstr "更新 drop-in"
 
-#: includes/admin/trait-cache.php:2341
+#: includes/admin/trait-cache.php:2344
 msgid "Disable object cache"
 msgstr "禁用对象缓存"
 
-#: includes/admin/trait-cache.php:2343 includes/admin/trait-cache.php:2349
+#: includes/admin/trait-cache.php:2346 includes/admin/trait-cache.php:2352
 msgid "Clear cache now"
 msgstr "立即清空缓存"
 
-#: includes/admin/trait-cache.php:2345
+#: includes/admin/trait-cache.php:2348
 msgid "Enable object cache"
 msgstr "启用对象缓存"
 
-#: includes/admin/trait-cache.php:2361
+#: includes/admin/trait-cache.php:2364
 msgid "A page cache serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress."
 msgstr "页面缓存会向匿名访客提供每个页面的静态 HTML 副本，因此大多数请求根本不会启动 WordPress。"
 
-#: includes/admin/trait-cache.php:2369
+#: includes/admin/trait-cache.php:2372
 msgid "On a multisite network the page cache is part of Pro and needs an active license."
 msgstr "在多站点网络中，页面缓存属于 Pro，需要有效的许可证。"
 
-#: includes/admin/trait-cache.php:2386
+#: includes/admin/trait-cache.php:2389
 msgid "Serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress — the single biggest speed win. Opt-in and off by default: logged-in users, carts, checkout, admin, feeds and any dynamic request are never cached, and the cache is purged automatically whenever content changes."
 msgstr "向匿名访客提供每个页面的静态 HTML 副本，因此大多数请求根本不会启动 WordPress——这是最大的速度提升。默认关闭、需手动开启：已登录用户、购物车、结账、后台、订阅源以及任何动态请求都不会被缓存，且内容变更时缓存会自动清除。"
 
 #. translators: %s: cache files and folders.
-#: includes/admin/trait-cache.php:2399
+#: includes/admin/trait-cache.php:2402
 #, php-format
 msgid "The web server cannot write to %s: no page is stored there until they belong to its user again."
 msgstr "Web 服务器无法写入 %s：在它们重新归其用户所有之前，那里不会存储任何页面。"
 
-#: includes/admin/trait-cache.php:2402
+#: includes/admin/trait-cache.php:2405
 msgid "WP_CACHE constant"
 msgstr "WP_CACHE 常量"
 
-#: includes/admin/trait-cache.php:2403
+#: includes/admin/trait-cache.php:2406
 msgid "Defined"
 msgstr "已定义"
 
-#: includes/admin/trait-cache.php:2403
+#: includes/admin/trait-cache.php:2406
 msgid "Not defined"
 msgstr "未定义"
 
 #. translators: %s: detected page-cache plugin names.
-#: includes/admin/trait-cache.php:2414
+#: includes/admin/trait-cache.php:2417
 #, php-format
 msgid "Another page cache is active: %s. Disable it before enabling ours to avoid two caches fighting over the same page."
 msgstr "另一个页面缓存正在运行：%s。请先停用它再启用我们的，以免两个缓存争夺同一页面。"
 
-#: includes/admin/trait-cache.php:2430
+#: includes/admin/trait-cache.php:2433
 msgid "Only a network administrator can manage the page cache on this multisite network."
 msgstr "在此多站点网络中，只有网络管理员才能管理页面缓存。"
 
-#: includes/admin/trait-cache.php:2432
+#: includes/admin/trait-cache.php:2435
 msgid "Disable page cache"
 msgstr "停用页面缓存"
 
-#: includes/admin/trait-cache.php:2434
+#: includes/admin/trait-cache.php:2437
 msgid "Clear page cache now"
 msgstr "立即清除页面缓存"
 
-#: includes/admin/trait-cache.php:2436
+#: includes/admin/trait-cache.php:2439
 msgid "Enable page cache"
 msgstr "启用页面缓存"
 
-#: includes/admin/trait-cache.php:2464
+#: includes/admin/trait-cache.php:2467
 msgid "WP-Cron is running late: a scheduled task has been waiting for more than 10 minutes. WP-Cron depends on visits that reach WordPress, and most visits are now answered from the cache. Set a system cron that calls wp-cron.php every minute."
 msgstr "WP-Cron 已延迟：有一个计划任务已等待超过 10 分钟。WP-Cron 依赖于到达 WordPress 的访问，而现在大多数访问都由缓存响应。请设置一个每分钟调用 wp-cron.php 的系统 cron。"
 
-#: includes/admin/trait-cache.php:2473
+#: includes/admin/trait-cache.php:2476
 msgid "Rebuilds the cached pages in the background after they are cleared, so the next visitor gets the fast copy instead of waiting for WordPress. It visits a few pages at a time and waits while the server is busy."
 msgstr "在缓存被清除后于后台重建页面，让下一位访客直接获得快速副本，而不必等待 WordPress。每次只访问少量页面，服务器繁忙时会等待。"
 
-#: includes/admin/trait-cache.php:2476
+#: includes/admin/trait-cache.php:2479
 msgid "Pages waiting"
 msgstr "等待中的页面"
 
-#: includes/admin/trait-cache.php:2480
+#: includes/admin/trait-cache.php:2483
 msgid "Last run"
 msgstr "上次运行"
 
 #. translators: 1: date and time, 2: number of pages.
-#: includes/admin/trait-cache.php:2484
+#: includes/admin/trait-cache.php:2487
 #, php-format
 msgid "%1$s (%2$s page)"
 msgid_plural "%1$s (%2$s pages)"
 msgstr[0] "%1$s（%2$s 个页面）"
 
-#: includes/admin/trait-cache.php:2493
+#: includes/admin/trait-cache.php:2496
 msgid "Pages found in the sitemap"
 msgstr "站点地图中找到的页面"
 
-#: includes/admin/trait-cache.php:2496
+#: includes/admin/trait-cache.php:2499
 msgid "Pages that could not be preloaded"
 msgstr "无法预加载的页面"
 
 #. translators: 1: page address, 2: HTTP status code (0 when there was no answer).
-#: includes/admin/trait-cache.php:2499
+#: includes/admin/trait-cache.php:2502
 #, php-format
 msgid "%1$s (HTTP %2$s)"
 msgstr "%1$s（HTTP %2$s）"
 
-#: includes/admin/trait-cache.php:2505 includes/importers/importer.php:707
+#: includes/admin/trait-cache.php:2508 includes/importers/importer.php:707
 msgid "Rebuild pages automatically after they are cleared"
 msgstr "清除后自动重建页面"
 
-#: includes/admin/trait-cache.php:2507
+#: includes/admin/trait-cache.php:2510
 msgid "Preload now"
 msgstr "立即预加载"
 
-#: includes/admin/trait-cache.php:2510
+#: includes/admin/trait-cache.php:2513
 msgid "Also preload the pages listed in the site's sitemap"
 msgstr "同时预加载站点地图中列出的页面"
 
-#: includes/admin/trait-cache.php:2520
+#: includes/admin/trait-cache.php:2523
 msgid "Extra rules on top of the automatic ones (which can never be removed). One entry per line."
 msgstr "在自动规则（永不可移除）之外的额外规则。每行一条。"
 
-#: includes/admin/trait-cache.php:2523 includes/importers/importer.php:708
+#: includes/admin/trait-cache.php:2526 includes/importers/importer.php:708
 msgid "Never cache these URL paths"
 msgstr "绝不缓存这些 URL 路径"
 
-#: includes/admin/trait-cache.php:2523
+#: includes/admin/trait-cache.php:2526
 msgid "e.g. /my-dynamic-page/"
 msgstr "例如 /my-dynamic-page/"
 
-#: includes/admin/trait-cache.php:2524 includes/importers/importer.php:709
+#: includes/admin/trait-cache.php:2527 includes/importers/importer.php:709
 msgid "Never cache when these cookies are present"
 msgstr "存在这些 Cookie 时绝不缓存"
 
-#: includes/admin/trait-cache.php:2524
+#: includes/admin/trait-cache.php:2527
 msgid "cookie name fragment, e.g. my_membership_"
 msgstr "Cookie 名称片段，例如 my_membership_"
 
-#: includes/admin/trait-cache.php:2525 includes/importers/importer.php:710
+#: includes/admin/trait-cache.php:2528 includes/importers/importer.php:710
 msgid "Still cache with these query parameters"
 msgstr "带有这些查询参数时仍然缓存"
 
-#: includes/admin/trait-cache.php:2525
+#: includes/admin/trait-cache.php:2528
 msgid "parameter name, e.g. currency"
 msgstr "参数名称，例如 currency"
 
-#: includes/admin/trait-cache.php:2526 includes/importers/importer.php:711
+#: includes/admin/trait-cache.php:2529 includes/importers/importer.php:711
 msgid "Also ignore these tracking parameters (the page is cached as if they were not there)"
 msgstr "同时忽略这些跟踪参数（缓存页面时视同不存在）"
 
-#: includes/admin/trait-cache.php:2526
+#: includes/admin/trait-cache.php:2529
 msgid "parameter name, e.g. ref"
 msgstr "参数名，例如 ref"
 
-#: includes/admin/trait-cache.php:2527 includes/importers/importer.php:712
+#: includes/admin/trait-cache.php:2530 includes/importers/importer.php:712
 msgid "Never cache for these browsers or bots"
 msgstr "永不为这些浏览器或机器人缓存"
 
-#: includes/admin/trait-cache.php:2527
+#: includes/admin/trait-cache.php:2530
 msgid "part of the user agent, e.g. Lighthouse"
 msgstr "用户代理的一部分，例如 Lighthouse"
 
-#: includes/admin/trait-cache.php:2533
+#: includes/admin/trait-cache.php:2536
 msgid "Also cache these text files generated by WordPress (only kept when the answer is text or XML and the same for everybody)"
 msgstr "同时缓存这些由 WordPress 生成的文本文件（仅当响应为文本或 XML 且对所有人相同时才保存）"
 
-#: includes/admin/trait-cache.php:2533
+#: includes/admin/trait-cache.php:2536
 msgid "file name from the site's address, * for any characters, e.g. ai.txt"
 msgstr "从站点地址起的文件名，* 代表任意字符，例如 ai.txt"
 
-#: includes/admin/trait-cache.php:2534
+#: includes/admin/trait-cache.php:2537
 msgid "Also cache these REST API routes, for visitors who are not logged in (only routes whose answer is the same for everybody)"
 msgstr "也为未登录的访客缓存这些 REST API 路由（仅限对所有人返回相同结果的路由）"
 
-#: includes/admin/trait-cache.php:2534
+#: includes/admin/trait-cache.php:2537
 msgid "route after /wp-json/, e.g. my-plugin/v1/settings"
 msgstr "/wp-json/ 之后的路由，例如 my-plugin/v1/settings"
 
-#: includes/admin/trait-cache.php:2548
+#: includes/admin/trait-cache.php:2551
 msgid "Also cache llms.txt, robots.txt, the XML sitemaps and Markdown copies generated by WordPress or a plugin (only kept when the answer is text or XML and the same for everybody, and purged with any content change)"
 msgstr "同时缓存由 WordPress 或插件生成的 llms.txt、robots.txt、XML 站点地图和 Markdown 副本（仅当响应为文本或 XML 且对所有人相同时才保存，任何内容变更时都会清除）"
 
-#: includes/admin/trait-cache.php:2553
+#: includes/admin/trait-cache.php:2556
 msgid "Mobile devices"
 msgstr "移动设备"
 
-#: includes/admin/trait-cache.php:2554
+#: includes/admin/trait-cache.php:2557
 msgid "Turn this on only if your theme shows phones a different page, for example another menu or fewer sections. Pages are then cached twice, once for phones and once for computers."
 msgstr "仅当你的主题在手机上显示不同的页面（例如不同的菜单或更少的区块）时才启用。页面将被缓存两次：一次用于手机，一次用于电脑。"
 
-#: includes/admin/trait-cache.php:2556 includes/importers/importer.php:713
+#: includes/admin/trait-cache.php:2559 includes/importers/importer.php:713
 msgid "Separate cache for mobile devices"
 msgstr "为移动设备单独缓存"
 
-#: includes/admin/trait-cache.php:2568
+#: includes/admin/trait-cache.php:2571
 msgid "HTML minification"
 msgstr "HTML 压缩"
 
-#: includes/admin/trait-cache.php:2569
+#: includes/admin/trait-cache.php:2572
 msgid "Removes ordinary HTML comments, spaces at the end of lines and repeated empty lines from the cached copy. The spaces between tags, attributes, scripts, styles and preformatted text are never touched, and the page is stored as it was if anything looks unusual."
 msgstr "从缓存副本中删除普通 HTML 注释、行尾空格和重复的空行。标签之间的空格、属性、脚本、样式和预格式化文本从不改动；如有任何异常，页面将按原样存储。"
 
-#: includes/admin/trait-cache.php:2571 includes/importers/importer.php:714
+#: includes/admin/trait-cache.php:2574 includes/importers/importer.php:714
 msgid "Minify the HTML of cached pages"
 msgstr "压缩缓存页面的 HTML"
 
-#: includes/admin/trait-cache.php:2573
+#: includes/admin/trait-cache.php:2576
 msgid "Keep HTML comments containing"
 msgstr "保留包含以下内容的 HTML 注释"
 
-#: includes/admin/trait-cache.php:2574
+#: includes/admin/trait-cache.php:2577
 msgid "part of the comment, e.g. ko foreach"
 msgstr "注释的一部分，例如 ko foreach"
 
-#: includes/admin/trait-cache.php:2576
+#: includes/admin/trait-cache.php:2579
 msgid "Conditional comments, comments starting with <code>&lt;!--!</code> and anything between <code>&lt;!--noptimize--&gt;</code> and <code>&lt;!--/noptimize--&gt;</code> are always kept. One entry per line."
 msgstr "条件注释、以 <code>&lt;!--!</code> 开头的注释，以及 <code>&lt;!--noptimize--&gt;</code> 与 <code>&lt;!--/noptimize--&gt;</code> 之间的所有内容始终保留。每行一项。"
 
-#: includes/admin/trait-cache.php:2581
+#: includes/admin/trait-cache.php:2584
 msgid "Serve without PHP"
 msgstr "不经 PHP 直接提供"
 
-#: includes/admin/trait-cache.php:2582
+#: includes/admin/trait-cache.php:2585
 msgid "The web server answers from the cached file directly, without starting PHP: faster pages and far more visitors at once on the same server. Only pages that need nothing else from PHP are served this way (no currency or query string; security headers sent from PHP go with them when every page sends the same; phones get their own copy when it is on); the rest keep going through PHP as now."
 msgstr "Web 服务器直接用缓存文件响应，无需启动 PHP：页面更快，同一台服务器能同时承载更多访客。只有不再需要 PHP 做其他处理的页面才以这种方式提供（不涉及货币或地址参数；当所有页面发送相同的安全标头时，PHP 发送的安全标头会随页面一起发送；开启后手机有自己的副本）；其余页面仍像现在一样通过 PHP 提供。"
 
-#: includes/admin/trait-cache.php:2591
+#: includes/admin/trait-cache.php:2594
 msgid "On a multisite network this is only available with Apache or LiteSpeed. Pages are served through PHP, from the cache."
 msgstr "在多站点网络中，此功能仅适用于 Apache 或 LiteSpeed。页面通过 PHP 从缓存提供。"
 
-#: includes/admin/trait-cache.php:2596
+#: includes/admin/trait-cache.php:2599
 msgid "On: the web server serves this site's cached pages. Only a network administrator can switch it off, because the rules are in the .htaccess shared by every site of the network."
 msgstr "已开启：Web 服务器直接提供本站点的缓存页面。只有网络管理员可以关闭，因为规则位于网络中所有站点共享的 .htaccess 中。"
 
-#: includes/admin/trait-cache.php:2597
+#: includes/admin/trait-cache.php:2600
 msgid "Off. Only a network administrator can switch it on, because the rules go into the .htaccess shared by every site of the network."
 msgstr "已关闭。只有网络管理员可以开启，因为规则会写入网络中所有站点共享的 .htaccess。"
 
-#: includes/admin/trait-cache.php:2600
+#: includes/admin/trait-cache.php:2603
 msgid "Serve cached pages straight from the web server (adds rules to .htaccess, backed up first)"
 msgstr "直接由 Web 服务器提供缓存页面（向 .htaccess 添加规则，事先备份）"
 
-#: includes/admin/trait-cache.php:2602
+#: includes/admin/trait-cache.php:2605
 msgid "The .htaccess is shared by every site of the network: each site that switches this on gets its own block of rules, for its own address and with its own exclusions."
 msgstr "网络中所有站点共享同一个 .htaccess：每个开启此功能的站点都有自己的规则块，针对自己的地址并使用自己的排除项。"
 
-#: includes/admin/trait-cache.php:2609
+#: includes/admin/trait-cache.php:2612
 msgid "This server does not read .htaccess (it is probably Nginx), so WordPress cannot add the rules itself. Whoever manages the server can add these lines to the site's configuration:"
 msgstr "此服务器不读取 .htaccess（可能是 Nginx），因此 WordPress 无法自行添加规则。服务器管理员可以将以下几行添加到站点配置中："
 
-#: includes/admin/trait-cache.php:2614
+#: includes/admin/trait-cache.php:2617
 msgid "These lines are in the server's configuration: serve cached pages straight from the web server"
 msgstr "这些行已加入服务器配置：直接由 Web 服务器提供缓存页面"
 
-#: includes/admin/trait-cache.php:2631
+#: includes/admin/trait-cache.php:2634
 msgid "Preloading, serving pages without PHP, Brotli copies, HTML minification, hit diagnostics, caching text files and REST routes, and page caching at Cloudflare's edge are not included in this plugin."
 msgstr "预加载、不经 PHP 提供页面、Brotli 副本、HTML 压缩、命中诊断、缓存文本文件和 REST 路由，以及在 Cloudflare 边缘缓存页面，均不包含在此插件中。"
 
-#: includes/admin/trait-cache.php:2633
+#: includes/admin/trait-cache.php:2636
 msgid "Pro adds preloading, serving pages without PHP, Brotli copies, HTML minification, hit diagnostics, caching text files and REST routes, and page caching at Cloudflare's edge."
 msgstr "Pro 增加了预加载、不经 PHP 提供页面、Brotli 副本、HTML 压缩、命中诊断、缓存文本文件和 REST 路由，以及在 Cloudflare 边缘缓存页面。"
 
-#: includes/admin/trait-cache.php:2646
+#: includes/admin/trait-cache.php:2649
 msgid "The caches outside WordPress: the ones your host or CDN keeps in front of the site, and the copies of your files that visitors’ browsers keep."
 msgstr "WordPress 之外的缓存：你的主机或 CDN 在网站前面保存的缓存，以及访客浏览器保存的你的文件副本。"
 
-#: includes/admin/trait-cache.php:2657
+#: includes/admin/trait-cache.php:2660
 msgid "Your host or CDN may keep its own copy of each page, which a WordPress plugin cannot see from the inside. This asks for your home page as a visitor and reads what each layer says about itself."
 msgstr "你的主机或 CDN 可能会保存每个页面的自有副本，WordPress 插件从内部看不到它。此检查以访客身份请求你的首页，并读取每一层对自身的说明。"
 
-#: includes/admin/trait-cache.php:2662
+#: includes/admin/trait-cache.php:2665
 msgid "No cache in front of the site: every visit reaches your server."
 msgstr "网站前面没有缓存：每次访问都会到达你的服务器。"
 
-#: includes/admin/trait-cache.php:2665
+#: includes/admin/trait-cache.php:2668
 msgid "Present"
 msgstr "存在"
 
-#: includes/admin/trait-cache.php:2665
+#: includes/admin/trait-cache.php:2668
 msgid "Serving from its cache"
 msgstr "正在从其缓存提供"
 
-#: includes/admin/trait-cache.php:2665
+#: includes/admin/trait-cache.php:2668
 msgid "Present, not serving this page from cache"
 msgstr "存在，但此页面未从缓存提供"
 
 #. translators: %s: human time difference.
-#: includes/admin/trait-cache.php:2672
+#: includes/admin/trait-cache.php:2675
 #, php-format
 msgid "Checked %s ago."
 msgstr "%s前检查。"
 
-#: includes/admin/trait-cache.php:2683
+#: includes/admin/trait-cache.php:2686
 msgid "Varnish is purged by Proxy Cache Purge, so WPOptimizing leaves it to it."
 msgstr "Varnish 由 Proxy Cache Purge 清除，因此 WPOptimizing 交由它处理。"
 
-#: includes/admin/trait-cache.php:2685
+#: includes/admin/trait-cache.php:2688
 msgid "Purge Varnish when content changes and when all caches are flushed"
 msgstr "内容变化及清空所有缓存时清除 Varnish"
 
-#: includes/admin/trait-cache.php:2686
+#: includes/admin/trait-cache.php:2689
 msgid "Sends PURGE requests for the pages a change makes stale. Varnish only accepts them when its configuration allows PURGE from this server, which hosts that run Varnish usually set up."
 msgstr "为因更改而过期的页面发送 PURGE 请求。只有当 Varnish 配置允许来自此服务器的 PURGE 时才会接受，使用 Varnish 的主机通常已设置好。"
 
-#: includes/admin/trait-cache.php:2699
+#: includes/admin/trait-cache.php:2702
 msgid "Hosting cache"
 msgstr "主机缓存"
 
-#: includes/admin/trait-cache.php:2700
+#: includes/admin/trait-cache.php:2703
 msgid "WPOptimizing purges your host’s page cache when content changes and when the whole site does (theme, menus, updates, “Clear all caches”), even with its own page cache off. Hosts that can only empty everything are emptied only for site-wide changes."
 msgstr "当内容变化以及整个站点变化（主题、菜单、更新、“清空所有缓存”）时，即使自身的页面缓存已关闭，WPOptimizing 也会清除你的主机页面缓存。只能全部清空的主机仅在整站变化时清空。"
 
 #. translators: %d: number of URLs.
-#: includes/admin/trait-cache.php:2712
+#: includes/admin/trait-cache.php:2715
 #, php-format
 msgid "%d page"
 msgid_plural "%d pages"
 msgstr[0] "%d 个页面"
 
-#: includes/admin/trait-cache.php:2727
+#: includes/admin/trait-cache.php:2730
 msgid "Tells returning visitors’ browsers to reuse your CSS, JS, images and fonts instead of re-downloading them, and serves everything GZIP/Brotli-compressed. Adds a managed, reversible block to .htaccess (Apache/LiteSpeed)."
 msgstr "告诉回访者的浏览器重复使用您的 CSS、JS、图片和字体，而不是重新下载，并以 GZIP/Brotli 压缩方式提供所有内容。会在 .htaccess 中添加一个受管理、可撤销的规则块（Apache/LiteSpeed）。"
 
-#: includes/admin/trait-cache.php:2737
+#: includes/admin/trait-cache.php:2735
+msgid "Present, but the server does not apply it"
+msgstr "已存在，但服务器未应用"
+
+#: includes/admin/trait-cache.php:2747
 msgid "Your server does not use .htaccess (e.g. Nginx). Add equivalent expires and gzip rules to your server config instead."
 msgstr "您的服务器不使用 .htaccess（例如 Nginx）。请改在服务器配置中添加等效的 expires 和 gzip 规则。"
 
-#: includes/admin/trait-cache.php:2746
+#: includes/admin/trait-cache.php:2756
 msgid "Disable browser cache"
 msgstr "停用浏览器缓存"
 
-#: includes/admin/trait-cache.php:2748
+#: includes/admin/trait-cache.php:2758
 msgid "Enable browser cache & compression"
 msgstr "启用浏览器缓存与压缩"
 
-#: includes/admin/trait-cache.php:2764 includes/admin/trait-docs.php:346
+#: includes/admin/trait-cache.php:2774 includes/admin/trait-docs.php:346
 msgid "Cache analytics"
 msgstr "缓存分析"
 
-#: includes/admin/trait-cache.php:2765
+#: includes/admin/trait-cache.php:2775
 msgid "Hit/miss ratio, query metrics and the most-duplicated queries, aggregated per day over the last 30 days."
 msgstr "命中/未命中率、查询指标以及重复最多的查询，按天聚合，涵盖最近 30 天。"
 
-#: includes/admin/trait-cache.php:2772
+#: includes/admin/trait-cache.php:2782
 msgid "No analytics yet — figures appear after some traffic flows through the cache."
 msgstr "暂无分析数据——在一些流量经过缓存后才会出现数字。"
 
-#: includes/admin/trait-cache.php:2775
+#: includes/admin/trait-cache.php:2785
 msgid "Overall hit rate"
 msgstr "总体命中率"
 
-#: includes/admin/trait-cache.php:2781 includes/admin/trait-performance.php:235
+#: includes/admin/trait-cache.php:2791 includes/admin/trait-performance.php:235
 #: includes/admin/trait-performance.php:2451
 msgid "Improvable"
 msgstr "可改善"
 
-#: includes/admin/trait-cache.php:2782 includes/admin/trait-performance.php:236
+#: includes/admin/trait-cache.php:2792 includes/admin/trait-performance.php:236
 #: includes/admin/trait-performance.php:2452
 msgid "High"
 msgstr "高"
 
-#: includes/admin/trait-cache.php:2789 includes/admin/trait-performance.php:243
+#: includes/admin/trait-cache.php:2799 includes/admin/trait-performance.php:243
 msgid "Time WordPress takes to start sending the page — the server share of TTFB (not the visitor network)."
 msgstr "WordPress 开始发送页面所需的时间——TTFB 中服务器的部分（不含访客网络）。"
 
-#: includes/admin/trait-cache.php:2790
+#: includes/admin/trait-cache.php:2800
 msgid "Open the Performance report"
 msgstr "打开性能报告"
 
-#: includes/admin/trait-cache.php:2818
+#: includes/admin/trait-cache.php:2828
 msgid "Requests sampled"
 msgstr "采样的请求"
 
-#: includes/admin/trait-cache.php:2821
+#: includes/admin/trait-cache.php:2831
 msgid "Total hits / misses"
 msgstr "总命中 / 未命中"
 
-#: includes/admin/trait-cache.php:2827
+#: includes/admin/trait-cache.php:2837
 msgid "Duplicate queries avoided"
 msgstr "已避免的重复查询"
 
 #. translators: 1: duplicate queries avoided, 2: total read queries.
-#: includes/admin/trait-cache.php:2831
+#: includes/admin/trait-cache.php:2841
 #, php-format
 msgid "%1$s of %2$s read queries"
 msgstr "%2$s 条读取查询中的 %1$s 条"
 
-#: includes/admin/trait-cache.php:2846
+#: includes/admin/trait-cache.php:2856
 msgid "Read queries by type"
 msgstr "按类型统计的读取查询"
 
-#: includes/admin/trait-cache.php:2853
+#: includes/admin/trait-cache.php:2863
 msgid "Slow queries (>50 ms)"
 msgstr "慢查询（>50 毫秒）"
 
-#: includes/admin/trait-cache.php:2860
+#: includes/admin/trait-cache.php:2870
 msgid "Total query time"
 msgstr "查询总时间"
 
 #. translators: %s: total seconds spent running queries.
-#: includes/admin/trait-cache.php:2864
+#: includes/admin/trait-cache.php:2874
 #, php-format
 msgid "%s s"
 msgstr "%s 秒"
 
-#: includes/admin/trait-cache.php:2874
+#: includes/admin/trait-cache.php:2884
 msgid "Duplicate queries by source"
 msgstr "按来源统计的重复查询"
 
-#: includes/admin/trait-cache.php:2876 includes/admin/trait-cache.php:2970
+#: includes/admin/trait-cache.php:2886 includes/admin/trait-cache.php:2980
 msgid "Source"
 msgstr "来源"
 
-#: includes/admin/trait-cache.php:2907
+#: includes/admin/trait-cache.php:2917
 msgid "Per-day trend"
 msgstr "每日趋势"
 
-#: includes/admin/trait-cache.php:2918
+#: includes/admin/trait-cache.php:2928
 msgid "Requests"
 msgstr "请求"
 
-#: includes/admin/trait-cache.php:2933
+#: includes/admin/trait-cache.php:2943
 msgid "Installs a db.php drop-in that returns the cached result of identical read queries within the same request (admin and front end), so the same query never hits MySQL twice. Any write clears it immediately, so results are never stale."
 msgstr "安装一个 db.php drop-in，在同一次请求内（后台和前台）返回相同读取查询的缓存结果，使同一查询不会两次访问 MySQL。任何写入都会立即清除它，因此结果绝不会过期。"
 
-#: includes/admin/trait-cache.php:2947
+#: includes/admin/trait-cache.php:2957
 msgid "Only a network administrator can manage this on a multisite network."
 msgstr "在多站点网络中，只有网络管理员才能管理此项。"
 
-#: includes/admin/trait-cache.php:2949
+#: includes/admin/trait-cache.php:2959
 msgid "Query deduplication is active."
 msgstr "查询去重已启用。"
 
-#: includes/admin/trait-cache.php:2954
+#: includes/admin/trait-cache.php:2964
 msgid "Disable query deduplication"
 msgstr "禁用查询去重"
 
-#: includes/admin/trait-cache.php:2956
+#: includes/admin/trait-cache.php:2966
 msgid "Enable query deduplication"
 msgstr "启用查询去重"
 
-#: includes/admin/trait-cache.php:2963
+#: includes/admin/trait-cache.php:2973
 msgid "Most duplicated queries"
 msgstr "重复最多的查询"
 
-#: includes/admin/trait-cache.php:2964
+#: includes/admin/trait-cache.php:2974
 msgid "“Times” is the highest number of times a single page load repeated the exact same read (deduplication collapses them to one hit on MySQL). It is a rolling peak recorded over time, not a fixed window. “Source” is the plugin, theme or WordPress core that fired the query."
 msgstr "“次数”是单次页面加载重复同一读取的最高次数（去重将其合并为对 MySQL 的一次访问）。这是随时间记录的峰值，并非固定时间窗口。“来源”是发起该查询的插件、主题或 WordPress 核心。"
 
-#: includes/admin/trait-cache.php:2968
+#: includes/admin/trait-cache.php:2978
 msgid "Times"
 msgstr "次"
 
-#: includes/admin/trait-cache.php:2969
+#: includes/admin/trait-cache.php:2979
 msgid "Query"
 msgstr "查询"
 
-#: includes/admin/trait-cache.php:2991 includes/admin/trait-docs.php:354
+#: includes/admin/trait-cache.php:3001 includes/admin/trait-docs.php:354
 msgid "Cache settings"
 msgstr "缓存设置"
 
-#: includes/admin/trait-cache.php:2992
+#: includes/admin/trait-cache.php:3002
 msgid "Choose the cache backend (and the Redis/Memcached connection), plus safe admin-side optimizations."
 msgstr "选择缓存后端（以及 Redis/Memcached 连接）以及安全的后台优化。"
 
-#: includes/admin/trait-cache.php:3002 includes/importers/importer.php:640
+#: includes/admin/trait-cache.php:3012 includes/importers/importer.php:640
 msgid "Backend"
 msgstr "后端"
 
-#: includes/admin/trait-cache.php:3002
+#: includes/admin/trait-cache.php:3012
 msgid "Auto picks the fastest available backend: Redis, then Memcached, then SQLite. APCu is only used when chosen here, and never from WP-CLI or a system cron, which cannot see its memory."
 msgstr "“自动”会选择可用的最快后端：Redis，其次 Memcached，最后 SQLite。只有在此处选择时才会使用 APCu，并且绝不会在 WP-CLI 或系统 cron 中使用，因为它们看不到其内存。"
 
-#: includes/admin/trait-cache.php:3005
+#: includes/admin/trait-cache.php:3015
 msgid "Auto (recommended)"
 msgstr "自动（推荐）"
 
-#: includes/admin/trait-cache.php:3019
+#: includes/admin/trait-cache.php:3029
 msgid "not available"
 msgstr "不可用"
 
-#: includes/admin/trait-cache.php:3028 includes/importers/importer.php:641
+#: includes/admin/trait-cache.php:3038 includes/importers/importer.php:641
 #: includes/importers/importer.php:642
 msgid "Redis host / port"
 msgstr "Redis 主机 / 端口"
 
-#: includes/admin/trait-cache.php:3039
+#: includes/admin/trait-cache.php:3049
 msgid "Redis password"
 msgstr "Redis 密码"
 
-#: includes/admin/trait-cache.php:3041
+#: includes/admin/trait-cache.php:3051
 msgid "Remove the saved password"
 msgstr "删除已保存的密码"
 
-#: includes/admin/trait-cache.php:3045 includes/importers/importer.php:643
+#: includes/admin/trait-cache.php:3055 includes/importers/importer.php:643
 #: includes/importers/source-xspeed.php:459
 msgid "Redis database"
 msgstr "Redis 数据库"
 
-#: includes/admin/trait-cache.php:3047
+#: includes/admin/trait-cache.php:3057
 msgid "Numeric index (0–255). Leave 0 unless your Redis uses a dedicated database."
 msgstr "数字索引（0–255）。除非你的 Redis 使用专用数据库，否则保持为 0。"
 
-#: includes/admin/trait-cache.php:3051 includes/importers/importer.php:644
+#: includes/admin/trait-cache.php:3061 includes/importers/importer.php:644
 #: includes/importers/importer.php:645
 msgid "Memcached host / port"
 msgstr "Memcached 主机 / 端口"
 
-#: includes/admin/trait-cache.php:3060
+#: includes/admin/trait-cache.php:3070
 msgid "Admin optimizations"
 msgstr "后台优化"
 
-#: includes/admin/trait-cache.php:3060
+#: includes/admin/trait-cache.php:3070
 msgid "Safe admin-side speedups. These never cache full admin pages (which would break security tokens)."
 msgstr "安全的后台加速。它们绝不缓存完整的后台页面（那会破坏安全令牌）。"
 
-#: includes/admin/trait-cache.php:3063
+#: includes/admin/trait-cache.php:3073
 msgid "Cache dashboard comment counts (At a Glance / menu bubble). Refreshed instantly when comments change."
 msgstr "缓存仪表盘评论计数（概览/菜单气泡）。评论变化时立即刷新。"
 
-#: includes/admin/trait-cache.php:3076 includes/admin/trait-performance.php:505
+#: includes/admin/trait-cache.php:3086 includes/admin/trait-performance.php:505
 #: includes/importers/importer.php:646 includes/importers/importer.php:647
 #: includes/importers/importer.php:648
 msgid "Heartbeat by area"
 msgstr "按区域设置 Heartbeat"
 
-#: includes/admin/trait-cache.php:3102
+#: includes/admin/trait-cache.php:3112
 msgid "Must-use plugin"
 msgstr "必用插件"
 
 #. translators: %s: plugin name.
-#: includes/admin/trait-cache.php:3106
+#: includes/admin/trait-cache.php:3116
 #, php-format
 msgid "Plugin: %s"
 msgstr "插件：%s"
 
 #. translators: %s: theme name.
-#: includes/admin/trait-cache.php:3113
+#: includes/admin/trait-cache.php:3123
 #, php-format
 msgid "Theme: %s"
 msgstr "主题：%s"
 
-#: includes/admin/trait-cache.php:3159
+#: includes/admin/trait-cache.php:3169
 msgid "None (per-request only)"
 msgstr "无（仅限单次请求）"
 
@@ -8424,8 +8437,8 @@ msgid "Everything here is fully reversible: a tweak only removes a core hook or 
 msgstr "这里的一切都完全可逆：优化项在启用期间只会移除一个核心钩子或添加一个短路过滤器，取消勾选会在下次页面加载时恢复默认行为。不会删除任何内容或设置。WPOptimizing 已在别处管理的功能——Heartbeat、文章修订与自动保存、oEmbed 缓存、对象缓存、查询去重以及前端资源卸载——在此特意不重复；请在它们各自的页面中配置。诸如 XML-RPC 之类面向安全的开关也不在范围内，应交由专门的加固工具处理。"
 
 #: includes/admin/trait-docs.php:492
-msgid "You do not have to enable these one by one: each cleanup profile (applied from Settings or the welcome wizard) already turns on a sensible set — all the Safe tweaks for every profile, plus selected Moderate ones for the blog and aggressive presets."
-msgstr "你无需逐一启用：每个清理配置（从“设置”或欢迎向导应用）都已启用一组合理的项——每个配置包含全部安全项，博客与激进预设再加上部分中等项。"
+msgid "You do not have to enable these one by one: each cleanup profile (applied from Settings or the welcome wizard) already turns on a sensible set. All of them enable the Safe tweaks, and all except Safe add some of the Moderate ones."
+msgstr "你无需逐一启用：每个清理配置（从“设置”或欢迎向导应用）都已启用一组合理的项。所有配置都会启用安全项，除“安全”配置外，其他配置还会添加部分中等项。"
 
 #: includes/admin/trait-docs.php:499
 msgid "The analysis is free and read-only: it walks /uploads and reports the total image weight, a breakdown by format, how many images are large (≥ 300 KB), how many exceed your max dimensions, and how many lack a WebP/AVIF copy, with an estimate of the space a conversion could save. It never changes a file."
@@ -8449,7 +8462,7 @@ msgid "Heaviest images"
 msgstr "最重的图片"
 
 #: includes/admin/trait-docs.php:517 includes/admin/trait-media.php:393
-#: includes/pagespeed-monitor.php:982
+#: includes/pagespeed-monitor.php:983
 msgid "Image settings"
 msgstr "图片设置"
 
@@ -8482,8 +8495,8 @@ msgid "Over time WordPress accumulates records that are no longer needed for the
 msgstr "随着时间推移，WordPress 积累了站点运行不再需要的记录：每次保存草稿创建一个修订版，每次发布失败留下一个自动草稿，删除的内容留在回收站中，垃圾邮件填满评论表，插件创建的临时数据经常过期但从未清除。通用清理一次性删除所有这些内容。"
 
 #: includes/admin/trait-docs.php:548
-msgid "Quick Profiles apply a recommended set of tasks in a single click. Every profile enables the basic tasks (auto-drafts, trash, spam, expired transients and table optimization); Safe, Blog and Membership add nothing riskier, WooCommerce adds orphaned elements, Action Scheduler, WooCommerce sessions and orphaned variations, and Agency (maximum) adds unapproved comments, duplicate metadata, orphaned elements, Action Scheduler and unused tags. No profile deletes all transients."
-msgstr "快速配置方案只需一次点击即可应用一组推荐的任务。每个配置方案都会启用基本任务（自动草稿、回收站、垃圾评论、过期瞬态和数据表优化）；安全、博客和会员不会添加任何风险更高的任务，WooCommerce 会添加孤立项、Action Scheduler、WooCommerce 会话和孤立的商品变体，代理机构（最大化）会添加未审核评论、重复元数据、孤立项、Action Scheduler 和未使用标签。没有任何配置方案会删除所有瞬态。"
+msgid "Quick Profiles apply a set of tasks in a single click. Every profile enables the basic tasks: auto-drafts, trash, spam, expired transients, the oEmbed cache and table optimization. Safe and Membership add nothing else, and Blog adds pingbacks and trackbacks. Recommended adds pingbacks and trackbacks, unused post tags, orphaned elements, duplicate metadata, Action Scheduler and old logs of other plugins. WooCommerce adds the same as Recommended, plus expired customer sessions and orphaned variations. Agency (maximum) adds the same as Recommended, plus unapproved comments, which empties the moderation queue. No profile deletes all transients."
+msgstr "快速配置方案只需一次点击即可应用一组任务。每个配置方案都会启用基本任务：自动草稿、回收站、垃圾评论、过期瞬态、oEmbed 缓存和数据表优化。安全和会员不再添加其他任务，博客会添加 Pingback 和 Trackback。推荐会添加 Pingback 和 Trackback、未使用的文章标签、孤立项、重复元数据、Action Scheduler 和其他插件的旧日志。WooCommerce 添加的任务与推荐相同，另加过期的客户会话和孤立的商品变体。代理机构（最大化）添加的任务与推荐相同，另加未审核评论，因此会清空审核队列。没有任何配置方案会删除所有瞬态。"
 
 #: includes/admin/trait-docs.php:551
 msgid "Tip: schedule cleanup to run nightly or weekly from the Settings tab. Keeping the database lean reduces backup sizes and speeds up queries that scan post meta or comment tables."
@@ -8738,12 +8751,12 @@ msgid "License: enter your license key here to activate Pro features (deletion o
 msgstr "许可证：在此处输入许可证密钥以激活专业版功能（删除已归因记录、无限扫描行数、媒体去重）。密钥通过 wpoptimizing.com API 进行验证。许可证检查需要互联网访问；每小时限制一次。"
 
 #: includes/admin/trait-docs.php:767
-msgid "Quick Profiles are the fastest way to configure WPOptimizing for your site type. Each profile bundles a curated set of cleanup rules together with the appropriate performance settings: Safe, Blog and Membership stick to the basic tasks; WooCommerce adds the store-specific ones (sessions, orphaned variations, Action Scheduler); Agency (maximum) adds duplicate metadata and unused tags as well."
-msgstr "快速配置方案是为您的站点类型配置 WPOptimizing 的最快方式。每个配置方案将精心策划的清理规则集与适当的性能设置捆绑在一起：安全、博客和会员仅限于基本任务；WooCommerce 会添加商店专用的任务（会话、孤立的商品变体、Action Scheduler）；代理机构（最大化）还会额外添加重复元数据和未使用标签。"
+msgid "Quick Profiles are the fastest way to configure WPOptimizing for your site type. Each profile bundles a set of cleanup tasks with the appropriate performance settings. Safe and Membership stick to the basic tasks, and Blog adds pingbacks and trackbacks. Recommended, the one suggested when the site is neither a store nor a membership site, also cleans unused post tags, orphaned elements, duplicate metadata, Action Scheduler and old logs of other plugins. WooCommerce adds the expired customer sessions and orphaned variations to those, and Agency (maximum) adds the unapproved comments. If you moderate comments by hand, turn that task off after applying Agency (maximum)."
+msgstr "快速配置方案是为您的站点类型配置 WPOptimizing 的最快方式。每个配置方案将一组清理任务与适当的性能设置结合在一起。安全和会员仅限于基本任务，博客会添加 Pingback 和 Trackback。推荐是站点既不是商店也不是会员网站时建议使用的方案，它还会清理未使用的文章标签、孤立项、重复元数据、Action Scheduler 和其他插件的旧日志。WooCommerce 在此基础上添加过期的客户会话和孤立的商品变体，代理机构（最大化）则添加未审核评论。如果您手动审核评论，请在应用代理机构（最大化）后关闭该任务。"
 
 #: includes/admin/trait-docs.php:768
-msgid "Applying a profile also configures the Cache tab automatically: the appropriate cache backend is installed, query deduplication is enabled or disabled based on the profile's recommendation, and the heartbeat rate is set. You can override any of these from the Cache tab after applying a profile."
-msgstr "应用配置方案还会自动配置缓存标签页：安装适当的缓存后端，根据配置方案的建议启用或禁用查询去重，并设置心跳频率。应用配置方案后，您可以从缓存标签页覆盖其中任何设置。"
+msgid "Applying a profile also turns on the object cache and query deduplication, unless another plugin already provides them, and sets how often Heartbeat runs. You can change the first two afterwards in Speed › Cache, and Heartbeat in Performance › Server."
+msgstr "应用配置方案时还会开启对象缓存和查询去重（除非其他插件已经提供），并设置 Heartbeat 的运行频率。之后您可以在「速度 › 缓存」中更改前两项，在「性能 › 服务器」中更改 Heartbeat。"
 
 #: includes/admin/trait-docs.php:772 includes/admin/trait-settings.php:549
 msgid "General cleanup options"
@@ -10653,7 +10666,7 @@ msgstr "尚未测量任何页面：请在下方开启自动测量，或点击“
 
 #: includes/admin/trait-performance.php:903
 #: includes/admin/trait-performance.php:1254
-#: includes/admin/trait-plugin-rules.php:335
+#: includes/admin/trait-plugin-rules.php:350
 msgid "Page"
 msgstr "页面"
 
@@ -12025,175 +12038,181 @@ msgstr "按 URL 停用插件是 Pro 功能。"
 msgid "The rules were switched off by themselves: a visit to %1$s with plugins left out ended in a fatal error (%2$s). Review them, test again and save to turn them back on."
 msgstr "规则已自动关闭：一次省略部分插件的 %1$s 访问以致命错误结束（%2$s）。请检查规则、重新测试并保存以再次开启。"
 
+#. translators: 1: date and time, 2: list of plugin names.
+#: includes/admin/trait-plugin-rules.php:89
+#, php-format
+msgid "It happened on %1$s. Plugins left out on that visit: %2$s."
+msgstr "发生时间：%1$s。该次访问省略的插件：%2$s。"
+
 #. translators: %d: number of rules.
-#: includes/admin/trait-plugin-rules.php:91
+#: includes/admin/trait-plugin-rules.php:106
 #, php-format
 msgid "%d rule active"
 msgid_plural "%d rules active"
 msgstr[0] "%d 条规则生效"
 
-#: includes/admin/trait-plugin-rules.php:93
+#: includes/admin/trait-plugin-rules.php:108
 msgid "No rule is active."
 msgstr "没有生效的规则。"
 
-#: includes/admin/trait-plugin-rules.php:97
+#: includes/admin/trait-plugin-rules.php:112
 msgid "Checking where each plugin is used…"
 msgstr "正在检查每个插件的使用位置…"
 
-#: includes/admin/trait-plugin-rules.php:99
+#: includes/admin/trait-plugin-rules.php:114
 msgid "Load"
 msgstr "加载"
 
-#: includes/admin/trait-plugin-rules.php:99
+#: includes/admin/trait-plugin-rules.php:114
 msgid "URLs (one per line; * for anything, / for the home page)"
 msgstr "URL（每行一个；* 表示任意内容，/ 表示首页）"
 
-#: includes/admin/trait-plugin-rules.php:101
+#: includes/admin/trait-plugin-rules.php:116
 #: includes/admin/trait-settings.php:2186
 msgid "Everywhere"
 msgstr "全站"
 
-#: includes/admin/trait-plugin-rules.php:102
+#: includes/admin/trait-plugin-rules.php:117
 msgid "Not on these URLs"
 msgstr "不在这些 URL"
 
-#: includes/admin/trait-plugin-rules.php:103
+#: includes/admin/trait-plugin-rules.php:118
 msgid "Only on these URLs"
 msgstr "仅在这些 URL"
 
-#: includes/admin/trait-plugin-rules.php:104
+#: includes/admin/trait-plugin-rules.php:119
 msgid "Never on the front end"
 msgstr "从不在前台加载"
 
-#: includes/admin/trait-plugin-rules.php:113
+#: includes/admin/trait-plugin-rules.php:128
 msgid "Not needed on the front end"
 msgstr "前台不需要"
 
 #. translators: %s: plugin name.
-#: includes/admin/trait-plugin-rules.php:120
+#: includes/admin/trait-plugin-rules.php:135
 #, php-format
 msgid "URLs for %s"
 msgstr "%s 的 URL"
 
-#: includes/admin/trait-plugin-rules.php:123
+#: includes/admin/trait-plugin-rules.php:138
 msgid "Pages to test"
 msgstr "要测试的页面"
 
-#: includes/admin/trait-plugin-rules.php:125
+#: includes/admin/trait-plugin-rules.php:140
 msgid "The home page is always tested. Add up to four more, ideally one of each kind the rules touch. Each is loaded twice as a visitor, with every plugin and with the rules, and compared."
 msgstr "首页总会被测试。最多再添加四个，最好每种受规则影响的页面各一个。每个页面以访客身份加载两次——加载全部插件一次、应用规则一次——然后比较。"
 
-#: includes/admin/trait-plugin-rules.php:127
+#: includes/admin/trait-plugin-rules.php:142
 msgid "Mark the recommended ones"
 msgstr "标记推荐项"
 
-#: includes/admin/trait-plugin-rules.php:128
+#: includes/admin/trait-plugin-rules.php:143
 msgid "Test"
 msgstr "测试"
 
-#: includes/admin/trait-plugin-rules.php:129
+#: includes/admin/trait-plugin-rules.php:144
 msgid "Test and save"
 msgstr "测试并保存"
 
-#: includes/admin/trait-plugin-rules.php:131
+#: includes/admin/trait-plugin-rules.php:146
 msgid "Switch every rule off"
 msgstr "关闭所有规则"
 
-#: includes/admin/trait-plugin-rules.php:134
+#: includes/admin/trait-plugin-rules.php:149
 msgid "Saving only happens when no tested page breaks. If a visit with plugins left out ever ends in a fatal error, every rule switches itself off. Deactivating WPOptimizing, or define( 'WPOPT_DISABLE', true ) in wp-config.php, undoes everything at once."
 msgstr "只有在测试的页面都没有出问题时才会保存。如果某次省略插件的访问以致命错误结束，所有规则会自动关闭。停用 WPOptimizing，或在 wp-config.php 中加入 define( 'WPOPT_DISABLE', true )，即可一次撤销全部。"
 
-#: includes/admin/trait-plugin-rules.php:185
+#: includes/admin/trait-plugin-rules.php:200
 msgid "Every rule is off: all plugins load everywhere again. The rules are kept for later."
 msgstr "所有规则已关闭：所有插件重新在各处加载。规则会保留以便以后使用。"
 
 #. translators: 1: the plugin that is needed, 2: list of plugins that need it.
-#: includes/admin/trait-plugin-rules.php:198
+#: includes/admin/trait-plugin-rules.php:213
 #, php-format
 msgid "%1$s is needed by %2$s. Give them all the same rule, or leave %1$s loading everywhere. Nothing was tested or saved."
 msgstr "%2$s 需要 %1$s。请给它们设置相同的规则，或让 %1$s 在各处加载。没有进行测试或保存。"
 
 #. translators: 1: plugin name, 2: list of pages and what they use.
-#: includes/admin/trait-plugin-rules.php:216
+#: includes/admin/trait-plugin-rules.php:231
 #, php-format
 msgid "%1$s draws content that visitors would see broken with this rule: %2$s. Load it on those pages, or remove that content first. Nothing was tested or saved."
 msgstr "%1$s 输出的内容在此规则下会对访客显示异常：%2$s。请在这些页面加载它，或先移除这些内容。未进行任何测试或保存。"
 
-#: includes/admin/trait-plugin-rules.php:237
+#: includes/admin/trait-plugin-rules.php:252
 msgid "There are no rules: every plugin loads everywhere."
 msgstr "没有规则：所有插件在各处加载。"
 
-#: includes/admin/trait-plugin-rules.php:245
+#: includes/admin/trait-plugin-rules.php:260
 msgid "Not saved: at least one page breaks with these rules. The live rules are unchanged."
 msgstr "未保存：至少有一个页面在这些规则下出错。生效的规则未改变。"
 
-#: includes/admin/trait-plugin-rules.php:255
+#: includes/admin/trait-plugin-rules.php:270
 msgid "Saved and active. The page cache was emptied so visitors get the pages without those plugins."
 msgstr "已保存并生效。页面缓存已清空，访客将获得不含这些插件的页面。"
 
 #. translators: %s: list of plugin names.
-#: includes/admin/trait-plugin-rules.php:283
+#: includes/admin/trait-plugin-rules.php:298
 #, php-format
 msgid "Marked «Never on the front end»: %s. Nothing is saved yet: review them and press «Test and save»."
 msgstr "已标记为“从不在前台加载”：%s。尚未保存：请检查后点击“测试并保存”。"
 
-#: includes/admin/trait-plugin-rules.php:284
+#: includes/admin/trait-plugin-rules.php:299
 msgid "Every recommended plugin already has a rule."
 msgstr "所有推荐的插件都已有规则。"
 
-#: includes/admin/trait-plugin-rules.php:319
+#: includes/admin/trait-plugin-rules.php:334
 msgid "The test could not start: the must-use folder (wp-content/mu-plugins) is not writable."
 msgstr "测试无法开始：must-use 文件夹（wp-content/mu-plugins）不可写。"
 
-#: includes/admin/trait-plugin-rules.php:323
+#: includes/admin/trait-plugin-rules.php:338
 msgid "The page could not be loaded to compare it."
 msgstr "无法加载该页面进行比较。"
 
-#: includes/admin/trait-plugin-rules.php:324
+#: includes/admin/trait-plugin-rules.php:339
 msgid "The page answers with an error."
 msgstr "页面返回错误。"
 
-#: includes/admin/trait-plugin-rules.php:325
+#: includes/admin/trait-plugin-rules.php:340
 msgid "The page shows a PHP fatal error."
 msgstr "页面显示 PHP 致命错误。"
 
-#: includes/admin/trait-plugin-rules.php:326
+#: includes/admin/trait-plugin-rules.php:341
 msgid "The page lost more than half of its HTML: check it looks right."
 msgstr "页面丢失了一半以上的 HTML：请检查显示是否正常。"
 
-#: includes/admin/trait-plugin-rules.php:327
+#: includes/admin/trait-plugin-rules.php:342
 msgid "The page shows a shortcode raw:"
 msgstr "页面显示了未解析的短代码："
 
-#: includes/admin/trait-plugin-rules.php:328
+#: includes/admin/trait-plugin-rules.php:343
 msgid "Same answer as with every plugin."
 msgstr "与加载全部插件时的响应相同。"
 
-#: includes/admin/trait-plugin-rules.php:331
+#: includes/admin/trait-plugin-rules.php:346
 msgid "OK"
 msgstr "正常"
 
-#: includes/admin/trait-plugin-rules.php:332
+#: includes/admin/trait-plugin-rules.php:347
 msgid "Check"
 msgstr "需检查"
 
-#: includes/admin/trait-plugin-rules.php:333
+#: includes/admin/trait-plugin-rules.php:348
 msgid "Breaks"
 msgstr "出错"
 
-#: includes/admin/trait-plugin-rules.php:335
+#: includes/admin/trait-plugin-rules.php:350
 msgid "Result"
 msgstr "结果"
 
-#: includes/admin/trait-plugin-rules.php:335
+#: includes/admin/trait-plugin-rules.php:350
 msgid "Plugins left out"
 msgstr "省略的插件"
 
-#: includes/admin/trait-plugin-rules.php:335
+#: includes/admin/trait-plugin-rules.php:350
 msgid "HTML kept"
 msgstr "保留的 HTML"
 
-#: includes/admin/trait-plugin-rules.php:343
+#: includes/admin/trait-plugin-rules.php:358
 msgid "none"
 msgstr "无"
 
@@ -13771,6 +13790,10 @@ msgstr "查看"
 msgid "You do not have permission to do this."
 msgstr "您没有权限执行此操作。"
 
+#: includes/browser-cache.php:268
+msgid "This server is OpenLiteSpeed and does not apply these .htaccess rules: a test file came back without its expiry. Whoever manages the server can set expiry and compression in its own configuration."
+msgstr "此服务器为 OpenLiteSpeed，且不应用这些 .htaccess 规则：测试文件返回时没有过期时间。服务器管理者可以在服务器自身的配置中设置过期和压缩。"
+
 #: includes/cleanup/backup-store.php:706
 msgid "Not done: the backups have reached their size limit. Delete old backups under Backups, or raise “Max backup size” in Settings, and try again."
 msgstr "未执行：备份已达到大小上限。请在「备份」中删除旧备份，或在「设置」中调高“最大备份大小”，然后重试。"
@@ -13836,8 +13859,8 @@ msgid "Agency (maximum)"
 msgstr "代理机构（最大化）"
 
 #: includes/cleanup/class-general-cleanup.php:1213
-msgid "Most thorough: also unapproved comments, unused tags and orphaned metadata. Still never deletes non-expired transients."
-msgstr "最彻底：还包括未审核评论、未使用标签和孤立元数据。仍然绝不删除未过期的瞬态。"
+msgid "Most thorough: keeps 2 revisions and also removes unapproved comments, pingbacks and trackbacks, unused post tags, orphaned and duplicate metadata, and old task and plugin logs. Still never deletes non-expired transients."
+msgstr "最彻底：保留 2 个修订版本，还会删除未审核评论、Pingback 和 Trackback、未使用的文章标签、孤立和重复的元数据，以及任务和插件的旧日志。仍然绝不删除未过期的瞬态。"
 
 #: includes/cleanup/class-general-cleanup.php:1739
 #: includes/cleanup/class-general-cleanup.php:1776
@@ -14473,7 +14496,7 @@ msgstr "对象缓存（WPOptimizing）"
 msgid "Object cache (host/plugin)"
 msgstr "对象缓存（主机/插件）"
 
-#: includes/htaccess-block.php:48
+#: includes/htaccess-block.php:49
 msgid "Could not write .htaccess, and its permissions could not be changed from here: the file belongs to another user of the server, or your host blocks it. Ask them to make it belong to the same user as the rest of the site, with permissions 644, and try again."
 msgstr "无法写入 .htaccess，也无法从这里更改其权限：该文件属于服务器上的其他用户，或你的主机禁止此操作。请让主机商将其归属改为与网站其余文件相同的用户，权限设为 644，然后重试。"
 
@@ -18089,15 +18112,15 @@ msgstr "OPcache 重新编译的次数偏多"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "没有明显的配置错误——缓存没满、没有重启过，运行时间也足够长可以判断——所以这件事值得观察，而不是立刻动手。如果持续偏低，通常的原因是正常流量期间磁盘上的文件在发生变化。"
 
-#: includes/page-cache-static.php:954
+#: includes/page-cache-static.php:957
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing：页面缓存的设置文件可以被下载。"
 
-#: includes/page-cache-static.php:955
+#: includes/page-cache-static.php:958
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "Web 服务器把缓存文件夹中的 config.php 作为文件发送出去。如果站点运行在 Nginx 上，请把页面缓存规则重新复制到它的配置中并重新加载 Nginx；下一次每日检查后此提示会消失。"
 
-#: includes/page-cache-static.php:957
+#: includes/page-cache-static.php:960
 msgid "Go to the Nginx rules"
 msgstr "前往 Nginx 规则"
 
@@ -18291,11 +18314,11 @@ msgstr "这些按钮没有无障碍名称：添加文字或 aria-label。"
 msgid "These switches have no accessible name: add text or an aria-label."
 msgstr "这些开关没有无障碍名称：添加文字或 aria-label。"
 
-#: includes/pagespeed-monitor.php:980
+#: includes/pagespeed-monitor.php:981
 msgid "Loading and delivery"
 msgstr "加载和交付"
 
-#: includes/pagespeed-monitor.php:981
+#: includes/pagespeed-monitor.php:982
 msgid "Smart Assets rules"
 msgstr "智能资源规则"
 

@@ -105,7 +105,7 @@ function wpoptimizing_wizard_finish_site( array $todo ) {
 		$code = (string) wpoptimizing_importer_page_cache_takeover();
 	}
 	if ( ! empty( $todo['browser'] ) && wpoptimizing_browser_cache_supported() && ! wpoptimizing_browser_cache_active() ) {
-		wpoptimizing_browser_cache_apply( true ); // Leaves it alone when another plugin already writes these rules.
+		wpoptimizing_browser_cache_enable(); // Leaves it alone when another plugin already writes these rules.
 	}
 	return $code;
 }
@@ -187,7 +187,7 @@ function wpoptimizing_wizard_finish() {
 		);
 	}
 	if ( ! empty( $todo['browser'] ) && wpoptimizing_browser_cache_supported() && ! wpoptimizing_browser_cache_active() && '' === wpoptimizing_compat_owner( 'browser_cache' ) ) {
-		$said[] = wpoptimizing_htaccess_notwritable_message();
+		$said[] = 'ignored' === wpoptimizing_browser_cache_check() ? wpoptimizing_browser_cache_ignored_message() : wpoptimizing_htaccess_notwritable_message();
 	}
 	if ( ! $said ) {
 		return;

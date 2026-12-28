@@ -1023,13 +1023,15 @@ trait WPOptimizing_Cache_Trait {
 			$this->cache_flash( __( 'You do not have permission to manage the browser cache.', 'wpoptimizing' ), 'error' );
 			return;
 		}
-		$r    = wpoptimizing_browser_cache_apply( (bool) $enable );
+		$r    = $enable ? wpoptimizing_browser_cache_enable() : wpoptimizing_browser_cache_apply( false );
 		$code = isset( $r['code'] ) ? (string) $r['code'] : '';
 		if ( ! empty( $r['ok'] ) ) {
 			$this->cache_flash(
 				$enable ? __( 'Browser cache and compression enabled.', 'wpoptimizing' ) : __( 'Browser cache and compression disabled.', 'wpoptimizing' ),
 				'updated'
 			);
+		} elseif ( 'ignored' === $code ) {
+			$this->cache_flash( wpoptimizing_browser_cache_ignored_message(), 'error' );
 		} elseif ( 'notwritable' === $code ) {
 			$this->cache_flash( wpoptimizing_htaccess_notwritable_message(), 'error' );
 		} elseif ( 'nobackup' === $code ) {
@@ -1123,6 +1125,7 @@ trait WPOptimizing_Cache_Trait {
 		}
 		if ( $check ) {
 			$state = wpoptimizing_edge_cache_check();
+			delete_transient( 'wpoptimizing_browser_cache_check' ); // The same screen: asked again when it is drawn.
 			$this->cache_flash(
 				empty( $state['layers'] )
 					? __( 'No cache found in front of the site.', 'wpoptimizing' )
@@ -1761,14 +1764,21 @@ trait WPOptimizing_Cache_Trait {
 				__( 'Tells returning visitors’ browsers to reuse your CSS, JS, images and fonts instead of re-downloading them, and serves everything GZIP/Brotli-compressed. Adds a managed, reversible block to .htaccess (Apache/LiteSpeed).', 'wpoptimizing' )
 			);
 			echo '<table class="widefat striped wpopt-table-full"><tbody>';
-			$bc_state = ! empty( $bc['active'] )
-				? '<span class="wpopt-ok">' . esc_html_x( 'Active', 'state of a cache', 'wpoptimizing' ) . '</span>'
-				: '<span class="wpopt-muted">' . esc_html__( 'Not active', 'wpoptimizing' ) . '</span>';
+			$bc_ignored = ! empty( $bc['active'] ) && 'ignored' === wpoptimizing_browser_cache_check();
+			if ( $bc_ignored ) {
+				$bc_state = '<span class="wpopt-warn">' . esc_html__( 'Present, but the server does not apply it', 'wpoptimizing' ) . '</span>';
+			} else {
+				$bc_state = ! empty( $bc['active'] )
+					? '<span class="wpopt-ok">' . esc_html_x( 'Active', 'state of a cache', 'wpoptimizing' ) . '</span>'
+					: '<span class="wpopt-muted">' . esc_html__( 'Not active', 'wpoptimizing' ) . '</span>';
+			}
 			printf( '<tr><th class="wpopt-th-label" scope="row">%s</th><td>%s</td></tr>', esc_html__( 'Status', 'wpoptimizing' ), $bc_state ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Pre-escaped above.
 			echo '</tbody></table>';
-			if ( empty( $bc['supported'] ) ) {
+			if ( $bc_ignored || empty( $bc['supported'] ) ) {
 				echo '<div class="notice notice-info inline wpopt-prose"><p>'
-					. esc_html__( 'Your server does not use .htaccess (e.g. Nginx). Add equivalent expires and gzip rules to your server config instead.', 'wpoptimizing' )
+					. ( $bc_ignored
+						? esc_html( wpoptimizing_browser_cache_ignored_message() )
+						: esc_html__( 'Your server does not use .htaccess (e.g. Nginx). Add equivalent expires and gzip rules to your server config instead.', 'wpoptimizing' ) )
 					. '</p></div>';
 			}
 			echo '<form method="post" action="' . esc_url( $base_url ) . '" class="wpopt-prose">';
