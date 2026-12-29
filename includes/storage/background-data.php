@@ -27,7 +27,6 @@ function wpoptimizing_user_can_manage_dropin() {
 	return current_user_can( wpoptimizing_cap() );
 }
 
-
 /**
  * Return all active plugin basenames for the current context, including
  * network-active plugins on multisite. `active_plugins` is a numeric array of
