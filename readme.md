@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.3.6
+Stable tag: 0.4.0
 
 License: GNU General Public License v3 or later
 
@@ -49,7 +49,7 @@ La mayoría de los limpiadores borran a ciegas. WPOptimizing atribuye cada opci�
 - **Deduplicación de consultas**, un drop-in que junta las lecturas idénticas de una misma petición y atribuye las consultas duplicadas al plugin o tema responsable.
 - **Diagnóstico de la base de datos y de Redis** que sólo enseña lo que hay que arreglar, cada cosa con el ajuste que lo arregla.
 - **Gestión del autoload**: el peso de cada opción autocargada y de quién es, desactivar las pesadas y la desactivación y activación inteligentes, todo reversible.
-- **Tablas**: motor, tamaño y espacio recuperable, OPTIMIZE, conversión de MyISAM a InnoDB y comprobación con reparación de las tablas dañadas.
+- **Tablas**: motor, tamaño y espacio recuperable, OPTIMIZE, conversión de MyISAM a InnoDB, comprobación, reparación y optimización automáticas cada noche y aviso cuando una tabla está dañada.
 - **Cron**: detecta y quita las tareas programadas huérfanas de plugins desinstalados.
 - **Minificación de CSS y JavaScript** (hay que activarla), con modo de prueba y exclusiones.
 - **Rendimiento del front-end** (hay que activarlo): Speculative Loading, prioridad para la imagen LCP y carga diferida con exclusiones, partes de la página que se dibujan al acercarse (`content-visibility`), indicaciones de recursos y un diagnóstico Server-Timing.
@@ -171,6 +171,15 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.4.0
+
+- Base de datos: cada noche se reparan solas las tablas MyISAM y Aria dañadas y se optimizan las que tienen espacio que recuperar.
+- Base de datos: aviso en el escritorio y por correo cuando hay una tabla dañada, también si ya se ha reparado.
+- Base de datos: una tabla InnoDB dañada se detecta por los errores que da y deja de leerse y optimizarse, porque eso puede parar el servidor de base de datos.
+- Base de datos: con APG Backup Suite 0.2.0 o posterior, las tablas InnoDB dañadas se reparan desde el propio aviso.
+- Base de datos: «Comprobar y reparar» ya no comprueba las tablas InnoDB, por el mismo motivo.
+- Base de datos: las tablas que han perdido su AUTO_INCREMENT se arreglan solas cuando es seguro.
 
 ### 0.3.6
 

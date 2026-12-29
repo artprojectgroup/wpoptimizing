@@ -4034,7 +4034,7 @@ class WPOPT_General_Cleanup {
 			if ( $should_stop() ) {
 				break;
 			}
-			if ( isset( $excluded[ $table ] ) ) {
+			if ( isset( $excluded[ $table ] ) || wpoptimizing_table_is_damaged( $table ) ) {
 				continue;
 			}
 

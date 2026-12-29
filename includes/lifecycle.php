@@ -300,6 +300,8 @@ function wpoptimizing_on_deactivation( $network_wide = false ) {
 	wp_unschedule_hook( 'wpoptimizing_bgjob_step' ); // Background jobs (the job type travels as an argument).
 	wp_clear_scheduled_hook( 'wpoptimizing_bgjob_watchdog' );
 	wp_clear_scheduled_hook( 'wpoptimizing_rebuild_tables' ); // Large tables waiting to be rebuilt.
+	wp_unschedule_hook( 'wpoptimizing_db_health_daily' ); // Damaged tables: its retry carries an argument.
+	wp_clear_scheduled_hook( 'wpoptimizing_db_health_now' );
 	$cleanup_hook = 'wpoptimizing_general_cleanup_cron';
 	$cleanup_ts   = wp_next_scheduled( $cleanup_hook );
 	while ( $cleanup_ts ) {

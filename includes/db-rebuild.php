@@ -33,6 +33,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once __DIR__ . '/db-health.php';
+
 /**
  * Option holding the queue: {queue: string[], running: {table, since, entry}|null, done: list,
  * tries: entry => runs that died}. An entry is a table name, or "convert:<table>".
@@ -95,24 +97,29 @@ function wpoptimizing_rebuild_state() {
 /**
  * The table an entry of the queue is about, and what is done to it. Pure.
  *
- * @param string $entry Table name, or "convert:<table>".
- * @return array{0:string,1:string} [ table, rebuild|convert ]
+ * @param string $entry Table name, "convert:<table>", or "auto:<table>" (the daily task: see
+ *                      includes/db-health.php).
+ * @return array{0:string,1:string} [ table, rebuild|convert|auto ]
  */
 function wpoptimizing_rebuild_entry( $entry ) {
 	$entry = (string) $entry;
-	return 0 === strpos( $entry, 'convert:' ) ? array( substr( $entry, 8 ), 'convert' ) : array( $entry, 'rebuild' );
+	if ( preg_match( '/^(convert|auto):(.+)$/', $entry, $m ) ) {
+		return array( $m[2], $m[1] );
+	}
+	return array( $entry, 'rebuild' );
 }
 
 /**
- * Whether an entry may start now: a rebuild always (it is online), a conversion only inside
- * the off-peak window, because writes to the table wait until it ends.
+ * Whether an entry may start now: a rebuild asked for always (it is online), a conversion only
+ * inside the off-peak window, because writes to the table wait until it ends, and so do the ones
+ * of the daily task, because nobody is waiting for them.
  *
  * @param string $entry Entry.
  * @return bool
  */
 function wpoptimizing_rebuild_may_start( $entry ) {
 	[ , $mode ] = wpoptimizing_rebuild_entry( $entry );
-	return 'convert' !== $mode || ! function_exists( 'wpoptimizing_is_offpeak_now' ) || wpoptimizing_is_offpeak_now();
+	return 'rebuild' === $mode || ! function_exists( 'wpoptimizing_is_offpeak_now' ) || wpoptimizing_is_offpeak_now();
 }
 
 /**
@@ -210,6 +217,9 @@ function wpoptimizing_rebuild_avg_row( $table ) {
  */
 function wpoptimizing_rebuild_table_info( $table ) {
 	global $wpdb;
+	if ( wpoptimizing_table_is_damaged( $table ) ) {
+		return null; // Counting its rows could stop the database server.
+	}
 	if ( function_exists( 'wpoptimizing_db_live_stats' ) ) {
 		wpoptimizing_db_live_stats();
 	}
@@ -348,15 +358,21 @@ function wpoptimizing_run_rebuild_tables() {
 	// If this process dies, this run finds out what happened and carries on with the rest.
 	wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, WPOPTIMIZING_REBUILD_HOOK );
 
+	// For the whole network: APG Backup Suite asks from the main site, and the queue is of this one.
+	set_site_transient( 'wpoptimizing_db_health_running', 1, HOUR_IN_SECONDS );
 	$result = 'convert' === $mode ? wpoptimizing_rebuild_convert_one( $table ) : wpoptimizing_rebuild_one( $table );
+	delete_site_transient( 'wpoptimizing_db_health_running' );
 
 	$s            = wpoptimizing_rebuild_state();
 	$s['running'] = null;
 	unset( $s['tries'][ $entry ] );
-	$s['done'][] = $result + array(
-		'table' => $table,
-		'ts'    => time(),
-	);
+	// The daily task weighs many tables that turn out to be fine: that is not news.
+	if ( 'auto' !== $mode || 'not_worth' !== ( $result['code'] ?? '' ) ) {
+		$s['done'][] = $result + array(
+			'table' => $table,
+			'ts'    => time(),
+		);
+	}
 	wpoptimizing_rebuild_save( $s );
 	wp_clear_scheduled_hook( WPOPTIMIZING_REBUILD_HOOK );
 	if ( ! empty( $s['queue'] ) ) {
@@ -485,7 +501,7 @@ function wpoptimizing_rebuild_reason( array $d ) {
 		case 'interrupted':
 			return __( 'the server stopped the rebuild before it finished; the table was left as it was', 'wpoptimizing' );
 		case 'gone':
-			return __( 'the table no longer exists', 'wpoptimizing' );
+			return __( 'the table no longer exists, or it is damaged', 'wpoptimizing' );
 		case 'not_worth':
 			return __( 'nothing worth recovering any more; skipped', 'wpoptimizing' );
 		case 'not_innodb':

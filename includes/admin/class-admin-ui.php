@@ -4412,7 +4412,7 @@ form.addEventListener("submit",function(e){
 				// CHECK the selected tables and REPAIR the damaged ones (never deletes data).
 				$rep     = $this->repair_table_list( $ids );
 				$rep_acc = (array) get_transient( 'wpoptimizing_repair_acc' );
-				foreach ( array( 'checked', 'repaired' ) as $k ) {
+				foreach ( array( 'checked', 'repaired', 'innodb' ) as $k ) {
 					$rep_acc[ $k ] = (int) ( $rep_acc[ $k ] ?? 0 ) + (int) ( $rep[ $k ] ?? 0 );
 				}
 				set_transient( 'wpoptimizing_repair_acc', $rep_acc, HOUR_IN_SECONDS );
@@ -4427,7 +4427,7 @@ form.addEventListener("submit",function(e){
 							_n( '%1$d table checked, %2$d repaired.', '%1$d tables checked, %2$d repaired.', (int) $rep_acc['checked'], 'wpoptimizing' ),
 							(int) $rep_acc['checked'],
 							(int) $rep_acc['repaired']
-						),
+						) . ( $rep_acc['innodb'] > 0 ? ' ' . __( 'InnoDB tables are not checked, because reading a damaged one can stop the database server: they are watched through the errors they give.', 'wpoptimizing' ) : '' ),
 						$rep_err
 					);
 				}

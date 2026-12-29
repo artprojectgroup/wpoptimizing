@@ -68,6 +68,8 @@ function wpoptimizing_uninstall_cron_hooks() {
 		'wpoptimizing_network_alert_check',
 		'wpoptimizing_net_cascade_run', // The other sites' part of an uninstall.
 		'wpoptimizing_rebuild_tables',
+		'wpoptimizing_db_health_daily',
+		'wpoptimizing_db_health_now',
 		'wpoptimizing_ns_batch', // Common settings on a network: a job over the sites in batches.
 		'wpoptimizing_refresh_csv_cache',
 		'wpoptimizing_resolve_ext_names',

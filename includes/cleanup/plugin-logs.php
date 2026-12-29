@@ -15,6 +15,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once dirname( __DIR__ ) . '/db-health.php'; // Which tables must not be read.
+
 /**
  * The log tables we know, by key.
  *
@@ -252,6 +254,9 @@ function wpoptimizing_plugin_logs_count( $days ) {
 		$cut   = wpoptimizing_plugin_log_cutoff( $def, $days );
 		$ph    = 'unix' === $def['date_type'] ? '%d' : '%s';
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Identifiers validated; the value is prepared.
+		if ( wpoptimizing_table_is_damaged( $table ) ) {
+			continue;
+		}
 		$out[ $key ] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM %i WHERE %i < {$ph}", $table, $def['date'], $cut ) );
 	}
 	return $out;

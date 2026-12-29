@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.3.6
+ * Version:     0.4.0
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.3.6' );
+	define( 'WPOPTIMIZING_VERSION', '0.4.0' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -878,6 +878,7 @@ require_once __DIR__ . '/includes/edge-cache.php'; // Server/CDN caches seen in 
 require_once __DIR__ . '/includes/host-purge.php'; // The hosting's page cache (WP Engine, Kinsta, SiteGround…) purged on every change; inert without one.
 require_once __DIR__ . '/includes/asset-optimize.php'; // CSS/JS minification (Fase 3a); inert until enabled.
 require_once __DIR__ . '/includes/cleanup/sweeper.php';
+require_once __DIR__ . '/includes/db-health-watch.php'; // Damaged tables.
 require_once __DIR__ . '/includes/frontend-assets.php';
 
 

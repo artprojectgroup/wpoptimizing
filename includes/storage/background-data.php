@@ -60,6 +60,9 @@ function wpoptimizing_active_plugin_files() {
  * @return bool
  */
 function wpoptimizing_table_belongs_to_current_blog( $table ) {
+	if ( function_exists( 'wpoptimizing_table_is_quarantined' ) && wpoptimizing_table_is_quarantined( $table ) ) {
+		return false; // The saved copy of a damaged table: reading it could stop the database server.
+	}
 	if ( ! function_exists( 'is_multisite' ) || ! is_multisite() ) {
 		return true;
 	}

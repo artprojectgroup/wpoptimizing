@@ -15,6 +15,7 @@ defined( 'ABSPATH' ) || exit;
 
 require_once dirname( __DIR__ ) . '/db-autoinc.php'; // Core tables that lost AUTO_INCREMENT: the notice and its fix.
 require_once dirname( __DIR__ ) . '/db-rebuild.php'; // Tables too big for a click, rebuilt by WP-Cron.
+require_once dirname( __DIR__ ) . '/db-health.php'; // Damaged tables: repair, warning and the daily check.
 
 trait WPOptimizing_Tables_Trait {
 
@@ -300,6 +301,10 @@ trait WPOptimizing_Tables_Trait {
 			if ( ! $this->table_belongs_to_current_blog( $name ) ) {
 				continue;
 			}
+			if ( wpoptimizing_table_is_damaged( $name ) ) {
+				$errors[ $name ] = __( 'it is damaged: optimizing it reads it whole and could stop the database server. Repair it first.', 'wpoptimizing' );
+				continue;
+			}
 			// Too big to rebuild from a browser request (see table_too_big_to_rebuild()). Never a
 			// command for the customer to run: WP-Cron rebuilds it if that recovers something,
 			// and otherwise it is skipped (includes/db-rebuild.php).
@@ -410,7 +415,7 @@ trait WPOptimizing_Tables_Trait {
 			}
 			// Multisite: only this blog's tables (SHOW TABLE STATUS lists the whole network).
 			// An ALTER rebuilds the table, so this must gate the action, not just the listing.
-			if ( ! $this->table_belongs_to_current_blog( $name ) ) {
+			if ( ! $this->table_belongs_to_current_blog( $name ) || wpoptimizing_table_is_damaged( $name ) ) {
 				continue;
 			}
 			// The ALTER copies the whole table and blocks writes to it meanwhile: a large one is
@@ -453,106 +458,59 @@ trait WPOptimizing_Tables_Trait {
 	}
 
 	/**
-	 * Check a list of tables (CHECK TABLE) and repair the ones that come back damaged, when their
-	 * engine can be repaired (REPAIR TABLE: MyISAM, Aria, Archive, CSV). An InnoDB table is never
-	 * repaired this way: it recovers by itself after a crash, and one that still fails the check
-	 * needs a backup or the hosting provider. Never deletes data.
+	 * Check a list of MyISAM or Aria tables and repair the damaged ones. Never deletes data.
+	 *
+	 * InnoDB tables are not checked: the check reads them whole, and a damaged page stops the
+	 * database server with every site on it (see includes/db-health.php).
 	 *
 	 * Same guards as optimize_table_list(): only existing tables of the current site, and none
 	 * too big to go through from a browser request.
 	 *
 	 * @param string[] $names Table names.
-	 * @return array{checked:int,repaired:int}
+	 * @return array{checked:int,repaired:int,innodb:int}
 	 */
 	protected function repair_table_list( array $names ) {
-		global $wpdb;
-		$engines = array();
-		$sizes   = array();
-		$status  = $wpdb->get_results( 'SHOW TABLE STATUS', ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		foreach ( is_array( $status ) ? $status : array() as $t ) {
-			$tn = (string) ( $t['Name'] ?? '' );
-			if ( '' !== $tn ) {
-				$engines[ $tn ] = strtoupper( (string) ( $t['Engine'] ?? '' ) );
-				$sizes[ $tn ]   = (int) ( $t['Data_length'] ?? 0 ) + (int) ( $t['Index_length'] ?? 0 );
-			}
-		}
+		$tables = wpoptimizing_db_health_tables();
+		$sizes  = array_map(
+			static function ( $t ) {
+				return $t['bytes'];
+			},
+			$tables
+		);
 		$out    = array(
 			'checked'  => 0,
 			'repaired' => 0,
+			'innodb'   => 0,
 		);
 		$errors = get_transient( 'wpoptimizing_repair_err' );
 		$errors = is_array( $errors ) ? $errors : array();
 		foreach ( $names as $name ) {
 			$name = trim( (string) $name );
-			if ( '' === $name || '#' === $name[0] || ! isset( $engines[ $name ] ) || ! $this->table_belongs_to_current_blog( $name ) ) {
+			if ( '' === $name || '#' === $name[0] || ! isset( $tables[ $name ] ) || ! $this->table_belongs_to_current_blog( $name ) ) {
+				continue;
+			}
+			if ( ! $tables[ $name ]['file'] ) {
+				++$out['innodb'];
 				continue;
 			}
 			// A check reads the whole table: a very big one would outlive the request.
 			if ( '' !== $this->table_too_big_to_rebuild( $name, $sizes ) ) {
-				$errors[ $name ] = __( 'too big to check from here; your hosting provider can check it.', 'wpoptimizing' );
+				$errors[ $name ] = __( 'too big to check from here; the daily check takes care of it.', 'wpoptimizing' );
 				continue;
 			}
-			// Identifier validated against the live table list above; quote it.
-			$quoted = '`' . str_replace( '`', '``', $name ) . '`';
-			$bad    = $this->table_check_problem( $wpdb->get_results( "CHECK TABLE {$quoted}", ARRAY_A ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifier validated against the live table list and quoted; not bindable.
-			if ( '' !== (string) $wpdb->last_error ) {
-				$errors[ $name ] = (string) $wpdb->last_error;
-				continue;
-			}
+			$r = wpoptimizing_db_health_check( $name, false );
 			++$out['checked'];
-			if ( '' === $bad ) {
-				continue;
-			}
-			if ( ! in_array( $engines[ $name ], array( 'MYISAM', 'ARIA', 'ARCHIVE', 'CSV' ), true ) ) {
-				$errors[ $name ] = sprintf(
-					/* translators: 1: what the database reported, 2: storage engine (InnoDB). */
-					__( '%1$s. A %2$s table cannot be repaired with REPAIR TABLE: restore it from a backup or ask your hosting provider.', 'wpoptimizing' ),
-					$bad,
-					$engines[ $name ]
-				);
-				continue;
-			}
-			$still = $this->table_check_problem( $wpdb->get_results( "REPAIR TABLE {$quoted}", ARRAY_A ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Identifier validated against the live table list and quoted; not bindable.
-			if ( '' === (string) $wpdb->last_error && '' === $still ) {
+			if ( '' === $r['bad'] ) {
+				wpoptimizing_db_health_clear( $name );
+			} elseif ( $r['repaired'] ) {
 				++$out['repaired'];
+				wpoptimizing_db_health_repaired( $name, $r['note'] );
 			} else {
-				$errors[ $name ] = '' !== (string) $wpdb->last_error ? (string) $wpdb->last_error : $still;
+				$errors[ $name ] = $r['note'];
 			}
 		}
 		set_transient( 'wpoptimizing_repair_err', $errors, HOUR_IN_SECONDS );
-		if ( $out['repaired'] > 0 && function_exists( 'wpoptimizing_audit_log' ) ) {
-			wpoptimizing_audit_log( 'tables_repair', array( 'count' => $out['repaired'] ) );
-		}
 		return $out;
-	}
-
-	/**
-	 * What a CHECK TABLE or REPAIR TABLE result says is wrong, or '' when the table is fine. The
-	 * last «status» row decides («OK», «Table is already up to date»); an «error» row anywhere,
-	 * or no status row at all, is a problem. Pure.
-	 *
-	 * @param mixed $rows Result rows (Table, Op, Msg_type, Msg_text).
-	 * @return string
-	 */
-	public static function table_check_problem( $rows ) {
-		if ( ! is_array( $rows ) || ! $rows ) {
-			return __( 'the database gave no answer', 'wpoptimizing' );
-		}
-		$status = null;
-		$error  = '';
-		foreach ( $rows as $row ) {
-			$type = strtolower( (string) ( $row['Msg_type'] ?? '' ) );
-			$text = trim( (string) ( $row['Msg_text'] ?? '' ) );
-			if ( 'error' === $type && '' === $error ) {
-				$error = $text;
-			} elseif ( 'status' === $type ) {
-				$status = $text;
-			}
-		}
-		if ( null !== $status && in_array( strtolower( $status ), array( 'ok', 'table is already up to date' ), true ) && '' === $error ) {
-			return '';
-		}
-		return '' !== $error ? $error : (string) ( $status ?? __( 'the check did not finish', 'wpoptimizing' ) );
 	}
 
 	/**
@@ -1080,13 +1038,18 @@ trait WPOptimizing_Tables_Trait {
 			);
 		}
 		// Check and repair: for a table the database reports as damaged («marked as crashed»,
-		// «Incorrect key file»). Only the damaged ones are touched, and only engines REPAIR
-		// TABLE can fix.
-		if ( $can_optimize && $rows ) {
-			$bulk_opts['description']   .= ' ' . __( 'Checking reads each table and repairs only the ones the database reports as damaged (MyISAM and Aria); it keeps all data.', 'wpoptimizing' );
+		// «Incorrect key file»). Only MyISAM and Aria: see repair_table_list().
+		$file_tables = array();
+		foreach ( $rows as $r ) {
+			if ( in_array( strtolower( (string) $r['engine'] ), array( 'myisam', 'aria', '', '—' ), true ) ) {
+				$file_tables[] = (string) $r['name'];
+			}
+		}
+		if ( $can_optimize && $file_tables ) {
+			$bulk_opts['description']   .= ' ' . __( 'Checking repairs only the MyISAM and Aria tables the database reports as damaged. It is also done every day on its own.', 'wpoptimizing' );
 			$bulk_opts['extra_action'][] = array(
 				'scope'            => 'repair_tables',
-				'all_values'       => array_values( array_map( 'strval', wp_list_pluck( $rows, 'name' ) ) ),
+				'all_values'       => $file_tables,
 				'selected_label'   => __( 'Check and repair selected', 'wpoptimizing' ),
 				'all_label'        => __( 'Check and repair all', 'wpoptimizing' ),
 				/* translators: %d: number of selected tables. */

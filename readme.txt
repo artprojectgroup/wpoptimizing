@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.3.6
+Stable tag: 0.4.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -41,7 +41,7 @@ Most cleanup plugins delete blindly. WPOptimizing attributes every option, post/
 * **Query deduplication** drop-in that collapses identical reads within a request and attributes duplicate queries to the responsible plugin or theme.
 * **Database and Redis diagnosis** that lists only what needs fixing, each with the setting that fixes it.
 * **Autoload management**: see the weight of every autoloaded option and who owns it, disable the heavy ones, run Smart Deactivation/Activation, all reversible.
-* **Tables**: engine, size and recoverable overhead, OPTIMIZE, MyISAM → InnoDB conversion, and check and repair of damaged tables.
+* **Tables**: engine, size and recoverable overhead, OPTIMIZE, MyISAM → InnoDB conversion, automatic nightly check, repair and optimization, and a warning when a table is damaged.
 * **Cron**: flags and removes orphaned scheduled events left by uninstalled plugins.
 * **CSS and JavaScript minification** (opt-in), with test mode and exclusions.
 * **Front-end performance** (opt-in): Speculative Loading, LCP image priority and lazy-loading with exclusions, parts of the page drawn as they come near (`content-visibility`), resource hints and a Server-Timing diagnostic.
@@ -174,6 +174,14 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.4.0 =
+* Database: every night the damaged MyISAM and Aria tables are repaired and the tables with space to recover are optimized, on their own.
+* Database: a warning in the admin and an email when a table is damaged, also when it has already been repaired.
+* Database: a damaged InnoDB table is detected from the errors it gives and is no longer read or optimized, because that can stop the database server.
+* Database: with APG Backup Suite 0.2.0 or later, damaged InnoDB tables are repaired from the warning itself.
+* Database: "Check and repair" no longer checks InnoDB tables, for the same reason.
+* Database: tables that lost their AUTO_INCREMENT are fixed on their own when it is safe.
 
 = 0.3.6 =
 * No changes in this version of the plugin: only the number, to match the full version.
