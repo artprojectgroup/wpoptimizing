@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -48,6 +48,7 @@ Most cleanup plugins delete blindly. WPOptimizing attributes every option, post/
 * **Video and map facades** (opt-in): YouTube and Vimeo show the thumbnail and load the player only on click; Google Maps, if you choose it, waits behind a "Show map" button.
 * **Heartbeat control** by area (admin, editor, front end) and cached dashboard comment counts.
 * **Host and plugin cache coexistence**: detects WP Rocket, LiteSpeed, SiteGround Speed Optimizer, W3 Total Cache, WP Super Cache, Kinsta, Varnish and many more, and purges them after a cleanup and whenever content changes (WP Engine, Kinsta, SiteGround, Cloudways, Pressable, Nginx Helper, RunCloud, GridPane, Pantheon), plus a one-click "Clear all caches". What an old cache plugin left behind (.htaccess rules, its advanced-cache.php, a second WP_CACHE line) is cleaned up with a backup.
+* **Works with Kheroa**: the page cache stores and serves the pages it publishes without changing their HTML, and purges only the address that changes.
 * **Import from another plugin**: brings over the settings of WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Perfmatters, FlyingPress, Breeze, WP-Optimize, Powered Cache, xSpeed, Hummingbird, Autoptimize, Cache Enabler, Comet Cache, Swift Performance, SpeedyCache, Jetpack Boost, Super Page Cache, Redis Object Cache, WP Redis, SQLite Object Cache, Cachify, Fast Velocity Minify, Heartbeat Control, Disable Emojis and Lazy Load for Videos, with a preview and one-click undo; credentials are never copied and nothing is switched on that was not on there.
 * **Cloudflare purge** with your own API token: everything when the caches are flushed, only the affected pages when content changes.
 * **Browser cache and compression** through a managed .htaccess block.
@@ -174,6 +175,12 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.5.0 =
+* Kheroa: the page cache stores and serves the pages Kheroa publishes without changing their HTML; the ones WordPress draws are optimized as always.
+* Kheroa: switching the page cache on replaces its advanced-cache.php without asking, and when Kheroa publishes a page only that address is purged.
+* PageSpeed: on the pages Kheroa publishes, theme, page builder and HTML fixes are no longer recommended.
+* For developers: filter `wpoptimizing_skip_optimization` and action `wpoptimizing_page_cache_switched`.
 
 = 0.4.0 =
 * Database: every night the damaged MyISAM and Aria tables are repaired and the tables with space to recover are optimized, on their own.

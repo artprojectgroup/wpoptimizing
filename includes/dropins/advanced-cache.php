@@ -1,6 +1,6 @@
 <?php
 /**
- * WPOPT_PAGE_CACHE v22
+ * WPOPT_PAGE_CACHE v23
  *
  * WPOptimizing page-cache drop-in. This is a TEMPLATE: the plugin fills the
  * %%PLACEHOLDER%% strings with real paths when it installs it to
@@ -383,6 +383,12 @@ ob_start(
 		// The reason is what the hit diagnostics count; an older engine only answers yes or no.
 		$why  = function_exists( 'wpopt_pc_late_reason' ) ? wpopt_pc_late_reason( $code, $buffer, $flags ) : ( wpopt_pc_can_store( $code, $buffer, $flags ) ? '' : 'other' );
 		$keep = '' === $why;
+		// A page Kheroa drew for this visitor is never stored, whatever its other headers say.
+		$kheroa = function_exists( 'wpopt_pc_kheroa' ) ? wpopt_pc_kheroa( headers_list() ) : '';
+		if ( $keep && 'live' === $kheroa ) {
+			$keep = false;
+			$why  = 'nostore';
+		}
 		// Exclusions saved while this page rendered: it was judged by the old ones, and the purge
 		// that followed the save may already be over. Read last, only when about to store.
 		if ( $keep && function_exists( 'wpopt_pc_config_changed' ) && wpopt_pc_config_changed( $store['cfgfile'], $store['cfg'] ) ) {
@@ -434,8 +440,9 @@ ob_start(
 		}
 		if ( $keep ) {
 			// Last chance to rework the page once, before it is served from disk for hours. Never a
-			// JSON answer: the HTML filters (minification, preloads) would break it.
-			if ( empty( $store['rest'] ) && function_exists( 'apply_filters' ) ) {
+			// JSON answer: the HTML filters (minification, preloads) would break it. Nor a finished
+			// page of Kheroa's.
+			if ( empty( $store['rest'] ) && 'astro' !== $kheroa && function_exists( 'apply_filters' ) ) {
 				try {
 					$buffer = (string) apply_filters( 'wpoptimizing_page_cache_html', $buffer );
 				} catch ( Throwable $e ) {

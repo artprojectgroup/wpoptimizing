@@ -853,7 +853,7 @@ trait WPOptimizing_Performance_Trait {
 			return 'a11y';
 		}
 		$advice = wpoptimizing_psi_audit_advice( (string) $f['id'], (string) ( $f['categories'][0] ?? '' ) );
-		if ( 'plugin' !== $advice['who'] || wpoptimizing_psi_finding_external( $f, home_url( '/' ) ) ) {
+		if ( 'plugin' !== $advice['who'] || wpoptimizing_psi_finding_kheroa( $f, $advice ) || wpoptimizing_psi_finding_external( $f, home_url( '/' ) ) ) {
 			return 'other';
 		}
 		return true === wpoptimizing_psi_setting_active( $advice['setting'] ) ? 'done' : 'todo';
@@ -921,7 +921,10 @@ trait WPOptimizing_Performance_Trait {
 		$advice = wpoptimizing_psi_audit_advice( (string) $f['id'], $cat );
 		$fix    = '' !== $advice['fix'] ? $advice['fix'] : wpoptimizing_psi_plain( (string) $f['description'] );
 		$who    = $this->psi_who_label( $advice['who'] );
-		if ( 'other' === $group && 'plugin' === $advice['who'] ) {
+		if ( 'other' === $group && wpoptimizing_psi_finding_kheroa( $f, $advice ) ) {
+			$who = 'Kheroa';
+			$fix = __( 'Kheroa publishes this page as finished HTML: neither the theme, nor the page builder, nor WPOptimizing change it.', 'wpoptimizing' );
+		} elseif ( 'other' === $group && 'plugin' === $advice['who'] ) {
 			// A setting of ours would fix it, but every file it points at is someone else's.
 			$who = $this->psi_who_label( 'third' );
 			$fix = __( 'What Google points at comes from another service (Cloudflare, Google, a chat…), not from your site: no setting of WordPress changes it.', 'wpoptimizing' );

@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 
 License: GNU General Public License v3 or later
 
@@ -56,6 +56,7 @@ La mayoría de los limpiadores borran a ciegas. WPOptimizing atribuye cada opci�
 - **Fachadas de vídeos y mapas** (hay que activarlo): YouTube y Vimeo muestran la miniatura y cargan el reproductor sólo al pulsar; Google Maps, si lo eliges, espera tras un botón «Mostrar mapa».
 - **Control de Heartbeat** por zona (escritorio, editor y parte pública) y recuentos de comentarios del escritorio en caché.
 - **Convivencia con las cachés del alojamiento y de otros plugins**: detecta WP Rocket, LiteSpeed, SiteGround Speed Optimizer, W3 Total Cache, WP Super Cache, Kinsta, Varnish y muchas más, y las vacía después de una limpieza y cada vez que cambia el contenido (WP Engine, Kinsta, SiteGround, Cloudways, Pressable, Nginx Helper, RunCloud, GridPane y Pantheon), además de un botón *Vaciar todas las cachés*. Lo que dejó un plugin de caché antiguo (reglas en .htaccess, su advanced-cache.php, una segunda línea WP_CACHE) se limpia con copia previa.
+- **Convivencia con Kheroa**: la caché de página guarda y sirve las páginas que publica sin tocar su HTML, y sólo vacía la dirección que cambia.
 - **Importar desde otro plugin**: trae los ajustes de WP Rocket, LiteSpeed Cache, W3 Total Cache, WP Super Cache, WP Fastest Cache, SiteGround Speed Optimizer, Perfmatters, FlyingPress, Breeze, WP-Optimize, Powered Cache, xSpeed, Hummingbird, Autoptimize, Cache Enabler, Comet Cache, Swift Performance, SpeedyCache, Jetpack Boost, Super Page Cache, Redis Object Cache, WP Redis, SQLite Object Cache, Cachify, Fast Velocity Minify, Heartbeat Control, Disable Emojis y Lazy Load for Videos, con vista previa y deshacer en un clic; nunca copia credenciales ni enciende nada que allí estuviera apagado.
 - **Purga de Cloudflare** con tu propio token de API: todo al vaciar las cachés y sólo las páginas afectadas cuando cambia el contenido.
 - **Caché del navegador y compresión** mediante un bloque gestionado de .htaccess.
@@ -171,6 +172,13 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.5.0
+
+- Kheroa: la caché de página guarda y sirve las páginas que publica Kheroa sin tocar su HTML; las que pinta WordPress se optimizan como siempre.
+- Kheroa: al encender la caché de página se sustituye su advanced-cache.php sin preguntar, y cuando Kheroa publica una página sólo se vacía esa dirección.
+- PageSpeed: en las páginas que publica Kheroa ya no se recomiendan arreglos del tema, del editor visual ni del HTML.
+- Para desarrolladores: filtro `wpoptimizing_skip_optimization` y acción `wpoptimizing_page_cache_switched`.
 
 ### 0.4.0
 

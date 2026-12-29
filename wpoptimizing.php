@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.4.0
+ * Version:     0.5.0
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.4.0' );
+	define( 'WPOPTIMIZING_VERSION', '0.5.0' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -267,7 +267,7 @@ if ( ! defined( 'WPOPT_ADVCACHE_VERSION' ) ) {
 	// v19: folder named after the allowed host, only HTML stored as a page, cap on query variants.
 	// v20: logged-in visitors' own copies, per session (Pro).
 	// v21: bypass causes sampled.
-	define( 'WPOPT_ADVCACHE_VERSION', '22' );
+	define( 'WPOPT_ADVCACHE_VERSION', '23' );
 }
 // Bump in lockstep with the "WPOPT_OBJECT_CACHE vN" signature in the drop-in
 // template so installed sites are offered an update when the drop-in changes.
@@ -871,6 +871,7 @@ require_once __DIR__ . '/includes/compat/registry.php';
 require_once __DIR__ . '/includes/frontend-perf.php';
 // The basic page cache is in both editions (24/11/2026); its Pro parts load from inside it.
 require_once __DIR__ . '/includes/page-cache.php'; // Inert until installed.
+require_once __DIR__ . '/includes/kheroa.php';
 require_once __DIR__ . '/includes/core-tweaks.php';
 require_once __DIR__ . '/includes/cron-tasks.php'; // Scheduled tasks: health, run now, pause (the guard hooks only on cron requests).
 require_once __DIR__ . '/includes/cloudflare.php'; // Cloudflare purge; one autoloaded flag on a visitor request, inert until configured.

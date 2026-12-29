@@ -283,6 +283,17 @@ function wpoptimizing_assetmin_cache_target( $file, $type ) {
 }
 
 /**
+ * Is this page to be left as WordPress builds it? Asked for with ?wpopt_no_optimize, or decided
+ * in `wp` for a page somebody else delivers finished (wpoptimizing_front_bypass()).
+ *
+ * @since 0.5.0
+ * @return bool
+ */
+function wpoptimizing_optimization_off() {
+	return isset( $_GET['wpopt_no_optimize'] ) || ! empty( $GLOBALS['wpoptimizing_skip'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only debug bypass, no state change.
+}
+
+/**
  * Is minification live for this asset type right now? Honours the option, the
  * third-party conflict, the ?wpopt_no_optimize bypass and test mode.
  *
@@ -298,7 +309,7 @@ function wpoptimizing_assetmin_active( $type ) {
 	if ( '' !== wpoptimizing_assetmin_conflict() ) {
 		return false;
 	}
-	if ( isset( $_GET['wpopt_no_optimize'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only debug bypass, no state change.
+	if ( wpoptimizing_optimization_off() ) {
 		return false;
 	}
 	if ( wpoptimizing_test_mode_blocks( ! empty( $opt['test_mode'] ) ) ) {

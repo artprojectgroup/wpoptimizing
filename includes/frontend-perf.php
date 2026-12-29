@@ -1328,11 +1328,24 @@ add_filter( 'wp_resource_hints', 'wpoptimizing_filter_resource_hints', 10, 2 );
  * bypass" pointed away from us when the culprit was ours. Every front-end hook comes off here,
  * once, before the page starts rendering.
  *
+ * The same for a page another plugin delivers finished (wpoptimizing_skip_optimization()), with
+ * two differences: the rules that unload styles and scripts stay, because they are the owner's
+ * decision about that page and not an optimization of its HTML, and nothing reworks the copy the
+ * page cache stores.
+ *
  * @return void
  */
 function wpoptimizing_front_bypass() {
-	if ( is_admin() || ! isset( $_GET['wpopt_no_optimize'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only debug bypass, no state change.
+	if ( is_admin() ) {
 		return;
+	}
+	$asked = wpoptimizing_optimization_off();
+	if ( ! $asked && ! wpoptimizing_skip_optimization() ) {
+		return;
+	}
+	if ( ! $asked ) {
+		$GLOBALS['wpoptimizing_skip'] = true;
+		remove_all_filters( 'wpoptimizing_page_cache_html' );
 	}
 	$hooks = array(
 		array( 'wp_head', 'wpoptimizing_print_speculation_rules', 10 ),
@@ -1344,6 +1357,8 @@ function wpoptimizing_front_bypass() {
 		array( 'the_content', 'wpoptimizing_optimize_content_images', 12 ),
 		array( 'wp_resource_hints', 'wpoptimizing_filter_resource_hints', 10 ),
 		array( 'style_loader_src', 'wpoptimizing_gfonts_style_src', 20 ),
+		array( 'script_loader_src', 'wpoptimizing_local3p_script_src', 20 ),
+		array( 'get_avatar_url', 'wpoptimizing_local3p_avatar_url', 99 ),
 		array( 'style_loader_src', 'wpoptimizing_cdn_filter_src', 999 ),
 		array( 'script_loader_src', 'wpoptimizing_cdn_filter_src', 999 ),
 		array( 'wp_get_attachment_url', 'wpoptimizing_cdn_filter_src', 999 ),
@@ -1357,6 +1372,9 @@ function wpoptimizing_front_bypass() {
 		array( 'wp_enqueue_scripts', 'wpoptimizing_lazy_render_enqueue', 20 ),
 	);
 	foreach ( $hooks as $h ) {
+		if ( ! $asked && 0 === strpos( $h[1], 'wpoptimizing_assets_' ) ) {
+			continue;
+		}
 		remove_filter( $h[0], $h[1], $h[2] );
 	}
 }

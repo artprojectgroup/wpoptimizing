@@ -1093,6 +1093,7 @@ function wpoptimizing_page_cache_coexistence() {
 	// An empty file (WP Rocket leaves a 0-byte advanced-cache.php when it is deactivated, seen on
 	// a news site 07/11/2026) does nothing and belongs to nobody: it is not a drop-in to protect.
 	$foreign_dropin = file_exists( WPOPT_ADVCACHE_DEST ) && ! wpoptimizing_page_cache_is_ours( WPOPT_ADVCACHE_DEST )
+		&& ! ( function_exists( 'wpoptimizing_kheroa_dropin' ) && wpoptimizing_kheroa_dropin( WPOPT_ADVCACHE_DEST ) ) // It gives way to ours.
 		&& '' !== trim( (string) file_get_contents( WPOPT_ADVCACHE_DEST ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 	$caches         = array();
 	if ( function_exists( 'wpoptimizing_detect_host_cache' ) ) {
@@ -1294,12 +1295,31 @@ function wpoptimizing_page_cache_install( $replace = false ) {
 	// 'active' already drives the drop-in itself).
 	wpoptimizing_page_cache_set_enabled( true );
 	delete_option( 'wpoptimizing_page_cache_taken_over' );
+	wpoptimizing_page_cache_switched( true );
 
 	return array(
 		'ok'       => (bool) $wp['ok'],
 		'code'     => $wp['ok'] ? 'done' : 'wpconfig-' . $wp['code'],
 		'wpconfig' => $wp,
 	);
+}
+
+/**
+ * Tell other plugins that the page cache has just been switched on or off on this site.
+ *
+ * @since 0.5.0
+ * @param bool $on On or off.
+ * @return void
+ */
+function wpoptimizing_page_cache_switched( $on ) {
+	/**
+	 * Fires when the page cache has finished switching on or off: advanced-cache.php and the
+	 * WP_CACHE block are already in place, or already gone (on a network, with the last site).
+	 *
+	 * @since 0.5.0
+	 * @param bool $on On or off.
+	 */
+	do_action( 'wpoptimizing_page_cache_switched', (bool) $on );
 }
 
 /**
@@ -1342,6 +1362,7 @@ function wpoptimizing_page_cache_uninstall() {
 	if ( function_exists( 'wpoptimizing_pc_preload_reset' ) ) {
 		wpoptimizing_pc_preload_reset();
 	}
+	wpoptimizing_page_cache_switched( false );
 
 	return array(
 		'ok'       => true,
@@ -1976,10 +1997,15 @@ function wpoptimizing_page_cache_refresh_dropin() {
 			wpoptimizing_page_cache_uninstall();
 		} elseif ( $was_on ) {
 			wpoptimizing_page_cache_set_enabled( false );
+			wpoptimizing_page_cache_switched( false );
 		}
 		return;
 	}
 	if ( ! wpoptimizing_page_cache_is_ours( WPOPT_ADVCACHE_DEST ) ) {
+		// Kheroa's in our place, with ours on (a copy of the site, an old Kheroa): ours goes back.
+		if ( wpoptimizing_page_cache_is_active() && function_exists( 'wpoptimizing_kheroa_dropin' ) && wpoptimizing_kheroa_dropin( WPOPT_ADVCACHE_DEST ) && ! empty( wpoptimizing_page_cache_install()['ok'] ) ) {
+			return;
+		}
 		/*
 		 * Y SI ESTABA PUESTA, OTRO SE LA HA QUEDADO. WP Rocket y FlyingPress escriben su
 		 * advanced-cache.php sin mirar de quién es el sitio; desde ahí nuestra opción seguía
@@ -1998,6 +2024,7 @@ function wpoptimizing_page_cache_refresh_dropin() {
 				),
 				false
 			);
+			wpoptimizing_page_cache_switched( false );
 		}
 		return; // Not installed, or someone else's drop-in: never touch it.
 	}
@@ -2370,11 +2397,13 @@ function wpoptimizing_page_cache_purge_page_action() {
  * with the always-purged pages, in our cache, at Cloudflare, in Varnish and in the hosting's
  * cache, worked out once. The CLI used to empty only our copy (Codex, 08/11/2026).
  *
- * @param string[] $urls Absolute URLs of this site.
+ * @param string[] $urls   Absolute URLs of this site.
+ * @param bool     $always Also the always-purged pages.
  * @return string[] The URLs purged.
  */
-function wpoptimizing_page_cache_purge_everywhere( array $urls ) {
-	$urls = wpoptimizing_content_with_always_purge( array_values( array_filter( array_map( 'strval', $urls ) ) ) );
+function wpoptimizing_page_cache_purge_everywhere( array $urls, $always = true ) {
+	$urls = array_values( array_filter( array_map( 'strval', $urls ) ) );
+	$urls = $always ? wpoptimizing_content_with_always_purge( $urls ) : $urls;
 	foreach ( $urls as $one ) {
 		wpoptimizing_page_cache_clear_url( $one );
 	}

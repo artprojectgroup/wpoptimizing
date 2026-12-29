@@ -496,6 +496,20 @@ function wpoptimizing_psi_finding_external( array $finding, $home ) {
 }
 
 /**
+ * Whether a finding is about the HTML of pages only Kheroa publishes: the theme, the page builder
+ * and our own optimization of the page have no say there. What the server, the unloading rules or
+ * the images can improve is still advised. Pure.
+ *
+ * @since 0.5.0
+ * @param array $finding A finding (wpoptimizing_psi_monitor_findings()).
+ * @param array $advice  Its advice (wpoptimizing_psi_audit_advice()).
+ * @return bool
+ */
+function wpoptimizing_psi_finding_kheroa( array $finding, array $advice ) {
+	return ! empty( $finding['kheroa'] ) && ( 'theme' === $advice['who'] || in_array( $advice['setting'], array( 'critical', 'unused', 'delay', 'minify', 'loading' ), true ) );
+}
+
+/**
  * Google's «estimated savings» line, or '' when it promises nothing (0 KiB, 0 ms). Pure.
  *
  * @param string $display The audit's display value.
@@ -526,6 +540,8 @@ function wpoptimizing_psi_monitor_findings( array $latest ) {
 				$rows[ $id ]          = $f;
 				$rows[ $id ]['pages'] = array();
 				$rows[ $id ]['ts']    = $ts;
+				// Until a page WordPress draws fails it too.
+				$rows[ $id ]['kheroa'] = true;
 			} elseif ( $ts > (int) $rows[ $id ]['ts'] ) {
 				// The words of the newest measurement: an older one may be in another language
 				// (before the report followed the site's) or carry an outdated saving.
@@ -535,6 +551,7 @@ function wpoptimizing_psi_monitor_findings( array $latest ) {
 				$rows[ $id ]['ts'] = $ts;
 			}
 			$rows[ $id ]['pages'][]    = (string) $key;
+			$rows[ $id ]['kheroa']     = $rows[ $id ]['kheroa'] && ! empty( $res['kheroa'] );
 			$rows[ $id ]['weight']     = max( (float) $rows[ $id ]['weight'], (float) ( $f['weight'] ?? 0 ) );
 			$rows[ $id ]['categories'] = array_values( array_unique( array_merge( (array) $rows[ $id ]['categories'], (array) ( $f['categories'] ?? array() ) ) ) );
 		}
@@ -685,6 +702,7 @@ function wpoptimizing_psi_monitor_tick() {
 		$res['page']           = $item['page'];
 		$res['device']         = $item['device'];
 		$res['locale']         = wpoptimizing_psi_cron_locale();
+		$res['kheroa']         = wpoptimizing_kheroa_page( $item['url'] );
 		$st['latest'][ $key ]  = $res;
 		$st['history'][ $key ] = wpoptimizing_psi_monitor_history_push( isset( $st['history'][ $key ] ) && is_array( $st['history'][ $key ] ) ? $st['history'][ $key ] : array(), $res );
 		unset( $st['errors'][ $key ] );

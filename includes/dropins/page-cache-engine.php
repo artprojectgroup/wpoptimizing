@@ -51,6 +51,8 @@ function wpopt_pc_default_config() {
 			 * notices and the first visitor's list was served to everybody.
 			 */
 			'woocommerce_recently_viewed',
+			// Kheroa: this visitor has a shop notice waiting («added to the cart»).
+			'kheroa_notice',
 		),
 		// URI substrings/patterns that are never cached (feeds, embeds, the WP REST
 		// namespace). Checked as substrings against the path.
@@ -1440,6 +1442,24 @@ function wpopt_pc_response_forbids_store( $headers ) {
 		}
 	}
 	return false;
+}
+
+/**
+ * What Kheroa says of this response: 'astro' (its finished page), 'live' (drawn for this
+ * visitor, with their cart) or '' when it says nothing. Pure.
+ *
+ * @since 0.5.0
+ * @param array $headers Output of headers_list().
+ * @return string
+ */
+function wpopt_pc_kheroa( $headers ) {
+	$says = '';
+	foreach ( (array) $headers as $header ) {
+		if ( 0 === stripos( (string) $header, 'x-kheroa:' ) ) {
+			$says = strtolower( trim( substr( (string) $header, 9 ) ) );
+		}
+	}
+	return $says;
 }
 
 /**

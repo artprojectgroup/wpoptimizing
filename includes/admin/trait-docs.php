@@ -232,7 +232,12 @@ trait WPOptimizing_Docs_Trait {
 				'icon'  => 'cloud',
 				'help'  => array( 'cache', 'cache', array( 0 ) ),
 				'body'  => ''
-					. '<p>' . esc_html__( 'Coexistence with host and plugin caches: WPOptimizing refuses to enable its own page cache alongside a third-party one (WP Rocket, LiteSpeed, W3 Total Cache…) or a host page cache, and it never overwrites another plugin’s advanced-cache.php. It detects them and purges their page cache automatically after a cleanup, and from the toolbar “Clear all caches”, so a database cleanup never leaves stale pages. The Cache tab lists the page caches it detected; a wpoptimizing_flush_all action lets hosts without a known API hook their own purge.', 'wpoptimizing' ) . '</p>',
+					. '<p>' . esc_html__( 'Coexistence with host and plugin caches: WPOptimizing refuses to enable its own page cache alongside a third-party one (WP Rocket, LiteSpeed, W3 Total Cache…) or a host page cache, and it never overwrites another plugin’s advanced-cache.php. It detects them and purges their page cache automatically after a cleanup, and from the toolbar “Clear all caches”, so a database cleanup never leaves stale pages. The Cache tab lists the page caches it detected; a wpoptimizing_flush_all action lets hosts without a known API hook their own purge.', 'wpoptimizing' ) . '</p>'
+					. '<p>' . esc_html__( 'Kheroa: with both plugins active and the page cache on, WPOptimizing stores and serves the pages Kheroa publishes without changing their HTML, and keeps optimizing the ones WordPress draws. With the page cache off, Kheroa serves its own.', 'wpoptimizing' ) . '</p>'
+					. '<p>' . wp_kses(
+						__( 'For developers: the filter <code>wpoptimizing_skip_optimization</code> leaves a page as it comes (it is evaluated in <code>wp</code>, priority 99), and the action <code>wpoptimizing_page_cache_switched</code> fires when the page cache has been switched on or off.', 'wpoptimizing' ),
+						array( 'code' => array() )
+					) . '</p>',
 			),
 
 			'wpopt-doc-object-cache'        => array(
