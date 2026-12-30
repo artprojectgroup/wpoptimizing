@@ -3,14 +3,14 @@
  * Plugin Name:  WPOptimizing — Runtime Map
  * Plugin URI:   https://wpoptimizing.com
  * Description:  Captures in real time what each plugin and theme registers (post types, taxonomies, options, shortcodes, widgets…) and builds a local attribution map used by WPOptimizing for orphan analysis. Automatically installed by the WPOptimizing plugin. Do not edit manually.
- * Version:      1.0.14
+ * Version:      1.0.15
  * Author:       Art Project Group
  * Author URI:   https://artprojectgroup.es
  * License:      GPL-3.0-or-later
  * License URI:  https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:  wpoptimizing
  *
- * APG_WPOPT_RUNTIME v13  (signature — do not remove: WPOptimizing reads it to decide whether the
+ * APG_WPOPT_RUNTIME v14  (signature — do not remove: WPOptimizing reads it to decide whether the
  * installed copy is stale. Until it existed this file was written once, at activation, and never
  * again: every later fix looked deployed and reached no existing site.)
  *
@@ -565,6 +565,44 @@ function apg_wpopt_capture_option_read( $query ) {
 }
 
 /**
+ * The stored tally of a measurement, or null if this request must not write it.
+ *
+ * A request cut short in the middle of a query (time or memory limit) still runs its shutdown
+ * functions, with a database or object cache connection that has a reply waiting: the read below
+ * returned the content of ANOTHER option, which was then saved here with the counts on top, and the
+ * write failed with «Commands out of sync». So: nothing is written unless the database answers what
+ * it is asked, and a tally with anything that is not a tally's starts again.
+ *
+ * @param string $option Option of the tally.
+ * @return array|null
+ */
+function apg_wpopt_measure_tally( $option ) {
+	global $wpdb;
+
+	$error = error_get_last();
+	if ( $error && in_array( $error['type'], array( E_ERROR, E_PARSE, E_CORE_ERROR, E_COMPILE_ERROR ), true ) ) {
+		return null;
+	}
+	$suppress = $wpdb->suppress_errors( true );
+	$probe    = (string) random_int( 100000, 999999 ); // Not wp_rand(): a request can end before the pluggable functions are loaded.
+	$answer   = (string) $wpdb->get_var( $wpdb->prepare( 'SELECT %d', $probe ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Checks the connection, only in the sampled requests of a measurement.
+	$wpdb->suppress_errors( $suppress );
+	if ( $answer !== $probe ) {
+		return null;
+	}
+
+	$tally = get_option( $option, array() );
+	$known = array(
+		'requests' => 0,
+		'started'  => 0,
+		'reads'    => 0,
+		'sizes'    => 0,
+	);
+
+	return is_array( $tally ) && ! array_diff_key( $tally, $known ) ? $tally : array();
+}
+
+/**
  * Persist the per-request read set into the running tally.
  *
  * @return void
@@ -574,9 +612,9 @@ function apg_wpopt_flush_option_reads() {
 		// Still count the request so ratios reflect total traffic.
 		$GLOBALS['apg_wpopt_autoload_reads'] = array();
 	}
-	$tally = get_option( 'wpoptimizing_autoload_reads', array() );
-	if ( ! is_array( $tally ) ) {
-		$tally = array();
+	$tally = apg_wpopt_measure_tally( 'wpoptimizing_autoload_reads' );
+	if ( null === $tally ) {
+		return;
 	}
 	$tally['requests'] = (int) ( $tally['requests'] ?? 0 ) + 1;
 	$tally['started']  = (int) ( $tally['started'] ?? time() );
@@ -674,9 +712,9 @@ function apg_wpopt_flush_autoload_usage() {
 	$measured = $GLOBALS['apg_wpopt_aload_measured'];
 	$read     = is_array( $GLOBALS['apg_wpopt_aload_read'] ?? null ) ? $GLOBALS['apg_wpopt_aload_read'] : array();
 
-	$tally = get_option( 'wpoptimizing_autoload_aloaded', array() );
-	if ( ! is_array( $tally ) ) {
-		$tally = array();
+	$tally = apg_wpopt_measure_tally( 'wpoptimizing_autoload_aloaded' );
+	if ( null === $tally ) {
+		return;
 	}
 	$tally['requests'] = (int) ( $tally['requests'] ?? 0 ) + 1;
 	$tally['started']  = (int) ( $tally['started'] ?? time() );

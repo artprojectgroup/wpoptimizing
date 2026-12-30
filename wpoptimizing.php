@@ -2,7 +2,7 @@
 /**
  * Plugin Name: WPOptimizing
  * Description: All the WPO your WordPress needs in a single plugin: it measures where the time goes, speeds up the site with caching and front-end and image optimization, and cleans up leftovers knowing who owns each one.
- * Version:     0.5.0
+ * Version:     0.5.1
  * Author:      Art Project Group
  * Author URI:  https://wpoptimizing.com
  * Requires at least: 6.6
@@ -20,7 +20,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'WPOPTIMIZING_VERSION' ) ) {
-	define( 'WPOPTIMIZING_VERSION', '0.5.0' );
+	define( 'WPOPTIMIZING_VERSION', '0.5.1' );
 }
 if ( ! defined( 'WPOPTIMIZING_FILE' ) ) {
 	define( 'WPOPTIMIZING_FILE', __FILE__ );
@@ -288,8 +288,9 @@ if ( ! defined( 'WPOPT_DROPIN_VERSION' ) ) {
 	// memcached flush really invalidates (generation in every key) and long TTLs survive, and
 	// the key salt is bound to the install so a staging clone stops sharing production's keys.
 	// v17: the analytics journal has a private name (Nginx ignores the folder's .htaccess).
-	// v18: a visit halfway through a plugin update no longer deletes it.
-	define( 'WPOPT_DROPIN_VERSION', '18' );
+	// v18: a visit halfway through an update no longer deletes it.
+	// v19: replies tied to their key.
+	define( 'WPOPT_DROPIN_VERSION', '19' );
 }
 // Same idea for the db.php (query-dedup) drop-in: "WPOPT_DB_DROPIN vN".
 // Bump in lockstep with the "APG_WPOPT_RUNTIME vN" signature in the mu-plugin.
@@ -312,7 +313,8 @@ if ( ! defined( 'WPOPT_MUPL_VERSION' ) ) {
 	// v12: the map is read as a stream (a failed preg_split emptied the dedup set and the map
 	// grew to 1.5 GB), appended under a lock when unencrypted, one row per owner and key, and
 	// the index hashes are salted (APGIDX4).
-	define( 'WPOPT_MUPL_VERSION', '13' );
+	// v14: tallies skipped when the request was cut.
+	define( 'WPOPT_MUPL_VERSION', '14' );
 }
 if ( ! defined( 'WPOPT_DB_DROPIN_VERSION' ) ) {
 	// v5: locking reads (FOR UPDATE / LOCK IN SHARE MODE) are never memoised. Installed

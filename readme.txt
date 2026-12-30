@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -175,6 +175,10 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.5.1 =
+* Object cache: after a request cut short halfway, the data of one entry can no longer be returned as if it were another's.
+* Autoload measurement: a request cut short halfway no longer leaves «Commands out of sync» in the error log nor saves another option's data.
 
 = 0.5.0 =
 * Kheroa: the page cache stores and serves the pages Kheroa publishes without changing their HTML; the ones WordPress draws are optimized as always.

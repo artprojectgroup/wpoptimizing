@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.5.0
+Stable tag: 0.5.1
 
 License: GNU General Public License v3 or later
 
@@ -172,6 +172,11 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.5.1
+
+- Caché de objetos: tras una petición cortada a medias, los datos de una entrada ya no se pueden devolver como si fueran de otra.
+- Medición del autoload: una petición cortada a medias ya no deja «Commands out of sync» en el registro de errores ni guarda datos de otra opción.
 
 ### 0.5.0
 

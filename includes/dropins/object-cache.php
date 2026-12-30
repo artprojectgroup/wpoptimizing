@@ -7,7 +7,7 @@
  *              non-persistent in-memory array. It NEVER fatals: any backend error
  *              degrades safely.
  *
- * WPOPT_OBJECT_CACHE v18  (signature — do not remove: WPOptimizing uses it to
+ * WPOPT_OBJECT_CACHE v19  (signature — do not remove: WPOptimizing uses it to
  * recognise and safely manage/uninstall its own drop-in.)
  *
  * This file is a self-contained WordPress drop-in. It loads before plugins, so it
@@ -1101,13 +1101,14 @@ class WP_Object_Cache {
 		}
 
 		$bfound = false;
-		$raw    = $this->backend->get( $this->key( $key, $group ), $bfound );
+		$bkey   = $this->key( $key, $group );
+		$raw    = $this->backend->get( $bkey, $bfound );
 		if ( ! $bfound ) {
 			$found = false;
 			++$this->cache_misses;
 			return false;
 		}
-		$value = $this->unpack( $raw );
+		$value = $this->unpack( $raw, $bkey );
 		if ( $this->unpack_failed ) {
 			// A payload that failed its authentication or could not be decoded is a miss and
 			// is not remembered: caching it as false made a tampered or pre-upgrade entry look
@@ -1171,7 +1172,7 @@ class WP_Object_Cache {
 				if ( ! is_array( $raw ) || ! array_key_exists( $bkey, $raw ) ) {
 					continue;
 				}
-				$value = $this->unpack( $raw[ $bkey ] );
+				$value = $this->unpack( $raw[ $bkey ], $bkey );
 				if ( $this->unpack_failed ) {
 					continue;
 				}
@@ -1200,7 +1201,8 @@ class WP_Object_Cache {
 		if ( $this->is_non_persistent( $group ) || ! $this->backend ) {
 			return true;
 		}
-		return $this->backend->set( $this->key( $key, $group ), $this->pack( $value ), max( 0, (int) $ttl ) );
+		$bkey = $this->key( $key, $group );
+		return $this->backend->set( $bkey, $this->pack( $value, $bkey ), max( 0, (int) $ttl ) );
 	}
 
 	public function add( $key, $value, $group = 'default', $ttl = 0 ) {
@@ -1220,7 +1222,8 @@ class WP_Object_Cache {
 			$this->cache[ $rg ][ $key ] = $this->maybe_clone( $value );
 			return true;
 		}
-		$ok = $this->backend->add( $this->key( $key, $group ), $this->pack( $value ), max( 0, (int) $ttl ) );
+		$bkey = $this->key( $key, $group );
+		$ok   = $this->backend->add( $bkey, $this->pack( $value, $bkey ), max( 0, (int) $ttl ) );
 		if ( $ok ) {
 			$this->cache[ $rg ][ $key ] = $this->maybe_clone( $value );
 		}
@@ -1374,7 +1377,16 @@ class WP_Object_Cache {
 		return function_exists( 'igbinary_serialize' ) && ! ( defined( 'WPOPT_OC_IGBINARY' ) && ! WPOPT_OC_IGBINARY );
 	}
 
-	private function pack( $value ) {
+	/**
+	 * @param mixed  $value Value.
+	 * @param string $bkey  Backend key it is stored under. Part of the signature on a networked
+	 *                      store: a request cut short in the middle of a read (time or memory
+	 *                      limit) still runs its shutdown functions, and their first read got the
+	 *                      reply that was left waiting. Signed for its own key, a reply that
+	 *                      belongs to another key is a miss, never another entry's data.
+	 * @return mixed
+	 */
+	private function pack( $value, $bkey ) {
 		// APCu/Memcached store native PHP values; byte-stores need serialization.
 		if ( in_array( $this->backend_name, array( 'apcu', 'memcached' ), true ) ) {
 			return $value;
@@ -1386,11 +1398,12 @@ class WP_Object_Cache {
 			return $igb ? 'igb1|' . $ser : $ser;
 		}
 		// Networked store: authenticate the payload so a third party with write access to
-		// the shared Redis cannot hand us a crafted object graph to unserialize. wpo2 = igbinary.
-		return ( $igb ? 'wpo2|' : 'wpo1|' ) . hash_hmac( 'sha256', $ser, $this->hmac_key ) . '|' . $ser;
+		// the shared Redis cannot hand us a crafted object graph to unserialize. wpo4 = igbinary. (wpo1 and wpo2, up to
+		// 0.5.0, did not sign the key: they are misses now, and get rewritten.)
+		return ( $igb ? 'wpo4|' : 'wpo3|' ) . hash_hmac( 'sha256', $bkey . '|' . $ser, $this->hmac_key ) . '|' . $ser;
 	}
 
-	private function unpack( $raw ) {
+	private function unpack( $raw, $bkey ) {
 		// Whether THIS call rejected the payload. A return value cannot say it: false is also a
 		// perfectly good stored value. get() and get_multiple() read the flag right after.
 		$this->unpack_failed = false;
@@ -1402,14 +1415,14 @@ class WP_Object_Cache {
 		// Authenticated envelope (written for networked backends). Verify BEFORE
 		// unserialize(): a failed check is treated as a cache miss, never as data.
 		$igb = false;
-		if ( 0 === strpos( $raw, 'wpo1|' ) || 0 === strpos( $raw, 'wpo2|' ) ) {
-			$igb   = 0 === strpos( $raw, 'wpo2|' );
+		if ( 0 === strpos( $raw, 'wpo3|' ) || 0 === strpos( $raw, 'wpo4|' ) ) {
+			$igb   = 0 === strpos( $raw, 'wpo4|' );
 			$parts = explode( '|', $raw, 3 );
 			if ( 3 !== count( $parts ) ) {
 				$this->unpack_failed = true;
 				return false;
 			}
-			$expected = hash_hmac( 'sha256', $parts[2], $this->hmac_key );
+			$expected = hash_hmac( 'sha256', $bkey . '|' . $parts[2], $this->hmac_key );
 			if ( ! hash_equals( $expected, (string) $parts[1] ) ) {
 				$this->unpack_failed = true;
 				return false;
