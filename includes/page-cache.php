@@ -209,6 +209,20 @@ function wpoptimizing_page_cache_build_config( $active ) {
 			$config[ $key ] = array_values( array_filter( array_map( 'strval', $opt[ $key ] ) ) );
 		}
 	}
+	// ?rest_route= is the REST API, not a page: ignored, its callers would get the front page. The
+	// hit diagnostics offered it until 0.5.3, so a list saved then may still carry it.
+	foreach ( array( 'query_whitelist', 'ignored_query' ) as $key ) {
+		if ( isset( $config[ $key ] ) ) {
+			$config[ $key ] = array_values(
+				array_filter(
+					$config[ $key ],
+					static function ( $name ) {
+						return 'rest_route' !== strtolower( trim( $name ) );
+					}
+				)
+			);
+		}
+	}
 	// ?lang= only on a site whose multilingual plugin reads it, and only with its real languages
 	// (wpopt_pc_query_value_ok()): elsewhere WordPress ignores it and every invented value was a copy.
 	$langs = wpoptimizing_page_cache_lang_codes();
@@ -1197,6 +1211,11 @@ function wpoptimizing_page_cache_write_config( $active ) {
 	if ( $ok && function_exists( 'opcache_invalidate' ) ) {
 		@opcache_invalidate( $file, true ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged
 	}
+	// From WP-CLI or a command-line cron that reaches only their own OPcache: the cache was on and
+	// no visitor got it (artprojectgroup.com, 01/01/2027). The web server checks on its next request.
+	if ( $ok && 'cli' === PHP_SAPI ) {
+		wpoptimizing_opcache_request_recheck();
+	}
 	return $ok;
 }
 
@@ -1295,6 +1314,9 @@ function wpoptimizing_page_cache_install( $replace = false ) {
 	// 'active' already drives the drop-in itself).
 	wpoptimizing_page_cache_set_enabled( true );
 	delete_option( 'wpoptimizing_page_cache_taken_over' );
+	if ( 'cli' === PHP_SAPI ) {
+		wpoptimizing_opcache_request_recheck(); // Again: a visit may have taken the flag before the drop-in was written.
+	}
 	wpoptimizing_page_cache_switched( true );
 
 	return array(

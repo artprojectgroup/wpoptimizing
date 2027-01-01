@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -175,6 +175,10 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.5.3 =
+* Page cache: switched on or off from WP-CLI, it now takes effect on the website right away.
+* Page cache: «rest_route», the WordPress REST API, has no effect on the lists of query parameters, so its requests are never answered with a page.
 
 = 0.5.2 =
 * Images: the default maximum dimensions are now 1920 × 0 (1920 px wide, no height limit); the settings already saved do not change.

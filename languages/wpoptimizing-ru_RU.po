@@ -4,7 +4,7 @@
 # Automatically generated, 2026.
 #
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing 1.0.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-31T19:04:57+00:00\nPO-Revision-Date: 2026-06-04 20:41+0200\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: wpoptimizing\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+msgstr "Project-Id-Version: WPOptimizing 1.0.0\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2027-01-01T10:07:54+00:00\nPO-Revision-Date: 2026-06-04 20:41+0200\nLast-Translator: Automatically generated\nLanguage-Team: none\nLanguage: ru\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: wpoptimizing\nPlural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -165,7 +165,7 @@ msgstr "Пересоздать критический CSS всех шаблон�
 msgid "Working…"
 msgstr "Выполняется…"
 
-#: includes/admin-bar.php:147 includes/admin/trait-cache.php:2721
+#: includes/admin-bar.php:147 includes/admin/trait-cache.php:2738
 #: includes/admin/trait-cleanup-tab.php:1618
 msgid "Failed"
 msgstr "Не удалось"
@@ -188,7 +188,7 @@ msgstr "Сканирование прервано. Пожалуйста, поп�
 
 #: includes/admin/ajax.php:806 includes/admin/class-help.php:835
 #: includes/admin/network-settings-ui.php:35
-#: includes/admin/trait-cache.php:2204 includes/admin/trait-cache.php:2224
+#: includes/admin/trait-cache.php:2221 includes/admin/trait-cache.php:2241
 #: includes/admin/trait-docs.php:294 includes/admin/trait-docs.php:296
 msgid "Object cache"
 msgstr "Кэш объектов"
@@ -434,7 +434,7 @@ msgstr[2] "сироты · сайтов %s"
 #: includes/admin/class-admin-list-tables.php:1793
 #: includes/admin/class-admin-list-tables.php:2046
 #: includes/admin/class-admin-list-tables.php:2144
-#: includes/admin/trait-cache.php:3113 includes/admin/trait-settings.php:235
+#: includes/admin/trait-cache.php:3130 includes/admin/trait-settings.php:235
 #: includes/admin/trait-tables.php:184
 #: includes/resolvers/attribution-origins.php:102
 msgid "WordPress core"
@@ -501,7 +501,7 @@ msgid "File to keep (lowest ID)"
 msgstr "Файл для сохранения (наименьший ID)"
 
 #: includes/admin/class-admin-list-tables.php:1023
-#: includes/admin/trait-cache.php:2890
+#: includes/admin/trait-cache.php:2907
 msgid "Duplicates"
 msgstr "Дубликаты"
 
@@ -598,8 +598,8 @@ msgstr "Следующий запуск"
 
 #: includes/admin/class-admin-list-tables.php:1639
 #: includes/admin/class-admin-list-tables.php:2215
-#: includes/admin/trait-cache.php:2241 includes/admin/trait-cache.php:2404
-#: includes/admin/trait-cache.php:2746 includes/admin/trait-media-audit.php:602
+#: includes/admin/trait-cache.php:2258 includes/admin/trait-cache.php:2421
+#: includes/admin/trait-cache.php:2763 includes/admin/trait-media-audit.php:602
 #: includes/admin/trait-settings.php:204 includes/admin/trait-settings.php:226
 #: includes/cleanup/class-general-cleanup.php:1892
 msgid "Status"
@@ -656,7 +656,7 @@ msgstr "Осиротевший"
 #: includes/admin/class-network-dashboard.php:1684
 #: includes/admin/screen.php:854 includes/admin/screen.php:855
 #: includes/admin/screen.php:866 includes/admin/screen.php:867
-#: includes/admin/trait-cache.php:1076 includes/admin/trait-docs.php:693
+#: includes/admin/trait-cache.php:1076 includes/admin/trait-docs.php:692
 #: includes/admin/trait-media-audit.php:956 includes/admin/trait-media.php:603
 #: includes/admin/trait-performance.php:389
 #: includes/admin/trait-performance.php:407
@@ -754,7 +754,7 @@ msgid "Remove"
 msgstr "Удалить"
 
 #: includes/admin/class-admin-list-tables.php:2217
-#: includes/admin/trait-cleanup-tab.php:822 includes/admin/trait-docs.php:640
+#: includes/admin/trait-cleanup-tab.php:822 includes/admin/trait-docs.php:639
 msgid "Empty records"
 msgstr "Пустые записи"
 
@@ -768,7 +768,7 @@ msgstr "Используются"
 #: includes/admin/class-admin-list-tables.php:2250
 #: includes/admin/class-admin-ui.php:2373
 #: includes/admin/class-admin-ui.php:2482 includes/admin/class-help.php:1121
-#: includes/admin/trait-docs.php:684 includes/admin/trait-settings.php:209
+#: includes/admin/trait-docs.php:683 includes/admin/trait-settings.php:209
 msgid "Inactive"
 msgstr "Неактивные"
 
@@ -778,7 +778,7 @@ msgstr "Неактивные"
 #: includes/admin/class-admin-ui.php:2372
 #: includes/admin/class-admin-ui.php:2480 includes/admin/class-help.php:1120
 #: includes/admin/class-network-dashboard.php:1646
-#: includes/admin/trait-docs.php:629
+#: includes/admin/trait-docs.php:628
 msgid "To identify"
 msgstr "Требует определения"
 
@@ -1040,9 +1040,9 @@ msgstr "Меню"
 #: includes/admin/class-admin-ui.php:1664
 #: includes/admin/class-admin-ui.php:1665 includes/admin/class-help.php:846
 #: includes/admin/class-help.php:1076 includes/admin/screen.php:746
-#: includes/admin/screen.php:747 includes/admin/trait-cache.php:2217
+#: includes/admin/screen.php:747 includes/admin/trait-cache.php:2234
 #: includes/admin/trait-cleanup-tab.php:1179 includes/admin/trait-docs.php:361
-#: includes/admin/trait-docs.php:748 includes/admin/trait-media.php:1503
+#: includes/admin/trait-docs.php:747 includes/admin/trait-media.php:1503
 #: includes/admin/trait-settings.php:337 includes/lifecycle.php:89
 msgid "Settings"
 msgstr "Настройки"
@@ -1174,7 +1174,7 @@ msgstr "Записи и файлы, атрибутированные после�
 #: includes/admin/class-network-dashboard.php:288
 #: includes/admin/class-network-dashboard.php:1645
 #: includes/admin/trait-autoload.php:81 includes/admin/trait-autoload.php:187
-#: includes/admin/trait-docs.php:671 includes/admin/trait-media.php:1470
+#: includes/admin/trait-docs.php:670 includes/admin/trait-media.php:1470
 msgid "Orphans"
 msgstr "Осиротевшие"
 
@@ -1213,13 +1213,13 @@ msgstr "Диагностика"
 
 #: includes/admin/class-admin-ui.php:2452 includes/admin/class-help.php:776
 #: includes/admin/screen.php:1807 includes/admin/screen.php:2064
-#: includes/admin/trait-cache.php:3090 includes/admin/trait-docs.php:107
+#: includes/admin/trait-cache.php:3107 includes/admin/trait-docs.php:107
 #: includes/admin/trait-performance.php:828
 msgid "Performance"
 msgstr "Производительность"
 
 #: includes/admin/class-admin-ui.php:2453 includes/admin/class-help.php:805
-#: includes/admin/trait-docs.php:718
+#: includes/admin/trait-docs.php:717
 msgid "History"
 msgstr "История"
 
@@ -1228,8 +1228,8 @@ msgid "Speed"
 msgstr "Скорость"
 
 #: includes/admin/class-admin-ui.php:2459 includes/admin/screen.php:897
-#: includes/admin/trait-cache.php:2169 includes/admin/trait-cache.php:2310
-#: includes/admin/trait-cache.php:2708 includes/admin/trait-docs.php:281
+#: includes/admin/trait-cache.php:2186 includes/admin/trait-cache.php:2327
+#: includes/admin/trait-cache.php:2725 includes/admin/trait-docs.php:281
 msgid "Cache"
 msgstr "Кэш"
 
@@ -1238,7 +1238,7 @@ msgid "Page & browser"
 msgstr "Страница и браузер"
 
 #: includes/admin/class-admin-ui.php:2461 includes/admin/class-help.php:929
-#: includes/admin/trait-docs.php:536 includes/admin/trait-settings.php:2029
+#: includes/admin/trait-docs.php:535 includes/admin/trait-settings.php:2029
 #: includes/admin/trait-settings.php:2048 includes/frontend-assets.php:1697
 msgid "Smart Assets"
 msgstr "Умные ресурсы"
@@ -1255,7 +1255,7 @@ msgstr "Очистка"
 
 #: includes/admin/class-admin-ui.php:2468 includes/admin/class-help.php:980
 #: includes/admin/network-settings-ui.php:48
-#: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:555
+#: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:554
 #: includes/background-tasks.php:547
 msgid "General cleanup"
 msgstr "Общая очистка"
@@ -1276,7 +1276,7 @@ msgstr "Задачи cron"
 #: includes/admin/class-network-dashboard.php:273
 #: includes/admin/class-network-dashboard.php:291
 #: includes/admin/class-network-dashboard.php:1649
-#: includes/admin/trait-docs.php:593
+#: includes/admin/trait-docs.php:592
 msgid "Media"
 msgstr "Медиа"
 
@@ -1302,7 +1302,7 @@ msgid "Background tasks"
 msgstr "Фоновые задачи"
 
 #: includes/admin/class-admin-ui.php:2492 includes/admin/class-help.php:1210
-#: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:738
+#: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:737
 #: includes/admin/trait-settings.php:365 includes/admin/trait-settings.php:1418
 msgid "Backups"
 msgstr "Резервные копии"
@@ -1433,7 +1433,7 @@ msgstr "Отлично"
 
 #: includes/admin/class-admin-ui.php:2906
 #: includes/admin/class-admin-ui.php:3018 includes/admin/screen.php:907
-#: includes/admin/trait-cache.php:2794 includes/admin/trait-performance.php:234
+#: includes/admin/trait-cache.php:2811 includes/admin/trait-performance.php:234
 #: includes/admin/trait-performance.php:2453
 #: includes/maintenance-report.php:105
 msgid "Good"
@@ -1481,7 +1481,7 @@ msgstr "Оценка оптимизации: %d из 100"
 msgid "Optimization health"
 msgstr "Оценка оптимизации"
 
-#: includes/admin/class-admin-ui.php:2946 includes/admin/trait-cache.php:2801
+#: includes/admin/class-admin-ui.php:2946 includes/admin/trait-cache.php:2818
 msgid "Server TTFB (avg)"
 msgstr "TTFB сервера (среднее)"
 
@@ -2055,7 +2055,7 @@ msgstr "Кэш перехода назад/вперёд"
 msgid "reads your home page and the scripts of your site it loads, and lists what keeps the browser from restoring it instantly when the visitor goes back: a «Cache-Control: no-store» header, an «unload» listener or a WebSocket, each with the plugin or theme it comes from. Read-only: it changes nothing."
 msgstr "читает вашу главную страницу и загружаемые ею скрипты вашего сайта и перечисляет, что мешает браузеру мгновенно восстановить её, когда посетитель возвращается назад: заголовок «Cache-Control: no-store», обработчик «unload» или WebSocket, с указанием плагина или темы, откуда он взят. Только чтение: ничего не меняет."
 
-#: includes/admin/class-help.php:788 includes/admin/trait-cache.php:3090
+#: includes/admin/class-help.php:788 includes/admin/trait-cache.php:3107
 #: includes/admin/trait-docs.php:221 includes/admin/trait-performance.php:189
 msgid "Server"
 msgstr "Сервер"
@@ -2124,14 +2124,14 @@ msgid "keeps the results of database queries in Redis, Memcached, APCu or a SQLi
 msgstr "хранит результаты запросов к базе данных в Redis, Memcached, APCu или файле SQLite. При включении записывается wp-content/object-cache.php."
 
 #: includes/admin/class-help.php:836 includes/admin/network-settings-ui.php:52
-#: includes/admin/trait-cache.php:2205 includes/admin/trait-cache.php:2365
-#: includes/admin/trait-cache.php:2390 includes/admin/trait-docs.php:303
+#: includes/admin/trait-cache.php:2222 includes/admin/trait-cache.php:2382
+#: includes/admin/trait-cache.php:2407 includes/admin/trait-docs.php:303
 #: includes/admin/trait-docs.php:305 includes/compat/registry.php:67
 #: includes/importers/source-xspeed.php:140
 msgid "Page cache"
 msgstr "Кэш страниц"
 
-#: includes/admin/class-help.php:838 includes/admin/trait-cache.php:2477
+#: includes/admin/class-help.php:838 includes/admin/trait-cache.php:2494
 #: includes/admin/trait-docs.php:305
 #: includes/importers/source-perfmatters.php:235
 #: includes/importers/source-perfmatters.php:236
@@ -2153,14 +2153,14 @@ msgid "adds rules to .htaccess, after a copy of it, so cached pages are served w
 msgstr "добавляет правила в .htaccess, предварительно сделав копию, чтобы страницы из кэша отдавались без запуска PHP; для Nginx вместо этого выдаёт строки для блока server. Раз в день проверяет, что папка кэша не отдаёт свой config.php, и если отдаёт, предупреждает в консоли: скопируйте строки Nginx заново. На OpenLiteSpeed это работает, только если сервер применяет правила заголовков из .htaccess: это проверяется при включении, иначе функция остаётся выключенной."
 
 #: includes/admin/class-help.php:840 includes/admin/trait-cache.php:1805
-#: includes/admin/trait-cache.php:1833 includes/admin/trait-cache.php:2211
+#: includes/admin/trait-cache.php:1833 includes/admin/trait-cache.php:2228
 #: includes/admin/trait-docs.php:312 includes/admin/trait-docs.php:314
 msgid "Hit diagnostics"
 msgstr "Диагностика попаданий"
 
 #: includes/admin/class-help.php:840
-msgid "why pages are served from the cache or not, by reason, with the header, domain or parameter behind it. New tracking parameters are ignored on their own; the rest are one click away."
-msgstr "почему страницы отдаются из кэша или нет, по причинам, с заголовком, доменом или параметром, которые за этим стоят. Новые параметры отслеживания игнорируются автоматически; остальное — в один клик."
+msgid "why pages are served from the cache or not, by reason, with the header, domain or parameter behind it. New tracking parameters are ignored on their own; the rest are one click away, and «Custom exclusions» is where you change your choice later."
+msgstr "почему страницы отдаются из кэша или нет, по причинам, с заголовком, доменом или параметром, которые за этим стоят. Новые параметры отслеживания игнорируются автоматически; остальное — в один клик, а изменить свой выбор можно позже в разделе «Пользовательские исключения»."
 
 #: includes/admin/class-help.php:841 includes/admin/trait-cache.php:1653
 #: includes/admin/trait-docs.php:305
@@ -2171,7 +2171,7 @@ msgstr "Вошедшие пользователи"
 msgid "one private copy per session for the roles you pick, never served to anyone else. It expires before its security tokens and is deleted on logout, a role or password change, or when the page changes. Not on multisite networks yet."
 msgstr "отдельная копия на каждый сеанс для выбранных ролей, которая никогда не отдаётся никому другому. Она истекает раньше своих токенов безопасности и удаляется при выходе, смене роли или пароля, а также при изменении страницы. Пока не для мультисайтовых сетей."
 
-#: includes/admin/class-help.php:843 includes/admin/trait-cache.php:2524
+#: includes/admin/class-help.php:843 includes/admin/trait-cache.php:2541
 #: includes/admin/trait-docs.php:305
 msgid "Custom exclusions"
 msgstr "Пользовательские исключения"
@@ -2180,8 +2180,8 @@ msgstr "Пользовательские исключения"
 msgid "paths, cookies and query parameters on top of the automatic rules, and a separate cache for mobile devices."
 msgstr "пути, cookie и параметры запроса в дополнение к автоматическим правилам, а также отдельный кэш для мобильных устройств."
 
-#: includes/admin/class-help.php:844 includes/admin/trait-cache.php:2207
-#: includes/admin/trait-cache.php:2946 includes/admin/trait-docs.php:343
+#: includes/admin/class-help.php:844 includes/admin/trait-cache.php:2224
+#: includes/admin/trait-cache.php:2963 includes/admin/trait-docs.php:343
 #: includes/admin/trait-docs.php:345 includes/admin/trait-performance.php:404
 msgid "Query deduplication"
 msgstr "Дедупликация запросов"
@@ -2190,7 +2190,7 @@ msgstr "Дедупликация запросов"
 msgid "writes wp-content/db.php, which answers identical read queries of the same request from memory. Any write clears it."
 msgstr "записывает wp-content/db.php, который отвечает на одинаковые запросы чтения в рамках одного запроса из памяти. Любая запись его очищает."
 
-#: includes/admin/class-help.php:845 includes/admin/trait-cache.php:2208
+#: includes/admin/class-help.php:845 includes/admin/trait-cache.php:2225
 #: includes/admin/trait-docs.php:353
 msgid "Analytics"
 msgstr "Аналитика"
@@ -2231,12 +2231,12 @@ msgstr "llms.txt в Cloudflare"
 msgid "Cloudflare does not keep .txt files by default, so llms.txt reaches your server on every request. When the daily check sees it, this section shows the Cache Rule to add, and creates it if the token has Zone › Cache Rules › Edit."
 msgstr "По умолчанию Cloudflare не хранит файлы .txt, поэтому каждый запрос llms.txt доходит до вашего сервера. Когда ежедневная проверка это замечает, этот раздел показывает Cache Rule, которое нужно добавить, и создаёт его, если у токена есть Zone › Cache Rules › Edit."
 
-#: includes/admin/class-help.php:861 includes/admin/trait-cache.php:2206
-#: includes/admin/trait-cache.php:2650 includes/admin/trait-docs.php:320
+#: includes/admin/class-help.php:861 includes/admin/trait-cache.php:2223
+#: includes/admin/trait-cache.php:2667 includes/admin/trait-docs.php:320
 msgid "Browser & server"
 msgstr "Браузер и сервер"
 
-#: includes/admin/class-help.php:864 includes/admin/trait-cache.php:2661
+#: includes/admin/class-help.php:864 includes/admin/trait-cache.php:2678
 msgid "Caches in front of your site"
 msgstr "Кэши перед вашим сайтом"
 
@@ -2244,7 +2244,7 @@ msgstr "Кэши перед вашим сайтом"
 msgid "requests the home page twice as a visitor and reads the headers to see whether your host or a CDN keeps a copy. When it finds Varnish, it can purge it too, unless Proxy Cache Purge already does."
 msgstr "дважды запрашивает главную страницу как посетитель и читает заголовки, чтобы понять, хранит ли копию ваш хостинг или CDN. Если найден Varnish, плагин может очищать и его, если этого уже не делает Proxy Cache Purge."
 
-#: includes/admin/class-help.php:865 includes/admin/trait-cache.php:2731
+#: includes/admin/class-help.php:865 includes/admin/trait-cache.php:2748
 msgid "Browser cache & compression"
 msgstr "Кэш браузера и сжатие"
 
@@ -2553,7 +2553,7 @@ msgid "A maintenance pass over revisions, drafts, trash, comments, transients an
 msgstr "Проход обслуживания по редакциям, черновикам, корзине, комментариям, транзиентам и другим задачам, выбранным в «Настройки». Всё удаляемое сначала сохраняется в резервную копию и может быть восстановлено из «Резервные копии»; если резервную копию записать не удаётся, очистка останавливается."
 
 #: includes/admin/class-help.php:984 includes/admin/trait-cleanup-tab.php:1302
-#: includes/admin/trait-docs.php:572
+#: includes/admin/trait-docs.php:571
 msgid "Preview (dry run)"
 msgstr "Предпросмотр (пробный запуск)"
 
@@ -2562,7 +2562,7 @@ msgid "counts what the cleanup would remove with the current settings, without d
 msgstr "подсчитывает, что удалила бы очистка с текущими настройками, ничего не удаляя."
 
 #: includes/admin/class-help.php:985 includes/admin/trait-cleanup-tab.php:1315
-#: includes/admin/trait-docs.php:572
+#: includes/admin/trait-docs.php:571
 msgid "Run general cleanup now"
 msgstr "Запустить общую очистку сейчас"
 
@@ -2571,8 +2571,8 @@ msgid "runs it straight away, after asking. Every enabled task runs, whatever it
 msgstr "запускает её сразу, после подтверждения. Выполняются все включённые задачи, независимо от их периодичности."
 
 #: includes/admin/class-help.php:986 includes/admin/trait-cleanup-tab.php:1103
-#: includes/admin/trait-cleanup-tab.php:1337 includes/admin/trait-docs.php:578
-#: includes/admin/trait-docs.php:580
+#: includes/admin/trait-cleanup-tab.php:1337 includes/admin/trait-docs.php:577
+#: includes/admin/trait-docs.php:579
 msgid "Logs"
 msgstr "Журналы"
 
@@ -2581,7 +2581,7 @@ msgid "the last run and the previous reports, to view, download or print. Event 
 msgstr "последний запуск и предыдущие отчёты для просмотра, скачивания или печати. Строки событий включаются только при «Создавать подробный журнал»."
 
 #: includes/admin/class-help.php:987 includes/admin/trait-cleanup-tab.php:1104
-#: includes/admin/trait-docs.php:587
+#: includes/admin/trait-docs.php:586
 msgid "By content type"
 msgstr "По типу содержимого"
 
@@ -2590,7 +2590,7 @@ msgid "where the weight of your database sits by content type. Read-only."
 msgstr "как распределён объём вашей базы данных по типам содержимого. Только для чтения."
 
 #: includes/admin/class-help.php:988 includes/admin/trait-cleanup-tab.php:1173
-#: includes/admin/trait-docs.php:572
+#: includes/admin/trait-docs.php:571
 msgid "Active settings"
 msgstr "Активные настройки"
 
@@ -2729,8 +2729,8 @@ msgstr "Неиспользуемые вложения"
 msgid "attachments with no reference found in content, meta, galleries or parent posts. It is a heuristic: confirm each one, or mark it as known to keep it. References are checked again before deleting, and \"Delete all\" is refused when the search was incomplete."
 msgstr "вложения, на которые не найдено ссылок в содержимом, мета-данных, галереях или родительских записях. Это эвристика: подтвердите каждое или пометьте его как известное, чтобы сохранить. Ссылки проверяются повторно перед удалением, а «Удалить все» отклоняется, если поиск был неполным."
 
-#: includes/admin/class-help.php:1062 includes/admin/trait-docs.php:613
-#: includes/admin/trait-docs.php:615 includes/admin/trait-media.php:1292
+#: includes/admin/class-help.php:1062 includes/admin/trait-docs.php:612
+#: includes/admin/trait-docs.php:614 includes/admin/trait-media.php:1292
 #: includes/admin/trait-media.php:1474
 msgid "Trash"
 msgstr "Корзина"
@@ -2740,7 +2740,7 @@ msgid "the copies of the deleted media. Restore puts the files back; Delete remo
 msgstr "копии удалённых медиафайлов. «Восстановить» возвращает файлы на место; «Удалить» окончательно удаляет копию и освобождает её место."
 
 #: includes/admin/class-help.php:1066 includes/admin/screen.php:2227
-#: includes/admin/trait-docs.php:507 includes/admin/trait-media.php:815
+#: includes/admin/trait-docs.php:506 includes/admin/trait-media.php:815
 #: includes/admin/trait-media.php:1473
 msgid "Image optimization"
 msgstr "Оптимизация изображений"
@@ -2793,7 +2793,7 @@ msgstr "Отдавать WebP/AVIF средствами сервера"
 msgid "adds a rule to the .htaccess of the uploads folder, after a copy of it, and checks that it works. On Nginx it gives the configuration instead."
 msgstr "добавляет правило в .htaccess папки загрузок, предварительно сделав его копию, и проверяет, что оно работает. На Nginx вместо этого даёт конфигурацию."
 
-#: includes/admin/class-help.php:1081 includes/admin/trait-docs.php:621
+#: includes/admin/class-help.php:1081 includes/admin/trait-docs.php:620
 #: includes/admin/trait-media-audit.php:321 includes/admin/trait-media.php:1475
 msgid "Library audit"
 msgstr "Аудит медиабиблиотеки"
@@ -2870,7 +2870,7 @@ msgstr "записи без сохранённого значения. Запи�
 msgid "they belong to active extensions or WordPress. Nothing is deleted here: fix a wrong owner, protect a record or deactivate plugins and themes."
 msgstr "принадлежат активным расширениям или WordPress. Здесь ничего не удаляется: исправьте неверного владельца, защитите запись или деактивируйте плагины и темы."
 
-#: includes/admin/class-help.php:1127 includes/admin/trait-docs.php:702
+#: includes/admin/class-help.php:1127 includes/admin/trait-docs.php:701
 msgid "Confidence levels"
 msgstr "Уровни достоверности"
 
@@ -2941,7 +2941,7 @@ msgstr "Не определено"
 msgid "no owner found."
 msgstr "владелец не найден."
 
-#: includes/admin/class-help.php:1141 includes/admin/trait-docs.php:709
+#: includes/admin/class-help.php:1141 includes/admin/trait-docs.php:708
 msgid "Deleting and uninstalling"
 msgstr "Удаление и деинсталляция"
 
@@ -2965,7 +2965,7 @@ msgstr "Без лицензии"
 msgid "without an active license every list is analyzed and the first 25 records are shown; deleting and uninstalling need the license."
 msgstr "без активной лицензии анализируются все списки и показываются первые 25 записей; для удаления и деинсталляции нужна лицензия."
 
-#: includes/admin/class-help.php:1154 includes/admin/trait-docs.php:650
+#: includes/admin/class-help.php:1154 includes/admin/trait-docs.php:649
 msgid "Manual attribution"
 msgstr "Ручная атрибуция"
 
@@ -2978,7 +2978,7 @@ msgid "tells WPOptimizing who owns an item when the automatic attribution is wro
 msgstr "сообщает WPOptimizing, кому принадлежит элемент, если автоматическая атрибуция ошибочна или отсутствует: «Содержит» — для семейства элементов, «Точное значение» — для одного. Ваше правило имеет приоритет, и элемент сразу переходит в «Используются», «Неактивные» или «Осиротевшие» без нового анализа. Элемент, владелец которого активен, удалить больше нельзя."
 
 #: includes/admin/class-help.php:1158 includes/admin/trait-attr-suggest.php:224
-#: includes/admin/trait-docs.php:662
+#: includes/admin/trait-docs.php:661
 msgid "Attribution assistant"
 msgstr "Помощник по атрибуции"
 
@@ -3069,7 +3069,7 @@ msgstr "С плагином MainWP Child на этом сайте и беспл�
 #: includes/admin/class-network-dashboard.php:1642
 #: includes/admin/class-network-dashboard.php:1718
 #: includes/admin/screen.php:1804 includes/admin/screen.php:1965
-#: includes/admin/trait-docs.php:765 includes/admin/trait-settings.php:369
+#: includes/admin/trait-docs.php:764 includes/admin/trait-settings.php:369
 #: includes/admin/trait-settings.php:1465 wpoptimizing.php:1295
 msgid "License"
 msgstr "Лицензия"
@@ -3127,7 +3127,7 @@ msgstr "Ключ недействителен, истёк или использ�
 msgid "these are answers of the store about your license, not connection problems, and waiting does not fix them: renew an expired license, and check the key in your account for the others."
 msgstr "это ответы магазина о вашей лицензии, а не проблемы соединения, и ожидание их не решит: продлите истёкшую лицензию, а в остальных случаях проверьте ключ в своём аккаунте."
 
-#: includes/admin/class-help.php:1274 includes/admin/trait-docs.php:755
+#: includes/admin/class-help.php:1274 includes/admin/trait-docs.php:754
 msgid "Backups and notifications"
 msgstr "Резервные копии и уведомления"
 
@@ -3189,7 +3189,7 @@ msgstr "При удалении"
 msgid "on by default: deleting the plugin deletes its settings, backups and analysis data. The drop-ins, the must-use plugins and the lines added to wp-config.php are removed in any case. Optimized images are kept."
 msgstr "по умолчанию включено: удаление плагина удаляет его настройки, резервные копии и данные анализа. Drop-in, must-use плагины и строки, добавленные в wp-config.php, удаляются в любом случае. Оптимизированные изображения сохраняются."
 
-#: includes/admin/class-help.php:1287 includes/admin/trait-docs.php:774
+#: includes/admin/class-help.php:1287 includes/admin/trait-docs.php:773
 #: includes/admin/trait-settings.php:488 includes/admin/trait-settings.php:1422
 msgid "Quick profile"
 msgstr "Быстрый профиль"
@@ -3274,7 +3274,7 @@ msgstr "Автоочистка при росте БД"
 msgid "runs the general cleanup when the database grows more than this many MB since the last one. 0 disables it."
 msgstr "запускает общую очистку, когда база данных вырастает больше чем на указанное число MB с момента последней очистки. 0 отключает функцию."
 
-#: includes/admin/class-help.php:1310 includes/admin/trait-docs.php:497
+#: includes/admin/class-help.php:1310 includes/admin/trait-docs.php:496
 #: includes/admin/trait-settings.php:848 includes/admin/trait-settings.php:1434
 msgid "Core tweaks"
 msgstr "Оптимизации ядра"
@@ -3292,7 +3292,7 @@ msgstr "Производительность фронтенда"
 msgid "these settings are now in Speed › Page & browser."
 msgstr "эти настройки теперь находятся в «Скорость › Страница и браузер»."
 
-#: includes/admin/class-help.php:1318 includes/admin/trait-docs.php:822
+#: includes/admin/class-help.php:1318 includes/admin/trait-docs.php:821
 #: includes/admin/trait-settings.php:920 includes/admin/trait-settings.php:944
 #: includes/admin/trait-settings.php:1477
 msgid "Webhooks"
@@ -3323,7 +3323,7 @@ msgstr "События"
 msgid "which events are sent; with none selected, all of them."
 msgstr "какие события отправляются; если ничего не выбрано — все."
 
-#: includes/admin/class-help.php:1332 includes/admin/trait-docs.php:832
+#: includes/admin/class-help.php:1332 includes/admin/trait-docs.php:831
 #: includes/admin/trait-settings.php:989 includes/admin/trait-settings.php:1456
 msgid "MainWP"
 msgstr "MainWP"
@@ -3353,7 +3353,7 @@ msgstr "Всё равно использовать для этого WPOptimizin
 msgid "runs ours as well for that feature."
 msgstr "запускает и нашу реализацию этой функции."
 
-#: includes/admin/class-help.php:1350 includes/admin/trait-docs.php:847
+#: includes/admin/class-help.php:1350 includes/admin/trait-docs.php:846
 #: includes/admin/trait-settings.php:1442
 msgid "Shared dataset"
 msgstr "Общий набор данных"
@@ -3402,7 +3402,7 @@ msgstr "Снова показать мастер настройки"
 msgid "shows the welcome wizard again on the main screen."
 msgstr "снова показывает мастер приветствия на главном экране."
 
-#: includes/admin/class-help.php:1377 includes/admin/trait-docs.php:813
+#: includes/admin/class-help.php:1377 includes/admin/trait-docs.php:812
 msgid "Network"
 msgstr "Сеть"
 
@@ -3501,7 +3501,7 @@ msgstr "Бесплатный"
 
 #: includes/admin/class-network-dashboard.php:306
 #: includes/admin/class-network-dashboard.php:1675
-#: includes/admin/trait-cache.php:2712 includes/admin/trait-settings.php:30
+#: includes/admin/trait-cache.php:2729 includes/admin/trait-settings.php:30
 #: includes/admin/trait-settings.php:789 includes/importers/importer.php:554
 msgid "Never"
 msgstr "Никогда"
@@ -3815,8 +3815,8 @@ msgid "Alert when a site has more than this much autoloaded data (1024 KB = 1 MB
 msgstr "Оповещать, когда у сайта больше указанного объёма данных автозагрузки (1024 КБ = 1 МБ — распространённый лимит). 0 отключает."
 
 #: includes/admin/class-network-dashboard.php:1792
-#: includes/admin/trait-cache.php:2624 includes/admin/trait-cache.php:2692
-#: includes/admin/trait-cache.php:3092 includes/admin/trait-media.php:567
+#: includes/admin/trait-cache.php:2641 includes/admin/trait-cache.php:2709
+#: includes/admin/trait-cache.php:3109 includes/admin/trait-media.php:567
 #: includes/admin/trait-media.php:697 includes/admin/trait-performance.php:91
 #: includes/admin/trait-performance.php:544
 #: includes/admin/trait-performance.php:1087
@@ -4329,7 +4329,7 @@ msgstr "Объектный кэш выключен"
 msgid "Warming up"
 msgstr "Прогрев"
 
-#: includes/admin/screen.php:868 includes/admin/trait-cache.php:2925
+#: includes/admin/screen.php:868 includes/admin/trait-cache.php:2942
 msgid "Hit rate"
 msgstr "Доля попаданий"
 
@@ -4881,7 +4881,7 @@ msgstr "Назад"
 msgid "Next"
 msgstr "Далее"
 
-#: includes/admin/trait-activity.php:22 includes/admin/trait-docs.php:729
+#: includes/admin/trait-activity.php:22 includes/admin/trait-docs.php:728
 #: includes/cleanup/plugin-logs.php:100 includes/cleanup/plugin-logs.php:108
 msgid "Activity log"
 msgstr "Журнал активности"
@@ -5462,7 +5462,7 @@ msgstr[0] "%d не удалось удалить, он остаётся в сп�
 msgstr[1] "%d не удалось удалить, они остаются в списке."
 msgstr[2] "%d не удалось удалить, они остаются в списке."
 
-#: includes/admin/trait-cache.php:68 includes/page-cache.php:3394
+#: includes/admin/trait-cache.php:68 includes/page-cache.php:3418
 #: includes/storage/background-data.php:1048
 msgid "another plugin"
 msgstr "другим плагином"
@@ -5532,7 +5532,7 @@ msgstr "wp-content/%1$s принадлежит %2$s, который больше
 msgid "wp-content/%1$s belongs to %2$s."
 msgstr "wp-content/%1$s принадлежит %2$s."
 
-#: includes/admin/trait-cache.php:185 includes/admin/trait-docs.php:805
+#: includes/admin/trait-cache.php:185 includes/admin/trait-docs.php:804
 #: includes/admin/trait-settings.php:1740
 msgid "Import from another plugin"
 msgstr "Импорт из другого плагина"
@@ -5761,7 +5761,7 @@ msgstr "Страница «Обзор» вашего домена, блок «AP
 msgid "Enter the token again"
 msgstr "Ввести токен снова"
 
-#: includes/admin/trait-cache.php:892 includes/admin/trait-cache.php:3054
+#: includes/admin/trait-cache.php:892 includes/admin/trait-cache.php:3071
 msgid "Saved — leave empty to keep it"
 msgstr "Сохранён — оставьте пустым, чтобы не менять"
 
@@ -5781,11 +5781,11 @@ msgstr "Очищать всё, когда WPOptimizing очищает кэши (
 msgid "Purge the affected pages when a post, page or comment changes"
 msgstr "Очищать затронутые страницы при изменении записи, страницы или комментария"
 
-#: includes/admin/trait-cache.php:908 includes/admin/trait-cache.php:2715
+#: includes/admin/trait-cache.php:908 includes/admin/trait-cache.php:2732
 msgid "everything"
 msgstr "всё"
 
-#: includes/admin/trait-cache.php:914 includes/admin/trait-cache.php:2708
+#: includes/admin/trait-cache.php:914 includes/admin/trait-cache.php:2725
 msgid "Last purge"
 msgstr "Последняя очистка"
 
@@ -5841,7 +5841,7 @@ msgstr "По умолчанию Cloudflare хранит только файлы 
 msgid "Create the rule in Cloudflare"
 msgstr "Создать правило в Cloudflare"
 
-#: includes/admin/trait-cache.php:989 includes/admin/trait-cache.php:2696
+#: includes/admin/trait-cache.php:989 includes/admin/trait-cache.php:2713
 msgid "Check again"
 msgstr "Проверить снова"
 
@@ -5903,7 +5903,7 @@ msgstr "По умолчанию Cloudflare не хранит HTML. Это доб
 msgid "Visits from campaigns (utm_*, gclid, fbclid and the other parameters the page cache ignores) are served from the edge too: a Transform Rule takes those parameters off before Cloudflare looks for the page, only when they are the only ones. Analytics still sees them, because it reads the address in the browser. For this the token needs Zone › Transform Rules › Edit; without it, the edge works as before."
 msgstr "Визиты из кампаний (utm_*, gclid, fbclid и другие параметры, которые кэш страниц игнорирует) тоже обслуживаются с периферии: Transform Rule удаляет эти параметры до того, как Cloudflare ищет страницу, но только если других параметров нет. Аналитика по-прежнему их видит, потому что читает адрес в браузере. Для этого токену нужно разрешение Zone › Transform Rules › Edit; без него периферия работает как раньше."
 
-#: includes/admin/trait-cache.php:1077 includes/admin/trait-cache.php:2696
+#: includes/admin/trait-cache.php:1077 includes/admin/trait-cache.php:2713
 #: includes/admin/trait-media.php:604 includes/admin/trait-performance.php:679
 msgid "Check now"
 msgstr "Проверить сейчас"
@@ -5976,7 +5976,7 @@ msgstr "Cloudflare отказался создать правило: %s. Ток�
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
 #: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1389
 #: includes/admin/trait-cache.php:1422 includes/admin/trait-cache.php:1463
-#: includes/admin/trait-cache.php:2065 includes/page-cache.php:3644
+#: includes/admin/trait-cache.php:2065 includes/page-cache.php:3668
 msgid "You do not have permission to manage the page cache."
 msgstr "У вас нет прав для управления кэшем страниц."
 
@@ -5984,7 +5984,7 @@ msgstr "У вас нет прав для управления кэшем стр�
 msgid "Page cache enabled."
 msgstr "Кэш страниц включён."
 
-#: includes/admin/trait-cache.php:1218 includes/admin/trait-cache.php:2372
+#: includes/admin/trait-cache.php:1218 includes/admin/trait-cache.php:2389
 msgid "The page cache is not available on a multisite network."
 msgstr "Кэш страниц недоступен в мультисайтовой сети."
 
@@ -6122,7 +6122,7 @@ msgstr[2] "%s страниц поставлено в очередь на пре�
 msgid "Page cache settings saved, except these addresses to purge too, which are not pages of this site: %s"
 msgstr "Настройки кэша страниц сохранены, кроме этих адресов для дополнительной очистки — это не страницы этого сайта: %s"
 
-#: includes/admin/trait-cache.php:1589 includes/admin/trait-cache.php:2616
+#: includes/admin/trait-cache.php:1589 includes/admin/trait-cache.php:2633
 msgid "The page cache settings changed and the lines in the server's configuration no longer match them, so pages are served through PHP again. Replace them with these and tick the box below."
 msgstr "Настройки кэша страниц изменились, и строки в конфигурации сервера им больше не соответствуют, поэтому страницы снова отдаются через PHP. Замените их этими и отметьте флажок ниже."
 
@@ -6472,313 +6472,329 @@ msgstr "Около %2$s страниц ответили ошибкой %1$s. О�
 msgid "The preload made %1$s visits in 7 days, more than twice the %2$s requests from visitors. A longer page lifetime or fewer preloaded pages would save the server that work."
 msgstr "Предзагрузка сделала %1$s посещений за 7 дней — больше чем вдвое больше %2$s запросов посетителей. Более долгий срок жизни страниц или меньше предзагружаемых страниц сэкономят серверу эту работу."
 
+#: includes/admin/trait-cache.php:2081 includes/admin/trait-cache.php:2548
+#: includes/importers/importer.php:711
+msgid "Also ignore these tracking parameters (the page is cached as if they were not there)"
+msgstr "Также игнорировать эти параметры отслеживания (страница кэшируется так, как будто их нет)"
+
+#: includes/admin/trait-cache.php:2081 includes/admin/trait-cache.php:2547
+#: includes/importers/importer.php:710
+msgid "Still cache with these query parameters"
+msgstr "Всё равно кэшировать с этими параметрами запроса"
+
 #. translators: %s: query parameter name.
-#: includes/admin/trait-cache.php:2074
+#: includes/admin/trait-cache.php:2086
 #, php-format
 msgid "The parameter «%s» is now ignored by the page cache."
 msgstr "Кэш страниц теперь игнорирует параметр «%s»."
 
 #. translators: %s: query parameter name.
-#: includes/admin/trait-cache.php:2074
+#: includes/admin/trait-cache.php:2086
 #, php-format
 msgid "The page cache now keeps one copy per value of «%s»."
 msgstr "Кэш страниц теперь хранит копию для каждого значения «%s»."
 
-#: includes/admin/trait-cache.php:2080
+#. translators: %s: name of a field of the page cache settings, as a link to it.
+#: includes/admin/trait-cache.php:2091
+#, php-format
+msgid "To change it later, edit this list: %s"
+msgstr "Чтобы изменить это позже, отредактируйте список: %s"
+
+#: includes/admin/trait-cache.php:2097
 msgid "Nothing changed."
 msgstr "Ничего не изменилось."
 
-#: includes/admin/trait-cache.php:2092
+#: includes/admin/trait-cache.php:2109
 msgid "Served from the cache (HIT)"
 msgstr "Отдано из кэша (HIT)"
 
-#: includes/admin/trait-cache.php:2093
+#: includes/admin/trait-cache.php:2110
 msgid "Served an expired copy while it was rebuilt (STALE)"
 msgstr "Отдана устаревшая копия, пока она пересобиралась (STALE)"
 
-#: includes/admin/trait-cache.php:2094
+#: includes/admin/trait-cache.php:2111
 msgid "Browser copy still valid (304)"
 msgstr "Копия в браузере ещё действительна (304)"
 
-#: includes/admin/trait-cache.php:2095
+#: includes/admin/trait-cache.php:2112
 msgid "Rendered and stored (MISS)"
 msgstr "Сформировано и сохранено (MISS)"
 
-#: includes/admin/trait-cache.php:2096
+#: includes/admin/trait-cache.php:2113
 msgid "HEAD request with no copy yet"
 msgstr "Запрос HEAD, копии ещё нет"
 
-#: includes/admin/trait-cache.php:2097
+#: includes/admin/trait-cache.php:2114
 msgid "Preload visits (not part of the share)"
 msgstr "Визиты предзагрузки (не входят в долю)"
 
-#: includes/admin/trait-cache.php:2098
+#: includes/admin/trait-cache.php:2115
 msgid "Not cached: method other than GET or HEAD"
 msgstr "Не кэшировано: метод, отличный от GET или HEAD"
 
-#: includes/admin/trait-cache.php:2099
+#: includes/admin/trait-cache.php:2116
 msgid "Not cached: logged-in user"
 msgstr "Не кэшировано: вошедший пользователь"
 
-#: includes/admin/trait-cache.php:2100
+#: includes/admin/trait-cache.php:2117
 msgid "Not cached: cookie that prevents caching (cart, password, commenter or your own list)"
 msgstr "Не кэшировано: cookie, запрещающий кэширование (корзина, пароль, комментатор или ваш собственный список)"
 
-#: includes/admin/trait-cache.php:2101
+#: includes/admin/trait-cache.php:2118
 msgid "Not cached: excluded browser or bot"
 msgstr "Не кэшировано: исключённый браузер или бот"
 
-#: includes/admin/trait-cache.php:2102
+#: includes/admin/trait-cache.php:2119
 msgid "Not cached: dynamic file (wp-cron.php, admin-ajax.php, sitemaps…)"
 msgstr "Не кэшировано: динамический файл (wp-cron.php, admin-ajax.php, карты сайта…)"
 
-#: includes/admin/trait-cache.php:2103
+#: includes/admin/trait-cache.php:2120
 msgid "Not cached: excluded URL (feeds, REST API or your own list)"
 msgstr "Не кэшировано: исключённый URL (ленты, REST API или ваш собственный список)"
 
-#: includes/admin/trait-cache.php:2104
+#: includes/admin/trait-cache.php:2121
 msgid "Not cached: query string not allowed"
 msgstr "Не кэшировано: недопустимые параметры запроса"
 
-#: includes/admin/trait-cache.php:2105
+#: includes/admin/trait-cache.php:2122
 msgid "Not cached: tracking parameters in the URL (the clean copy is still served)"
 msgstr "Не кэшировано: параметры отслеживания в URL (по-прежнему отдаётся чистая копия)"
 
-#: includes/admin/trait-cache.php:2106
+#: includes/admin/trait-cache.php:2123
 msgid "Not cached: host name this site does not answer to"
 msgstr "Не кэшировано: имя хоста, на которое этот сайт не отвечает"
 
-#: includes/admin/trait-cache.php:2107
+#: includes/admin/trait-cache.php:2124
 msgid "Not cached: currency or country cookie with an unknown value"
 msgstr "Не кэшировано: cookie валюты или страны с неизвестным значением"
 
-#: includes/admin/trait-cache.php:2108
+#: includes/admin/trait-cache.php:2125
 msgid "Not cached: the page was sent in pieces before it ended"
 msgstr "Не кэшировано: страница отправлялась частями до своего завершения"
 
-#: includes/admin/trait-cache.php:2109
+#: includes/admin/trait-cache.php:2126
 msgid "Not cached: admin screen"
 msgstr "Не кэшировано: экран администрирования"
 
-#: includes/admin/trait-cache.php:2110
+#: includes/admin/trait-cache.php:2127
 msgid "Not cached: page not found"
 msgstr "Не кэшировано: страница не найдена"
 
-#: includes/admin/trait-cache.php:2111
+#: includes/admin/trait-cache.php:2128
 msgid "Not cached: search results"
 msgstr "Не кэшировано: результаты поиска"
 
-#: includes/admin/trait-cache.php:2112
+#: includes/admin/trait-cache.php:2129
 msgid "Not cached: feed"
 msgstr "Не кэшировано: лента"
 
-#: includes/admin/trait-cache.php:2113
+#: includes/admin/trait-cache.php:2130
 msgid "Not cached: the page asked not to be cached (DONOTCACHEPAGE)"
 msgstr "Не кэшировано: страница попросила не кэшировать её (DONOTCACHEPAGE)"
 
-#: includes/admin/trait-cache.php:2114
+#: includes/admin/trait-cache.php:2131
 msgid "Not cached: excluded page"
 msgstr "Не кэшировано: исключённая страница"
 
-#: includes/admin/trait-cache.php:2115
+#: includes/admin/trait-cache.php:2132
 msgid "Not cached: excluded page type"
 msgstr "Не кэшировано: исключённый тип страницы"
 
-#: includes/admin/trait-cache.php:2116
+#: includes/admin/trait-cache.php:2133
 msgid "Not cached: the response sets a cookie"
 msgstr "Не кэшировано: ответ устанавливает cookie"
 
-#: includes/admin/trait-cache.php:2117
+#: includes/admin/trait-cache.php:2134
 msgid "Not cached: the response forbids shared caches (private or no-store)"
 msgstr "Не кэшировано: ответ запрещает общие кэши (private или no-store)"
 
-#: includes/admin/trait-cache.php:2118
+#: includes/admin/trait-cache.php:2135
 msgid "Not cached: HTTP status other than 200"
 msgstr "Не кэшировано: HTTP-статус, отличный от 200"
 
-#: includes/admin/trait-cache.php:2119
+#: includes/admin/trait-cache.php:2136
 msgid "Not cached: not a complete HTML page"
 msgstr "Не кэшировано: не полная HTML-страница"
 
-#: includes/admin/trait-cache.php:2120
+#: includes/admin/trait-cache.php:2137
 msgid "Not cached: the settings changed while the page was rendered"
 msgstr "Не кэшировано: настройки изменились во время формирования страницы"
 
-#: includes/admin/trait-cache.php:2121
+#: includes/admin/trait-cache.php:2138
 msgid "Not cached: the page was cut short (the visitor left, the time limit or a fatal error)"
 msgstr "Не кэшировано: страница оборвалась на середине (посетитель ушёл, истекло время или фатальная ошибка)"
 
-#: includes/admin/trait-cache.php:2122
+#: includes/admin/trait-cache.php:2139
 msgid "Not cached: the page was purged while it was rendered"
 msgstr "Не кэшировано: страница была очищена во время генерации"
 
-#: includes/admin/trait-cache.php:2123
+#: includes/admin/trait-cache.php:2140
 msgid "Not cached: too many currency copies of the same URL"
 msgstr "Не кэшировано: слишком много копий одного URL для разных валют"
 
-#: includes/admin/trait-cache.php:2124
+#: includes/admin/trait-cache.php:2141
 msgid "Not cached: other reason"
 msgstr "Не кэшировано: другая причина"
 
-#: includes/admin/trait-cache.php:2167
+#: includes/admin/trait-cache.php:2184
 msgid "Speed up the admin and the front end with a persistent object cache and per-request query deduplication — safe, reversible and free. Full-page HTML caching is available too, but it is opt-in and off by default, so nothing ever serves a stale page unless you turn it on."
 msgstr "Ускорьте админку и внешнюю часть постоянным кэшем объектов и дедупликацией запросов в рамках запроса — безопасно, обратимо и бесплатно. Доступно и полностраничное HTML-кэширование, но оно опционально и по умолчанию выключено, поэтому устаревшая страница никогда не отдаётся, пока вы его не включите."
 
-#: includes/admin/trait-cache.php:2198
+#: includes/admin/trait-cache.php:2215
 msgid "This site is served through Cloudflare, which keeps its own copy of your pages and files. Connect it so WPOptimizing purges it along with the other caches."
 msgstr "Этот сайт обслуживается через Cloudflare, который хранит собственную копию ваших страниц и файлов. Подключите его, чтобы WPOptimizing очищал её вместе с другими кэшами."
 
-#: includes/admin/trait-cache.php:2199
+#: includes/admin/trait-cache.php:2216
 msgid "Set up Cloudflare"
 msgstr "Настроить Cloudflare"
 
-#: includes/admin/trait-cache.php:2225
+#: includes/admin/trait-cache.php:2242
 msgid "A persistent object cache stores the results of expensive database queries in memory (or on disk). It uses your server cache (Redis or Memcached) when available, APCu if you choose it, and a self-contained SQLite store otherwise."
 msgstr "Постоянный кэш объектов хранит результаты ресурсоёмких запросов к базе данных в памяти (или на диске). Он использует кэш вашего сервера (Redis или Memcached), если он доступен, APCu, если вы его выберете, иначе — автономное хранилище SQLite."
 
-#: includes/admin/trait-cache.php:2237 includes/admin/trait-cache.php:2400
-#: includes/admin/trait-cache.php:2743
+#: includes/admin/trait-cache.php:2254 includes/admin/trait-cache.php:2417
+#: includes/admin/trait-cache.php:2760
 msgctxt "state of a cache"
 msgid "Active"
 msgstr "Активен"
 
-#: includes/admin/trait-cache.php:2240 includes/admin/trait-cache.php:2403
-#: includes/admin/trait-cache.php:2744
+#: includes/admin/trait-cache.php:2257 includes/admin/trait-cache.php:2420
+#: includes/admin/trait-cache.php:2761
 msgid "Not active"
 msgstr "Не активен"
 
-#: includes/admin/trait-cache.php:2246
+#: includes/admin/trait-cache.php:2263
 msgid "Active backend"
 msgstr "Активный бэкенд"
 
-#: includes/admin/trait-cache.php:2267
+#: includes/admin/trait-cache.php:2284
 msgid "Available backends"
 msgstr "Доступные бэкенды"
 
-#: includes/admin/trait-cache.php:2280
+#: includes/admin/trait-cache.php:2297
 msgid "Hits / misses (this request)"
 msgstr "Попадания / промахи (этот запрос)"
 
 #. translators: 1: hit count, 2: miss count, 3: hit ratio percentage.
-#: includes/admin/trait-cache.php:2284
+#: includes/admin/trait-cache.php:2301
 #, php-format
 msgid "%1$s hits · %2$s misses · %3$d%% hit rate"
 msgstr "%1$s попаданий · %2$s промахов · %3$d %% попаданий"
 
-#: includes/admin/trait-cache.php:2304
+#: includes/admin/trait-cache.php:2321
 msgid "WPOptimizing detects your host or plugin page cache and purges it automatically after a cleanup (and from the toolbar “Clear all caches”), so visitors never see stale content. Its own page cache, in this tab, is optional and does not run alongside another one."
 msgstr "WPOptimizing обнаруживает кэш страниц вашего хостинга или плагина и очищает его автоматически после очистки (и по кнопке «Очистить все кэши» на панели инструментов), чтобы посетители никогда не видели устаревший контент. Его собственный кэш страниц на этой вкладке необязателен и не работает одновременно с другим."
 
-#: includes/admin/trait-cache.php:2306
+#: includes/admin/trait-cache.php:2323
 msgid "Detected page caches"
 msgstr "Обнаруженные кэши страниц"
 
-#: includes/admin/trait-cache.php:2310
+#: includes/admin/trait-cache.php:2327
 msgid "Integration"
 msgstr "Интеграция"
 
-#: includes/admin/trait-cache.php:2313
+#: includes/admin/trait-cache.php:2330
 msgid "Auto-purges on changes"
 msgstr "Очищается автоматически при изменениях"
 
-#: includes/admin/trait-cache.php:2314
+#: includes/admin/trait-cache.php:2331
 msgid "Purged after cleanup and from the toolbar"
 msgstr "Очищается после очистки и из панели инструментов"
 
-#: includes/admin/trait-cache.php:2324
+#: includes/admin/trait-cache.php:2341
 msgid "A newer version of the object cache drop-in is available. Update to get the latest fixes and backends."
 msgstr "Доступна более новая версия drop-in кэша объектов. Обновите, чтобы получить последние исправления и бэкенды."
 
-#: includes/admin/trait-cache.php:2339
+#: includes/admin/trait-cache.php:2356
 msgid "Only a network administrator can enable or disable the object cache on this multisite network."
 msgstr "Только администратор сети может включить или отключить кэш объектов в этой мультисайтовой сети."
 
-#: includes/admin/trait-cache.php:2343 includes/admin/trait-cache.php:2965
+#: includes/admin/trait-cache.php:2360 includes/admin/trait-cache.php:2982
 msgid "Update drop-in"
 msgstr "Обновить drop-in"
 
-#: includes/admin/trait-cache.php:2346
+#: includes/admin/trait-cache.php:2363
 msgid "Disable object cache"
 msgstr "Отключить кэш объектов"
 
-#: includes/admin/trait-cache.php:2348 includes/admin/trait-cache.php:2354
+#: includes/admin/trait-cache.php:2365 includes/admin/trait-cache.php:2371
 msgid "Clear cache now"
 msgstr "Очистить кэш сейчас"
 
-#: includes/admin/trait-cache.php:2350
+#: includes/admin/trait-cache.php:2367
 msgid "Enable object cache"
 msgstr "Включить кэш объектов"
 
-#: includes/admin/trait-cache.php:2366
+#: includes/admin/trait-cache.php:2383
 msgid "A page cache serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress."
 msgstr "Кэш страниц отдаёт анонимным посетителям статическую HTML-копию каждой страницы, поэтому большинство запросов вообще не запускают WordPress."
 
-#: includes/admin/trait-cache.php:2374
+#: includes/admin/trait-cache.php:2391
 msgid "On a multisite network the page cache is part of Pro and needs an active license."
 msgstr "В мультисайтовой сети кэш страниц входит в Pro и требует активной лицензии."
 
-#: includes/admin/trait-cache.php:2391
+#: includes/admin/trait-cache.php:2408
 msgid "Serves a static HTML copy of each page to anonymous visitors, so most requests never boot WordPress — the single biggest speed win. Opt-in and off by default: logged-in users, carts, checkout, admin, feeds and any dynamic request are never cached, and the cache is purged automatically whenever content changes."
 msgstr "Отдаёт анонимным посетителям статическую HTML-копию каждой страницы, поэтому большинство запросов вообще не запускают WordPress — самый большой выигрыш в скорости. Опционально и по умолчанию выключено: авторизованные пользователи, корзины, оформление заказа, админка, ленты и любые динамические запросы никогда не кэшируются, а кэш автоматически очищается при изменении контента."
 
 #. translators: %s: cache files and folders.
-#: includes/admin/trait-cache.php:2404
+#: includes/admin/trait-cache.php:2421
 #, php-format
 msgid "The web server cannot write to %s: no page is stored there until they belong to its user again."
 msgstr "Веб-сервер не может записывать в %s: страницы там не сохраняются, пока они снова не будут принадлежать его пользователю."
 
-#: includes/admin/trait-cache.php:2407
+#: includes/admin/trait-cache.php:2424
 msgid "WP_CACHE constant"
 msgstr "Константа WP_CACHE"
 
-#: includes/admin/trait-cache.php:2408
+#: includes/admin/trait-cache.php:2425
 msgid "Defined"
 msgstr "Определена"
 
-#: includes/admin/trait-cache.php:2408
+#: includes/admin/trait-cache.php:2425
 msgid "Not defined"
 msgstr "Не определена"
 
 #. translators: %s: detected page-cache plugin names.
-#: includes/admin/trait-cache.php:2419
+#: includes/admin/trait-cache.php:2436
 #, php-format
 msgid "Another page cache is active: %s. Disable it before enabling ours to avoid two caches fighting over the same page."
 msgstr "Активен другой кэш страниц: %s. Отключите его перед включением нашего, чтобы два кэша не конфликтовали за одну страницу."
 
-#: includes/admin/trait-cache.php:2435
+#: includes/admin/trait-cache.php:2452
 msgid "Only a network administrator can manage the page cache on this multisite network."
 msgstr "Только администратор сети может управлять кэшем страниц в этой мультисайт-сети."
 
-#: includes/admin/trait-cache.php:2437
+#: includes/admin/trait-cache.php:2454
 msgid "Disable page cache"
 msgstr "Отключить кэш страниц"
 
-#: includes/admin/trait-cache.php:2439
+#: includes/admin/trait-cache.php:2456
 msgid "Clear page cache now"
 msgstr "Очистить кэш страниц"
 
-#: includes/admin/trait-cache.php:2441
+#: includes/admin/trait-cache.php:2458
 msgid "Enable page cache"
 msgstr "Включить кэш страниц"
 
-#: includes/admin/trait-cache.php:2469
+#: includes/admin/trait-cache.php:2486
 msgid "WP-Cron is running late: a scheduled task has been waiting for more than 10 minutes. WP-Cron depends on visits that reach WordPress, and most visits are now answered from the cache. Set a system cron that calls wp-cron.php every minute."
 msgstr "WP-Cron отстаёт: запланированная задача ждёт уже более 10 минут. WP-Cron зависит от посещений, которые доходят до WordPress, а большинство посещений теперь обслуживается из кэша. Настройте системный cron, который будет вызывать wp-cron.php каждую минуту."
 
-#: includes/admin/trait-cache.php:2478
+#: includes/admin/trait-cache.php:2495
 msgid "Rebuilds the cached pages in the background after they are cleared, so the next visitor gets the fast copy instead of waiting for WordPress. It visits a few pages at a time and waits while the server is busy."
 msgstr "Пересобирает кэшированные страницы в фоне после очистки, чтобы следующий посетитель получил быструю копию, а не ждал WordPress. Обходит по нескольку страниц за раз и ждёт, пока сервер занят."
 
-#: includes/admin/trait-cache.php:2481
+#: includes/admin/trait-cache.php:2498
 msgid "Pages waiting"
 msgstr "Страниц в очереди"
 
-#: includes/admin/trait-cache.php:2485
+#: includes/admin/trait-cache.php:2502
 msgid "Last run"
 msgstr "Последний запуск"
 
 #. translators: 1: date and time, 2: number of pages.
-#: includes/admin/trait-cache.php:2489
+#: includes/admin/trait-cache.php:2506
 #, php-format
 msgid "%1$s (%2$s page)"
 msgid_plural "%1$s (%2$s pages)"
@@ -6786,228 +6802,220 @@ msgstr[0] "%1$s (%2$s страница)"
 msgstr[1] "%1$s (%2$s страницы)"
 msgstr[2] "%1$s (%2$s страниц)"
 
-#: includes/admin/trait-cache.php:2498
+#: includes/admin/trait-cache.php:2515
 msgid "Pages found in the sitemap"
 msgstr "Страницы, найденные в карте сайта"
 
-#: includes/admin/trait-cache.php:2501
+#: includes/admin/trait-cache.php:2518
 msgid "Pages that could not be preloaded"
 msgstr "Страницы, которые не удалось предзагрузить"
 
 #. translators: 1: page address, 2: HTTP status code (0 when there was no answer).
-#: includes/admin/trait-cache.php:2504
+#: includes/admin/trait-cache.php:2521
 #, php-format
 msgid "%1$s (HTTP %2$s)"
 msgstr "%1$s (HTTP %2$s)"
 
-#: includes/admin/trait-cache.php:2510 includes/importers/importer.php:707
+#: includes/admin/trait-cache.php:2527 includes/importers/importer.php:707
 msgid "Rebuild pages automatically after they are cleared"
 msgstr "Автоматически пересобирать страницы после очистки"
 
-#: includes/admin/trait-cache.php:2512
+#: includes/admin/trait-cache.php:2529
 msgid "Preload now"
 msgstr "Предзагрузить сейчас"
 
-#: includes/admin/trait-cache.php:2515
+#: includes/admin/trait-cache.php:2532
 msgid "Also preload the pages listed in the site's sitemap"
 msgstr "Также предзагружать страницы из карты сайта"
 
-#: includes/admin/trait-cache.php:2525
+#: includes/admin/trait-cache.php:2542
 msgid "Extra rules on top of the automatic ones (which can never be removed). One entry per line."
 msgstr "Дополнительные правила поверх автоматических (которые нельзя удалить). По одной записи в строке."
 
-#: includes/admin/trait-cache.php:2528 includes/importers/importer.php:708
+#: includes/admin/trait-cache.php:2545 includes/importers/importer.php:708
 msgid "Never cache these URL paths"
 msgstr "Никогда не кэшировать эти пути URL"
 
-#: includes/admin/trait-cache.php:2528
+#: includes/admin/trait-cache.php:2545
 msgid "e.g. /my-dynamic-page/"
 msgstr "напр. /my-dynamic-page/"
 
-#: includes/admin/trait-cache.php:2529 includes/importers/importer.php:709
+#: includes/admin/trait-cache.php:2546 includes/importers/importer.php:709
 msgid "Never cache when these cookies are present"
 msgstr "Никогда не кэшировать при наличии этих cookie"
 
-#: includes/admin/trait-cache.php:2529
+#: includes/admin/trait-cache.php:2546
 msgid "cookie name fragment, e.g. my_membership_"
 msgstr "фрагмент имени cookie, напр. my_membership_"
 
-#: includes/admin/trait-cache.php:2530 includes/importers/importer.php:710
-msgid "Still cache with these query parameters"
-msgstr "Всё равно кэшировать с этими параметрами запроса"
-
-#: includes/admin/trait-cache.php:2530
+#: includes/admin/trait-cache.php:2547
 msgid "parameter name, e.g. currency"
 msgstr "имя параметра, напр. currency"
 
-#: includes/admin/trait-cache.php:2531 includes/importers/importer.php:711
-msgid "Also ignore these tracking parameters (the page is cached as if they were not there)"
-msgstr "Также игнорировать эти параметры отслеживания (страница кэшируется так, как будто их нет)"
-
-#: includes/admin/trait-cache.php:2531
+#: includes/admin/trait-cache.php:2548
 msgid "parameter name, e.g. ref"
 msgstr "имя параметра, например ref"
 
-#: includes/admin/trait-cache.php:2532 includes/importers/importer.php:712
+#: includes/admin/trait-cache.php:2549 includes/importers/importer.php:712
 msgid "Never cache for these browsers or bots"
 msgstr "Никогда не кэшировать для этих браузеров или ботов"
 
-#: includes/admin/trait-cache.php:2532
+#: includes/admin/trait-cache.php:2549
 msgid "part of the user agent, e.g. Lighthouse"
 msgstr "часть user agent, например Lighthouse"
 
-#: includes/admin/trait-cache.php:2538
+#: includes/admin/trait-cache.php:2555
 msgid "Also cache these text files generated by WordPress (only kept when the answer is text or XML and the same for everybody)"
 msgstr "Также кэшировать эти текстовые файлы, создаваемые WordPress (сохраняются, только если ответ — текст или XML, одинаковый для всех)"
 
-#: includes/admin/trait-cache.php:2538
+#: includes/admin/trait-cache.php:2555
 msgid "file name from the site's address, * for any characters, e.g. ai.txt"
 msgstr "имя файла от адреса сайта, * — любые символы, например ai.txt"
 
-#: includes/admin/trait-cache.php:2539
+#: includes/admin/trait-cache.php:2556
 msgid "Also cache these REST API routes, for visitors who are not logged in (only routes whose answer is the same for everybody)"
 msgstr "Кэшировать также эти маршруты REST API для посетителей без входа в систему (только маршруты, ответ которых одинаков для всех)"
 
-#: includes/admin/trait-cache.php:2539
+#: includes/admin/trait-cache.php:2556
 msgid "route after /wp-json/, e.g. my-plugin/v1/settings"
 msgstr "маршрут после /wp-json/, например my-plugin/v1/settings"
 
-#: includes/admin/trait-cache.php:2553
+#: includes/admin/trait-cache.php:2570
 msgid "Also cache llms.txt, robots.txt, the XML sitemaps and Markdown copies generated by WordPress or a plugin (only kept when the answer is text or XML and the same for everybody, and purged with any content change)"
 msgstr "Также кэшировать llms.txt, robots.txt, XML-карты сайта и Markdown-копии, которые создаёт WordPress или плагин (сохраняются, только если ответ — текст или XML, одинаковый для всех; очищаются при любом изменении содержимого)"
 
-#: includes/admin/trait-cache.php:2558
+#: includes/admin/trait-cache.php:2575
 msgid "Mobile devices"
 msgstr "Мобильные устройства"
 
-#: includes/admin/trait-cache.php:2559
+#: includes/admin/trait-cache.php:2576
 msgid "Turn this on only if your theme shows phones a different page, for example another menu or fewer sections. Pages are then cached twice, once for phones and once for computers."
 msgstr "Включайте, только если ваша тема показывает телефонам другую страницу, например другое меню или меньше разделов. Тогда страницы кэшируются дважды: для телефонов и для компьютеров."
 
-#: includes/admin/trait-cache.php:2561 includes/importers/importer.php:713
+#: includes/admin/trait-cache.php:2578 includes/importers/importer.php:713
 msgid "Separate cache for mobile devices"
 msgstr "Отдельный кэш для мобильных устройств"
 
-#: includes/admin/trait-cache.php:2573
+#: includes/admin/trait-cache.php:2590
 msgid "HTML minification"
 msgstr "Минификация HTML"
 
-#: includes/admin/trait-cache.php:2574
+#: includes/admin/trait-cache.php:2591
 msgid "Removes ordinary HTML comments, spaces at the end of lines and repeated empty lines from the cached copy. The spaces between tags, attributes, scripts, styles and preformatted text are never touched, and the page is stored as it was if anything looks unusual."
 msgstr "Удаляет из кэшированной копии обычные HTML-комментарии, пробелы в конце строк и повторяющиеся пустые строки. Пробелы между тегами, атрибуты, скрипты, стили и предварительно отформатированный текст никогда не затрагиваются, а если что-то выглядит необычно, страница сохраняется как есть."
 
-#: includes/admin/trait-cache.php:2576 includes/importers/importer.php:714
+#: includes/admin/trait-cache.php:2593 includes/importers/importer.php:714
 msgid "Minify the HTML of cached pages"
 msgstr "Минифицировать HTML кэшированных страниц"
 
-#: includes/admin/trait-cache.php:2578
+#: includes/admin/trait-cache.php:2595
 msgid "Keep HTML comments containing"
 msgstr "Сохранять HTML-комментарии, содержащие"
 
-#: includes/admin/trait-cache.php:2579
+#: includes/admin/trait-cache.php:2596
 msgid "part of the comment, e.g. ko foreach"
 msgstr "часть комментария, например ko foreach"
 
-#: includes/admin/trait-cache.php:2581
+#: includes/admin/trait-cache.php:2598
 msgid "Conditional comments, comments starting with <code>&lt;!--!</code> and anything between <code>&lt;!--noptimize--&gt;</code> and <code>&lt;!--/noptimize--&gt;</code> are always kept. One entry per line."
 msgstr "Условные комментарии, комментарии, начинающиеся с <code>&lt;!--!</code>, и всё, что находится между <code>&lt;!--noptimize--&gt;</code> и <code>&lt;!--/noptimize--&gt;</code>, сохраняются всегда. Одна запись на строку."
 
-#: includes/admin/trait-cache.php:2586
+#: includes/admin/trait-cache.php:2603
 msgid "Serve without PHP"
 msgstr "Отдача без PHP"
 
-#: includes/admin/trait-cache.php:2587
+#: includes/admin/trait-cache.php:2604
 msgid "The web server answers from the cached file directly, without starting PHP: faster pages and far more visitors at once on the same server. Only pages that need nothing else from PHP are served this way (no currency or query string; security headers sent from PHP go with them when every page sends the same; phones get their own copy when it is on); the rest keep going through PHP as now."
 msgstr "Веб-сервер отвечает сохранённым файлом напрямую, не запуская PHP: страницы быстрее, а один и тот же сервер выдерживает гораздо больше одновременных посетителей. Так отдаются только страницы, которым больше ничего не нужно от PHP (без валюты и параметров в адресе; заголовки безопасности, отправляемые PHP, отдаются вместе с ними, если все страницы отправляют одинаковые; для телефонов — своя копия, если она включена); остальное по-прежнему идёт через PHP."
 
-#: includes/admin/trait-cache.php:2596
+#: includes/admin/trait-cache.php:2613
 msgid "On a multisite network this is only available with Apache or LiteSpeed. Pages are served through PHP, from the cache."
 msgstr "В мультисайтовой сети это доступно только с Apache или LiteSpeed. Страницы отдаются через PHP из кэша."
 
-#: includes/admin/trait-cache.php:2601
+#: includes/admin/trait-cache.php:2618
 msgid "On: the web server serves this site's cached pages. Only a network administrator can switch it off, because the rules are in the .htaccess shared by every site of the network."
 msgstr "Включено: веб-сервер сам отдаёт сохранённые страницы этого сайта. Отключить это может только администратор сети, потому что правила находятся в .htaccess, общем для всех сайтов сети."
 
-#: includes/admin/trait-cache.php:2602
+#: includes/admin/trait-cache.php:2619
 msgid "Off. Only a network administrator can switch it on, because the rules go into the .htaccess shared by every site of the network."
 msgstr "Выключено. Включить это может только администратор сети, потому что правила записываются в .htaccess, общий для всех сайтов сети."
 
-#: includes/admin/trait-cache.php:2605
+#: includes/admin/trait-cache.php:2622
 msgid "Serve cached pages straight from the web server (adds rules to .htaccess, backed up first)"
 msgstr "Отдавать кэшированные страницы прямо веб-сервером (добавляет правила в .htaccess, предварительно с резервной копией)"
 
-#: includes/admin/trait-cache.php:2607
+#: includes/admin/trait-cache.php:2624
 msgid "The .htaccess is shared by every site of the network: each site that switches this on gets its own block of rules, for its own address and with its own exclusions."
 msgstr "Файл .htaccess общий для всех сайтов сети: каждый сайт, включивший это, получает собственный блок правил — для своего адреса и со своими исключениями."
 
-#: includes/admin/trait-cache.php:2614
+#: includes/admin/trait-cache.php:2631
 msgid "This server does not read .htaccess (it is probably Nginx), so WordPress cannot add the rules itself. Whoever manages the server can add these lines to the site's configuration:"
 msgstr "Этот сервер не читает .htaccess (вероятно, это Nginx), поэтому WordPress не может добавить правила сам. Тот, кто управляет сервером, может добавить эти строки в конфигурацию сайта:"
 
-#: includes/admin/trait-cache.php:2619
+#: includes/admin/trait-cache.php:2636
 msgid "These lines are in the server's configuration: serve cached pages straight from the web server"
 msgstr "Эти строки добавлены в конфигурацию сервера: отдавать кэшированные страницы напрямую веб-сервером"
 
-#: includes/admin/trait-cache.php:2636
+#: includes/admin/trait-cache.php:2653
 msgid "Preloading, serving pages without PHP, Brotli copies, HTML minification, hit diagnostics, caching text files and REST routes, and page caching at Cloudflare's edge are not included in this plugin."
 msgstr "Предзагрузка, отдача страниц без PHP, копии Brotli, минификация HTML, диагностика попаданий, кэширование текстовых файлов и маршрутов REST и кэширование страниц на границе Cloudflare не входят в этот плагин."
 
-#: includes/admin/trait-cache.php:2638
+#: includes/admin/trait-cache.php:2655
 msgid "Pro adds preloading, serving pages without PHP, Brotli copies, HTML minification, hit diagnostics, caching text files and REST routes, and page caching at Cloudflare's edge."
 msgstr "Pro добавляет предзагрузку, отдачу страниц без PHP, копии Brotli, минификацию HTML, диагностику попаданий, кэширование текстовых файлов и маршрутов REST и кэширование страниц на границе Cloudflare."
 
-#: includes/admin/trait-cache.php:2651
+#: includes/admin/trait-cache.php:2668
 msgid "The caches outside WordPress: the ones your host or CDN keeps in front of the site, and the copies of your files that visitors’ browsers keep."
 msgstr "Кэши вне WordPress: те, что ваш хостинг или CDN держит перед сайтом, и копии ваших файлов, которые хранят браузеры посетителей."
 
-#: includes/admin/trait-cache.php:2662
+#: includes/admin/trait-cache.php:2679
 msgid "Your host or CDN may keep its own copy of each page, which a WordPress plugin cannot see from the inside. This asks for your home page as a visitor and reads what each layer says about itself."
 msgstr "Хостинг или CDN могут хранить собственную копию каждой страницы, которую плагин WordPress изнутри не видит. Проверка запрашивает главную страницу как посетитель и читает, что о себе сообщает каждый слой."
 
-#: includes/admin/trait-cache.php:2667
+#: includes/admin/trait-cache.php:2684
 msgid "No cache in front of the site: every visit reaches your server."
 msgstr "Перед сайтом кэша нет: каждый визит доходит до вашего сервера."
 
-#: includes/admin/trait-cache.php:2670
+#: includes/admin/trait-cache.php:2687
 msgid "Present"
 msgstr "Есть"
 
-#: includes/admin/trait-cache.php:2670
+#: includes/admin/trait-cache.php:2687
 msgid "Serving from its cache"
 msgstr "Отдаёт из своего кэша"
 
-#: includes/admin/trait-cache.php:2670
+#: includes/admin/trait-cache.php:2687
 msgid "Present, not serving this page from cache"
 msgstr "Есть, но эту страницу не отдаёт из кэша"
 
 #. translators: %s: human time difference.
-#: includes/admin/trait-cache.php:2677
+#: includes/admin/trait-cache.php:2694
 #, php-format
 msgid "Checked %s ago."
 msgstr "Проверено %s назад."
 
-#: includes/admin/trait-cache.php:2688
+#: includes/admin/trait-cache.php:2705
 msgid "Varnish is purged by Proxy Cache Purge, so WPOptimizing leaves it to it."
 msgstr "Varnish очищает Proxy Cache Purge, поэтому WPOptimizing оставляет это ему."
 
-#: includes/admin/trait-cache.php:2690
+#: includes/admin/trait-cache.php:2707
 msgid "Purge Varnish when content changes and when all caches are flushed"
 msgstr "Очищать Varnish при изменении содержимого и при очистке всех кэшей"
 
-#: includes/admin/trait-cache.php:2691
+#: includes/admin/trait-cache.php:2708
 msgid "Sends PURGE requests for the pages a change makes stale. Varnish only accepts them when its configuration allows PURGE from this server, which hosts that run Varnish usually set up."
 msgstr "Отправляет запросы PURGE для страниц, которые изменение сделало устаревшими. Varnish принимает их, только если его конфигурация разрешает PURGE с этого сервера; хостинги с Varnish обычно это настраивают."
 
-#: includes/admin/trait-cache.php:2704
+#: includes/admin/trait-cache.php:2721
 msgid "Hosting cache"
 msgstr "Кэш хостинга"
 
-#: includes/admin/trait-cache.php:2705
+#: includes/admin/trait-cache.php:2722
 msgid "WPOptimizing purges your host’s page cache when content changes and when the whole site does (theme, menus, updates, “Clear all caches”), even with its own page cache off. Hosts that can only empty everything are emptied only for site-wide changes."
 msgstr "WPOptimizing очищает кэш страниц вашего хостинга при изменении содержимого и при изменениях всего сайта (тема, меню, обновления, «Очистить все кэши»), даже если его собственный кэш страниц выключен. Хостинги, которые умеют только очищать всё сразу, очищаются только при изменениях всего сайта."
 
 #. translators: %d: number of URLs.
-#: includes/admin/trait-cache.php:2717
+#: includes/admin/trait-cache.php:2734
 #, php-format
 msgid "%d page"
 msgid_plural "%d pages"
@@ -7015,234 +7023,234 @@ msgstr[0] "%d страница"
 msgstr[1] "%d страницы"
 msgstr[2] "%d страниц"
 
-#: includes/admin/trait-cache.php:2732
+#: includes/admin/trait-cache.php:2749
 msgid "Tells returning visitors’ browsers to reuse your CSS, JS, images and fonts instead of re-downloading them, and serves everything GZIP/Brotli-compressed. Adds a managed, reversible block to .htaccess (Apache/LiteSpeed)."
 msgstr "Указывает браузерам вернувшихся посетителей повторно использовать ваши CSS, JS, изображения и шрифты вместо повторной загрузки и отдаёт всё сжатым GZIP/Brotli. Добавляет в .htaccess управляемый, обратимый блок (Apache/LiteSpeed)."
 
-#: includes/admin/trait-cache.php:2740
+#: includes/admin/trait-cache.php:2757
 msgid "Present, but the server does not apply it"
 msgstr "Есть, но сервер его не применяет"
 
-#: includes/admin/trait-cache.php:2752
+#: includes/admin/trait-cache.php:2769
 msgid "Your server does not use .htaccess (e.g. Nginx). Add equivalent expires and gzip rules to your server config instead."
 msgstr "Ваш сервер не использует .htaccess (например, Nginx). Вместо этого добавьте эквивалентные правила expires и gzip в конфигурацию сервера."
 
-#: includes/admin/trait-cache.php:2761
+#: includes/admin/trait-cache.php:2778
 msgid "Disable browser cache"
 msgstr "Отключить кэш браузера"
 
-#: includes/admin/trait-cache.php:2763
+#: includes/admin/trait-cache.php:2780
 msgid "Enable browser cache & compression"
 msgstr "Включить кэш браузера и сжатие"
 
-#: includes/admin/trait-cache.php:2778 includes/admin/trait-docs.php:351
+#: includes/admin/trait-cache.php:2795 includes/admin/trait-docs.php:351
 msgid "Cache analytics"
 msgstr "Аналитика кэша"
 
-#: includes/admin/trait-cache.php:2779
+#: includes/admin/trait-cache.php:2796
 msgid "Hit/miss ratio, query metrics and the most-duplicated queries, aggregated per day over the last 30 days."
 msgstr "Доля попаданий/промахов, метрики запросов и наиболее дублируемые запросы, агрегированные по дням за последние 30 дней."
 
-#: includes/admin/trait-cache.php:2786
+#: includes/admin/trait-cache.php:2803
 msgid "No analytics yet — figures appear after some traffic flows through the cache."
 msgstr "Аналитики пока нет — цифры появятся после некоторого трафика через кэш."
 
-#: includes/admin/trait-cache.php:2789
+#: includes/admin/trait-cache.php:2806
 msgid "Overall hit rate"
 msgstr "Общая доля попаданий"
 
-#: includes/admin/trait-cache.php:2795 includes/admin/trait-performance.php:235
+#: includes/admin/trait-cache.php:2812 includes/admin/trait-performance.php:235
 #: includes/admin/trait-performance.php:2454
 msgid "Improvable"
 msgstr "Можно улучшить"
 
-#: includes/admin/trait-cache.php:2796 includes/admin/trait-performance.php:236
+#: includes/admin/trait-cache.php:2813 includes/admin/trait-performance.php:236
 #: includes/admin/trait-performance.php:2455
 msgid "High"
 msgstr "Высокий"
 
-#: includes/admin/trait-cache.php:2803 includes/admin/trait-performance.php:243
+#: includes/admin/trait-cache.php:2820 includes/admin/trait-performance.php:243
 msgid "Time WordPress takes to start sending the page — the server share of TTFB (not the visitor network)."
 msgstr "Время, за которое WordPress начинает отправлять страницу — серверная часть TTFB (без сети посетителя)."
 
-#: includes/admin/trait-cache.php:2804
+#: includes/admin/trait-cache.php:2821
 msgid "Open the Performance report"
 msgstr "Открыть отчёт о производительности"
 
-#: includes/admin/trait-cache.php:2832
+#: includes/admin/trait-cache.php:2849
 msgid "Requests sampled"
 msgstr "Выборка запросов"
 
-#: includes/admin/trait-cache.php:2835
+#: includes/admin/trait-cache.php:2852
 msgid "Total hits / misses"
 msgstr "Всего попаданий / промахов"
 
-#: includes/admin/trait-cache.php:2841
+#: includes/admin/trait-cache.php:2858
 msgid "Duplicate queries avoided"
 msgstr "Дубли запросов предотвращено"
 
 #. translators: 1: duplicate queries avoided, 2: total read queries.
-#: includes/admin/trait-cache.php:2845
+#: includes/admin/trait-cache.php:2862
 #, php-format
 msgid "%1$s of %2$s read queries"
 msgstr "%1$s из %2$s запросов на чтение"
 
-#: includes/admin/trait-cache.php:2860
+#: includes/admin/trait-cache.php:2877
 msgid "Read queries by type"
 msgstr "Запросы на чтение по типу"
 
-#: includes/admin/trait-cache.php:2867
+#: includes/admin/trait-cache.php:2884
 msgid "Slow queries (>50 ms)"
 msgstr "Медленные запросы (>50 мс)"
 
-#: includes/admin/trait-cache.php:2874
+#: includes/admin/trait-cache.php:2891
 msgid "Total query time"
 msgstr "Общее время запросов"
 
 #. translators: %s: total seconds spent running queries.
-#: includes/admin/trait-cache.php:2878
+#: includes/admin/trait-cache.php:2895
 #, php-format
 msgid "%s s"
 msgstr "%s с"
 
-#: includes/admin/trait-cache.php:2888
+#: includes/admin/trait-cache.php:2905
 msgid "Duplicate queries by source"
 msgstr "Дубли запросов по источнику"
 
-#: includes/admin/trait-cache.php:2890 includes/admin/trait-cache.php:2984
+#: includes/admin/trait-cache.php:2907 includes/admin/trait-cache.php:3001
 msgid "Source"
 msgstr "Источник"
 
-#: includes/admin/trait-cache.php:2921
+#: includes/admin/trait-cache.php:2938
 msgid "Per-day trend"
 msgstr "Динамика по дням"
 
-#: includes/admin/trait-cache.php:2932
+#: includes/admin/trait-cache.php:2949
 msgid "Requests"
 msgstr "Запросы"
 
-#: includes/admin/trait-cache.php:2947
+#: includes/admin/trait-cache.php:2964
 msgid "Installs a db.php drop-in that returns the cached result of identical read queries within the same request (admin and front end), so the same query never hits MySQL twice. Any write clears it immediately, so results are never stale."
 msgstr "Устанавливает drop-in db.php, который возвращает кэшированный результат идентичных запросов на чтение в пределах одного запроса (админка и публичная часть), так что один и тот же запрос не обращается к MySQL дважды. Любая запись немедленно очищает его, поэтому результаты никогда не устаревают."
 
-#: includes/admin/trait-cache.php:2961
+#: includes/admin/trait-cache.php:2978
 msgid "Only a network administrator can manage this on a multisite network."
 msgstr "Управлять этим в мультисайтовой сети может только администратор сети."
 
-#: includes/admin/trait-cache.php:2963
+#: includes/admin/trait-cache.php:2980
 msgid "Query deduplication is active."
 msgstr "Дедупликация запросов активна."
 
-#: includes/admin/trait-cache.php:2968
+#: includes/admin/trait-cache.php:2985
 msgid "Disable query deduplication"
 msgstr "Отключить дедупликацию запросов"
 
-#: includes/admin/trait-cache.php:2970
+#: includes/admin/trait-cache.php:2987
 msgid "Enable query deduplication"
 msgstr "Включить дедупликацию запросов"
 
-#: includes/admin/trait-cache.php:2977
+#: includes/admin/trait-cache.php:2994
 msgid "Most duplicated queries"
 msgstr "Самые дублируемые запросы"
 
-#: includes/admin/trait-cache.php:2978
+#: includes/admin/trait-cache.php:2995
 msgid "“Times” is the highest number of times a single page load repeated the exact same read (deduplication collapses them to one hit on MySQL). It is a rolling peak recorded over time, not a fixed window. “Source” is the plugin, theme or WordPress core that fired the query."
 msgstr "«Раз» — это наибольшее число повторов одного и того же чтения за одну загрузку страницы (дедупликация сводит их к одному обращению к MySQL). Это накопленный со временем пик, а не фиксированное окно. «Источник» — это плагин, тема или ядро WordPress, отправившие запрос."
 
-#: includes/admin/trait-cache.php:2982
+#: includes/admin/trait-cache.php:2999
 msgid "Times"
 msgstr "раз"
 
-#: includes/admin/trait-cache.php:2983
+#: includes/admin/trait-cache.php:3000
 msgid "Query"
 msgstr "Запрос"
 
-#: includes/admin/trait-cache.php:3005 includes/admin/trait-docs.php:359
+#: includes/admin/trait-cache.php:3022 includes/admin/trait-docs.php:359
 msgid "Cache settings"
 msgstr "Настройки кэша"
 
-#: includes/admin/trait-cache.php:3006
+#: includes/admin/trait-cache.php:3023
 msgid "Choose the cache backend (and the Redis/Memcached connection), plus safe admin-side optimizations."
 msgstr "Выберите бэкенд кэша (и подключение Redis/Memcached), а также безопасные оптимизации админки."
 
-#: includes/admin/trait-cache.php:3016 includes/importers/importer.php:640
+#: includes/admin/trait-cache.php:3033 includes/importers/importer.php:640
 msgid "Backend"
 msgstr "Бэкенд"
 
-#: includes/admin/trait-cache.php:3016
+#: includes/admin/trait-cache.php:3033
 msgid "Auto picks the fastest available backend: Redis, then Memcached, then SQLite. APCu is only used when chosen here, and never from WP-CLI or a system cron, which cannot see its memory."
 msgstr "«Авто» выбирает самый быстрый доступный бэкенд: Redis, затем Memcached, затем SQLite. APCu используется только если выбрать его здесь, и никогда из WP-CLI или системного cron, которые не видят его память."
 
-#: includes/admin/trait-cache.php:3019
+#: includes/admin/trait-cache.php:3036
 msgid "Auto (recommended)"
 msgstr "Авто (рекомендуется)"
 
-#: includes/admin/trait-cache.php:3033
+#: includes/admin/trait-cache.php:3050
 msgid "not available"
 msgstr "недоступно"
 
-#: includes/admin/trait-cache.php:3042 includes/importers/importer.php:641
+#: includes/admin/trait-cache.php:3059 includes/importers/importer.php:641
 #: includes/importers/importer.php:642
 msgid "Redis host / port"
 msgstr "Хост / порт Redis"
 
-#: includes/admin/trait-cache.php:3053
+#: includes/admin/trait-cache.php:3070
 msgid "Redis password"
 msgstr "Пароль Redis"
 
-#: includes/admin/trait-cache.php:3055
+#: includes/admin/trait-cache.php:3072
 msgid "Remove the saved password"
 msgstr "Удалить сохранённый пароль"
 
-#: includes/admin/trait-cache.php:3059 includes/importers/importer.php:643
+#: includes/admin/trait-cache.php:3076 includes/importers/importer.php:643
 #: includes/importers/source-xspeed.php:459
 msgid "Redis database"
 msgstr "База данных Redis"
 
-#: includes/admin/trait-cache.php:3061
+#: includes/admin/trait-cache.php:3078
 msgid "Numeric index (0–255). Leave 0 unless your Redis uses a dedicated database."
 msgstr "Числовой индекс (0–255). Оставьте 0, если ваш Redis не использует выделенную базу данных."
 
-#: includes/admin/trait-cache.php:3065 includes/importers/importer.php:644
+#: includes/admin/trait-cache.php:3082 includes/importers/importer.php:644
 #: includes/importers/importer.php:645
 msgid "Memcached host / port"
 msgstr "Хост / порт Memcached"
 
-#: includes/admin/trait-cache.php:3074
+#: includes/admin/trait-cache.php:3091
 msgid "Admin optimizations"
 msgstr "Оптимизация админки"
 
-#: includes/admin/trait-cache.php:3074
+#: includes/admin/trait-cache.php:3091
 msgid "Safe admin-side speedups. These never cache full admin pages (which would break security tokens)."
 msgstr "Безопасные ускорения админки. Они никогда не кэшируют целые страницы админки (это сломало бы токены безопасности)."
 
-#: includes/admin/trait-cache.php:3077
+#: includes/admin/trait-cache.php:3094
 msgid "Cache dashboard comment counts (At a Glance / menu bubble). Refreshed instantly when comments change."
 msgstr "Кэшировать счётчики комментариев на консоли («На виду» / значок меню). Мгновенно обновляются при изменении комментариев."
 
-#: includes/admin/trait-cache.php:3090 includes/admin/trait-performance.php:505
+#: includes/admin/trait-cache.php:3107 includes/admin/trait-performance.php:505
 #: includes/importers/importer.php:646 includes/importers/importer.php:647
 #: includes/importers/importer.php:648
 msgid "Heartbeat by area"
 msgstr "Heartbeat по областям"
 
-#: includes/admin/trait-cache.php:3116
+#: includes/admin/trait-cache.php:3133
 msgid "Must-use plugin"
 msgstr "Must-use плагин"
 
 #. translators: %s: plugin name.
-#: includes/admin/trait-cache.php:3120
+#: includes/admin/trait-cache.php:3137
 #, php-format
 msgid "Plugin: %s"
 msgstr "Плагин: %s"
 
 #. translators: %s: theme name.
-#: includes/admin/trait-cache.php:3127
+#: includes/admin/trait-cache.php:3144
 #, php-format
 msgid "Theme: %s"
 msgstr "Тема: %s"
 
-#: includes/admin/trait-cache.php:3173
+#: includes/admin/trait-cache.php:3190
 msgid "None (per-request only)"
 msgstr "Нет (только в пределах запроса)"
 
@@ -7455,7 +7463,7 @@ msgid "Run a quick database maintenance pass: revisions, drafts/trash, comment c
 msgstr "Запустите быстрый проход обслуживания базы данных: редакции, черновики/корзина, очистка комментариев, транзиенты и опциональная оптимизация таблиц."
 
 #: includes/admin/trait-cleanup-tab.php:1102
-#: includes/admin/trait-cleanup-tab.php:1119 includes/admin/trait-docs.php:570
+#: includes/admin/trait-cleanup-tab.php:1119 includes/admin/trait-docs.php:569
 msgid "Run cleanup"
 msgstr "Запустить очистку"
 
@@ -7804,7 +7812,7 @@ msgstr "Скачать журнал"
 msgid "Report (PDF)"
 msgstr "Отчёт (PDF)"
 
-#: includes/admin/trait-cleanup-tab.php:1563 includes/admin/trait-docs.php:585
+#: includes/admin/trait-cleanup-tab.php:1563 includes/admin/trait-docs.php:584
 msgid "Content by type"
 msgstr "Содержимое по типу"
 
@@ -8600,484 +8608,484 @@ msgstr "Переписывание на CDN меняет URL-адреса ваш
 msgid "Compatibility with caching, SEO and image-optimization plugins: these features are built to coexist. WPOptimizing never overwrites an object-cache.php or db.php drop-in installed by another plugin — it detects it and steps aside. Resource hints are de-duplicated against hints the theme or another plugin already added. Image loading only ADDS attributes and skips any image another lazy-loader has already deferred, so it does not fight a dedicated image plugin or WordPress core. The sitemap and feed core-tweaks simply switch off the built-in versions, which an SEO plugin normally replaces anyway, so enabling them next to one is safe."
 msgstr "Совместимость с плагинами кэширования, SEO и оптимизации изображений: эти функции рассчитаны на сосуществование. WPOptimizing никогда не перезаписывает drop-in object-cache.php или db.php, установленный другим плагином — он обнаруживает его и уступает. Подсказки ресурсов дедуплицируются относительно тех, что уже добавили тема или другой плагин. Оптимизация загрузки изображений только ДОБАВЛЯЕТ атрибуты и пропускает любое изображение, которое уже отложил другой ленивый загрузчик, поэтому не конфликтует ни со специализированным плагином изображений, ни с ядром WordPress. Твики карты сайта и лент лишь отключают встроенные версии, которые SEO-плагин обычно всё равно заменяет, поэтому включать их рядом с таким плагином безопасно."
 
-#: includes/admin/trait-docs.php:489
-msgid "You do not have to configure these by hand: each cleanup profile (applied from Settings or the welcome wizard) already enables sensible front-end defaults, so choosing a profile sets them up for you. You can override any of them anytime under Speed › Page & browser › Loading & delivery."
-msgstr "Их не нужно настраивать вручную: каждый профиль очистки (применённый из Настроек или мастера приветствия) уже включает разумные значения для фронтенда, поэтому выбор профиля настраивает их за вас. Любой из них можно изменить в любое время в разделе Скорость › Страница и браузер › Загрузка и доставка."
-
-#: includes/admin/trait-docs.php:491
+#: includes/admin/trait-docs.php:490
 msgid "After the welcome wizard, what needs to read the pages of the site is done in the background when the first analysis ends: Google Fonts, Plugins by URL, the critical CSS and the unused CSS. A notice then says what is on and what could not be switched on."
 msgstr "После мастера приветствия всё, для чего нужно прочитать страницы сайта, выполняется в фоне по окончании первого анализа: Google Fonts, Плагины по URL, критический CSS и неиспользуемый CSS. Затем уведомление сообщает, что включено, а что включить не удалось."
 
-#: includes/admin/trait-docs.php:499
+#: includes/admin/trait-docs.php:492
+msgid "You do not have to configure these by hand: each cleanup profile (applied from Settings or the welcome wizard) already enables sensible front-end defaults, so choosing a profile sets them up for you. You can override any of them anytime under Speed › Page & browser › Loading & delivery."
+msgstr "Их не нужно настраивать вручную: каждый профиль очистки (применённый из Настроек или мастера приветствия) уже включает разумные значения для фронтенда, поэтому выбор профиля настраивает их за вас. Любой из них можно изменить в любое время в разделе Скорость › Страница и браузер › Загрузка и доставка."
+
+#: includes/admin/trait-docs.php:498
 msgid "Optional toggles in Settings that disable WordPress features you may not use (emojis, the version meta, RSD/WLW links, jQuery Migrate, oEmbed extras, REST API head links and more), trimming front-end weight and head noise. All are off by default and reversible."
 msgstr "Необязательные переключатели в настройках, отключающие функции WordPress, которые вы, возможно, не используете (эмодзи, мета версии, ссылки RSD/WLW, jQuery Migrate, дополнения oEmbed, ссылки REST API в шапке и другое), уменьшая вес фронтенда и шум в шапке. Все выключены по умолчанию и обратимы."
 
-#: includes/admin/trait-docs.php:500
+#: includes/admin/trait-docs.php:499
 msgid "WordPress loads a number of features on every page that many sites never use: the emoji script and its DNS prefetch, a generator meta tag with your version, RSD and Windows Live Writer links, a shortlink tag, the jQuery Migrate compatibility script, oEmbed discovery and the wp-embed script, REST API discovery links, and more. Each one is small, but together they add markup, requests and a little attack surface. The Core tweaks section lets you switch off the ones you do not need."
 msgstr "WordPress на каждой странице загружает ряд функций, которыми многие сайты никогда не пользуются: скрипт эмодзи и его DNS-prefetch, мета-тег generator с вашей версией, ссылки RSD и Windows Live Writer, тег shortlink, скрипт совместимости jQuery Migrate, обнаружение oEmbed и скрипт wp-embed, ссылки обнаружения REST API и другое. Каждая мелочь, но вместе они добавляют разметку, запросы и немного поверхности атаки. Раздел «Оптимизации ядра» позволяет отключить те, что вам не нужны."
 
-#: includes/admin/trait-docs.php:501
+#: includes/admin/trait-docs.php:500
 msgid "Tweaks are grouped by risk so you can decide how far to go. Safe tweaks have no visible effect (they only remove head noise). Moderate tweaks may affect a few setups — for example removing jQuery Migrate can reveal an old theme or plugin that still relies on deprecated jQuery, and removing front-end Dashicons assumes your theme does not use that icon font for logged-out visitors."
 msgstr "Настройки сгруппированы по риску, чтобы вы решали, как далеко зайти. Безопасные не имеют видимого эффекта (убирают только шум в шапке). Умеренные могут затронуть некоторые конфигурации — например, удаление jQuery Migrate может выявить старую тему или плагин, всё ещё зависящие от устаревшего jQuery, а удаление Dashicons во фронтенде предполагает, что ваша тема не использует этот шрифт иконок для незалогиненных посетителей."
 
-#: includes/admin/trait-docs.php:502
+#: includes/admin/trait-docs.php:501
 msgid "Everything here is fully reversible: a tweak only removes a core hook or adds a short-circuit filter while it is enabled, and unticking it restores the default behavior on the next page load. No content or settings are deleted. Features that WPOptimizing already manages elsewhere — Heartbeat, post revisions and autosave, the oEmbed cache, the object cache, query deduplication and front-end asset unloading — are intentionally not duplicated here; configure those on their own screens. Security-oriented switches such as XML-RPC are also out of scope and belong to dedicated hardening tools."
 msgstr "Здесь всё полностью обратимо: оптимизация лишь убирает хук ядра или добавляет короткозамыкающий фильтр, пока она включена, а снятие галочки восстанавливает поведение по умолчанию при следующей загрузке. Никакой контент и настройки не удаляются. Функции, которыми WPOptimizing уже управляет в других местах — Heartbeat, ревизии и автосохранение, кэш oEmbed, объектный кэш, дедупликация запросов и выгрузка ресурсов публичной части — здесь намеренно не дублируются; настраивайте их на их собственных экранах. Переключатели, связанные с безопасностью, такие как XML-RPC, также вне области и относятся к специальным инструментам усиления защиты."
 
-#: includes/admin/trait-docs.php:503
+#: includes/admin/trait-docs.php:502
 msgid "You do not have to enable these one by one: each cleanup profile (applied from Settings or the welcome wizard) already turns on a sensible set. All of them enable the Safe tweaks, and all except Safe add some of the Moderate ones."
 msgstr "Их не нужно включать по одному: каждый профиль очистки (применённый из настроек или мастера приветствия) уже включает разумный набор. Все профили включают безопасные настройки, и все, кроме профиля «Безопасные», добавляют некоторые из умеренных."
 
-#: includes/admin/trait-docs.php:510
+#: includes/admin/trait-docs.php:509
 msgid "The analysis is free and read-only: it walks /uploads and reports the total image weight, a breakdown by format, how many images are large (≥ 300 KB), how many exceed your max dimensions, and how many lack a WebP/AVIF copy, with an estimate of the space a conversion could save. It never changes a file."
 msgstr "Анализ бесплатный и только для чтения: он обходит /uploads и сообщает общий вес изображений, разбивку по форматам, сколько крупных (≥ 300 КБ), сколько превышают ваши максимальные размеры и сколько без копии WebP/AVIF, с оценкой места, которое могло бы сэкономить преобразование. Он никогда не изменяет файл."
 
-#: includes/admin/trait-docs.php:512
+#: includes/admin/trait-docs.php:511
 msgid "Optimize originals (Pro) shrinks JPEG/PNG files in place and resizes any that exceed your max width/height — without a visible loss of quality. It is strictly backup-first: each original is copied to a backup before being overwritten, the result is kept only if it is actually smaller, and each image is processed once. \"Restore originals\" copies the backups back, so the whole step is reversible. Run it before generating copies so the copies are made from the optimized originals."
 msgstr "«Оптимизировать оригиналы» (Pro) уменьшает файлы JPEG/PNG на месте и масштабирует те, что превышают заданные ширину и высоту, — без заметной потери качества. Строго с предварительной копией: каждый оригинал копируется в резервную копию перед перезаписью, результат сохраняется только если он действительно меньше, и каждое изображение обрабатывается один раз. «Восстановить оригиналы» копирует резервные копии обратно, так что весь шаг обратим. Запускайте его до создания копий, чтобы копии делались из оптимизированных оригиналов."
 
-#: includes/admin/trait-docs.php:513
+#: includes/admin/trait-docs.php:512
 msgid "Generate next-gen copies (Pro) creates a .webp and/or .avif copy next to each image (for example photo.jpg.webp). The originals are never modified or deleted, and every copy we create is logged so \"Remove copies\" deletes only our files, never another optimizer's. AVIF needs a newer server (PHP 8.1+ GD with AVIF, or Imagick with libheif); where it is unavailable, WebP is still offered. Because the copies are derivatives, they do not appear in the images-by-format table — they are listed in their own \"Generated copies\" table."
 msgstr "Создание копий нового поколения (Pro) создаёт копию .webp и/или .avif рядом с каждым изображением (например photo.jpg.webp). Оригиналы никогда не изменяются и не удаляются, а каждая созданная копия записывается в журнал, чтобы «Удалить копии» удаляло только наши файлы, а не файлы другого оптимизатора. AVIF требует более новый сервер (GD в PHP 8.1+ с AVIF или Imagick с libheif); где он недоступен, по-прежнему предлагается WebP. Поскольку копии являются производными, они не отображаются в таблице изображений по форматам — они перечислены в собственной таблице «Созданные копии»."
 
-#: includes/admin/trait-docs.php:516
+#: includes/admin/trait-docs.php:515
 msgid "Front-end serving wraps each image in a <picture> element with the AVIF and WebP copies as sources and the original as the fallback. The browser picks the first format it supports; browsers that support neither receive the untouched JPEG/PNG. A source is only added when its copy actually exists on disk, so serving is always safe."
 msgstr "Отдача на фронтенде оборачивает каждое изображение в элемент <picture> с копиями AVIF и WebP в качестве источников и оригиналом как запасным вариантом. Браузер выбирает первый поддерживаемый формат; те, что не поддерживают ни один, получают нетронутый JPEG/PNG. Источник добавляется только когда его копия действительно есть на диске, поэтому отдача всегда безопасна."
 
-#: includes/admin/trait-docs.php:521 includes/admin/trait-media.php:174
+#: includes/admin/trait-docs.php:520 includes/admin/trait-media.php:174
 #: includes/admin/trait-media.php:1502
 msgid "Heaviest images"
 msgstr "Самые тяжёлые изображения"
 
-#: includes/admin/trait-docs.php:528 includes/admin/trait-media.php:393
+#: includes/admin/trait-docs.php:527 includes/admin/trait-media.php:393
 #: includes/pagespeed-monitor.php:1001
 msgid "Image settings"
 msgstr "Настройки изображений"
 
-#: includes/admin/trait-docs.php:539
+#: includes/admin/trait-docs.php:538
 msgid "Every theme and plugin can enqueue its own CSS and JavaScript, and many load their files on pages that do not use them — a slider script on your contact page, a forms stylesheet site-wide. Smart Assets records which handles are actually enqueued on real front-end page loads (it samples public visits in the background; sharing must be enabled) and lists them so you can see what each page carries."
 msgstr "Каждая тема и плагин может подключать свой CSS и JavaScript, и многие загружают свои файлы на страницах, где они не нужны, — скрипт слайдера на странице контактов, стили форм по всему сайту. Smart Assets записывает, какие дескрипторы фактически подключаются при реальных загрузках фронтенд-страниц (выборка публичных визитов в фоне; обмен должен быть включён) и перечисляет их, чтобы вы видели, что загружает каждая страница."
 
-#: includes/admin/trait-docs.php:540
+#: includes/admin/trait-docs.php:539
 msgid "Manual unloading (free): tick the assets you want to stop loading and save. The selected handles are dequeued on the front-end site-wide, which removes their HTTP requests and bytes. It is fully reversible — untick to restore. Start conservatively and test the public site after each change, because some scripts are dependencies of others."
 msgstr "Ручное отключение (бесплатно): отметьте ресурсы, загрузку которых хотите прекратить, и сохраните. Выбранные дескрипторы убираются из очереди на фронтенде по всему сайту, что устраняет их HTTP-запросы и байты. Это полностью обратимо — снимите отметку, чтобы восстановить. Начинайте осторожно и проверяйте публичный сайт после каждого изменения, так как некоторые скрипты являются зависимостями других."
 
-#: includes/admin/trait-docs.php:542
+#: includes/admin/trait-docs.php:541
 msgid "Automatic unloading (Pro): instead of choosing by hand, WPOptimizing uses the shared knowledge base to decide, per page type, which assets are safe to drop — context-aware and kept up to date as the dataset grows. It is opt-in and can be turned off at any time."
 msgstr "Автоматическое отключение (Pro): вместо ручного выбора WPOptimizing использует общую базу знаний, чтобы решать по типу страницы, какие ресурсы можно безопасно убрать, — контекстно и с обновлением по мере роста набора данных. Это по желанию и отключается в любой момент."
 
-#: includes/admin/trait-docs.php:545
+#: includes/admin/trait-docs.php:544
 msgid "Per-rule targeting (free): by default an unloaded asset is dropped on the whole site. Under \"Per-rule targeting\" you can narrow any single rule to a content type (front page, posts & pages, or archives) and/or to specific URLs — the opposite of the exceptions: \"unload this ONLY on /shop and */product/*\". Enter one or more URL patterns (comma-separated, wildcard *) in \"Only on URLs\"; leave it empty to keep the rule site-wide. Scope and URL are combined, so you can say \"on single posts, but only under /guides\". Changes save as you edit."
 msgstr "Настройка по правилам (бесплатно): по умолчанию выгруженный ресурс удаляется на всём сайте. В разделе «Настройка по правилам» можно ограничить любое отдельное правило типом контента (главная, записи и страницы или архивы) и/или конкретными URL — противоположность исключениям: «выгружать это ТОЛЬКО на /shop и */product/*». Введите один или несколько шаблонов URL (через запятую, подстановочный знак *) в поле «Только на URL»; оставьте пустым, чтобы правило действовало на всём сайте. Область и URL объединяются, поэтому можно сказать «на отдельных записях, но только в /guides». Изменения сохраняются по мере редактирования."
 
-#: includes/admin/trait-docs.php:547
+#: includes/admin/trait-docs.php:546
 msgid "Who owns an asset (free): your site can only name the handles its own plugins print, so some rows show no owner at all — and an asset you cannot name is one you cannot safely act on. WPOptimizing asks the shared knowledge base: when the sites that contribute their registry agree on who owns a handle, its owner is shown with a \"shared data\" mark, so you know the name came from them and not from your own site. When they disagree — two different extensions claiming the same handle — the row is marked \"conflicting\" and no owner is shown. That is deliberate: we never pick the most popular answer, because unloading an asset attributed to the wrong extension breaks the page that needed it."
 msgstr "Кому принадлежит ресурс (бесплатно): ваш сайт может назвать только те идентификаторы, которые выводят его собственные плагины, поэтому в некоторых строках владелец не показан вовсе, а ресурс, который вы не можете назвать, — это ресурс, с которым нельзя безопасно работать. WPOptimizing обращается к общей базе знаний: когда сайты, поделившиеся своими реестрами, сходятся во мнении о владельце идентификатора, он показывается с пометкой «общие данные», чтобы вы знали, что имя пришло от них, а не с вашего сайта. Когда они расходятся — два разных расширения претендуют на один и тот же идентификатор — строка помечается как «конфликт», и владелец не показывается. Это сделано намеренно: мы никогда не выбираем самый популярный ответ, потому что отключение ресурса, приписанного не тому расширению, ломает страницу, которой он был нужен."
 
-#: includes/admin/trait-docs.php:548
+#: includes/admin/trait-docs.php:547
 msgid "Safety: unloading only stops an asset from being enqueued; it never deletes files. If a page looks wrong after unloading something, re-enable it and the asset loads again on the next request."
 msgstr "Безопасность: отключение лишь предотвращает подключение ресурса в очередь; оно никогда не удаляет файлы. Если после удаления чего-либо страница выглядит неправильно, включите ресурс снова, и он загрузится при следующем запросе."
 
-#: includes/admin/trait-docs.php:558
+#: includes/admin/trait-docs.php:557
 msgid "Over time WordPress accumulates records that are no longer needed for the site to function: every draft save creates a revision, every failed publish leaves an auto-draft, deleted content sits in the trash, spam fills the comments table, and transients created by plugins often expire but are never purged. General Cleanup removes all of these in one pass."
 msgstr "Со временем WordPress накапливает записи, которые больше не нужны для работы сайта: каждое сохранение черновика создаёт ревизию, каждая неудачная публикация оставляет авто-черновик, удалённый контент лежит в корзине, спам заполняет таблицу комментариев, а транзиенты, созданные плагинами, часто истекают, но никогда не очищаются. Общая очистка удаляет всё это за один проход."
 
-#: includes/admin/trait-docs.php:559
+#: includes/admin/trait-docs.php:558
 msgid "Quick Profiles apply a set of tasks in a single click. Every profile enables the basic tasks: auto-drafts, trash, spam, expired transients, the oEmbed cache and table optimization. Safe and Membership add nothing else, and Blog adds pingbacks and trackbacks. Recommended adds pingbacks and trackbacks, unused post tags, orphaned elements, duplicate metadata, Action Scheduler and old logs of other plugins. WooCommerce adds the same as Recommended, plus expired customer sessions and orphaned variations. Agency (maximum) adds the same as Recommended, plus unapproved comments, which empties the moderation queue. No profile deletes all transients."
 msgstr "Быстрые профили применяют набор задач одним щелчком. Каждый профиль включает базовые задачи: авточерновики, корзина, спам, просроченные транзиенты, кэш oEmbed и оптимизация таблиц. «Безопасные» и «Членство» больше ничего не добавляют, а «Блог» добавляет pingback и trackback. «Рекомендуемый» добавляет pingback и trackback, неиспользуемые метки записей, осиротевшие элементы, дублирующиеся метаданные, Action Scheduler и старые журналы других плагинов. WooCommerce добавляет то же, что «Рекомендуемый», а также истёкшие сессии покупателей и осиротевшие вариации. «Агентство (максимум)» добавляет то же, что «Рекомендуемый», а также неодобренные комментарии, то есть очищает очередь модерации. Ни один профиль не удаляет все транзиенты."
 
-#: includes/admin/trait-docs.php:562
+#: includes/admin/trait-docs.php:561
 msgid "Tip: schedule cleanup to run nightly or weekly from the Settings tab. Keeping the database lean reduces backup sizes and speeds up queries that scan post meta or comment tables."
 msgstr "Совет: запланируйте очистку для ежночного или еженедельного запуска на вкладке Settings. Поддержание базы данных в порядке сокращает размеры резервных копий и ускоряет запросы, которые сканируют таблицы метаданных записей или комментариев."
 
-#: includes/admin/trait-docs.php:564
+#: includes/admin/trait-docs.php:563
 msgid "Per-post protection: open any post in the editor (block or classic) and tick \"Keep all revisions\" to exclude that single post from revision cleanup — useful for legal pages or contracts where the full edit history matters. WPOptimizing also honors the keep_revisions custom field used by \"Optimize Database after Deleting Revisions\", so you can migrate from that plugin without reconfiguring anything."
 msgstr "Защита по записи: откройте запись в редакторе (блочном или классическом) и отметьте «Сохранять все редакции», чтобы исключить именно эту запись из очистки редакций — полезно для юридических страниц или договоров, где важна вся история правок. WPOptimizing также учитывает произвольное поле keep_revisions из «Optimize Database after Deleting Revisions», поэтому вы можете перейти с этого плагина без какой-либо перенастройки."
 
-#: includes/admin/trait-docs.php:565
+#: includes/admin/trait-docs.php:564
 msgid "Toolbar shortcuts: the WPOptimizing menu in the top admin bar runs a general cleanup or a full analysis in one click from any screen, on desktop and mobile alike."
 msgstr "Ярлыки на панели инструментов: меню WPOptimizing на верхней панели запускает общую очистку или полный анализ одним щелчком с любого экрана — как на компьютере, так и на мобильном."
 
-#: includes/admin/trait-docs.php:566
+#: includes/admin/trait-docs.php:565
 msgid "Very large databases: the analysis runs asynchronously in stages, so it never blocks the browser or times out a request. On installs with tens of millions of rows, WPOptimizing automatically switches the heaviest counts to fast approximate queries and caps the per-query time, so some figures (like per-type metadata totals) may be shown as approximate or omitted to protect the live site."
 msgstr "Очень большие базы данных: анализ выполняется асинхронно по этапам, поэтому никогда не блокирует браузер и не приводит к таймауту запроса. На установках с десятками миллионов строк WPOptimizing автоматически переключает самые тяжёлые подсчёты на быстрые приближённые запросы и ограничивает время на запрос, поэтому некоторые цифры (например, итоги метаданных по типам) могут показываться как приближённые или опускаться ради защиты работающего сайта."
 
-#: includes/admin/trait-docs.php:574
+#: includes/admin/trait-docs.php:573
 msgid "The Dry Run option shows a count of what would be removed without deleting anything — useful for auditing before your first cleanup. After a real run, a detailed HTML log is saved and accessible from the history list so you can review exactly what was deleted."
 msgstr "Опция Пробный запуск показывает количество того, что будет удалено, без фактического удаления — полезно для проверки перед первой очисткой. После реального запуска подробный HTML-журнал сохраняется и доступен из списка истории для просмотра того, что именно было удалено."
 
-#: includes/admin/trait-docs.php:589
+#: includes/admin/trait-docs.php:588
 msgid "The \"By content type\" sub-tab is a read-only diagnostic that shows where your database weight concentrates, grouped by post type: live entries, revisions, auto-drafts and attached metadata rows. Revisions and auto-drafts are attributed to their real type (revisions through their parent post), so you can see at a glance which content types carry the most overhead before deciding what to clean."
 msgstr "Подвкладка «Содержимое по типу» — это диагностика только для чтения, которая показывает, где сосредоточен вес вашей базы данных, сгруппированный по типу содержимого: активные записи, редакции, авточерновики и связанные строки метаданных. Редакции и авточерновики относятся к их реальному типу (редакции — через родительскую запись), поэтому вы сразу видите, какие типы содержимого создают наибольшую нагрузку, прежде чем решить, что очищать."
 
-#: includes/admin/trait-docs.php:596
+#: includes/admin/trait-docs.php:595
 msgid "The Media tab covers three separate problem types. Potentially-unused attachments are Media Library entries that are not referenced in any post content, post meta, widget, option or theme mod — they may have been uploaded and then forgotten. Review each one carefully: a file can be \"unused\" in the database but still referenced by hard-coded HTML in a template."
 msgstr "Вкладка Медиа охватывает три отдельных типа проблем. Потенциально неиспользуемые вложения — это записи медиабиблиотеки, не упомянутые ни в каком содержимом записей, метаданных, виджетах, параметрах или моддификациях темы — они могли быть загружены, а затем забыты. Проверяйте каждое внимательно: файл может быть «неиспользуемым» в базе данных, но всё ещё упоминаться в жёстко закодированном HTML в шаблоне."
 
-#: includes/admin/trait-docs.php:598
+#: includes/admin/trait-docs.php:597
 msgid "Duplicate detection computes a hash of the actual file content (not the filename). When two or more files share the same hash, WPOptimizing keeps the attachment with the oldest ID (the original) and reassigns every post_content, post_meta and thumbnail reference that pointed to a duplicate before deleting the duplicate file and its attachment record."
 msgstr "Обнаружение дубликатов вычисляет хеш фактического содержимого файла (а не имени файла). Когда два или более файлов имеют одинаковый хеш, WPOptimizing сохраняет вложение с наиболее старым ID (оригинал) и переназначает все ссылки post_content, post_meta и миниатюр, указывавшие на дубликат, прежде чем удалить дублирующий файл и его запись вложения."
 
-#: includes/admin/trait-docs.php:600
+#: includes/admin/trait-docs.php:599
 msgid "Orphaned thumbnail files are physical image files in wp-content/uploads that correspond to intermediate sizes no longer registered by any active theme or plugin. They consume disk space but are never served. They are safe to remove once you have confirmed the size is no longer needed."
 msgstr "Осиротевшие файлы миниатюр — это физические файлы изображений в wp-content/uploads, соответствующие промежуточным размерам, которые больше не зарегистрированы ни одной активной темой или плагином. Они занимают место на диске, но никогда не используются. Их можно безопасно удалить после подтверждения того, что данный размер больше не нужен."
 
-#: includes/admin/trait-docs.php:602
+#: includes/admin/trait-docs.php:601
 msgid "File deletion needs an active license; without one you can review all findings without risk. Always run a full site backup before bulk-deleting media files."
 msgstr "Для удаления файлов нужна активная лицензия; без неё вы можете просматривать все результаты без риска. Всегда делайте полную резервную копию сайта перед массовым удалением медиафайлов."
 
-#: includes/admin/trait-docs.php:607
+#: includes/admin/trait-docs.php:606
 msgid "In the Library audit, the Renamed-original backups group lists a specific kind of leftover: the *-mfrh-original* copies that rename plugins such as Media File Renamer keep as a backup of the pre-rename original and register as the attachment original_image. The renamed file is what the site serves, so these copies are redundant and do not appear under Orphan files (they are still referenced). Deleting one is backup-first and also clears the leftover original_image reference so nothing is left dangling."
 msgstr "В аудите библиотеки группа «Резервные копии переименованных оригиналов» показывает особый вид остатков: копии *-mfrh-original*, которые плагины переименования, такие как Media File Renamer, сохраняют как резервную копию оригинала до переименования и регистрируют как original_image вложения. Сайт отдаёт переименованный файл, поэтому эти копии избыточны и не отображаются в «Файлах-сиротах» (на них всё ещё есть ссылка). При удалении сначала создаётся резервная копия и дополнительно очищается оставшаяся ссылка original_image, чтобы ничего не повисло."
 
-#: includes/admin/trait-docs.php:631
+#: includes/admin/trait-docs.php:630
 msgid "Records and files that could not be attributed to any known plugin or theme. They may belong to a custom plugin not yet in the manifest, or to bespoke code. Review them manually before taking any action."
 msgstr "Записи и файлы, которые не удалось отнести ни к одному известному плагину или теме. Они могут принадлежать пользовательскому плагину, ещё не внесённому в манифест, или написанному на заказ коду. Просмотрите их вручную перед выполнением каких-либо действий."
 
-#: includes/admin/trait-docs.php:632
+#: includes/admin/trait-docs.php:631
 msgid "Attribution uses a shared community dataset built from scan results contributed by thousands of WordPress installations. When WPOptimizing finds a database record or file that does not match any entry in the dataset and cannot be inferred from the slug or prefix of an installed extension, it is listed under “To identify” instead of being classified as Orphan or Inactive."
 msgstr "Атрибуция использует общий набор данных сообщества, построенный на основе результатов сканирования, предоставленных тысячами установок WordPress. Когда WPOptimizing находит запись базы данных или файл, который не соответствует ни одной записи в наборе данных и не может быть определён по slug или префиксу установленного расширения, он попадает в «Требует определения» вместо классификации как «Осиротевшие» или «Неактивные»."
 
-#: includes/admin/trait-docs.php:633
+#: includes/admin/trait-docs.php:632
 msgid "Every attributed item carries a confidence level, from most to least reliable: Manual (you attributed it yourself), Sure, Likely, Possible, Doubtful and Estimated; hover over a badge to see what it means. Only Manual, Sure, Likely and Possible allow bulk deletion. Items to identify that have no owner at all show Undetermined."
 msgstr "У каждого атрибутированного элемента есть уровень надёжности, от самого надёжного к наименее надёжному: Вручную (вы указали владельца сами), Точно, Вероятно, Возможно, Сомнительно и Предположительно; наведите курсор на значок, чтобы увидеть, что он означает. Массовое удаление разрешают только уровни Вручную, Точно, Вероятно и Возможно. Элементы, требующие определения, у которых нет никакого владельца, отображаются как «Не определено»."
 
-#: includes/admin/trait-docs.php:634
+#: includes/admin/trait-docs.php:633
 msgid "What to do with items to identify: first, check whether the record or file belongs to a custom plugin or active feature of your site. If it does, no action is needed. If you are confident it is orphaned clutter from something you removed, you can delete it via the standard checkbox interface — a backup is created first as with all deletions."
 msgstr "Что делать с элементами, требующими определения: сначала проверьте, принадлежит ли запись или файл пользовательскому плагину или активной функции вашего сайта. Если да, никаких действий не требуется. Если вы уверены, что это осиротевший мусор от чего-то, что вы удалили, вы можете удалить его через стандартный интерфейс с флажками — сначала создаётся резервная копия, как и при всех операциях удаления."
 
-#: includes/admin/trait-docs.php:635
+#: includes/admin/trait-docs.php:634
 msgid "Attribute manually: when you know who owns an item to identify, the \"Attribute manually\" panel above the list lets you teach WPOptimizing so the item leaves “To identify”. Open its own help — the ? next to the panel title — for the full guide."
 msgstr "Ручная атрибуция: когда вы знаете владельца элемента, требующего определения, панель «Атрибутировать вручную» над списком позволяет научить этому WPOptimizing, чтобы элемент покинул «Требует определения». Откройте её собственную справку — значок ? рядом с заголовком панели — для полного руководства."
 
-#: includes/admin/trait-docs.php:636
+#: includes/admin/trait-docs.php:635
 msgid "The dataset grows with each contribution. Items still to identify today may be automatically attributed after the next dataset update."
 msgstr "Набор данных растёт с каждым вкладом. Элементы, которые сегодня ещё не определены, могут быть автоматически атрибутированы после следующего обновления набора данных."
 
-#: includes/admin/trait-docs.php:642
+#: includes/admin/trait-docs.php:641
 msgid "Every database record whose stored value is empty, with a Status column telling you whether each one is To identify, Orphan, Inactive or In use. A convenient way to clear leftover keys that hold nothing."
 msgstr "Все записи базы данных с пустым значением, со столбцом «Статус», показывающим, относится ли запись к «Требует определения», «Осиротевшие», «Неактивные» или «Используются». Удобный способ очистить оставшиеся ключи, которые ничего не хранят."
 
-#: includes/admin/trait-docs.php:643
+#: includes/admin/trait-docs.php:642
 msgid "This section lists options and post/user/term meta whose value is empty: NULL, an empty string, or an empty serialized/JSON structure (a:0:{}, [], {}). It deliberately ignores values like 0 or false, which carry meaning. A meta key appears only when EVERY record under it is empty, never when only some are; the “Empty records” column then shows the total — all of them empty."
 msgstr "В этом разделе перечислены опции и мета записей/пользователей/терминов с пустым значением: NULL, пустая строка или пустая сериализованная/JSON-структура (a:0:{}, [], {}). Значения вроде 0 или false, имеющие смысл, намеренно игнорируются. Ключ меты показывается только тогда, когда ВСЕ его записи пусты, и никогда — когда пусты лишь некоторые; тогда столбец «Пустые записи» показывает общее число — все пусты."
 
-#: includes/admin/trait-docs.php:644
+#: includes/admin/trait-docs.php:643
 msgid "The Status column reuses the same attribution engine as the rest of the plugin, so each row is marked To identify (no known owner), Orphan (owner not installed), Inactive (owner installed but off) or In use (owner running now). This lets you clean with judgement instead of blindly."
 msgstr "Столбец «Статус» использует тот же механизм атрибуции, что и остальная часть плагина, поэтому каждая строка помечается как «Требует определения» (владелец неизвестен), «Осиротевшие» (владелец не установлен), «Неактивные» (владелец установлен, но выключен) или «Используются» (владелец работает). Это позволяет очищать осознанно, а не вслепую."
 
-#: includes/admin/trait-docs.php:645
+#: includes/admin/trait-docs.php:644
 msgid "Safety: records owned by an active extension or by WordPress core are shown read-only — they have no checkbox and cannot be deleted here, because a key may be empty on purpose and removing it could break the owner. Only empties marked To identify, Orphan or Inactive can be selected."
 msgstr "Безопасность: записи активного расширения или ядра WordPress показаны только для чтения — у них нет флажка и их нельзя удалить здесь, поскольку ключ может быть пустым намеренно, и его удаление может сломать владельца. Выбрать можно только пустые записи со статусом «Требует определения», «Осиротевшие» или «Неактивные»."
 
-#: includes/admin/trait-docs.php:646
+#: includes/admin/trait-docs.php:645
 msgid "Empty-row deletion is backup-first and removes only the empty rows for a key, never the non-empty ones that share the same name — so it is fully restorable from the Backups tab."
 msgstr "Удаление пустых строк выполняется с предварительной копией и убирает только пустые строки ключа, никогда — непустые с тем же именем, поэтому оно полностью восстановимо на вкладке «Резервные копии»."
 
-#: includes/admin/trait-docs.php:652
+#: includes/admin/trait-docs.php:651
 msgid "Manually tell WPOptimizing who owns items it could not attribute. Matched items leave “To identify” and move to Orphan or Inactive depending on whether the owner is installed."
 msgstr "Вручную укажите WPOptimizing, кому принадлежат элементы, которые он не смог атрибутировать. Совпавшие элементы покидают «Требует определения» и переходят в «Осиротевшие» или «Неактивные» в зависимости от того, установлен ли владелец."
 
-#: includes/admin/trait-docs.php:653
+#: includes/admin/trait-docs.php:652
 msgid "Use this panel when you know who owns an item to identify but the shared dataset does not. Add a rule that matches either by “contains” — a family of items that share a fragment, e.g. wysija → MailPoet — or by “exact”, a single specific value. Rules are applied at display time, so matched items leave “To identify” on the next load without re-scanning, and are re-classified as Orphan (owner not installed) or Inactive (owner installed but currently off)."
 msgstr "Используйте эту панель, когда вы знаете владельца элемента, требующего определения, а общий набор данных — нет. Добавьте правило, которое сопоставляется либо по «содержит» — семейство элементов с общим фрагментом, напр. wysija → MailPoet — либо по «точно», одно конкретное значение. Правила применяются при отображении, поэтому совпавшие элементы покидают «Требует определения» при следующей загрузке без повторного сканирования и переклассифицируются как «Осиротевшие» (владелец не установлен) или «Неактивные» (владелец установлен, но сейчас отключён)."
 
-#: includes/admin/trait-docs.php:654
+#: includes/admin/trait-docs.php:653
 msgid "Pick one or more owners per rule. The owner box searches as you type across three sources: your installed plugins and themes, the public wordpress.org repository, and the shared knowledge base — so you can pin the exact extension even if it is no longer installed, or type a slug for one that is not listed. Choosing several owners at once (e.g. MailPoet and MailPoet Premium) creates one rule per owner, which is useful when a value belongs to a plugin and its add-ons."
 msgstr "Выберите одного или нескольких владельцев для правила. Поле владельца ищет по мере ввода в трёх источниках: ваши установленные плагины и темы, публичный репозиторий wordpress.org и общая база знаний — так вы можете указать точное расширение, даже если оно больше не установлено, или ввести slug того, которого нет в списке. Выбор нескольких владельцев сразу (напр. MailPoet и MailPoet Premium) создаёт по одному правилу на владельца, что удобно, когда значение принадлежит плагину и его дополнениям."
 
-#: includes/admin/trait-docs.php:655
+#: includes/admin/trait-docs.php:654
 msgid "Faster still: tick the rows you recognize in the “To identify” list, click “Attribute selected”, and choose the owner(s) once — WPOptimizing creates one exact rule per selected row and owner and opens this panel with them prefilled."
 msgstr "Ещё быстрее: отметьте строки, которые узнаёте, в списке «Требует определения», нажмите «Атрибутировать выбранные» и выберите владельца (владельцев) один раз — WPOptimizing создаст по одному точному правилу на каждую выбранную строку и владельца и откроет эту панель с уже заполненными значениями."
 
-#: includes/admin/trait-docs.php:656
+#: includes/admin/trait-docs.php:655
 msgid "If the owner you pick is currently active, WPOptimizing also refuses to delete the matched items — including items already ticked in a list that was loaded before you added the rule. An owner that is switched off or no longer installed does not protect anything: attributing an orphan is how you get to delete it knowingly."
 msgstr "Если выбранный владелец активен, WPOptimizing также откажется удалять совпавшие элементы — включая те, что были отмечены в списке, загруженном до добавления правила. Отключённый или уже не установленный владелец не защищает ничего: атрибуция «сироты» как раз и нужна для того, чтобы удалить его осознанно."
 
-#: includes/admin/trait-docs.php:657
+#: includes/admin/trait-docs.php:656
 msgid "The rules you have added are listed under the form with their own search, owner filter and pagination; click “Remove” to delete a rule. Removing a rule sends its matched items back to “To identify” on the next load."
 msgstr "Добавленные вами правила перечислены под формой с собственным поиском, фильтром по владельцу и постраничной навигацией; нажмите «Удалить», чтобы удалить правило. Удаление правила возвращает совпавшие с ним элементы в «Требует определения» при следующей загрузке."
 
-#: includes/admin/trait-docs.php:658
+#: includes/admin/trait-docs.php:657
 msgid "With your consent (the shared-dataset setting), each rule is also sent — batched and off-request, never blocking the page — to the shared knowledge base, where it is verified before being promoted. Your manual hints improve automatic attribution for everyone over time."
 msgstr "С вашего согласия (настройка общего набора данных) каждое правило также отправляется — пакетно и вне запроса, никогда не блокируя страницу — в общую базу знаний, где оно проверяется перед продвижением. Со временем ваши ручные подсказки улучшают автоматическую атрибуцию для всех."
 
-#: includes/admin/trait-docs.php:664
+#: includes/admin/trait-docs.php:663
 msgid "Ask the shared knowledge base to suggest the owner of database records still to identify. After each analysis the sure ones are applied on their own; you confirm the rest, and nothing is ever deleted automatically."
 msgstr "Попросите общую базу знаний предложить владельца записей базы данных, которые ещё не определены. После каждого анализа точные предложения применяются автоматически; остальные подтверждаете вы, и ничего никогда не удаляется автоматически."
 
-#: includes/admin/trait-docs.php:665
+#: includes/admin/trait-docs.php:664
 msgid "The assistant appears under Analysis results › To identify › Database and under Orphans › Database. It sends only the identifier NAMES of the records shown (option, meta, cron and table names — never their values or any content) to the shared knowledge base, which returns the most likely owning plugin or theme for each one. On Orphans it also compares the answer with the owner already on screen and flags the records where the two disagree, which is what you want to see before deleting anything."
 msgstr "Помощник появляется в разделах «Результаты анализа › Требует определения › База данных» и «Осиротевшие › База данных». Он отправляет в общий набор данных только ИМЕНА показанных идентификаторов (имена опций, метаполей, заданий и таблиц — никогда их значения и никакое содержимое) и получает наиболее вероятного владельца для каждого. В разделе «Осиротевшие» он дополнительно сравнивает ответ с владельцем, уже показанным на экране, и помечает записи, где они расходятся, — именно это и нужно увидеть перед удалением."
 
-#: includes/admin/trait-docs.php:666
+#: includes/admin/trait-docs.php:665
 msgid "Each result carries a verdict: Sure or Likely (a confident, namespace-backed match), Possible (a single-owner hint to confirm), or Ambiguous / No data (shown for review only, with no owner). Confident results offer an Accept button that creates an exact manual attribution rule — exactly as if you had typed it yourself — so the record leaves “To identify” on the next load and your choice also feeds the knowledge base. The assistant is retrieval over the shared knowledge base, not a language model: it can only answer with owners that are already recorded there, and it abstains instead of guessing. When there are several Sure results, “Accept all sure suggestions” accepts them in one go."
 msgstr "У каждого результата есть вердикт: «Точно» или «Вероятно» (надёжное совпадение, подкреплённое пространством имён), «Возможно» (подсказка о единственном владельце, требует подтверждения) либо «Неоднозначно» / «Нет данных» (только для просмотра, без владельца). Надёжные результаты дают кнопку «Принять», которая создаёт точное правило ручной атрибуции — ровно так, как если бы вы ввели его сами, — поэтому запись уходит из «Требует определения» при следующей загрузке, а ваш выбор пополняет базу знаний. Помощник — это поиск по общему набору данных, а не языковая модель: он может ответить только теми владельцами, которые там уже записаны, и воздерживается вместо того, чтобы угадывать. Если результатов «Точно» несколько, кнопка «Принять все точные предложения» принимает их за один раз."
 
-#: includes/admin/trait-docs.php:667
+#: includes/admin/trait-docs.php:666
 msgid "Only the Sure verdicts are applied on their own: after each analysis, in the background, the records still to identify are asked about, and the Sure answers become Likely attributions — below anything this site saw itself, never manual rules, and they never delete anything. Everything else waits for you. A record attributed to a plugin that is not installed becomes an orphan like any other, deleted only when you choose to and with a backup first. The assistant is opt-in: it requires the shared-dataset setting to be on, since it relies on the same anonymous knowledge base you contribute to."
 msgstr "Автоматически применяются только вердикты «Точно»: после каждого анализа в фоновом режиме помощник опрашивается о записях, которые ещё требуют определения, и ответы «Точно» становятся атрибуциями «Вероятно» — ниже всего, что этот сайт увидел сам, никогда не ручными правилами, и они ничего не удаляют. Всё остальное ждёт вашего решения. Запись, отнесённая к неустановленному плагину, становится осиротевшей, как любая другая, и удаляется только тогда, когда вы так решите, и после резервной копии. Помощник добровольный: он требует включённой настройки общего набора данных, поскольку опирается на ту же анонимную базу знаний, в которую вы вносите вклад."
 
-#: includes/admin/trait-docs.php:673
+#: includes/admin/trait-docs.php:672
 msgid "Records and files confirmed as belonging to plugins or themes that are no longer installed. The manifest attributes them with high certainty, so nothing on the site uses them. Delete them unless you plan to reinstall that extension and want to keep its settings; orphan deletions are backed up automatically beforehand."
 msgstr "Записи и файлы, подтверждённо принадлежащие плагинам или темам, которые больше не установлены. Манифест атрибутирует их с высокой уверенностью, поэтому ничто на сайте их не использует. Удалите их, если не собираетесь переустанавливать это расширение и сохранять его настройки; перед удалением осиротевших элементов автоматически создаётся резервная копия."
 
-#: includes/admin/trait-docs.php:674
+#: includes/admin/trait-docs.php:673
 msgid "Items are listed as Orphans when the dataset can attribute them to a specific extension slug AND that slug is not present in the list of installed plugins or themes. Its confidence must be Possible or higher (Manual, Sure, Likely or Possible) for the item to be classified as an Orphan; with Doubtful or Estimated it stays in “To identify”."
 msgstr "Элементы попадают в список «Осиротевшие», когда набор данных может приписать их конкретному slug расширения, а этот slug отсутствует в списке установленных плагинов или тем. Чтобы элемент был отнесён к осиротевшим, его надёжность должна быть не ниже уровня «Возможно» (Вручную, Точно, Вероятно или Возможно); с уровнем «Сомнительно» или «Предположительно» он остаётся в «Требует определения»."
 
-#: includes/admin/trait-docs.php:675
+#: includes/admin/trait-docs.php:674
 msgid "Database orphans include options (rows in wp_options), custom tables, user roles, post meta keys, taxonomies, and custom post type records left by plugins that were deleted without running their uninstall routines. File orphans are files and directories inside wp-content that belonged to a plugin or theme folder that is now gone."
 msgstr "Осиротевшие элементы базы данных включают параметры (строки в wp_options), пользовательские таблицы, роли пользователей, ключи метаданных записей, таксономии и записи пользовательских типов постов, оставленных плагинами, удалёнными без запуска процедур удаления. Осиротевшие файлы — это файлы и директории внутри wp-content, принадлежавшие папке плагина или темы, которая теперь исчезла."
 
-#: includes/admin/trait-docs.php:676
+#: includes/admin/trait-docs.php:675
 msgid "Orphan deletion is backup-first: WPOptimizing exports the affected rows (for database items) or records the file paths (for filesystem items) into a restorable backup entry before removing anything. If you delete something by mistake, go to the Backups tab and restore the relevant operation."
 msgstr "Удаление осиротевших записей выполняется с предварительной копией: WPOptimizing экспортирует затронутые строки (для элементов базы данных) или записывает пути файлов (для элементов файловой системы) в восстановимую запись резервной копии, прежде чем что-либо удалить. Если вы удалили что-то по ошибке, откройте вкладку «Резервные копии» и восстановите нужную операцию."
 
-#: includes/admin/trait-docs.php:678
+#: includes/admin/trait-docs.php:677
 msgid "Tip: use the extension filter above the table to delete all orphans from a single plugin at once, rather than selecting rows one by one."
 msgstr "Совет: используйте фильтр расширений над таблицей для удаления всех осиротевших элементов одного плагина сразу, а не выбирая строки по одной."
 
-#: includes/admin/trait-docs.php:680
+#: includes/admin/trait-docs.php:679
 msgid "Protected items: you can mark any database element as protected so it is never deleted, even by a \"delete all\" action, regardless of how the attribution heuristics classify it. Click the shield icon next to an item in the To identify, Orphans, Inactive or Empty lists to protect it (the shield turns green) or click it again to unprotect. The shield is not shown under In use: those records belong to currently-active extensions and are never a deletion target, so there is nothing to protect them from. To protect (or unprotect) many at once, tick the rows and use the single \"Protect selected\" button: it unprotects when every ticked row is already protected, and protects otherwise (leaving any already-protected rows untouched). This is a hard safety net for the rare case where an item is misattributed. Developers can protect items programmatically by returning false from the wpoptimizing_can_delete_item filter."
 msgstr "Защищённые элементы: вы можете пометить любой элемент базы данных как защищённый, чтобы он никогда не удалялся, даже действием «удалить всё», независимо от того, как его классифицируют эвристики атрибуции. Нажмите значок щита рядом с элементом в списках «Требует определения», «Осиротевшие», «Неактивные» или «Пустые», чтобы защитить его (щит станет зелёным), или нажмите ещё раз, чтобы снять защиту. В разделе «Используются» щит не отображается: эти записи принадлежат активным в данный момент расширениям и никогда не являются целью удаления, поэтому защищать их не от чего. Чтобы защитить (или снять защиту) сразу с нескольких, отметьте строки и используйте единственную кнопку «Защитить выбранные»: она снимает защиту, когда все отмеченные строки уже защищены, и защищает в остальных случаях (не трогая уже защищённые строки). Это надёжная подстраховка на редкий случай неправильной атрибуции элемента. Разработчики могут защищать элементы программно, возвращая false из фильтра wpoptimizing_can_delete_item."
 
-#: includes/admin/trait-docs.php:686
+#: includes/admin/trait-docs.php:685
 msgid "Database records and files belonging to plugins or themes that are installed but currently inactive. These items are not needed while the extension is off, but may be required again if it is reactivated. The Plugins & Themes sub-tab lets you uninstall inactive extensions directly."
 msgstr "Записи базы данных и файлы, принадлежащие установленным, но неактивным в данный момент плагинам или темам. Эти элементы не нужны, пока расширение отключено, но могут потребоваться снова при его повторной активации. Подвкладка «Плагины и темы» позволяет напрямую удалять неактивные расширения."
 
-#: includes/admin/trait-docs.php:687
+#: includes/admin/trait-docs.php:686
 msgid "Inactive items are a middle ground: the plugin is still installed (its files are present), but it is not active, so its database entries and any files it manages outside its own plugin folder are serving no purpose right now. Whether to delete them depends on your intent: if the plugin is being kept around for occasional use, leave its data alone; if you know you will never reactivate it, uninstall it properly."
 msgstr "Неактивные элементы представляют собой промежуточное состояние: плагин всё ещё установлен (его файлы присутствуют), но он не активен, поэтому его записи в базе данных и любые файлы, которыми он управляет за пределами своей папки, сейчас не выполняют никакой полезной функции. Удалять ли их — зависит от ваших намерений: если плагин оставлен для периодического использования, оставьте его данные в покое; если вы знаете, что никогда не активируете его снова, удалите его как следует."
 
-#: includes/admin/trait-docs.php:688
+#: includes/admin/trait-docs.php:687
 msgid "The Plugins & Themes sub-tab lists every inactive plugin and theme with a checkbox for selection. Clicking Delete runs the plugin's own uninstall hook (if it has one) and removes its files. The \"Also remove associated data\" checkbox cascade-deletes the database and filesystem items associated with those slugs from the Inactive lists at the same time."
 msgstr "Подвкладка Плагины и темы перечисляет все неактивные плагины и темы с флажком для выбора. Нажатие кнопки Удалить запускает собственный хук деинсталляции плагина (если он есть) и удаляет его файлы. Флажок «Также удалить связанные данные» каскадно удаляет элементы базы данных и файловой системы, связанные с этими slug из списков Неактивных одновременно."
 
-#: includes/admin/trait-docs.php:689
+#: includes/admin/trait-docs.php:688
 msgid "Caution: deactivating a plugin does not remove its data. Uninstalling it may, depending on whether the plugin's author implemented an uninstall routine. WPOptimizing's cascade-delete fills that gap for items it can attribute, but it cannot know about data a plugin stores in non-standard locations."
 msgstr "Внимание: деактивация плагина не удаляет его данные. Удаление может, в зависимости от того, реализовал ли автор плагина процедуру удаления. Каскадное удаление WPOptimizing заполняет этот пробел для элементов, которые он может атрибутировать, но оно не может знать о данных, которые плагин хранит в нестандартных местах."
 
-#: includes/admin/trait-docs.php:695
+#: includes/admin/trait-docs.php:694
 msgid "Read-only view of records and files attributed to currently active plugins or themes. No deletion is allowed here. It is an audit view so you can see what active extensions are storing and how much space they use."
 msgstr "Представление только для чтения записей и файлов, относящихся к активным в данный момент плагинам или темам. Удаление здесь не допускается. Это аудиторский вид, позволяющий увидеть, что хранят активные расширения и сколько места они занимают."
 
-#: includes/admin/trait-docs.php:696
+#: includes/admin/trait-docs.php:695
 msgid "The In use list (Analysis results › In use) gives you a complete picture of what each running plugin or theme is storing in your database and filesystem. Because the extension is active, deleting these items would break functionality — the tab is intentionally read-only. Its purpose is transparency and accountability."
 msgstr "Список «Используются» («Результаты анализа › Используются») даёт полную картину того, что каждый работающий плагин или тема хранит в вашей базе данных и файловой системе. Поскольку расширение активно, удаление этих элементов нарушило бы функциональность — вкладка намеренно только для чтения. Её цель — прозрачность и подотчётность."
 
-#: includes/admin/trait-docs.php:697
+#: includes/admin/trait-docs.php:696
 msgid "Use the extension filter to drill down into a single plugin and see every option, post meta key, custom table or file it owns. This is useful when auditing a new plugin before committing to it, or when investigating unexpected database growth."
 msgstr "Используйте фильтр расширений для углублённого изучения одного плагина и просмотра каждого параметра, ключа метаданных, пользовательской таблицы или файла, которым он владеет. Это полезно при аудите нового плагина перед его принятием или при расследовании неожиданного роста базы данных."
 
-#: includes/admin/trait-docs.php:698
+#: includes/admin/trait-docs.php:697
 msgid "Each item carries its confidence level (Manual, Sure, Likely, Possible, Doubtful, Estimated or Undetermined), which says how its owner was established: from your own rule, captured live, read from the code or the shared dataset, or guessed from a prefix. Here it matters only for correcting a wrong owner or protecting a record, since nothing in this list is deleted."
 msgstr "У каждого элемента есть уровень достоверности (Вручную, Точно, Вероятно, Возможно, Сомнительно, Предположительно или Не определено), который показывает, как был установлен его владелец: по вашему собственному правилу, зафиксирован во время работы, прочитан из кода или общего набора данных либо угадан по префиксу. Здесь он важен только для исправления неверного владельца или защиты записи, поскольку из этого списка ничего не удаляется."
 
-#: includes/admin/trait-docs.php:720
+#: includes/admin/trait-docs.php:719
 msgid "Tracks your site's database size, autoload weight, table overhead and other metrics over time. A snapshot is recorded automatically after every scan and cleanup so you can measure the impact of each action."
 msgstr "Отслеживает размер базы данных сайта, вес автозагрузки, оверхед таблиц и другие метрики с течением времени. Снимок автоматически записывается после каждого сканирования и очистки, чтобы вы могли измерить эффект каждого действия."
 
-#: includes/admin/trait-docs.php:721
+#: includes/admin/trait-docs.php:720
 msgid "Every time a scan completes or a cleanup runs, WPOptimizing captures a snapshot of key metrics: total database size, autoloaded options weight, total table overhead, number of orphaned records, and more. These snapshots build a timeline you can browse to see whether your site is getting leaner over time."
 msgstr "Каждый раз при завершении сканирования или выполнении очистки WPOptimizing делает снимок ключевых метрик: общий размер базы данных, вес автозагружаемых параметров, общие накладные расходы таблиц, количество осиротевших записей и многое другое. Эти снимки формируют хронологию, которую вы можете просматривать, чтобы видеть, становится ли ваш сайт стройнее со временем."
 
-#: includes/admin/trait-docs.php:722
+#: includes/admin/trait-docs.php:721
 msgid "The headline cards at the top summarize the metrics that matter most — including a Server TTFB card with a trend sparkline — each showing the current value, the change since the baseline, and a mini chart of its evolution. A card always shows the latest recorded value of its metric, even if the most recent snapshot happened to be a database-only scan that did not capture it, so the same set of cards appears consistently."
 msgstr "Карточки вверху обобщают самые важные метрики — включая карточку TTFB сервера со спарклайном тренда — каждая показывает текущее значение, изменение относительно базовой линии и мини-график своей динамики. Карточка всегда показывает последнее записанное значение своей метрики, даже если самый недавний снимок был сканированием только базы данных, которое её не зафиксировало, поэтому набор карточек отображается единообразно."
 
-#: includes/admin/trait-docs.php:723
+#: includes/admin/trait-docs.php:722
 msgid "The baseline is the very first snapshot recorded. All subsequent values are shown relative to it so you can see absolute improvements at a glance. You can reset the baseline at any time — for example, after a major cleanup — to start measuring from a new reference point."
 msgstr "Базовая линия — это самый первый записанный снимок. Все последующие значения показываются относительно него, чтобы вы могли с первого взгляда увидеть абсолютные улучшения. Вы можете сбросить базовую линию в любое время — например, после крупной очистки — чтобы начать измерения от новой точки отсчёта."
 
-#: includes/admin/trait-docs.php:724
+#: includes/admin/trait-docs.php:723
 msgid "The Export button streams the full timeline as a CSV file. Import it into a spreadsheet to build your own charts, share it with a client, or keep it as an audit record."
 msgstr "Кнопка Export передаёт полную хронологию в виде CSV-файла. Импортируйте его в электронную таблицу для построения собственных графиков, передайте клиенту или сохраните в качестве записи аудита."
 
-#: includes/admin/trait-docs.php:725
+#: includes/admin/trait-docs.php:724
 msgid "Browse the timeline with the event and date filters, per-page and search — the same controls as the other tables. You decide how long snapshots are kept with the \"Keep timeline data\" control below the timeline (Forever, 3 months by default, 6 months or 1 year); older ones are pruned automatically each day, while the pinned baseline is always kept."
 msgstr "Просматривайте хронологию с помощью фильтров по событию и дате, выбора числа строк и поиска — те же элементы, что и в других таблицах. Как долго хранить снимки, вы задаёте в элементе «Хранить данные хронологии» под хронологией (Всегда, по умолчанию 3 месяца, 6 месяцев или 1 год); более старые удаляются автоматически каждый день, а закреплённая базовая линия сохраняется всегда."
 
-#: includes/admin/trait-docs.php:731
+#: includes/admin/trait-docs.php:730
 msgid "A change journal for the whole site: what other plugins and themes add or remove over time — tables, options, post/user meta keys, scheduled events and top-level files — each dated and attributed when possible."
 msgstr "Журнал изменений всего сайта: что другие плагины и темы добавляют или удаляют со временем — таблицы, опции, ключи мета записей/пользователей, запланированные события и файлы верхнего уровня — каждое с датой и, по возможности, атрибуцией."
 
-#: includes/admin/trait-docs.php:732
+#: includes/admin/trait-docs.php:731
 msgid "When WPOptimizing is installed it captures a baseline signature of your site: the set of database tables, option names, post and user meta keys, scheduled cron hooks, and the top-level entries under plugins, themes, mu-plugins and uploads. From then on it compares the current state against that baseline at meaningful moments and records what changed."
 msgstr "При установке WPOptimizing фиксирует базовую сигнатуру вашего сайта: набор таблиц базы данных, имён опций, ключей мета записей и пользователей, запланированных cron-хуков и записей верхнего уровня в plugins, themes, mu-plugins и uploads. С этого момента он сравнивает текущее состояние с этой базой в важные моменты и записывает изменения."
 
-#: includes/admin/trait-docs.php:733
+#: includes/admin/trait-docs.php:732
 msgid "A change is captured whenever a plugin or theme is installed, activated, deactivated, deleted or updated, and after each analysis. This has no per-page-load cost — nothing is measured on normal requests. When the change rides a plugin or theme action, that extension is recorded as responsible, so you can see exactly what a newly installed plugin added to your database and filesystem."
 msgstr "Изменение фиксируется каждый раз, когда плагин или тема устанавливаются, активируются, деактивируются, удаляются или обновляются, а также после каждого анализа. Это не создаёт нагрузки на загрузку страниц — при обычных запросах ничего не измеряется. Когда изменение вызвано действием плагина или темы, это расширение записывается как ответственное, так что вы видите, что именно только что установленный плагин добавил в вашу базу данных и файловую систему."
 
-#: includes/admin/trait-docs.php:734
+#: includes/admin/trait-docs.php:733
 msgid "Each entry shows the date, whether the item was added or removed, its type, its name, and the responsible extension (or Unknown for background changes). Filter by type or change and search by name, with the same controls as the other tables. The journal is capped and kept out of autoload, so it never weighs on the site; you can clear it at any time and tracking continues from the current baseline."
 msgstr "В каждой записи показаны дата, было ли добавлено или удалено, тип, имя и ответственное расширение (или «Неизвестно» для фоновых изменений). Фильтруйте по типу или изменению и ищите по имени — те же элементы управления, что и в других таблицах. Журнал ограничен и не в автозагрузке, поэтому никогда не нагружает сайт; вы можете очистить его в любой момент, и отслеживание продолжится с текущего базового состояния."
 
-#: includes/admin/trait-docs.php:741
+#: includes/admin/trait-docs.php:740
 msgid "Before WPOptimizing removes or changes database rows, it serializes them into a backup file under wp-content/wpoptimizing/backups/ (not in the database). For filesystem deletions it writes a manifest and copies each file alongside it; an edited file (.htaccess, wp-config.php) is copied whole. Each entry is tagged with the operation that created it (orphan deletion, database cleanup, autoload change, media deletion, etc.) and a timestamp, so you can quickly find the one you need. If the backup cannot be written — disk full, permissions, or the size limit set in Settings — the action does not run."
 msgstr "Прежде чем WPOptimizing удалит или изменит строки базы данных, он сериализует их в файл резервной копии в wp-content/wpoptimizing/backups/ (не в базе данных). Для удалений в файловой системе записывается манифест, а каждый файл копируется рядом с ним; изменяемый файл (.htaccess, wp-config.php) копируется целиком. Каждая запись помечена операцией, которая её создала (удаление осиротевших записей, очистка базы данных, изменение автозагрузки, удаление медиафайлов и т. д.), и меткой времени, чтобы быстро найти нужную. Если резервную копию не удаётся записать — диск заполнен, нет прав или достигнут лимит размера, заданный в настройках, — действие не выполняется."
 
-#: includes/admin/trait-docs.php:742
+#: includes/admin/trait-docs.php:741
 msgid "To restore a backup, open the Backups tab, find the entry, and click Restore. For database backups this re-inserts the rows keeping their original IDs; for file backups it copies the files back to their original paths and reports any it could not restore."
 msgstr "Чтобы восстановить копию, откройте вкладку «Резервные копии», найдите запись и нажмите «Восстановить». Для копий базы данных строки вставляются обратно с сохранением исходных идентификаторов; для файловых копий файлы копируются обратно по исходным путям, а о тех, что восстановить не удалось, сообщается."
 
-#: includes/admin/trait-docs.php:743
+#: includes/admin/trait-docs.php:742
 msgid "Old backups are pruned automatically according to the maximum count and maximum age limits set in Settings. You can also delete individual backups manually once you are confident the cleanup was correct. Creating a manual backup from the Backups tab captures the current state of a table or option set you specify."
 msgstr "Старые резервные копии автоматически удаляются согласно максимальным ограничениям количества и возраста, установленным в Settings. Вы также можете вручную удалять отдельные резервные копии, как только убедитесь, что очистка была правильной. Создание ручной резервной копии на вкладке Backups фиксирует текущее состояние указанной вами таблицы или набора параметров."
 
-#: includes/admin/trait-docs.php:744
+#: includes/admin/trait-docs.php:743
 msgid "Clean uninstall: by default, deleting the plugin from the Plugins screen removes every trace it created — all settings and transients, scheduled tasks, the object-cache and database drop-ins, the runtime mu-plugin, every backup and scan file, and the WebP/AVIF copies it generated. Your already-optimized images are kept (only the extra next-gen copies and the backups are removed; originals are not restored). You can turn this off in Settings if you plan to reinstall and want to keep your configuration and backups. Note that deactivating the plugin never deletes anything — only deleting it does."
 msgstr "Чистое удаление: по умолчанию удаление плагина со страницы «Плагины» убирает все созданные им следы — все настройки и временные данные, запланированные задачи, дроп-ины объектного кэша и базы данных, runtime-mu-плагин, каждую резервную копию и файл сканирования, а также созданные копии WebP/AVIF. Уже оптимизированные изображения сохраняются (удаляются только дополнительные копии нового поколения и резервные копии; оригиналы не восстанавливаются). Это можно отключить в настройках, если вы планируете переустановку и хотите сохранить конфигурацию и резервные копии. Учтите: деактивация плагина никогда ничего не удаляет — удаляет только его удаление."
 
-#: includes/admin/trait-docs.php:759
+#: includes/admin/trait-docs.php:758
 msgid "Backup retention: set a maximum number of backup entries, a maximum age in days and a maximum total size. Entries beyond the count or age limit are pruned automatically; when a new backup would cross the size limit, the action stops instead of filling the disk. The minimum retention is 1 entry and 1 day — WPOptimizing always keeps at least the most recent backup."
 msgstr "Хранение резервных копий: задайте максимальное количество резервных записей, максимальный возраст в днях и максимальный общий размер. Записи сверх лимита по количеству или возрасту удаляются автоматически; если новая резервная копия превысила бы лимит размера, действие останавливается, а не заполняет диск. Минимальное хранение — 1 запись и 1 день — WPOptimizing всегда сохраняет как минимум последнюю резервную копию."
 
-#: includes/admin/trait-docs.php:769
+#: includes/admin/trait-docs.php:768
 msgid "License: enter your license key here to activate Pro features (deletion of attributed records, unlimited scan rows, media deduplication). The key is validated against the wpoptimizing.com API. Internet access is required for license checks; they are rate-limited to once per hour."
 msgstr "Лицензия: введите свой лицензионный ключ здесь для активации функций Pro (удаление атрибутированных записей, неограниченное количество строк сканирования, дедупликация медиафайлов). Ключ проверяется через API wpoptimizing.com. Для проверки лицензии требуется доступ к Интернету; проверки ограничены одним разом в час."
 
-#: includes/admin/trait-docs.php:778
+#: includes/admin/trait-docs.php:777
 msgid "Quick Profiles are the fastest way to configure WPOptimizing for your site type. Each profile bundles a set of cleanup tasks with the appropriate performance settings. Safe and Membership stick to the basic tasks, and Blog adds pingbacks and trackbacks. Recommended, the one suggested when the site is neither a store nor a membership site, also cleans unused post tags, orphaned elements, duplicate metadata, Action Scheduler and old logs of other plugins. WooCommerce adds the expired customer sessions and orphaned variations to those, and Agency (maximum) adds the unapproved comments. If you moderate comments by hand, turn that task off after applying Agency (maximum)."
 msgstr "Быстрые профили — самый быстрый способ настроить WPOptimizing для вашего типа сайта. Каждый профиль объединяет набор задач очистки и подходящие настройки производительности. «Безопасные» и «Членство» ограничиваются базовыми задачами, а «Блог» добавляет pingback и trackback. «Рекомендуемый», который предлагается, если сайт не является ни магазином, ни сайтом с членством, дополнительно очищает неиспользуемые метки записей, осиротевшие элементы, дублирующиеся метаданные, Action Scheduler и старые журналы других плагинов. WooCommerce добавляет к этому истёкшие сессии покупателей и осиротевшие вариации, а «Агентство (максимум)» — неодобренные комментарии. Если вы модерируете комментарии вручную, отключите эту задачу после применения профиля «Агентство (максимум)»."
 
-#: includes/admin/trait-docs.php:779
+#: includes/admin/trait-docs.php:778
 msgid "Applying a profile also turns on the object cache and query deduplication, unless another plugin already provides them, and sets how often Heartbeat runs. You can change the first two afterwards in Speed › Cache, and Heartbeat in Performance › Server."
 msgstr "При применении профиля также включаются кэш объектов и дедупликация запросов, если их ещё не предоставляет другой плагин, и задаётся частота Heartbeat. Первые два параметра потом можно изменить в разделе Скорость › Кэш, а Heartbeat — в разделе Производительность › Сервер."
 
-#: includes/admin/trait-docs.php:783 includes/admin/trait-settings.php:549
+#: includes/admin/trait-docs.php:782 includes/admin/trait-settings.php:549
 msgid "General cleanup options"
 msgstr "Параметры общей очистки"
 
-#: includes/admin/trait-docs.php:790 includes/admin/trait-settings.php:1500
+#: includes/admin/trait-docs.php:789 includes/admin/trait-settings.php:1500
 msgid "Compatibility with other plugins"
 msgstr "Совместимость с другими плагинами"
 
-#: includes/admin/trait-docs.php:797 includes/admin/trait-settings.php:1659
+#: includes/admin/trait-docs.php:796 includes/admin/trait-settings.php:1659
 msgid "Import / export settings"
 msgstr "Импорт / экспорт настроек"
 
-#: includes/admin/trait-docs.php:824
+#: includes/admin/trait-docs.php:823
 msgid "Send a JSON POST to an external URL whenever WPOptimizing finishes a scan, a cleanup, a deletion or a dataset upload. Compatible with Slack, Zapier, n8n and any custom HTTP endpoint, and signed with HMAC-SHA256 when you set a secret."
 msgstr "Отправляет JSON POST на внешний URL каждый раз, когда WPOptimizing завершает сканирование, очистку, удаление или загрузку набора данных. Совместимо с Slack, Zapier, n8n и любым пользовательским HTTP-эндпоинтом; если задан секрет, запрос подписывается с помощью HMAC-SHA256."
 
-#: includes/admin/trait-docs.php:825
+#: includes/admin/trait-docs.php:824
 msgid "Webhooks let you integrate WPOptimizing events into your existing automation workflows. There is one endpoint, set in Settings › Webhooks, and a POST request goes to it whenever one of the events you selected occurs (with none selected, all of them are sent). The payload is a JSON object with the event, the site URL, the plugin version, a timestamp and the event data."
 msgstr "Вебхуки позволяют интегрировать события WPOptimizing в ваши существующие рабочие процессы автоматизации. Есть одна конечная точка, задаваемая в разделе Настройки › Вебхуки, и на неё отправляется POST-запрос всякий раз, когда происходит одно из выбранных событий (если ничего не выбрано, отправляются все). Полезная нагрузка — объект JSON с событием, URL сайта, версией плагина, временной меткой и данными события."
 
-#: includes/admin/trait-docs.php:826
+#: includes/admin/trait-docs.php:825
 msgid "Every request carries an X-WPOptimizing-Event header with the event name. If you set a signing secret (optional), it also carries X-WPOptimizing-Signature: sha256= followed by the HMAC-SHA256 of the raw JSON body keyed with that secret, so your endpoint can confirm the request is genuine and was not altered in transit."
 msgstr "Каждый запрос содержит заголовок X-WPOptimizing-Event с именем события. Если вы задали секрет подписи (необязательно), он также содержит X-WPOptimizing-Signature: sha256=, за которым следует HMAC-SHA256 исходного тела JSON, вычисленный с этим секретом в качестве ключа, чтобы ваша конечная точка могла убедиться, что запрос подлинный и не был изменён при передаче."
 
-#: includes/admin/trait-docs.php:827
+#: includes/admin/trait-docs.php:826
 msgid "Events: scan_completed, cleanup_completed, items_deleted and dataset_uploaded. items_deleted includes the names or paths of what was deleted (up to 100 per request), so send it only to a system you trust."
 msgstr "События: scan_completed, cleanup_completed, items_deleted и dataset_uploaded. items_deleted включает имена или пути удалённого (до 100 на запрос), поэтому отправляйте его только в систему, которой доверяете."
 
-#: includes/admin/trait-docs.php:836
+#: includes/admin/trait-docs.php:835
 msgid "What it needs: the MainWP Child plugin, active on this site and connected to your Dashboard, and the free WPOptimizing for MainWP extension on the MainWP Dashboard. WPOptimizing opens no route of its own: every request arrives through the signed connection of the MainWP Child, so only the Dashboard this site is connected to can send it."
 msgstr "Что нужно: плагин MainWP Child, активный на этом сайте и подключённый к вашему Dashboard, и бесплатное расширение WPOptimizing for MainWP в MainWP Dashboard. WPOptimizing не открывает собственных маршрутов: каждый запрос приходит через подписанное соединение MainWP Child, поэтому отправить его может только тот Dashboard, к которому подключён этот сайт."
 
-#: includes/admin/trait-docs.php:837
+#: includes/admin/trait-docs.php:836
 msgid "On every sync the Dashboard receives the status of the site: the optimization health, what can be recovered, the orphans, the last analysis and cleanup, the next scheduled ones and the state of the page and object caches. Never the rows of the analysis, personal data or server paths."
 msgstr "При каждой синхронизации Dashboard получает статус сайта: оценку оптимизации, что можно освободить, сироты, последний анализ и последнюю очистку, следующие запланированные и состояние кэша страниц и объектного кэша. Никогда — строки анализа, персональные данные или пути сервера."
 
-#: includes/admin/trait-docs.php:840
+#: includes/admin/trait-docs.php:839
 msgid "Cleanup from MainWP (Pro, with an active license): it needs “Allow cleanup from MainWP”, in Settings › MainWP on this site, which is on from the moment your Dashboard has the extension until you change it. The Dashboard then runs the general cleanup here with one of the quick profiles, for that run only, so the settings of this site do not change. It is the same cleanup as the button in Cleanup: everything it deletes is backed up first and can be restored. A long cleanup carries on in the background with the same profile."
 msgstr "Очистка из MainWP (Pro, с активной лицензией): требуется «Разрешить очистку из MainWP» в Настройки › MainWP на этом сайте, включено с того момента, как в вашем Dashboard появилось расширение, пока вы это не измените. Тогда Dashboard запускает здесь общую очистку с одним из быстрых профилей, только для этого запуска, поэтому настройки этого сайта не меняются. Это та же очистка, что и кнопка в разделе Очистка: всё, что удаляется, сначала сохраняется в резервную копию и может быть восстановлено. Долгая очистка продолжается в фоне с тем же профилем."
 
-#: includes/admin/trait-docs.php:841
+#: includes/admin/trait-docs.php:840
 msgid "Schedules from MainWP (Pro, with an active license): the Dashboard can set the automatic cleanup and the automatic analysis of this site to off, daily, weekly or monthly. They are the same settings as in Settings, and the time of day of the site is kept. It can also read a summary of the last analysis, counted by type and status. Turning the automatic cleanup on from MainWP also needs “Allow cleanup from MainWP”; the analysis and turning a schedule off do not."
 msgstr "Расписание из MainWP (Pro, с активной лицензией): Dashboard может установить для автоматической очистки и автоматического анализа этого сайта значения: выключено, ежедневно, еженедельно или ежемесячно. Это те же настройки, что и в Настройках, а время суток сайта сохраняется. Он также может прочитать сводку последнего анализа с подсчётом по типу и статусу. Чтобы включить автоматическую очистку из MainWP, также нужно «Разрешить очистку из MainWP»; для анализа и отключения расписания — нет."
 
-#: includes/admin/trait-docs.php:849
+#: includes/admin/trait-docs.php:848
 msgid "WPOptimizing uses a community manifest that maps plugin and theme slugs to their known database tables, options and files. The more sites that contribute their scan results, the more accurate attribution becomes for everyone."
 msgstr "WPOptimizing использует общественный манифест, сопоставляющий идентификаторы плагинов и тем с их известными таблицами базы данных, параметрами и файлами. Чем больше сайтов вносят свои результаты сканирования, тем точнее атрибуция для всех."
 
-#: includes/admin/trait-docs.php:850
+#: includes/admin/trait-docs.php:849
 msgid "Attribution accuracy is the core quality metric of WPOptimizing: the more precisely the plugin can say \"this option belongs to plugin X\", the safer and more useful the cleanup is. The shared dataset is a crowd-sourced manifest that grows with every participating site. When your site uploads its scan results, the new data is merged into the dataset and made available to every participating site on the next update."
 msgstr "Точность атрибуции — главная метрика качества WPOptimizing: чем точнее плагин может сказать «этот параметр принадлежит плагину X», тем безопаснее и полезнее очистка. Общий набор данных — это краудсорсинговый манифест, который растёт с каждым участвующим сайтом. Когда ваш сайт загружает результаты сканирования, новые данные вливаются в набор данных и становятся доступными всем участвующим сайтам при следующем обновлении."
 
-#: includes/admin/trait-docs.php:851
+#: includes/admin/trait-docs.php:850
 msgid "Dataset uploads never include page URLs, post content, user data, option values or personal information. The upload contains only structural metadata: table names, option key patterns, file path patterns, and the plugin slug they are associated with, plus your site’s domain, which authorizes the exchange."
 msgstr "Загрузки наборов данных никогда не включают URL-адреса страниц, контент публикаций, пользовательские данные, значения параметров или персональную информацию. Загрузка содержит только структурные метаданные: имена таблиц, шаблоны ключей параметров, шаблоны путей к файлам и slug плагина, с которым они связаны, а также домен вашего сайта, который авторизует обмен."
 
-#: includes/admin/trait-docs.php:856
+#: includes/admin/trait-docs.php:855
 msgid "Languages and custom translations"
 msgstr "Языки и собственные переводы"
 
-#: includes/admin/trait-docs.php:858
+#: includes/admin/trait-docs.php:857
 msgid "English plus eight complete translations. If you want to change a string, put your catalogue in wp-content/languages/plugins/ — never inside the plugin folder, where an update would delete it and where it would not be read."
 msgstr "Английский плюс восемь полных переводов. Чтобы изменить строку, положите свой каталог в wp-content/languages/plugins/ — никогда внутрь папки плагина, где обновление его удалит и где он всё равно не будет прочитан."
 
-#: includes/admin/trait-docs.php:859
+#: includes/admin/trait-docs.php:858
 msgid "The plugin ships English as its source language and eight complete translations: Spanish (es_ES), German (de_DE), French (fr_FR), Italian (it_IT), Portuguese for Portugal (pt_PT), Russian (ru_RU), Arabic (ar) and Chinese Simplified (zh_CN). Portuguese is pt_PT and is not the same as Brazilian Portuguese (pt_BR); a pt_BR site falls back to English until someone contributes that locale."
 msgstr "Плагин поставляется с английским как языком-источником и восемью полными переводами: испанский (es_ES), немецкий (de_DE), французский (fr_FR), итальянский (it_IT), португальский Португалии (pt_PT), русский (ru_RU), арабский (ar) и китайский упрощённый (zh_CN). Португальский — это pt_PT, и это не то же самое, что бразильский португальский (pt_BR); сайт на pt_BR останется на английском, пока кто-нибудь не добавит этот язык."
 
-#: includes/admin/trait-docs.php:860
+#: includes/admin/trait-docs.php:859
 msgid "Catalogues are shipped in the WordPress 6.5 performance format (.l10n.php), which loads faster than the classic .mo and is the format WordPress prefers. The .pot template ships too, which is what a translation tool needs to start a new locale or to send us a correction."
 msgstr "Каталоги поставляются в формате производительности WordPress 6.5 (.l10n.php), который загружается быстрее классического .mo и который WordPress предпочитает. Шаблон .pot тоже входит в поставку — именно он нужен инструменту перевода, чтобы начать новый язык или прислать нам исправление."
 
-#: includes/admin/trait-docs.php:861
+#: includes/admin/trait-docs.php:860
 msgid "Where to put your own catalogue:"
 msgstr "Куда положить свой каталог:"
 
-#: includes/admin/trait-docs.php:862
+#: includes/admin/trait-docs.php:861
 msgid "wp-content/languages/plugins/, named wpoptimizing-<locale>.mo (or .l10n.php). WordPress searches that folder BEFORE the plugin's own, so your file wins, and it survives plugin updates — anything inside the plugin folder is replaced on every update."
 msgstr "wp-content/languages/plugins/, с именем wpoptimizing-<locale>.mo (или .l10n.php). WordPress просматривает эту папку РАНЬШЕ папки плагина, поэтому ваш файл побеждает, и он переживает обновления: всё, что лежит внутри папки плагина, заменяется при каждом обновлении."
 
-#: includes/admin/trait-docs.php:863
+#: includes/admin/trait-docs.php:862
 msgid "The one trap worth knowing:"
 msgstr "Единственная ловушка, о которой стоит знать:"
 
-#: includes/admin/trait-docs.php:864
+#: includes/admin/trait-docs.php:863
 msgid "do not drop your .mo inside the plugin's own languages/ folder. Since WordPress 6.5 the .l10n.php in the SAME folder is preferred over a .mo, so your file would sit there being ignored with no error to tell you. In wp-content/languages/plugins/ there is no .l10n.php of ours to shadow it, which is exactly why that is the right place."
 msgstr "не кладите свой .mo в папку languages/ самого плагина. Начиная с WordPress 6.5 файл .l10n.php в ТОЙ ЖЕ папке предпочитается .mo, так что ваш файл будет лежать там без дела и без единой ошибки, которая бы вас предупредила. В wp-content/languages/plugins/ нет нашего .l10n.php, который мог бы его перекрыть, — именно поэтому это правильное место."
 
-#: includes/admin/trait-docs.php:865
+#: includes/admin/trait-docs.php:864
 msgid "Loco Translate and similar tools already save to that folder by default, so following their defaults is correct. If you improve a translation, send it back and it ships for everyone."
 msgstr "Loco Translate и подобные инструменты по умолчанию уже сохраняют в эту папку, так что следовать их настройкам по умолчанию правильно. Если вы улучшите перевод, пришлите его обратно — он будет доставлен всем."
 
-#: includes/admin/trait-docs.php:890
+#: includes/admin/trait-docs.php:889
 msgid "How to get the key, step by step"
 msgstr "Как получить ключ, шаг за шагом"
 
-#: includes/admin/trait-docs.php:892
+#: includes/admin/trait-docs.php:891
 msgid "Sign in to the Google Cloud console with any Google account and create a project, or pick one you already have. No card or payment details are needed."
 msgstr "Войдите в консоль Google Cloud с любым аккаунтом Google и создайте проект или выберите существующий. Карта и платёжные данные не нужны."
 
 #. translators: %s: link to the PageSpeed Insights API page in the Google Cloud console.
-#: includes/admin/trait-docs.php:894
+#: includes/admin/trait-docs.php:893
 #, php-format
 msgid "Open the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">PageSpeed Insights API</a> page in the API library and press «Enable»."
 msgstr "Откройте страницу <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">PageSpeed Insights API</a> в библиотеке API и нажмите «Включить»."
 
 #. translators: %s: link to the Chrome UX Report API page in the Google Cloud console.
-#: includes/admin/trait-docs.php:898
+#: includes/admin/trait-docs.php:897
 #, php-format
 msgid "For the real-visitor history, open the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome UX Report API</a> page as well and press «Enable»."
 msgstr "Для истории реальных посетителей откройте также страницу <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome UX Report API</a> и нажмите «Включить»."
 
 #. translators: %s: link to the Google Cloud console credentials page.
-#: includes/admin/trait-docs.php:900
+#: includes/admin/trait-docs.php:899
 #, php-format
 msgid "Go to <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Credentials</a> and choose «Create credentials» › «API key»."
 msgstr "Перейдите в <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Учётные данные</a> и выберите «Создать учётные данные» › «Ключ API»."
 
-#: includes/admin/trait-docs.php:901
+#: includes/admin/trait-docs.php:900
 msgid "Edit the new key: under «API restrictions» choose «Restrict key» and tick «PageSpeed Insights API» and, for the real-visitor history, «Chrome UX Report API». If you want, under «Application restrictions» choose «IP addresses» and add the IP of your server. Save."
 msgstr "Отредактируйте новый ключ: в разделе «Ограничения API» выберите «Ограничить ключ» и отметьте «PageSpeed Insights API», а для истории реальных посетителей — «Chrome UX Report API». При желании в разделе «Ограничения для приложений» выберите «IP-адреса» и добавьте IP вашего сервера. Сохраните."
 
-#: includes/admin/trait-docs.php:902
+#: includes/admin/trait-docs.php:901
 msgid "Copy the key, paste it in the «PageSpeed API key» field of this screen, save it and press «Test the connection»."
 msgstr "Скопируйте ключ, вставьте его в поле «Ключ API PageSpeed» на этом экране, сохраните и нажмите «Проверить подключение»."
 
-#: includes/admin/trait-docs.php:904
+#: includes/admin/trait-docs.php:903
 msgid "The key is free. It gives this site its own daily quota, enough to measure every kind of page every day; without a key the measurements share an anonymous quota with every other site in the world, which often runs out, and only the home page is measured."
 msgstr "Ключ бесплатный. Он даёт этому сайту собственную дневную квоту, достаточную, чтобы измерять каждый тип страниц каждый день; без ключа измерения делят анонимную квоту со всеми сайтами мира, которая часто заканчивается, и измеряется только главная."
 
 #. translators: 1: link to the quota page of the API in the Google Cloud console, 2: link to Google's official documentation.
-#: includes/admin/trait-docs.php:906
+#: includes/admin/trait-docs.php:905
 #, php-format
 msgid "Google shows the current limits of your key in <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Quotas</a>. Official documentation: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Get started with the PageSpeed Insights API</a>."
 msgstr "Google показывает текущие лимиты вашего ключа в разделе <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Квоты</a>. Официальная документация: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Начало работы с API PageSpeed Insights</a>."
@@ -14737,7 +14745,7 @@ msgstr "уже не MyISAM; нечего преобразовывать"
 msgid "Server cache (Nginx)"
 msgstr "Серверный кэш (Nginx)"
 
-#: includes/edge-cache.php:111 includes/page-cache.php:3055
+#: includes/edge-cache.php:111 includes/page-cache.php:3079
 msgid "Page cache (WPOptimizing)"
 msgstr "Кэш страниц (WPOptimizing)"
 
@@ -18510,7 +18518,7 @@ msgid "Go to the Nginx rules"
 msgstr "Перейти к правилам Nginx"
 
 #. translators: %s: plugin name, e.g. WP Rocket.
-#: includes/page-cache.php:3400
+#: includes/page-cache.php:3424
 #, php-format
 msgid "%s replaced WPOptimizing's page cache file, so pages are now cached by it. WPOptimizing's page cache has been switched off so the two do not get in each other's way."
 msgstr "%s заменил файл кэша страниц WPOptimizing, поэтому теперь страницы кэширует он. Кэш страниц WPOptimizing отключён, чтобы они не мешали друг другу."
@@ -19005,7 +19013,7 @@ msgstr "Анализ завершён."
 msgid "There is no space left to save the results: the disk is full or the hosting account has used up its quota. The previous results have been kept."
 msgstr "Нет места для сохранения результатов: диск заполнен или учётная запись хостинга исчерпала свою квоту. Предыдущие результаты сохранены."
 
-#: includes/scan-engine.php:851
+#: includes/scan-engine.php:849
 msgid "The server is busy: the analysis goes on when it calms down…"
 msgstr "Сервер занят: анализ продолжится, когда нагрузка спадёт…"
 
