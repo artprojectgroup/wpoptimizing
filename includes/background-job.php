@@ -433,15 +433,78 @@ final class WPOPT_Background_Job {
 				as_schedule_single_action( time() + $delay, self::HOOK, $args, 'wpoptimizing' );
 			} else {
 				as_enqueue_async_action( self::HOOK, $args, 'wpoptimizing' );
+				self::tick();
 			}
 			return;
 		}
 		if ( ! wp_next_scheduled( self::HOOK, $args ) ) {
 			wp_schedule_single_event( time() + max( 1, $delay ), self::HOOK, $args );
 		}
-		if ( 0 === $delay && ! wp_doing_cron() && ( ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON ) && function_exists( 'spawn_cron' ) ) {
-			spawn_cron( time() );
+		if ( 0 === $delay ) {
+			self::tick();
 		}
+	}
+
+	/**
+	 * Have WP-Cron run what has just been queued: now, or as soon as this cron run ends. A site
+	 * with no visits has nobody to ask for the next run, and spawn_cron() does nothing inside one,
+	 * so every slice waited for the next visitor.
+	 *
+	 * @since 0.5.2
+	 * @return void
+	 */
+	public static function tick() {
+		if ( ( defined( 'DISABLE_WP_CRON' ) && DISABLE_WP_CRON ) || ! function_exists( 'spawn_cron' ) ) {
+			return;
+		}
+		// Action Scheduler looks at its queue once a minute, and only if somebody visits the site.
+		if ( function_exists( 'as_enqueue_async_action' ) && ! wp_next_scheduled( 'action_scheduler_run_queue', array( 'WPOptimizing' ) ) ) {
+			wp_schedule_single_event( time() + 1, 'action_scheduler_run_queue', array( 'WPOptimizing' ) );
+		}
+		if ( ! wp_doing_cron() ) {
+			spawn_cron( time() );
+		} elseif ( 'cli' !== PHP_SAPI && ! has_action( 'shutdown', array( __CLASS__, 'chain' ) ) ) {
+			add_action( 'shutdown', array( __CLASS__, 'chain' ), PHP_INT_MAX );
+		}
+	}
+
+	/**
+	 * Ask for the next cron run, when this one has ended.
+	 *
+	 * @since 0.5.2
+	 * @return void
+	 */
+	public static function chain() {
+		sleep( 1 ); // The slice is due a second after it was queued.
+		wp_remote_post(
+			site_url( 'wp-cron.php' ),
+			array(
+				'timeout'   => 0.01,
+				'blocking'  => false,
+				/** This filter is documented in wp-includes/class-wp-http-streams.php */
+				'sslverify' => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WordPress core filter for loopback requests.
+			)
+		);
+	}
+
+	/**
+	 * Take a waiting job up again now: what it was waiting for has ended.
+	 *
+	 * @since 0.5.2
+	 * @param string $type Type.
+	 * @return void
+	 */
+	public static function wake( $type ) {
+		$job = self::get( $type );
+		if ( ! self::is_active( $job ) || 'waiting' !== $job['status'] || get_transient( self::LOCK . $type ) ) {
+			return;
+		}
+		$job['status']    = 'running';
+		$job['started']   = time(); // As just launched: the screen's poll steps in within seconds.
+		$job['heartbeat'] = time();
+		self::put( $type, $job );
+		self::unschedule( $type );
+		self::enqueue( $type );
 	}
 
 	/**
@@ -824,5 +887,6 @@ final class WPOPT_Background_Job {
 
 add_action( WPOPT_Background_Job::HOOK, array( 'WPOPT_Background_Job', 'run_hook' ) );
 add_action( WPOPT_Background_Job::WATCHDOG_HOOK, array( 'WPOPT_Background_Job', 'watchdog' ) );
+add_action( 'wpoptimizing_unified_daily', array( 'WPOPT_Background_Job', 'watchdog' ) ); // Its own event may have been lost.
 add_action( 'wp_ajax_wpoptimizing_bgjob_status', array( 'WPOPT_Background_Job', 'ajax_status' ) );
 add_action( 'wp_ajax_wpoptimizing_bgjob_stop', array( 'WPOPT_Background_Job', 'ajax_stop' ) );

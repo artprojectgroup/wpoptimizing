@@ -4,7 +4,7 @@ Tags: performance, cleanup, database, cache, optimization
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 License: GNU General Public License v3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -175,6 +175,10 @@ Not unless you opt in to the shared dataset, and even then only names, sizes and
 4. Speed › Page & browser: minification and loading & delivery options
 
 == Changelog ==
+
+= 0.5.2 =
+* Images: the default maximum dimensions are now 1920 × 0 (1920 px wide, no height limit); the settings already saved do not change.
+* Scheduled tasks: a long request no longer drops the tasks that others scheduled meanwhile, and the analysis depends less on the site having visits.
 
 = 0.5.1 =
 * Object cache: after a request cut short halfway, the data of one entry can no longer be returned as if it were another's.

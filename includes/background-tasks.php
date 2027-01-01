@@ -89,6 +89,7 @@ function wpoptimizing_tasks_bgjob_screen( $type ) {
 			'tab'  => 'frontend',
 			'fsec' => 'unused',
 		),
+		'wizard_setup'   => array( 'tab' => 'home' ),
 	);
 	return $map[ (string) $type ] ?? array();
 }
@@ -420,7 +421,7 @@ function wpoptimizing_tasks_from_page_cache_gc( $move ) { // phpcs:ignore Generi
  */
 function wpoptimizing_tasks_from_css( $move ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Common signature of the providers.
 	$out = array();
-	if ( wp_next_scheduled( 'wpoptimizing_ccss_force' ) || wp_next_scheduled( 'wpoptimizing_ccss_first' ) || ( defined( 'WPOPTIMIZING_CCSS_AUTO_HOOK' ) && wp_next_scheduled( WPOPTIMIZING_CCSS_AUTO_HOOK ) ) ) {
+	if ( wp_next_scheduled( 'wpoptimizing_ccss_force' ) || ( defined( 'WPOPTIMIZING_CCSS_AUTO_HOOK' ) && wp_next_scheduled( WPOPTIMIZING_CCSS_AUTO_HOOK ) ) ) {
 		$job = class_exists( 'WPOPT_Background_Job' ) ? WPOPT_Background_Job::get( 'ccss_generate' ) : null;
 		if ( ! ( class_exists( 'WPOPT_Background_Job' ) && WPOPT_Background_Job::is_active( $job ) ) ) {
 			$out[] = array(

@@ -695,14 +695,10 @@ function wpoptimizing_scan_code_stage( $key, $scanner ) {
 function wpoptimizing_scan_enqueue_step() {
 	if ( function_exists( 'as_enqueue_async_action' ) ) {
 		as_enqueue_async_action( 'wpoptimizing_cron_scan_step', array(), 'wpoptimizing' );
-		return;
-	}
-	if ( ! wp_next_scheduled( 'wpoptimizing_cron_scan_step' ) ) {
+	} elseif ( ! wp_next_scheduled( 'wpoptimizing_cron_scan_step' ) ) {
 		wp_schedule_single_event( time() + 1, 'wpoptimizing_cron_scan_step' );
 	}
-	if ( ( ! defined( 'DISABLE_WP_CRON' ) || ! DISABLE_WP_CRON ) && function_exists( 'spawn_cron' ) ) {
-		spawn_cron( time() );
-	}
+	WPOPT_Background_Job::tick();
 }
 
 /**

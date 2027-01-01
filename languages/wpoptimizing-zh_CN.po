@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-29T14:10:16+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
+msgstr "Project-Id-Version: WPOptimizing\nReport-Msgid-Bugs-To: https://wordpress.org/support/plugin/wpoptimizing-desarrollo\nPOT-Creation-Date: 2026-12-31T19:04:57+00:00\nPO-Revision-Date: 2026-02-19 09:32+0000\nLast-Translator: Art Project Group\nLanguage-Team: Chinese (China)\nLanguage: zh_CN\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: Loco https://localise.biz/\nPlural-Forms: nplurals=1; plural=0;\n"
 
 #. Plugin Name of the plugin
 #: wpoptimizing.php
@@ -645,7 +645,7 @@ msgstr "孤立"
 #: includes/admin/class-network-dashboard.php:1684
 #: includes/admin/screen.php:854 includes/admin/screen.php:855
 #: includes/admin/screen.php:866 includes/admin/screen.php:867
-#: includes/admin/trait-cache.php:1076 includes/admin/trait-docs.php:689
+#: includes/admin/trait-cache.php:1076 includes/admin/trait-docs.php:693
 #: includes/admin/trait-media-audit.php:956 includes/admin/trait-media.php:603
 #: includes/admin/trait-performance.php:389
 #: includes/admin/trait-performance.php:407
@@ -741,7 +741,7 @@ msgid "Remove"
 msgstr "移除"
 
 #: includes/admin/class-admin-list-tables.php:2217
-#: includes/admin/trait-cleanup-tab.php:822 includes/admin/trait-docs.php:636
+#: includes/admin/trait-cleanup-tab.php:822 includes/admin/trait-docs.php:640
 msgid "Empty records"
 msgstr "空记录"
 
@@ -755,7 +755,7 @@ msgstr "使用中"
 #: includes/admin/class-admin-list-tables.php:2250
 #: includes/admin/class-admin-ui.php:2373
 #: includes/admin/class-admin-ui.php:2482 includes/admin/class-help.php:1121
-#: includes/admin/trait-docs.php:680 includes/admin/trait-settings.php:209
+#: includes/admin/trait-docs.php:684 includes/admin/trait-settings.php:209
 msgid "Inactive"
 msgstr "未启用"
 
@@ -765,7 +765,7 @@ msgstr "未启用"
 #: includes/admin/class-admin-ui.php:2372
 #: includes/admin/class-admin-ui.php:2480 includes/admin/class-help.php:1120
 #: includes/admin/class-network-dashboard.php:1646
-#: includes/admin/trait-docs.php:625
+#: includes/admin/trait-docs.php:629
 msgid "To identify"
 msgstr "待识别"
 
@@ -1021,7 +1021,7 @@ msgstr "菜单"
 #: includes/admin/class-help.php:1076 includes/admin/screen.php:746
 #: includes/admin/screen.php:747 includes/admin/trait-cache.php:2217
 #: includes/admin/trait-cleanup-tab.php:1179 includes/admin/trait-docs.php:361
-#: includes/admin/trait-docs.php:744 includes/admin/trait-media.php:1503
+#: includes/admin/trait-docs.php:748 includes/admin/trait-media.php:1503
 #: includes/admin/trait-settings.php:337 includes/lifecycle.php:89
 msgid "Settings"
 msgstr "设置"
@@ -1153,7 +1153,7 @@ msgstr "上次分析归属的记录和文件，按状态分类。打开其中一
 #: includes/admin/class-network-dashboard.php:288
 #: includes/admin/class-network-dashboard.php:1645
 #: includes/admin/trait-autoload.php:81 includes/admin/trait-autoload.php:187
-#: includes/admin/trait-docs.php:667 includes/admin/trait-media.php:1470
+#: includes/admin/trait-docs.php:671 includes/admin/trait-media.php:1470
 msgid "Orphans"
 msgstr "孤立项"
 
@@ -1198,7 +1198,7 @@ msgid "Performance"
 msgstr "性能"
 
 #: includes/admin/class-admin-ui.php:2453 includes/admin/class-help.php:805
-#: includes/admin/trait-docs.php:714
+#: includes/admin/trait-docs.php:718
 msgid "History"
 msgstr "历史记录"
 
@@ -1217,7 +1217,7 @@ msgid "Page & browser"
 msgstr "页面与浏览器"
 
 #: includes/admin/class-admin-ui.php:2461 includes/admin/class-help.php:929
-#: includes/admin/trait-docs.php:532 includes/admin/trait-settings.php:2029
+#: includes/admin/trait-docs.php:536 includes/admin/trait-settings.php:2029
 #: includes/admin/trait-settings.php:2048 includes/frontend-assets.php:1697
 msgid "Smart Assets"
 msgstr "智能资源"
@@ -1234,8 +1234,8 @@ msgstr "清理"
 
 #: includes/admin/class-admin-ui.php:2468 includes/admin/class-help.php:980
 #: includes/admin/network-settings-ui.php:48
-#: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:551
-#: includes/background-tasks.php:546
+#: includes/admin/trait-cleanup-tab.php:1091 includes/admin/trait-docs.php:555
+#: includes/background-tasks.php:547
 msgid "General cleanup"
 msgstr "常规清理"
 
@@ -1255,7 +1255,7 @@ msgstr "Cron 任务"
 #: includes/admin/class-network-dashboard.php:273
 #: includes/admin/class-network-dashboard.php:291
 #: includes/admin/class-network-dashboard.php:1649
-#: includes/admin/trait-docs.php:589
+#: includes/admin/trait-docs.php:593
 msgid "Media"
 msgstr "媒体"
 
@@ -1281,7 +1281,7 @@ msgid "Background tasks"
 msgstr "后台任务"
 
 #: includes/admin/class-admin-ui.php:2492 includes/admin/class-help.php:1210
-#: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:734
+#: includes/admin/trait-backups.php:39 includes/admin/trait-docs.php:738
 #: includes/admin/trait-settings.php:365 includes/admin/trait-settings.php:1418
 msgid "Backups"
 msgstr "备份"
@@ -1541,7 +1541,7 @@ msgid "WPOptimizing — Working…"
 msgstr "WPOptimizing — 处理中…"
 
 #: includes/admin/class-admin-ui.php:3616 includes/admin/class-help.php:1196
-#: includes/admin/trait-media.php:1098 includes/background-tasks.php:635
+#: includes/admin/trait-media.php:1098 includes/background-tasks.php:636
 msgid "Stop"
 msgstr "停止"
 
@@ -1588,7 +1588,7 @@ msgstr "完成 — 已处理 %s。正在重新加载…"
 msgid "Stopped. Reloading…"
 msgstr "已停止。正在重新加载…"
 
-#: includes/admin/class-admin-ui.php:3745 includes/background-tasks.php:571
+#: includes/admin/class-admin-ui.php:3745 includes/background-tasks.php:572
 msgid "Stopping after the current batch…"
 msgstr "将在当前批次完成后停止…"
 
@@ -1599,7 +1599,7 @@ msgstr "无法启动该操作。"
 #. translators: %s: server load in percent, e.g. "73%".
 #. translators: %s: CPU load, with its percent sign (for example 72%).
 #: includes/admin/class-admin-ui.php:3748 includes/admin/trait-media.php:1105
-#: includes/background-tasks.php:570
+#: includes/background-tasks.php:571
 #, php-format
 msgid "The server is busy (CPU at %s): waiting for it to calm down…"
 msgstr "服务器繁忙（CPU 占用 %s）：正在等待负载降低…"
@@ -2251,7 +2251,7 @@ msgstr "在访客移动鼠标、点按、滚动或输入之前暂缓执行脚本
 #: includes/importers/source-autoptimize.php:147
 #: includes/importers/source-hummingbird.php:177
 #: includes/importers/source-speedycache.php:259
-#: includes/pagespeed-monitor.php:1021
+#: includes/pagespeed-monitor.php:1021 includes/wizard-setup.php:488
 msgid "Critical CSS"
 msgstr "关键 CSS"
 
@@ -2275,7 +2275,7 @@ msgstr "以文件形式提供每个样式表，并精简为其模板可能使用
 #: includes/admin/class-help.php:888 includes/admin/network-settings-ui.php:53
 #: includes/admin/trait-docs.php:414 includes/admin/trait-docs.php:416
 #: includes/admin/trait-performance.php:59
-#: includes/admin/trait-plugin-rules.php:25
+#: includes/admin/trait-plugin-rules.php:25 includes/wizard-setup.php:487
 msgid "Plugins by URL"
 msgstr "按 URL 加载插件"
 
@@ -2372,6 +2372,7 @@ msgstr "自动：对 Google Fonts 的源使用 preconnect，对页面加载的�
 #: includes/importers/importer.php:677
 #: includes/importers/source-wp-fastest-cache.php:255
 #: includes/importers/source-wp-fastest-cache.php:282
+#: includes/wizard-setup.php:486
 msgid "Google Fonts"
 msgstr "Google Fonts"
 
@@ -2499,7 +2500,7 @@ msgid "A maintenance pass over revisions, drafts, trash, comments, transients an
 msgstr "对修订版本、草稿、回收站、评论、瞬态以及在“设置”中选择的其他任务进行一次维护。删除的所有内容都会先备份，并可从“备份”中还原；如果无法写入备份，清理会停止。"
 
 #: includes/admin/class-help.php:984 includes/admin/trait-cleanup-tab.php:1302
-#: includes/admin/trait-docs.php:568
+#: includes/admin/trait-docs.php:572
 msgid "Preview (dry run)"
 msgstr "预览（试运行）"
 
@@ -2508,7 +2509,7 @@ msgid "counts what the cleanup would remove with the current settings, without d
 msgstr "按当前设置统计清理将会移除的内容，不删除任何东西。"
 
 #: includes/admin/class-help.php:985 includes/admin/trait-cleanup-tab.php:1315
-#: includes/admin/trait-docs.php:568
+#: includes/admin/trait-docs.php:572
 msgid "Run general cleanup now"
 msgstr "立即执行常规清理"
 
@@ -2517,8 +2518,8 @@ msgid "runs it straight away, after asking. Every enabled task runs, whatever it
 msgstr "确认后立即运行。所有已启用的任务都会运行，不论其频率如何。"
 
 #: includes/admin/class-help.php:986 includes/admin/trait-cleanup-tab.php:1103
-#: includes/admin/trait-cleanup-tab.php:1337 includes/admin/trait-docs.php:574
-#: includes/admin/trait-docs.php:576
+#: includes/admin/trait-cleanup-tab.php:1337 includes/admin/trait-docs.php:578
+#: includes/admin/trait-docs.php:580
 msgid "Logs"
 msgstr "日志"
 
@@ -2527,7 +2528,7 @@ msgid "the last run and the previous reports, to view, download or print. Event 
 msgstr "上次运行和以往的报告，可查看、下载或打印。只有启用“生成详细日志”时才包含事件行。"
 
 #: includes/admin/class-help.php:987 includes/admin/trait-cleanup-tab.php:1104
-#: includes/admin/trait-docs.php:583
+#: includes/admin/trait-docs.php:587
 msgid "By content type"
 msgstr "按内容类型"
 
@@ -2536,7 +2537,7 @@ msgid "where the weight of your database sits by content type. Read-only."
 msgstr "按内容类型显示数据库的大小分布。只读。"
 
 #: includes/admin/class-help.php:988 includes/admin/trait-cleanup-tab.php:1173
-#: includes/admin/trait-docs.php:568
+#: includes/admin/trait-docs.php:572
 msgid "Active settings"
 msgstr "活动设置"
 
@@ -2675,8 +2676,8 @@ msgstr "未使用的附件"
 msgid "attachments with no reference found in content, meta, galleries or parent posts. It is a heuristic: confirm each one, or mark it as known to keep it. References are checked again before deleting, and \"Delete all\" is refused when the search was incomplete."
 msgstr "在内容、元数据、图库或父文章中均未找到引用的附件。这是一种启发式判断：请逐一确认，或将其标记为已知以保留它。删除前会再次检查引用，搜索不完整时会拒绝“全部删除”。"
 
-#: includes/admin/class-help.php:1062 includes/admin/trait-docs.php:609
-#: includes/admin/trait-docs.php:611 includes/admin/trait-media.php:1292
+#: includes/admin/class-help.php:1062 includes/admin/trait-docs.php:613
+#: includes/admin/trait-docs.php:615 includes/admin/trait-media.php:1292
 #: includes/admin/trait-media.php:1474
 msgid "Trash"
 msgstr "回收站"
@@ -2686,7 +2687,7 @@ msgid "the copies of the deleted media. Restore puts the files back; Delete remo
 msgstr "已删除媒体的副本。“还原”会将文件放回原处；“删除”会永久移除副本并释放其空间。"
 
 #: includes/admin/class-help.php:1066 includes/admin/screen.php:2227
-#: includes/admin/trait-docs.php:503 includes/admin/trait-media.php:815
+#: includes/admin/trait-docs.php:507 includes/admin/trait-media.php:815
 #: includes/admin/trait-media.php:1473
 msgid "Image optimization"
 msgstr "图片优化"
@@ -2728,8 +2729,8 @@ msgid "the Optimization column of the list view and the image details show what 
 msgstr "列表视图中的“优化”列和图片详情会显示节省了多少，每张图片都有“优化”和“恢复原图”，并且这两个也可作为批量操作。"
 
 #: includes/admin/class-help.php:1076
-msgid "quality (82 by default), maximum dimensions (2560 × 2560), folders never optimized, image sizes no longer generated for new uploads, and optimizing new uploads as they arrive. Serving WebP and AVIF as <picture> sources is on by default."
-msgstr "质量（默认 82）、最大尺寸（2560 × 2560）、永不优化的文件夹、新上传时不再生成的图片尺寸，以及在新文件上传时立即优化。默认会以 <picture> 来源的形式提供 WebP 和 AVIF。"
+msgid "quality (82 by default), maximum dimensions (1920 px wide, no height limit), folders never optimized, image sizes no longer generated for new uploads, and optimizing new uploads as they arrive. Serving WebP and AVIF as <picture> sources is on by default."
+msgstr "质量（默认 82）、最大尺寸（宽 1920 像素，高度不限）、永不优化的文件夹、新上传时不再生成的图片尺寸，以及在新文件上传时立即优化。默认会以 <picture> 来源的形式提供 WebP 和 AVIF。"
 
 #: includes/admin/class-help.php:1077 includes/admin/trait-media.php:583
 msgid "Serve WebP/AVIF from the server"
@@ -2739,7 +2740,7 @@ msgstr "由服务器提供 WebP/AVIF"
 msgid "adds a rule to the .htaccess of the uploads folder, after a copy of it, and checks that it works. On Nginx it gives the configuration instead."
 msgstr "在备份上传文件夹的 .htaccess 后向其中添加一条规则，并检查它是否生效。在 Nginx 上则改为给出相应配置。"
 
-#: includes/admin/class-help.php:1081 includes/admin/trait-docs.php:617
+#: includes/admin/class-help.php:1081 includes/admin/trait-docs.php:621
 #: includes/admin/trait-media-audit.php:321 includes/admin/trait-media.php:1475
 msgid "Library audit"
 msgstr "媒体库审计"
@@ -2816,7 +2817,7 @@ msgstr "没有存储任何值的记录。属于已启用扩展或 WordPress 的�
 msgid "they belong to active extensions or WordPress. Nothing is deleted here: fix a wrong owner, protect a record or deactivate plugins and themes."
 msgstr "它们属于已启用的扩展或 WordPress。这里不会删除任何内容：可以纠正错误的归属、保护某条记录，或停用插件和主题。"
 
-#: includes/admin/class-help.php:1127 includes/admin/trait-docs.php:698
+#: includes/admin/class-help.php:1127 includes/admin/trait-docs.php:702
 msgid "Confidence levels"
 msgstr "置信度级别"
 
@@ -2887,7 +2888,7 @@ msgstr "未确定"
 msgid "no owner found."
 msgstr "未找到归属者。"
 
-#: includes/admin/class-help.php:1141 includes/admin/trait-docs.php:705
+#: includes/admin/class-help.php:1141 includes/admin/trait-docs.php:709
 msgid "Deleting and uninstalling"
 msgstr "删除与卸载"
 
@@ -2911,7 +2912,7 @@ msgstr "未激活许可证"
 msgid "without an active license every list is analyzed and the first 25 records are shown; deleting and uninstalling need the license."
 msgstr "没有有效许可证时，每个列表都会被分析，并显示前 25 条记录；删除和卸载需要许可证。"
 
-#: includes/admin/class-help.php:1154 includes/admin/trait-docs.php:646
+#: includes/admin/class-help.php:1154 includes/admin/trait-docs.php:650
 msgid "Manual attribution"
 msgstr "手动归属"
 
@@ -2924,7 +2925,7 @@ msgid "tells WPOptimizing who owns an item when the automatic attribution is wro
 msgstr "在自动归属错误或缺失时，告诉 WPOptimizing 某一项的归属者：“包含”用于一类项目，“精确值”用于单个项目。你的规则优先，该项会立即移至“使用中”“未启用”或“孤立项”，无需重新分析。归属者已启用的项目将无法再删除。"
 
 #: includes/admin/class-help.php:1158 includes/admin/trait-attr-suggest.php:224
-#: includes/admin/trait-docs.php:658
+#: includes/admin/trait-docs.php:662
 msgid "Attribution assistant"
 msgstr "归属助手"
 
@@ -2958,7 +2959,7 @@ msgstr "插件的每个页面都会用一行显示正在运行的数量，并附
 
 #: includes/admin/class-help.php:1195
 #: includes/admin/class-network-dashboard.php:1716
-#: includes/admin/trait-performance.php:2045 includes/background-tasks.php:635
+#: includes/admin/trait-performance.php:2045 includes/background-tasks.php:636
 msgid "Open"
 msgstr "打开"
 
@@ -3015,8 +3016,8 @@ msgstr "在此站点安装 MainWP Child 插件、并在你的 MainWP Dashboard �
 #: includes/admin/class-network-dashboard.php:1642
 #: includes/admin/class-network-dashboard.php:1718
 #: includes/admin/screen.php:1804 includes/admin/screen.php:1965
-#: includes/admin/trait-docs.php:761 includes/admin/trait-settings.php:369
-#: includes/admin/trait-settings.php:1465 wpoptimizing.php:1293
+#: includes/admin/trait-docs.php:765 includes/admin/trait-settings.php:369
+#: includes/admin/trait-settings.php:1465 wpoptimizing.php:1295
 msgid "License"
 msgstr "许可证"
 
@@ -3073,7 +3074,7 @@ msgstr "无效、已过期或已在其他网站使用"
 msgid "these are answers of the store about your license, not connection problems, and waiting does not fix them: renew an expired license, and check the key in your account for the others."
 msgstr "这些是商店对您许可证的答复，而不是连接问题，等待无法解决：请续订已过期的许可证，其他情况请在您的账户中检查密钥。"
 
-#: includes/admin/class-help.php:1274 includes/admin/trait-docs.php:751
+#: includes/admin/class-help.php:1274 includes/admin/trait-docs.php:755
 msgid "Backups and notifications"
 msgstr "备份与通知"
 
@@ -3135,7 +3136,7 @@ msgstr "卸载时"
 msgid "on by default: deleting the plugin deletes its settings, backups and analysis data. The drop-ins, the must-use plugins and the lines added to wp-config.php are removed in any case. Optimized images are kept."
 msgstr "默认开启：删除插件时会删除其设置、备份和分析数据。drop-in、必用插件以及添加到 wp-config.php 的行无论如何都会被移除。优化过的图片会保留。"
 
-#: includes/admin/class-help.php:1287 includes/admin/trait-docs.php:770
+#: includes/admin/class-help.php:1287 includes/admin/trait-docs.php:774
 #: includes/admin/trait-settings.php:488 includes/admin/trait-settings.php:1422
 msgid "Quick profile"
 msgstr "快速配置方案"
@@ -3220,7 +3221,7 @@ msgstr "数据库增长时自动清理"
 msgid "runs the general cleanup when the database grows more than this many MB since the last one. 0 disables it."
 msgstr "当数据库自上次清理以来增长超过此 MB 数时运行常规清理。0 表示禁用。"
 
-#: includes/admin/class-help.php:1310 includes/admin/trait-docs.php:493
+#: includes/admin/class-help.php:1310 includes/admin/trait-docs.php:497
 #: includes/admin/trait-settings.php:848 includes/admin/trait-settings.php:1434
 msgid "Core tweaks"
 msgstr "核心优化"
@@ -3238,7 +3239,7 @@ msgstr "前端性能"
 msgid "these settings are now in Speed › Page & browser."
 msgstr "这些设置现在位于“速度 › 页面与浏览器”。"
 
-#: includes/admin/class-help.php:1318 includes/admin/trait-docs.php:818
+#: includes/admin/class-help.php:1318 includes/admin/trait-docs.php:822
 #: includes/admin/trait-settings.php:920 includes/admin/trait-settings.php:944
 #: includes/admin/trait-settings.php:1477
 msgid "Webhooks"
@@ -3269,7 +3270,7 @@ msgstr "事件"
 msgid "which events are sent; with none selected, all of them."
 msgstr "要发送哪些事件；未选择任何事件时发送全部。"
 
-#: includes/admin/class-help.php:1332 includes/admin/trait-docs.php:828
+#: includes/admin/class-help.php:1332 includes/admin/trait-docs.php:832
 #: includes/admin/trait-settings.php:989 includes/admin/trait-settings.php:1456
 msgid "MainWP"
 msgstr "MainWP"
@@ -3299,7 +3300,7 @@ msgstr "仍然使用 WPOptimizing 处理此项"
 msgid "runs ours as well for that feature."
 msgstr "对该功能也同时运行我们的版本。"
 
-#: includes/admin/class-help.php:1350 includes/admin/trait-docs.php:843
+#: includes/admin/class-help.php:1350 includes/admin/trait-docs.php:847
 #: includes/admin/trait-settings.php:1442
 msgid "Shared dataset"
 msgstr "共享数据集"
@@ -3348,7 +3349,7 @@ msgstr "重新查看欢迎向导"
 msgid "shows the welcome wizard again on the main screen."
 msgstr "在主界面上再次显示欢迎向导。"
 
-#: includes/admin/class-help.php:1377 includes/admin/trait-docs.php:809
+#: includes/admin/class-help.php:1377 includes/admin/trait-docs.php:813
 msgid "Network"
 msgstr "网络"
 
@@ -4728,16 +4729,16 @@ msgid "Max size"
 msgstr "最大尺寸"
 
 #: includes/admin/screen.php:2287
-msgid "0 on an axis disables resizing."
-msgstr "某一轴为 0 表示不缩放。"
+msgid "0 means no limit on that side."
+msgstr "0 表示该边不限制。"
 
 #: includes/admin/screen.php:2289
 msgid "Quality and max size"
 msgstr "质量和最大尺寸"
 
 #: includes/admin/screen.php:2290
-msgid "Quality 40–100 (82 is a good balance). 0 on an axis disables resizing."
-msgstr "质量 40–100（82 是不错的平衡）。某一轴为 0 表示不缩放。"
+msgid "Quality 40–100 (82 is a good balance). 0 means no limit on that side."
+msgstr "质量 40–100（82 是不错的平衡）。0 表示该边不限制。"
 
 #: includes/admin/screen.php:2294
 msgid "Conversion quality"
@@ -4791,7 +4792,7 @@ msgstr "上一步"
 msgid "Next"
 msgstr "下一步"
 
-#: includes/admin/trait-activity.php:22 includes/admin/trait-docs.php:725
+#: includes/admin/trait-activity.php:22 includes/admin/trait-docs.php:729
 #: includes/cleanup/plugin-logs.php:100 includes/cleanup/plugin-logs.php:108
 msgid "Activity log"
 msgstr "活动日志"
@@ -5424,7 +5425,7 @@ msgstr "wp-content/%1$s 属于 %2$s，该插件已不再启用：这是残留文
 msgid "wp-content/%1$s belongs to %2$s."
 msgstr "wp-content/%1$s 属于 %2$s。"
 
-#: includes/admin/trait-cache.php:185 includes/admin/trait-docs.php:801
+#: includes/admin/trait-cache.php:185 includes/admin/trait-docs.php:805
 #: includes/admin/trait-settings.php:1740
 msgid "Import from another plugin"
 msgstr "从其他插件导入"
@@ -5868,7 +5869,7 @@ msgstr "Cloudflare 拒绝创建规则：%s。令牌需要 区域 › Cache Rules
 #: includes/admin/trait-cache.php:1210 includes/admin/trait-cache.php:1260
 #: includes/admin/trait-cache.php:1274 includes/admin/trait-cache.php:1389
 #: includes/admin/trait-cache.php:1422 includes/admin/trait-cache.php:1463
-#: includes/admin/trait-cache.php:2065 includes/page-cache.php:3641
+#: includes/admin/trait-cache.php:2065 includes/page-cache.php:3644
 msgid "You do not have permission to manage the page cache."
 msgstr "您无权管理页面缓存。"
 
@@ -7333,7 +7334,7 @@ msgid "Run a quick database maintenance pass: revisions, drafts/trash, comment c
 msgstr "执行快速数据库维护：修订版本、草稿/回收站、评论清理、瞬态，以及可选的表优化。"
 
 #: includes/admin/trait-cleanup-tab.php:1102
-#: includes/admin/trait-cleanup-tab.php:1119 includes/admin/trait-docs.php:566
+#: includes/admin/trait-cleanup-tab.php:1119 includes/admin/trait-docs.php:570
 msgid "Run cleanup"
 msgstr "运行清理"
 
@@ -7680,7 +7681,7 @@ msgstr "下载日志"
 msgid "Report (PDF)"
 msgstr "报告（PDF）"
 
-#: includes/admin/trait-cleanup-tab.php:1563 includes/admin/trait-docs.php:581
+#: includes/admin/trait-cleanup-tab.php:1563 includes/admin/trait-docs.php:585
 msgid "Content by type"
 msgstr "按类型查看内容"
 
@@ -8064,8 +8065,8 @@ msgid "Optional speed features for the public site, configured in Speed › Page
 msgstr "面向公开站点的可选速度功能，在「速度 › 页面与浏览器」中配置：推测性加载（预取/预渲染下一页）、内容图片加载优化、资源提示以及用于诊断的 Server-Timing 响应头。全部为可选且可逆；均不缓存完整的 HTML 页面。"
 
 #: includes/admin/trait-docs.php:162
-msgid "Settings: Max dimensions set separate width and height limits (0 on an axis disables it). Scale down oversized uploads applies them to new uploads in the same file, without WordPress' «-scaled» copy, and keeps a copy of the original."
-msgstr "设置：最大尺寸分别设置宽度和高度上限（某一轴为 0 表示禁用）。“缩小过大的上传”会在原文件中把它们应用到新上传，不生成 WordPress 的“-scaled”副本，并保留一份原图副本。"
+msgid "Settings: Max dimensions set separate width and height limits (0 means no limit on that side). Scale down oversized uploads applies them to new uploads in the same file, without WordPress' «-scaled» copy, and keeps a copy of the original."
+msgstr "设置：最大尺寸分别设置宽度和高度上限（0 表示该边不限制）。“缩小过大的上传”会在原文件中把它们应用到新上传，不生成 WordPress 的“-scaled”副本，并保留一份原图副本。"
 
 #: includes/admin/trait-docs.php:163
 msgid "Removes database clutter: post revisions, auto-drafts, trashed posts, spam comments, and expired transients. Runs from a single button. A detailed log is saved after every run."
@@ -8168,8 +8169,8 @@ msgid "Optional speed features for the public site, configured in Speed › Page
 msgstr "面向公开站点的可选速度功能，在「速度 › 页面与浏览器」中配置：推测性加载（预取/预渲染下一页）、内容图片加载优化、资源提示、自托管 Google Fonts、CDN URL 重写以及用于诊断的 Server-Timing 响应头。全部为可选且可逆；均不缓存完整的 HTML 页面。"
 
 #: includes/admin/trait-docs.php:193
-msgid "Settings: Conversion quality (40–100) is the lossy knob for WebP, AVIF and JPEG; PNG recompression is lossless unless Lossy PNG is on. Max dimensions set separate width and height limits (0 on an axis disables it). Lossless mode keeps PNG lossless and leaves JPEGs untouched unless they must be resized, since there is no lossless JPEG recompression. Strip metadata removes EXIF/ICC/comments for smaller files (turn it off to keep camera data; note that the GD fallback always drops metadata). Optimize on upload applies the same settings to new uploads: it resizes those above the max size (in the same file, without WordPress' «-scaled» copy, keeping a copy of the original), recompresses them and strips their metadata."
-msgstr "设置：转换质量（40–100）是 WebP、AVIF 和 JPEG 的有损调节；除非开启有损 PNG，PNG 重新压缩均为无损。最大尺寸分别设置宽度和高度上限（某一轴为 0 表示禁用）。无损模式保持 PNG 无损，并且除非必须缩放，否则不改动 JPEG，因为不存在无损的 JPEG 重新压缩。去除元数据会删除 EXIF/ICC/注释以减小文件（关闭可保留相机数据；GD 回退总会删除元数据）。上传时优化会对新上传应用相同设置：缩小超过最大尺寸的上传（在原文件中处理，不生成 WordPress 的“-scaled”副本，并保留一份原图副本），重新压缩并去除其元数据。"
+msgid "Settings: Conversion quality (40–100) is the lossy knob for WebP, AVIF and JPEG; PNG recompression is lossless unless Lossy PNG is on. Max dimensions set separate width and height limits (0 means no limit on that side). Lossless mode keeps PNG lossless and leaves JPEGs untouched unless they must be resized, since there is no lossless JPEG recompression. Strip metadata removes EXIF/ICC/comments for smaller files (turn it off to keep camera data; note that the GD fallback always drops metadata). Optimize on upload applies the same settings to new uploads: it resizes those above the max size (in the same file, without WordPress' «-scaled» copy, keeping a copy of the original), recompresses them and strips their metadata."
+msgstr "设置：转换质量（40–100）是 WebP、AVIF 和 JPEG 的有损调节；除非开启有损 PNG，PNG 重新压缩均为无损。最大尺寸分别设置宽度和高度上限（0 表示该边不限制）。无损模式保持 PNG 无损，并且除非必须缩放，否则不改动 JPEG，因为不存在无损的 JPEG 重新压缩。去除元数据会删除 EXIF/ICC/注释以减小文件（关闭可保留相机数据；GD 回退总会删除元数据）。上传时优化会对新上传应用相同设置：缩小超过最大尺寸的上传（在原文件中处理，不生成 WordPress 的“-scaled”副本，并保留一份原图副本），重新压缩并去除其元数据。"
 
 #: includes/admin/trait-docs.php:194
 msgid "Removes database clutter: post revisions, auto-drafts, trashed posts, spam comments, and expired transients. Runs from a single button or automatically on a schedule. A detailed log is saved after every run."
@@ -8328,7 +8329,7 @@ msgid "Advanced CSS/JS delivery (Pro): on top of the free minification, Speed �
 msgstr "高级 CSS/JS 交付（Pro）：在免费压缩之外，「速度 › 页面与浏览器」还可以推迟本地 JavaScript（脚本在页面绘制后运行，而 jQuery 保持立即加载，使内联代码段继续正常工作）、异步加载 CSS（loadCSS 模式，使样式表不再阻塞首次绘制），并将您的首屏关键 CSS 内联到头部，以消除异步加载原本会造成的短暂闪烁。每项功能都有各自的排除列表，并且在其他优化工具处于活动状态时全部停用。"
 
 #: includes/admin/trait-docs.php:405 includes/admin/trait-performance.php:58
-#: includes/importers/source-speedycache.php:260
+#: includes/importers/source-speedycache.php:260 includes/wizard-setup.php:489
 msgid "Unused CSS"
 msgstr "未使用的 CSS"
 
@@ -8460,476 +8461,480 @@ msgstr "与缓存、SEO 和图片优化插件的兼容性：这些功能为共�
 msgid "You do not have to configure these by hand: each cleanup profile (applied from Settings or the welcome wizard) already enables sensible front-end defaults, so choosing a profile sets them up for you. You can override any of them anytime under Speed › Page & browser › Loading & delivery."
 msgstr "您无需手动配置：每个清理配置方案（从设置或欢迎向导应用）都已启用合理的前端默认值，因此选择一个方案就会为您设置好。您可以随时在“速度 › 页面与浏览器 › 加载与交付”中更改其中任意一项。"
 
-#: includes/admin/trait-docs.php:495
+#: includes/admin/trait-docs.php:491
+msgid "After the welcome wizard, what needs to read the pages of the site is done in the background when the first analysis ends: Google Fonts, Plugins by URL, the critical CSS and the unused CSS. A notice then says what is on and what could not be switched on."
+msgstr "欢迎向导结束后，需要读取网站页面的工作会在首次分析完成时于后台进行：Google Fonts、按 URL 加载插件、关键 CSS 和未使用的 CSS。随后会有通知说明哪些已启用、哪些无法启用。"
+
+#: includes/admin/trait-docs.php:499
 msgid "Optional toggles in Settings that disable WordPress features you may not use (emojis, the version meta, RSD/WLW links, jQuery Migrate, oEmbed extras, REST API head links and more), trimming front-end weight and head noise. All are off by default and reversible."
 msgstr "“设置”中的可选开关，用于停用你可能不使用的 WordPress 功能（表情符号、版本 meta、RSD/WLW 链接、jQuery Migrate、oEmbed 附加项、头部的 REST API 链接等），从而减轻前端负担和头部冗余。全部默认关闭且可逆。"
 
-#: includes/admin/trait-docs.php:496
+#: includes/admin/trait-docs.php:500
 msgid "WordPress loads a number of features on every page that many sites never use: the emoji script and its DNS prefetch, a generator meta tag with your version, RSD and Windows Live Writer links, a shortlink tag, the jQuery Migrate compatibility script, oEmbed discovery and the wp-embed script, REST API discovery links, and more. Each one is small, but together they add markup, requests and a little attack surface. The Core tweaks section lets you switch off the ones you do not need."
 msgstr "WordPress 在每个页面都会加载许多很多站点从不使用的功能：表情符号脚本及其 DNS 预取、包含你版本号的 generator 元标签、RSD 和 Windows Live Writer 链接、shortlink 标签、jQuery Migrate 兼容脚本、oEmbed 发现和 wp-embed 脚本、REST API 发现链接等等。每一项都很小，但加在一起会增加标记、请求和少量攻击面。“核心优化”部分让你关闭不需要的项。"
 
-#: includes/admin/trait-docs.php:497
+#: includes/admin/trait-docs.php:501
 msgid "Tweaks are grouped by risk so you can decide how far to go. Safe tweaks have no visible effect (they only remove head noise). Moderate tweaks may affect a few setups — for example removing jQuery Migrate can reveal an old theme or plugin that still relies on deprecated jQuery, and removing front-end Dashicons assumes your theme does not use that icon font for logged-out visitors."
 msgstr "这些调整按风险分组，方便你决定做到什么程度。安全项没有可见影响（仅移除头部冗余）。中等项可能影响少数配置——例如移除 jQuery Migrate 可能暴露仍依赖过时 jQuery 的旧主题或插件，而移除前端 Dashicons 则假设你的主题未对未登录访客使用该图标字体。"
 
-#: includes/admin/trait-docs.php:498
+#: includes/admin/trait-docs.php:502
 msgid "Everything here is fully reversible: a tweak only removes a core hook or adds a short-circuit filter while it is enabled, and unticking it restores the default behavior on the next page load. No content or settings are deleted. Features that WPOptimizing already manages elsewhere — Heartbeat, post revisions and autosave, the oEmbed cache, the object cache, query deduplication and front-end asset unloading — are intentionally not duplicated here; configure those on their own screens. Security-oriented switches such as XML-RPC are also out of scope and belong to dedicated hardening tools."
 msgstr "这里的一切都完全可逆：优化项在启用期间只会移除一个核心钩子或添加一个短路过滤器，取消勾选会在下次页面加载时恢复默认行为。不会删除任何内容或设置。WPOptimizing 已在别处管理的功能——Heartbeat、文章修订与自动保存、oEmbed 缓存、对象缓存、查询去重以及前端资源卸载——在此特意不重复；请在它们各自的页面中配置。诸如 XML-RPC 之类面向安全的开关也不在范围内，应交由专门的加固工具处理。"
 
-#: includes/admin/trait-docs.php:499
+#: includes/admin/trait-docs.php:503
 msgid "You do not have to enable these one by one: each cleanup profile (applied from Settings or the welcome wizard) already turns on a sensible set. All of them enable the Safe tweaks, and all except Safe add some of the Moderate ones."
 msgstr "你无需逐一启用：每个清理配置（从“设置”或欢迎向导应用）都已启用一组合理的项。所有配置都会启用安全项，除“安全”配置外，其他配置还会添加部分中等项。"
 
-#: includes/admin/trait-docs.php:506
+#: includes/admin/trait-docs.php:510
 msgid "The analysis is free and read-only: it walks /uploads and reports the total image weight, a breakdown by format, how many images are large (≥ 300 KB), how many exceed your max dimensions, and how many lack a WebP/AVIF copy, with an estimate of the space a conversion could save. It never changes a file."
 msgstr "分析是免费且只读的：它会遍历 /uploads 并报告图片总大小、按格式的细分、有多少较大（≥ 300 KB）、有多少超过你的最大尺寸，以及有多少缺少 WebP/AVIF 副本，并估算转换可节省的空间。它绝不会更改任何文件。"
 
-#: includes/admin/trait-docs.php:508
+#: includes/admin/trait-docs.php:512
 msgid "Optimize originals (Pro) shrinks JPEG/PNG files in place and resizes any that exceed your max width/height — without a visible loss of quality. It is strictly backup-first: each original is copied to a backup before being overwritten, the result is kept only if it is actually smaller, and each image is processed once. \"Restore originals\" copies the backups back, so the whole step is reversible. Run it before generating copies so the copies are made from the optimized originals."
 msgstr "「优化原图」（Pro）就地压缩 JPEG/PNG 文件，并缩放超出你所设最大宽高的图片——不会有可见的画质损失。它严格遵循先备份：每张原图在被覆盖前都会复制一份备份，只有结果确实更小才会保留，且每张图片只处理一次。「恢复原图」会把备份复制回来，因此整个步骤可逆。请在生成副本之前运行它，这样副本就以优化后的原图为基础。"
 
-#: includes/admin/trait-docs.php:509
+#: includes/admin/trait-docs.php:513
 msgid "Generate next-gen copies (Pro) creates a .webp and/or .avif copy next to each image (for example photo.jpg.webp). The originals are never modified or deleted, and every copy we create is logged so \"Remove copies\" deletes only our files, never another optimizer's. AVIF needs a newer server (PHP 8.1+ GD with AVIF, or Imagick with libheif); where it is unavailable, WebP is still offered. Because the copies are derivatives, they do not appear in the images-by-format table — they are listed in their own \"Generated copies\" table."
 msgstr "生成新一代副本（Pro）会在每张图片旁创建 .webp 和/或 .avif 副本（例如 photo.jpg.webp）。原图绝不会被修改或删除，我们创建的每个副本都会被记录，因此“移除副本”只会删除我们的文件，绝不会删除其他优化器的文件。AVIF 需要较新的服务器（PHP 8.1+ 的 GD 支持 AVIF，或带 libheif 的 Imagick）；在不可用之处仍会提供 WebP。由于副本是衍生文件，它们不会出现在“按格式的图片”表中——而是列在各自的“已生成副本”表中。"
 
-#: includes/admin/trait-docs.php:512
+#: includes/admin/trait-docs.php:516
 msgid "Front-end serving wraps each image in a <picture> element with the AVIF and WebP copies as sources and the original as the fallback. The browser picks the first format it supports; browsers that support neither receive the untouched JPEG/PNG. A source is only added when its copy actually exists on disk, so serving is always safe."
 msgstr "前端提供会把每张图片包裹在 <picture> 元素中，以 AVIF 和 WebP 副本作为源，原图作为回退。浏览器选择它支持的第一个格式；两者都不支持的浏览器会收到未改动的 JPEG/PNG。只有当某个源的副本确实存在于磁盘上时才会添加，因此提供始终是安全的。"
 
-#: includes/admin/trait-docs.php:517 includes/admin/trait-media.php:174
+#: includes/admin/trait-docs.php:521 includes/admin/trait-media.php:174
 #: includes/admin/trait-media.php:1502
 msgid "Heaviest images"
 msgstr "最重的图片"
 
-#: includes/admin/trait-docs.php:524 includes/admin/trait-media.php:393
+#: includes/admin/trait-docs.php:528 includes/admin/trait-media.php:393
 #: includes/pagespeed-monitor.php:1001
 msgid "Image settings"
 msgstr "图片设置"
 
-#: includes/admin/trait-docs.php:535
+#: includes/admin/trait-docs.php:539
 msgid "Every theme and plugin can enqueue its own CSS and JavaScript, and many load their files on pages that do not use them — a slider script on your contact page, a forms stylesheet site-wide. Smart Assets records which handles are actually enqueued on real front-end page loads (it samples public visits in the background; sharing must be enabled) and lists them so you can see what each page carries."
 msgstr "每个主题和插件都可以加入自己的 CSS 和 JavaScript，许多会在不使用它们的页面上加载文件——联系页上的轮播脚本、全站的表单样式表。Smart Assets 会记录在真实前端页面加载中实际入队的句柄（在后台采样公开访问；必须启用共享），并将它们列出，让你看到每个页面加载了什么。"
 
-#: includes/admin/trait-docs.php:536
+#: includes/admin/trait-docs.php:540
 msgid "Manual unloading (free): tick the assets you want to stop loading and save. The selected handles are dequeued on the front-end site-wide, which removes their HTTP requests and bytes. It is fully reversible — untick to restore. Start conservatively and test the public site after each change, because some scripts are dependencies of others."
 msgstr "手动卸载（免费）：勾选你想停止加载的资源并保存。所选句柄会在全站前端出队，从而消除其 HTTP 请求和字节。完全可逆：取消勾选即可恢复。请谨慎开始，并在每次更改后测试公开网站，因为某些脚本是其他脚本的依赖。"
 
-#: includes/admin/trait-docs.php:538
+#: includes/admin/trait-docs.php:542
 msgid "Automatic unloading (Pro): instead of choosing by hand, WPOptimizing uses the shared knowledge base to decide, per page type, which assets are safe to drop — context-aware and kept up to date as the dataset grows. It is opt-in and can be turned off at any time."
 msgstr "自动卸载（高级）：WPOptimizing 不需手动选择，而是使用共享知识库按页面类型决定哪些资源可以安全移除——按上下文判断，并随数据集增长保持更新。此功能为可选，可随时关闭。"
 
-#: includes/admin/trait-docs.php:541
+#: includes/admin/trait-docs.php:545
 msgid "Per-rule targeting (free): by default an unloaded asset is dropped on the whole site. Under \"Per-rule targeting\" you can narrow any single rule to a content type (front page, posts & pages, or archives) and/or to specific URLs — the opposite of the exceptions: \"unload this ONLY on /shop and */product/*\". Enter one or more URL patterns (comma-separated, wildcard *) in \"Only on URLs\"; leave it empty to keep the rule site-wide. Scope and URL are combined, so you can say \"on single posts, but only under /guides\". Changes save as you edit."
 msgstr "按规则定向（免费）：默认情况下，被卸载的资源会在整个站点移除。在“按规则定向”中，你可以将任何单条规则限定到某种内容类型（首页、文章和页面，或归档）和/或特定 URL——这与例外相反：“仅在 /shop 和 */product/* 卸载它”。在“仅在这些 URL”中输入一个或多个 URL 模式（用逗号分隔，通配符 *）；留空则保持规则全站生效。范围与 URL 相结合，因此你可以说“仅在单篇文章、且仅在 /guides 下”。修改会在编辑时自动保存。"
 
-#: includes/admin/trait-docs.php:543
+#: includes/admin/trait-docs.php:547
 msgid "Who owns an asset (free): your site can only name the handles its own plugins print, so some rows show no owner at all — and an asset you cannot name is one you cannot safely act on. WPOptimizing asks the shared knowledge base: when the sites that contribute their registry agree on who owns a handle, its owner is shown with a \"shared data\" mark, so you know the name came from them and not from your own site. When they disagree — two different extensions claiming the same handle — the row is marked \"conflicting\" and no owner is shown. That is deliberate: we never pick the most popular answer, because unloading an asset attributed to the wrong extension breaks the page that needed it."
 msgstr "资源归属（免费）：你的站点只能识别自己的插件所输出的句柄，因此有些行完全不显示所有者——而无法识别归属的资源，也就无法安全处置。WPOptimizing 会向共享知识库求证：当共享清单的站点对某个句柄的归属意见一致时，所有者会带上「共享数据」标记显示，让你清楚这个名字来自它们而非你自己的站点。当它们意见不一致时——两个不同的扩展都声称拥有同一个句柄——该行会标记为「存在冲突」，并且不显示所有者。这是刻意为之：我们绝不采用最流行的答案，因为卸载一个被归错扩展的资源，会让原本需要它的页面出错。"
 
-#: includes/admin/trait-docs.php:544
+#: includes/admin/trait-docs.php:548
 msgid "Safety: unloading only stops an asset from being enqueued; it never deletes files. If a page looks wrong after unloading something, re-enable it and the asset loads again on the next request."
 msgstr "安全：卸载只是阻止资源入队，绝不删除文件。如果移除某项后页面显示异常，重新启用它，资源会在下次请求时再次加载。"
 
-#: includes/admin/trait-docs.php:554
+#: includes/admin/trait-docs.php:558
 msgid "Over time WordPress accumulates records that are no longer needed for the site to function: every draft save creates a revision, every failed publish leaves an auto-draft, deleted content sits in the trash, spam fills the comments table, and transients created by plugins often expire but are never purged. General Cleanup removes all of these in one pass."
 msgstr "随着时间推移，WordPress 积累了站点运行不再需要的记录：每次保存草稿创建一个修订版，每次发布失败留下一个自动草稿，删除的内容留在回收站中，垃圾邮件填满评论表，插件创建的临时数据经常过期但从未清除。通用清理一次性删除所有这些内容。"
 
-#: includes/admin/trait-docs.php:555
+#: includes/admin/trait-docs.php:559
 msgid "Quick Profiles apply a set of tasks in a single click. Every profile enables the basic tasks: auto-drafts, trash, spam, expired transients, the oEmbed cache and table optimization. Safe and Membership add nothing else, and Blog adds pingbacks and trackbacks. Recommended adds pingbacks and trackbacks, unused post tags, orphaned elements, duplicate metadata, Action Scheduler and old logs of other plugins. WooCommerce adds the same as Recommended, plus expired customer sessions and orphaned variations. Agency (maximum) adds the same as Recommended, plus unapproved comments, which empties the moderation queue. No profile deletes all transients."
 msgstr "快速配置方案只需一次点击即可应用一组任务。每个配置方案都会启用基本任务：自动草稿、回收站、垃圾评论、过期瞬态、oEmbed 缓存和数据表优化。安全和会员不再添加其他任务，博客会添加 Pingback 和 Trackback。推荐会添加 Pingback 和 Trackback、未使用的文章标签、孤立项、重复元数据、Action Scheduler 和其他插件的旧日志。WooCommerce 添加的任务与推荐相同，另加过期的客户会话和孤立的商品变体。代理机构（最大化）添加的任务与推荐相同，另加未审核评论，因此会清空审核队列。没有任何配置方案会删除所有瞬态。"
 
-#: includes/admin/trait-docs.php:558
+#: includes/admin/trait-docs.php:562
 msgid "Tip: schedule cleanup to run nightly or weekly from the Settings tab. Keeping the database lean reduces backup sizes and speeds up queries that scan post meta or comment tables."
 msgstr "提示：在设置标签页中安排清理每晚或每周运行。保持数据库精简可减少备份大小并加速扫描文章元数据或评论表的查询。"
 
-#: includes/admin/trait-docs.php:560
+#: includes/admin/trait-docs.php:564
 msgid "Per-post protection: open any post in the editor (block or classic) and tick \"Keep all revisions\" to exclude that single post from revision cleanup — useful for legal pages or contracts where the full edit history matters. WPOptimizing also honors the keep_revisions custom field used by \"Optimize Database after Deleting Revisions\", so you can migrate from that plugin without reconfiguring anything."
 msgstr "按文章保护：在编辑器（区块或经典）中打开任意文章并勾选“保留所有修订版本”，即可将该篇文章排除在修订版本清理之外——适用于需要完整编辑历史的法律页面或合同。WPOptimizing 还会识别“Optimize Database after Deleting Revisions”使用的 keep_revisions 自定义字段，因此你可以从该插件迁移而无需重新配置。"
 
-#: includes/admin/trait-docs.php:561
+#: includes/admin/trait-docs.php:565
 msgid "Toolbar shortcuts: the WPOptimizing menu in the top admin bar runs a general cleanup or a full analysis in one click from any screen, on desktop and mobile alike."
 msgstr "工具栏快捷方式：顶部管理栏中的 WPOptimizing 菜单可在任意页面一键运行常规清理或完整分析，桌面端和移动端皆可。"
 
-#: includes/admin/trait-docs.php:562
+#: includes/admin/trait-docs.php:566
 msgid "Very large databases: the analysis runs asynchronously in stages, so it never blocks the browser or times out a request. On installs with tens of millions of rows, WPOptimizing automatically switches the heaviest counts to fast approximate queries and caps the per-query time, so some figures (like per-type metadata totals) may be shown as approximate or omitted to protect the live site."
 msgstr "超大型数据库：分析以异步分阶段方式运行，因此绝不会阻塞浏览器或导致请求超时。在拥有数千万行的站点上，WPOptimizing 会自动将最繁重的统计切换为快速的近似查询并限制单次查询时间，因此某些数字（如按类型的元数据合计）可能显示为近似值或被省略，以保护线上站点。"
 
-#: includes/admin/trait-docs.php:570
+#: includes/admin/trait-docs.php:574
 msgid "The Dry Run option shows a count of what would be removed without deleting anything — useful for auditing before your first cleanup. After a real run, a detailed HTML log is saved and accessible from the history list so you can review exactly what was deleted."
 msgstr "试运行选项显示将要删除的内容数量而不实际删除任何内容——在首次清理前进行审计非常有用。实际运行后，详细的 HTML 日志会被保存，可从历史列表访问，以便查看确切删除了什么。"
 
-#: includes/admin/trait-docs.php:585
+#: includes/admin/trait-docs.php:589
 msgid "The \"By content type\" sub-tab is a read-only diagnostic that shows where your database weight concentrates, grouped by post type: live entries, revisions, auto-drafts and attached metadata rows. Revisions and auto-drafts are attributed to their real type (revisions through their parent post), so you can see at a glance which content types carry the most overhead before deciding what to clean."
 msgstr "“按内容类型”子选项卡是一个只读诊断，按内容类型分组显示数据库的体量集中在何处：活动条目、修订版本、自动草稿和关联的元数据行。修订版本和自动草稿会归入其真实类型（修订版本通过其父文章归类），因此你可以一眼看出哪些内容类型承担了最多的负担，再决定要清理什么。"
 
-#: includes/admin/trait-docs.php:592
+#: includes/admin/trait-docs.php:596
 msgid "The Media tab covers three separate problem types. Potentially-unused attachments are Media Library entries that are not referenced in any post content, post meta, widget, option or theme mod — they may have been uploaded and then forgotten. Review each one carefully: a file can be \"unused\" in the database but still referenced by hard-coded HTML in a template."
 msgstr "媒体标签页涵盖三种不同的问题类型。可能未使用的附件是媒体库条目，未在任何文章内容、文章元数据、小工具、选项或主题修改中被引用——它们可能已上传后被遗忘。仔细检查每一个：文件在数据库中可能是\"未使用\"的，但仍可能被模板中的硬编码 HTML 引用。"
 
-#: includes/admin/trait-docs.php:594
+#: includes/admin/trait-docs.php:598
 msgid "Duplicate detection computes a hash of the actual file content (not the filename). When two or more files share the same hash, WPOptimizing keeps the attachment with the oldest ID (the original) and reassigns every post_content, post_meta and thumbnail reference that pointed to a duplicate before deleting the duplicate file and its attachment record."
 msgstr "重复检测计算实际文件内容（而非文件名）的哈希值。当两个或更多文件共享相同哈希值时，WPOptimizing 保留具有最旧 ID 的附件（原始文件），并在删除重复文件及其附件记录之前，重新分配所有指向重复项的 post_content、post_meta 和缩略图引用。"
 
-#: includes/admin/trait-docs.php:596
+#: includes/admin/trait-docs.php:600
 msgid "Orphaned thumbnail files are physical image files in wp-content/uploads that correspond to intermediate sizes no longer registered by any active theme or plugin. They consume disk space but are never served. They are safe to remove once you have confirmed the size is no longer needed."
 msgstr "孤立缩略图文件是 wp-content/uploads 中对应于不再被任何活跃主题或插件注册的中间尺寸的实体图像文件。它们占用磁盘空间但从不被使用。一旦确认不再需要该尺寸，即可安全删除。"
 
-#: includes/admin/trait-docs.php:598
+#: includes/admin/trait-docs.php:602
 msgid "File deletion needs an active license; without one you can review all findings without risk. Always run a full site backup before bulk-deleting media files."
 msgstr "删除文件需要有效的许可证；没有许可证时，您可以无风险地查看所有发现。在批量删除媒体文件之前，请务必先执行完整的网站备份。"
 
-#: includes/admin/trait-docs.php:603
+#: includes/admin/trait-docs.php:607
 msgid "In the Library audit, the Renamed-original backups group lists a specific kind of leftover: the *-mfrh-original* copies that rename plugins such as Media File Renamer keep as a backup of the pre-rename original and register as the attachment original_image. The renamed file is what the site serves, so these copies are redundant and do not appear under Orphan files (they are still referenced). Deleting one is backup-first and also clears the leftover original_image reference so nothing is left dangling."
 msgstr "在“媒体库审计”中，「重命名原图备份」组列出一类特定的残留文件：Media File Renamer 等重命名插件保留的 *-mfrh-original* 副本，作为重命名前原图的备份，并注册为附件的 original_image。站点提供的是重命名后的文件，因此这些副本是冗余的，也不会出现在「孤立文件」中（它们仍被引用）。删除时会先备份，并额外清除残留的 original_image 引用，不留任何悬空。"
 
-#: includes/admin/trait-docs.php:627
+#: includes/admin/trait-docs.php:631
 msgid "Records and files that could not be attributed to any known plugin or theme. They may belong to a custom plugin not yet in the manifest, or to bespoke code. Review them manually before taking any action."
 msgstr "无法归属于任何已知插件或主题的记录和文件。它们可能属于尚未列入清单的自定义插件，或属于定制代码。在采取任何操作之前，请手动检查它们。"
 
-#: includes/admin/trait-docs.php:628
+#: includes/admin/trait-docs.php:632
 msgid "Attribution uses a shared community dataset built from scan results contributed by thousands of WordPress installations. When WPOptimizing finds a database record or file that does not match any entry in the dataset and cannot be inferred from the slug or prefix of an installed extension, it is listed under “To identify” instead of being classified as Orphan or Inactive."
 msgstr "归因使用由数千个 WordPress 安装贡献的扫描结果构建的共享社区数据集。当 WPOptimizing 发现一条数据库记录或文件不匹配数据集中的任何条目，且无法从已安装扩展的 slug 或前缀推断出来时，它会列在“待识别”下，而非被归类为孤立或非活跃。"
 
-#: includes/admin/trait-docs.php:629
+#: includes/admin/trait-docs.php:633
 msgid "Every attributed item carries a confidence level, from most to least reliable: Manual (you attributed it yourself), Sure, Likely, Possible, Doubtful and Estimated; hover over a badge to see what it means. Only Manual, Sure, Likely and Possible allow bulk deletion. Items to identify that have no owner at all show Undetermined."
 msgstr "每个已归因项目都带有可信度级别，从最可靠到最不可靠依次为：手动（由你亲自归因）、确定、很可能、可能、存疑和推测；将鼠标悬停在徽章上即可查看其含义。只有手动、确定、很可能和可能允许批量删除。完全找不到所有者的待识别项目显示为“未确定”。"
 
-#: includes/admin/trait-docs.php:630
+#: includes/admin/trait-docs.php:634
 msgid "What to do with items to identify: first, check whether the record or file belongs to a custom plugin or active feature of your site. If it does, no action is needed. If you are confident it is orphaned clutter from something you removed, you can delete it via the standard checkbox interface — a backup is created first as with all deletions."
 msgstr "如何处理待识别项目：首先检查记录或文件是否属于您站点的自定义插件或活跃功能。如果是，则无需采取任何行动。如果您确信它是已删除内容遗留的孤立垃圾，可以通过标准复选框界面删除它——与所有删除操作一样，会先创建备份。"
 
-#: includes/admin/trait-docs.php:631
+#: includes/admin/trait-docs.php:635
 msgid "Attribute manually: when you know who owns an item to identify, the \"Attribute manually\" panel above the list lets you teach WPOptimizing so the item leaves “To identify”. Open its own help — the ? next to the panel title — for the full guide."
 msgstr "手动归属：当你知道某个待识别项目归谁所有时，列表上方的“手动归属”面板可让你将其告知 WPOptimizing，使该项目离开“待识别”。打开它自己的帮助——面板标题旁的 ?——查看完整指南。"
 
-#: includes/admin/trait-docs.php:632
+#: includes/admin/trait-docs.php:636
 msgid "The dataset grows with each contribution. Items still to identify today may be automatically attributed after the next dataset update."
 msgstr "数据集随每次贡献而增长。今天仍待识别的项目可能在下次数据集更新后自动获得归因。"
 
-#: includes/admin/trait-docs.php:638
+#: includes/admin/trait-docs.php:642
 msgid "Every database record whose stored value is empty, with a Status column telling you whether each one is To identify, Orphan, Inactive or In use. A convenient way to clear leftover keys that hold nothing."
 msgstr "所有存储值为空的数据库记录，并通过状态列显示其为待识别、孤立、未启用还是使用中。这是清理不存储任何内容的残留键的便捷方式。"
 
-#: includes/admin/trait-docs.php:639
+#: includes/admin/trait-docs.php:643
 msgid "This section lists options and post/user/term meta whose value is empty: NULL, an empty string, or an empty serialized/JSON structure (a:0:{}, [], {}). It deliberately ignores values like 0 or false, which carry meaning. A meta key appears only when EVERY record under it is empty, never when only some are; the “Empty records” column then shows the total — all of them empty."
 msgstr "本区列出值为空的选项以及文章/用户/术语元数据：NULL、空字符串，或空的序列化/JSON 结构（a:0:{}、[]、{}）。它有意忽略 0 或 false 这类有意义的值。元数据键只有在其所有记录都为空时才会出现，绝不会在仅有部分为空时出现；此时“空记录”列显示总数——全部为空。"
 
-#: includes/admin/trait-docs.php:640
+#: includes/admin/trait-docs.php:644
 msgid "The Status column reuses the same attribution engine as the rest of the plugin, so each row is marked To identify (no known owner), Orphan (owner not installed), Inactive (owner installed but off) or In use (owner running now). This lets you clean with judgement instead of blindly."
 msgstr "状态列复用与插件其余部分相同的归属引擎，因此每行会被标记为待识别（无已知所有者）、孤立（所有者未安装）、未启用（所有者已安装但已关闭）或使用中（所有者正在运行）。这样你就能有依据地清理，而不是盲目操作。"
 
-#: includes/admin/trait-docs.php:641
+#: includes/admin/trait-docs.php:645
 msgid "Safety: records owned by an active extension or by WordPress core are shown read-only — they have no checkbox and cannot be deleted here, because a key may be empty on purpose and removing it could break the owner. Only empties marked To identify, Orphan or Inactive can be selected."
 msgstr "安全性：属于已启用扩展或 WordPress 核心的记录显示为只读——它们没有复选框，无法在此删除，因为某个键可能是有意为空，删除它可能会破坏所有者。只能选择标记为待识别、孤立或未启用的空记录。"
 
-#: includes/admin/trait-docs.php:642
+#: includes/admin/trait-docs.php:646
 msgid "Empty-row deletion is backup-first and removes only the empty rows for a key, never the non-empty ones that share the same name — so it is fully restorable from the Backups tab."
 msgstr "空行删除采用先备份的方式，且只移除某个键的空行，绝不会动同名的非空行——因此完全可以从「备份」标签页恢复。"
 
-#: includes/admin/trait-docs.php:648
+#: includes/admin/trait-docs.php:652
 msgid "Manually tell WPOptimizing who owns items it could not attribute. Matched items leave “To identify” and move to Orphan or Inactive depending on whether the owner is installed."
 msgstr "手动告诉 WPOptimizing 它无法归属的项目归谁所有。匹配的项目将离开“待识别”，并根据所有者是否已安装而转为“孤立”或“未启用”。"
 
-#: includes/admin/trait-docs.php:649
+#: includes/admin/trait-docs.php:653
 msgid "Use this panel when you know who owns an item to identify but the shared dataset does not. Add a rule that matches either by “contains” — a family of items that share a fragment, e.g. wysija → MailPoet — or by “exact”, a single specific value. Rules are applied at display time, so matched items leave “To identify” on the next load without re-scanning, and are re-classified as Orphan (owner not installed) or Inactive (owner installed but currently off)."
 msgstr "当你知道某个待识别项目的所有者、而共享数据集不知道时，使用此面板。添加一条按“包含”匹配的规则——共享某一片段的一类项目，例如 wysija → MailPoet——或按“精确”匹配单个具体值。规则在显示时应用，因此匹配的项目会在下次加载时离开“待识别”而无需重新扫描，并被重新分类为“孤立”（所有者未安装）或“未启用”（所有者已安装但当前关闭）。"
 
-#: includes/admin/trait-docs.php:650
+#: includes/admin/trait-docs.php:654
 msgid "Pick one or more owners per rule. The owner box searches as you type across three sources: your installed plugins and themes, the public wordpress.org repository, and the shared knowledge base — so you can pin the exact extension even if it is no longer installed, or type a slug for one that is not listed. Choosing several owners at once (e.g. MailPoet and MailPoet Premium) creates one rule per owner, which is useful when a value belongs to a plugin and its add-ons."
 msgstr "每条规则可选择一个或多个所有者。所有者框会在你输入时跨三个来源搜索：你已安装的插件和主题、公开的 wordpress.org 仓库以及共享知识库——这样即使某扩展已不再安装，你也能锁定确切的扩展，或为列表中没有的扩展输入 slug。一次选择多个所有者（例如 MailPoet 和 MailPoet Premium）会为每个所有者各创建一条规则，当某个值同时属于某插件及其附加组件时很有用。"
 
-#: includes/admin/trait-docs.php:651
+#: includes/admin/trait-docs.php:655
 msgid "Faster still: tick the rows you recognize in the “To identify” list, click “Attribute selected”, and choose the owner(s) once — WPOptimizing creates one exact rule per selected row and owner and opens this panel with them prefilled."
 msgstr "更快的方式：在“待识别”列表中勾选你认识的行，点击“归属所选”，然后一次性选择所有者——WPOptimizing 会为每个所选行和所有者各创建一条精确规则，并打开此面板且预填这些值。"
 
-#: includes/admin/trait-docs.php:652
+#: includes/admin/trait-docs.php:656
 msgid "If the owner you pick is currently active, WPOptimizing also refuses to delete the matched items — including items already ticked in a list that was loaded before you added the rule. An owner that is switched off or no longer installed does not protect anything: attributing an orphan is how you get to delete it knowingly."
 msgstr "如果你选择的归属方当前处于启用状态，WPOptimizing 还会拒绝删除匹配到的项目——包括在添加规则之前载入的列表中已被勾选的项目。已停用或已不再安装的归属方不提供任何保护：为孤立项目指定归属，正是为了让你在明确知情的前提下删除它。"
 
-#: includes/admin/trait-docs.php:653
+#: includes/admin/trait-docs.php:657
 msgid "The rules you have added are listed under the form with their own search, owner filter and pagination; click “Remove” to delete a rule. Removing a rule sends its matched items back to “To identify” on the next load."
 msgstr "你添加的规则会列在表单下方，并带有各自的搜索、所有者筛选和分页；点击“移除”可删除某条规则。移除一条规则会在下次加载时将其匹配的项目送回“待识别”。"
 
-#: includes/admin/trait-docs.php:654
+#: includes/admin/trait-docs.php:658
 msgid "With your consent (the shared-dataset setting), each rule is also sent — batched and off-request, never blocking the page — to the shared knowledge base, where it is verified before being promoted. Your manual hints improve automatic attribution for everyone over time."
 msgstr "在你同意的情况下（共享数据集设置），每条规则还会——批量并在请求之外发送，绝不阻塞页面——发送到共享知识库，在被采纳之前会先经过验证。随着时间推移，你的手动提示会改进所有人的自动归属。"
 
-#: includes/admin/trait-docs.php:660
+#: includes/admin/trait-docs.php:664
 msgid "Ask the shared knowledge base to suggest the owner of database records still to identify. After each analysis the sure ones are applied on their own; you confirm the rest, and nothing is ever deleted automatically."
 msgstr "让共享知识库为仍待识别的数据库记录建议所属对象。每次分析后，确定的建议会自动应用；其余的由你确认，且绝不会自动删除任何内容。"
 
-#: includes/admin/trait-docs.php:661
+#: includes/admin/trait-docs.php:665
 msgid "The assistant appears under Analysis results › To identify › Database and under Orphans › Database. It sends only the identifier NAMES of the records shown (option, meta, cron and table names — never their values or any content) to the shared knowledge base, which returns the most likely owning plugin or theme for each one. On Orphans it also compares the answer with the owner already on screen and flags the records where the two disagree, which is what you want to see before deleting anything."
 msgstr "助手出现在「分析结果 › 待识别 › 数据库」和「孤立 › 数据库」中。它只把所显示标识符的名称（选项名、元数据名、计划任务名和表名——绝不包含其值或任何内容）发送到共享数据集，并为每一项返回最可能的归属插件或主题。在「孤立」中，它还会把答案与屏幕上已显示的归属作比较，标出两者不一致的记录——这正是删除前要看的。"
 
-#: includes/admin/trait-docs.php:662
+#: includes/admin/trait-docs.php:666
 msgid "Each result carries a verdict: Sure or Likely (a confident, namespace-backed match), Possible (a single-owner hint to confirm), or Ambiguous / No data (shown for review only, with no owner). Confident results offer an Accept button that creates an exact manual attribution rule — exactly as if you had typed it yourself — so the record leaves “To identify” on the next load and your choice also feeds the knowledge base. The assistant is retrieval over the shared knowledge base, not a language model: it can only answer with owners that are already recorded there, and it abstains instead of guessing. When there are several Sure results, “Accept all sure suggestions” accepts them in one go."
 msgstr "每条结果都带有判定：确定或很可能（可靠且有命名空间支撑的匹配）、可能（单一归属的线索，待确认），或存疑／无数据（仅供查看，无归属）。可靠的结果会提供「接受」按钮，创建一条精确的手动归属规则——就如同你亲手输入的一样——因此该记录会在下次加载时离开「待识别」，你的选择也会回馈到知识库。助手是对共享数据集的检索，不是语言模型：它只能用其中已记录的归属来回答，不确定时会弃权而不是猜测。当有多个“确定”结果时，“接受所有确定的建议”会一次性全部接受。"
 
-#: includes/admin/trait-docs.php:663
+#: includes/admin/trait-docs.php:667
 msgid "Only the Sure verdicts are applied on their own: after each analysis, in the background, the records still to identify are asked about, and the Sure answers become Likely attributions — below anything this site saw itself, never manual rules, and they never delete anything. Everything else waits for you. A record attributed to a plugin that is not installed becomes an orphan like any other, deleted only when you choose to and with a backup first. The assistant is opt-in: it requires the shared-dataset setting to be on, since it relies on the same anonymous knowledge base you contribute to."
 msgstr "只有“确定”判定会自动应用：每次分析后，系统会在后台询问仍待识别的记录，“确定”的答复会成为“很可能”级别的归属——低于本站自身观察到的任何结果，绝不会成为手动规则，也绝不会删除任何内容。其余的都等你决定。归属到未安装插件的记录会像其他记录一样成为孤立项，只有在你决定时才会删除，并且会先备份。该助手需自愿开启：它要求启用共享数据集设置，因为它依赖于你所贡献的同一个匿名知识库。"
 
-#: includes/admin/trait-docs.php:669
+#: includes/admin/trait-docs.php:673
 msgid "Records and files confirmed as belonging to plugins or themes that are no longer installed. The manifest attributes them with high certainty, so nothing on the site uses them. Delete them unless you plan to reinstall that extension and want to keep its settings; orphan deletions are backed up automatically beforehand."
 msgstr "已确认属于不再安装的插件或主题的记录和文件。清单以高确定性对其归属，因此网站上没有任何内容使用它们。除非你打算重新安装该扩展并希望保留其设置，否则请删除它们；删除孤立项前会自动创建备份。"
 
-#: includes/admin/trait-docs.php:670
+#: includes/admin/trait-docs.php:674
 msgid "Items are listed as Orphans when the dataset can attribute them to a specific extension slug AND that slug is not present in the list of installed plugins or themes. Its confidence must be Possible or higher (Manual, Sure, Likely or Possible) for the item to be classified as an Orphan; with Doubtful or Estimated it stays in “To identify”."
 msgstr "当数据集能将项目归因于特定扩展 slug 且该 slug 不在已安装插件或主题列表中时，项目会列为孤立项。可信度须为“可能”或更高（手动、确定、很可能或可能），项目才会被分类为孤立；若为“存疑”或“推测”，则留在“待识别”中。"
 
-#: includes/admin/trait-docs.php:671
+#: includes/admin/trait-docs.php:675
 msgid "Database orphans include options (rows in wp_options), custom tables, user roles, post meta keys, taxonomies, and custom post type records left by plugins that were deleted without running their uninstall routines. File orphans are files and directories inside wp-content that belonged to a plugin or theme folder that is now gone."
 msgstr "数据库孤立项包括选项（wp_options 中的行）、自定义表、用户角色、文章元键、分类法以及未运行卸载程序而被删除的插件遗留的自定义文章类型记录。文件孤立项是 wp-content 内属于已消失的插件或主题文件夹的文件和目录。"
 
-#: includes/admin/trait-docs.php:672
+#: includes/admin/trait-docs.php:676
 msgid "Orphan deletion is backup-first: WPOptimizing exports the affected rows (for database items) or records the file paths (for filesystem items) into a restorable backup entry before removing anything. If you delete something by mistake, go to the Backups tab and restore the relevant operation."
 msgstr "孤立项删除采用先备份的方式：WPOptimizing 会在移除任何内容之前，把受影响的行（数据库项）导出、或把文件路径（文件系统项）记录到一条可恢复的备份条目中。如果你误删了什么，打开「备份」标签页恢复对应的操作即可。"
 
-#: includes/admin/trait-docs.php:674
+#: includes/admin/trait-docs.php:678
 msgid "Tip: use the extension filter above the table to delete all orphans from a single plugin at once, rather than selecting rows one by one."
 msgstr "提示：使用表格上方的扩展过滤器一次性删除单个插件的所有孤立项，而不是逐行选择。"
 
-#: includes/admin/trait-docs.php:676
+#: includes/admin/trait-docs.php:680
 msgid "Protected items: you can mark any database element as protected so it is never deleted, even by a \"delete all\" action, regardless of how the attribution heuristics classify it. Click the shield icon next to an item in the To identify, Orphans, Inactive or Empty lists to protect it (the shield turns green) or click it again to unprotect. The shield is not shown under In use: those records belong to currently-active extensions and are never a deletion target, so there is nothing to protect them from. To protect (or unprotect) many at once, tick the rows and use the single \"Protect selected\" button: it unprotects when every ticked row is already protected, and protects otherwise (leaving any already-protected rows untouched). This is a hard safety net for the rare case where an item is misattributed. Developers can protect items programmatically by returning false from the wpoptimizing_can_delete_item filter."
 msgstr "受保护项目：你可以将任何数据库元素标记为受保护，使其永不被删除，即使执行“全部删除”操作也不会，无论归属启发式如何对其分类。在“待识别”“孤立项”“未启用”或“空记录”列表中，点击某个项目旁边的盾牌图标即可保护它（盾牌变绿），再次点击可取消保护。“使用中”中不显示盾牌：这些记录属于当前已启用的扩展，永远不会成为删除目标，因此无需保护。若要一次保护（或取消保护）多个项目，勾选相应行并使用单个“保护所选”按钮：当所有勾选行都已受保护时它会取消保护，否则进行保护（不影响已受保护的行）。对于极少数元素归属错误的情况，这是一道硬性安全防线。开发者可以通过在 wpoptimizing_can_delete_item 过滤器中返回 false 以编程方式保护项目。"
 
-#: includes/admin/trait-docs.php:682
+#: includes/admin/trait-docs.php:686
 msgid "Database records and files belonging to plugins or themes that are installed but currently inactive. These items are not needed while the extension is off, but may be required again if it is reactivated. The Plugins & Themes sub-tab lets you uninstall inactive extensions directly."
 msgstr "属于已安装但当前未激活的插件或主题的数据库记录和文件。这些项目在扩展关闭期间不需要，但如果重新激活则可能再次用到。【插件与主题】子选项卡允许您直接卸载未激活的扩展。"
 
-#: includes/admin/trait-docs.php:683
+#: includes/admin/trait-docs.php:687
 msgid "Inactive items are a middle ground: the plugin is still installed (its files are present), but it is not active, so its database entries and any files it manages outside its own plugin folder are serving no purpose right now. Whether to delete them depends on your intent: if the plugin is being kept around for occasional use, leave its data alone; if you know you will never reactivate it, uninstall it properly."
 msgstr "非活跃项目是中间状态：插件仍已安装（其文件存在），但未激活，因此其数据库条目和它在自身插件文件夹外管理的任何文件目前没有任何用途。是否删除取决于您的意图：如果插件保留供偶尔使用，请保留其数据；如果您知道永远不会重新激活它，请正确卸载它。"
 
-#: includes/admin/trait-docs.php:684
+#: includes/admin/trait-docs.php:688
 msgid "The Plugins & Themes sub-tab lists every inactive plugin and theme with a checkbox for selection. Clicking Delete runs the plugin's own uninstall hook (if it has one) and removes its files. The \"Also remove associated data\" checkbox cascade-deletes the database and filesystem items associated with those slugs from the Inactive lists at the same time."
 msgstr "插件和主题子标签页列出每个非活跃插件和主题，并带有选择复选框。点击删除会运行插件自身的卸载钩子（如果有的话）并删除其文件。\"同时删除关联数据\" 复选框会同时从非活跃列表中级联删除与这些 slug 关联的数据库和文件系统项目。"
 
-#: includes/admin/trait-docs.php:685
+#: includes/admin/trait-docs.php:689
 msgid "Caution: deactivating a plugin does not remove its data. Uninstalling it may, depending on whether the plugin's author implemented an uninstall routine. WPOptimizing's cascade-delete fills that gap for items it can attribute, but it cannot know about data a plugin stores in non-standard locations."
 msgstr "注意：停用插件不会删除其数据。卸载可能会，这取决于插件作者是否实现了卸载程序。WPOptimizing 的级联删除为其能够归因的项目填补了这一空白，但它无法知道插件在非标准位置存储的数据。"
 
-#: includes/admin/trait-docs.php:691
+#: includes/admin/trait-docs.php:695
 msgid "Read-only view of records and files attributed to currently active plugins or themes. No deletion is allowed here. It is an audit view so you can see what active extensions are storing and how much space they use."
 msgstr "当前活跃插件或主题所归属的记录和文件的只读视图。此处不允许任何删除操作。这是一个审计视图，供您查看活跃扩展存储了哪些内容以及占用了多少空间。"
 
-#: includes/admin/trait-docs.php:692
+#: includes/admin/trait-docs.php:696
 msgid "The In use list (Analysis results › In use) gives you a complete picture of what each running plugin or theme is storing in your database and filesystem. Because the extension is active, deleting these items would break functionality — the tab is intentionally read-only. Its purpose is transparency and accountability."
 msgstr "“使用中”列表（分析结果 › 使用中）提供每个运行中的插件或主题在您的数据库和文件系统中存储内容的完整概况。由于扩展处于活跃状态，删除这些项目会破坏功能——该标签页被有意设为只读。其目的是透明度和问责制。"
 
-#: includes/admin/trait-docs.php:693
+#: includes/admin/trait-docs.php:697
 msgid "Use the extension filter to drill down into a single plugin and see every option, post meta key, custom table or file it owns. This is useful when auditing a new plugin before committing to it, or when investigating unexpected database growth."
 msgstr "使用扩展过滤器深入研究单个插件，查看其拥有的每个选项、文章元键、自定义表或文件。在决定使用新插件之前进行审计，或在调查意外的数据库增长时，这非常有用。"
 
-#: includes/admin/trait-docs.php:694
+#: includes/admin/trait-docs.php:698
 msgid "Each item carries its confidence level (Manual, Sure, Likely, Possible, Doubtful, Estimated or Undetermined), which says how its owner was established: from your own rule, captured live, read from the code or the shared dataset, or guessed from a prefix. Here it matters only for correcting a wrong owner or protecting a record, since nothing in this list is deleted."
 msgstr "每个项目都带有其置信度（手动、确定、很可能、可能、存疑、推测或未确定），说明其拥有者是如何确定的：来自您自己的规则、实时捕获、从代码或共享数据集中读取，或根据前缀推测。在这里，它只用于更正错误的拥有者或保护某条记录，因为此列表中的任何内容都不会被删除。"
 
-#: includes/admin/trait-docs.php:716
+#: includes/admin/trait-docs.php:720
 msgid "Tracks your site's database size, autoload weight, table overhead and other metrics over time. A snapshot is recorded automatically after every scan and cleanup so you can measure the impact of each action."
 msgstr "随时间追踪您网站的数据库大小、自动加载权重、表额外开销和其他指标。每次扫描和清理后都会自动记录快照，以便您衡量每次操作的效果。"
 
-#: includes/admin/trait-docs.php:717
+#: includes/admin/trait-docs.php:721
 msgid "Every time a scan completes or a cleanup runs, WPOptimizing captures a snapshot of key metrics: total database size, autoloaded options weight, total table overhead, number of orphaned records, and more. These snapshots build a timeline you can browse to see whether your site is getting leaner over time."
 msgstr "每次扫描完成或清理运行时，WPOptimizing 都会捕获关键指标的快照：数据库总大小、自动加载选项权重、表总开销、孤立记录数量等。这些快照构建了一个时间轴，您可以浏览以查看站点是否随时间变得更精简。"
 
-#: includes/admin/trait-docs.php:718
+#: includes/admin/trait-docs.php:722
 msgid "The headline cards at the top summarize the metrics that matter most — including a Server TTFB card with a trend sparkline — each showing the current value, the change since the baseline, and a mini chart of its evolution. A card always shows the latest recorded value of its metric, even if the most recent snapshot happened to be a database-only scan that did not capture it, so the same set of cards appears consistently."
 msgstr "顶部的重点卡片汇总了最重要的指标——包括一张带趋势迷你图的服务器 TTFB 卡片——每张都显示当前值、相对基线的变化以及其演变的迷你图。卡片始终显示其指标最近一次记录的值，即使最近一次快照恰好是仅数据库的扫描而未捕获它，因此卡片集合会保持一致地显示。"
 
-#: includes/admin/trait-docs.php:719
+#: includes/admin/trait-docs.php:723
 msgid "The baseline is the very first snapshot recorded. All subsequent values are shown relative to it so you can see absolute improvements at a glance. You can reset the baseline at any time — for example, after a major cleanup — to start measuring from a new reference point."
 msgstr "基线是记录的第一个快照。所有后续值都相对于它显示，以便您一目了然地看到绝对改善。您可以随时重置基线——例如，在重大清理之后——从新的参考点开始测量。"
 
-#: includes/admin/trait-docs.php:720
+#: includes/admin/trait-docs.php:724
 msgid "The Export button streams the full timeline as a CSV file. Import it into a spreadsheet to build your own charts, share it with a client, or keep it as an audit record."
 msgstr "导出按钮将完整时间轴流式传输为 CSV 文件。将其导入电子表格以构建自己的图表、与客户共享或作为审计记录保存。"
 
-#: includes/admin/trait-docs.php:721
+#: includes/admin/trait-docs.php:725
 msgid "Browse the timeline with the event and date filters, per-page and search — the same controls as the other tables. You decide how long snapshots are kept with the \"Keep timeline data\" control below the timeline (Forever, 3 months by default, 6 months or 1 year); older ones are pruned automatically each day, while the pinned baseline is always kept."
 msgstr "用事件和日期筛选、每页数量和搜索浏览时间线——与其他表格相同的控件。你可通过时间线下方的“保留时间线数据”控件决定快照的保留时长（永久、默认 3 个月、6 个月或 1 年）；较旧的会每天自动清除，而固定的基准始终保留。"
 
-#: includes/admin/trait-docs.php:727
+#: includes/admin/trait-docs.php:731
 msgid "A change journal for the whole site: what other plugins and themes add or remove over time — tables, options, post/user meta keys, scheduled events and top-level files — each dated and attributed when possible."
 msgstr "整个站点的变更日志：其他插件和主题随时间添加或移除的内容 — 表、选项、文章/用户元键、计划事件和顶层文件 — 每一项都带有日期并尽可能标注归属。"
 
-#: includes/admin/trait-docs.php:728
+#: includes/admin/trait-docs.php:732
 msgid "When WPOptimizing is installed it captures a baseline signature of your site: the set of database tables, option names, post and user meta keys, scheduled cron hooks, and the top-level entries under plugins, themes, mu-plugins and uploads. From then on it compares the current state against that baseline at meaningful moments and records what changed."
 msgstr "安装时，WPOptimizing 会捕获你站点的基线签名：数据库表、选项名、文章和用户元键、计划的 cron 钩子，以及 plugins、themes、mu-plugins 和 uploads 下的顶层条目集合。此后，它会在关键时刻将当前状态与该基线进行比较，并记录发生的变化。"
 
-#: includes/admin/trait-docs.php:729
+#: includes/admin/trait-docs.php:733
 msgid "A change is captured whenever a plugin or theme is installed, activated, deactivated, deleted or updated, and after each analysis. This has no per-page-load cost — nothing is measured on normal requests. When the change rides a plugin or theme action, that extension is recorded as responsible, so you can see exactly what a newly installed plugin added to your database and filesystem."
 msgstr "每当插件或主题被安装、启用、停用、删除或更新时，以及每次分析之后，都会捕获一次变更。这不会带来任何每次页面加载的开销 — 普通请求不会进行任何测量。当变更来自插件或主题操作时，会将该扩展记录为负责方，因此你可以准确看到新安装的插件向你的数据库和文件系统添加了什么。"
 
-#: includes/admin/trait-docs.php:730
+#: includes/admin/trait-docs.php:734
 msgid "Each entry shows the date, whether the item was added or removed, its type, its name, and the responsible extension (or Unknown for background changes). Filter by type or change and search by name, with the same controls as the other tables. The journal is capped and kept out of autoload, so it never weighs on the site; you can clear it at any time and tracking continues from the current baseline."
 msgstr "每条记录会显示日期、该项是被添加还是移除、其类型、名称以及负责的扩展（后台变更则显示「未知」）。可按类型或变更筛选并按名称搜索，控件与其他表相同。日志有上限且不参与自动加载，因此绝不会拖累站点；你可以随时清除，跟踪会从当前基线继续。"
 
-#: includes/admin/trait-docs.php:737
+#: includes/admin/trait-docs.php:741
 msgid "Before WPOptimizing removes or changes database rows, it serializes them into a backup file under wp-content/wpoptimizing/backups/ (not in the database). For filesystem deletions it writes a manifest and copies each file alongside it; an edited file (.htaccess, wp-config.php) is copied whole. Each entry is tagged with the operation that created it (orphan deletion, database cleanup, autoload change, media deletion, etc.) and a timestamp, so you can quickly find the one you need. If the backup cannot be written — disk full, permissions, or the size limit set in Settings — the action does not run."
 msgstr "在 WPOptimizing 删除或修改数据库行之前，它会把这些行序列化为 wp-content/wpoptimizing/backups/ 下的备份文件（不在数据库里）。对于文件系统删除，它会写入一份清单，并把每个文件复制到清单旁边；被编辑的文件（.htaccess、wp-config.php）会整份复制。每条条目都标记了创建它的操作（孤立项删除、数据库清理、自动加载修改、媒体删除等）和时间戳，便于你快速找到所需的那条。如果无法写入备份——磁盘已满、权限不足或达到「设置」中设定的大小上限——该操作就不会执行。"
 
-#: includes/admin/trait-docs.php:738
+#: includes/admin/trait-docs.php:742
 msgid "To restore a backup, open the Backups tab, find the entry, and click Restore. For database backups this re-inserts the rows keeping their original IDs; for file backups it copies the files back to their original paths and reports any it could not restore."
 msgstr "要恢复备份，打开「备份」标签页，找到条目并点击「恢复」。数据库备份会保留原始 ID 重新插入这些行；文件备份则会把文件复制回原始路径，并报告未能恢复的文件。"
 
-#: includes/admin/trait-docs.php:739
+#: includes/admin/trait-docs.php:743
 msgid "Old backups are pruned automatically according to the maximum count and maximum age limits set in Settings. You can also delete individual backups manually once you are confident the cleanup was correct. Creating a manual backup from the Backups tab captures the current state of a table or option set you specify."
 msgstr "旧备份根据设置中设置的最大数量和最大期限限制自动清除。一旦确认清理正确，您也可以手动删除单个备份。从备份标签页创建手动备份可捕获您指定的表或选项集的当前状态。"
 
-#: includes/admin/trait-docs.php:740
+#: includes/admin/trait-docs.php:744
 msgid "Clean uninstall: by default, deleting the plugin from the Plugins screen removes every trace it created — all settings and transients, scheduled tasks, the object-cache and database drop-ins, the runtime mu-plugin, every backup and scan file, and the WebP/AVIF copies it generated. Your already-optimized images are kept (only the extra next-gen copies and the backups are removed; originals are not restored). You can turn this off in Settings if you plan to reinstall and want to keep your configuration and backups. Note that deactivating the plugin never deletes anything — only deleting it does."
 msgstr "干净卸载：默认情况下，从“插件”页面删除本插件会清除它创建的所有痕迹——所有设置和瞬态数据、计划任务、对象缓存和数据库 drop-in、运行时 mu-plugin、每个备份和扫描文件，以及它生成的 WebP/AVIF 副本。已优化的图片会保留（仅删除额外的新一代副本和备份；不会还原原图）。如果你打算重新安装并希望保留配置和备份，可在“设置”中关闭此项。请注意：停用插件绝不会删除任何内容——只有删除插件才会。"
 
-#: includes/admin/trait-docs.php:755
+#: includes/admin/trait-docs.php:759
 msgid "Backup retention: set a maximum number of backup entries, a maximum age in days and a maximum total size. Entries beyond the count or age limit are pruned automatically; when a new backup would cross the size limit, the action stops instead of filling the disk. The minimum retention is 1 entry and 1 day — WPOptimizing always keeps at least the most recent backup."
 msgstr "备份保留：设置备份条目的最大数量、最大期限（天）和最大总大小。超过数量或期限限制的条目会自动清除；当新备份会超出大小上限时，操作会停止，而不是把磁盘写满。最低保留量为 1 个条目和 1 天——WPOptimizing 始终至少保留最新的备份。"
 
-#: includes/admin/trait-docs.php:765
+#: includes/admin/trait-docs.php:769
 msgid "License: enter your license key here to activate Pro features (deletion of attributed records, unlimited scan rows, media deduplication). The key is validated against the wpoptimizing.com API. Internet access is required for license checks; they are rate-limited to once per hour."
 msgstr "许可证：在此处输入许可证密钥以激活专业版功能（删除已归因记录、无限扫描行数、媒体去重）。密钥通过 wpoptimizing.com API 进行验证。许可证检查需要互联网访问；每小时限制一次。"
 
-#: includes/admin/trait-docs.php:774
+#: includes/admin/trait-docs.php:778
 msgid "Quick Profiles are the fastest way to configure WPOptimizing for your site type. Each profile bundles a set of cleanup tasks with the appropriate performance settings. Safe and Membership stick to the basic tasks, and Blog adds pingbacks and trackbacks. Recommended, the one suggested when the site is neither a store nor a membership site, also cleans unused post tags, orphaned elements, duplicate metadata, Action Scheduler and old logs of other plugins. WooCommerce adds the expired customer sessions and orphaned variations to those, and Agency (maximum) adds the unapproved comments. If you moderate comments by hand, turn that task off after applying Agency (maximum)."
 msgstr "快速配置方案是为您的站点类型配置 WPOptimizing 的最快方式。每个配置方案将一组清理任务与适当的性能设置结合在一起。安全和会员仅限于基本任务，博客会添加 Pingback 和 Trackback。推荐是站点既不是商店也不是会员网站时建议使用的方案，它还会清理未使用的文章标签、孤立项、重复元数据、Action Scheduler 和其他插件的旧日志。WooCommerce 在此基础上添加过期的客户会话和孤立的商品变体，代理机构（最大化）则添加未审核评论。如果您手动审核评论，请在应用代理机构（最大化）后关闭该任务。"
 
-#: includes/admin/trait-docs.php:775
+#: includes/admin/trait-docs.php:779
 msgid "Applying a profile also turns on the object cache and query deduplication, unless another plugin already provides them, and sets how often Heartbeat runs. You can change the first two afterwards in Speed › Cache, and Heartbeat in Performance › Server."
 msgstr "应用配置方案时还会开启对象缓存和查询去重（除非其他插件已经提供），并设置 Heartbeat 的运行频率。之后您可以在「速度 › 缓存」中更改前两项，在「性能 › 服务器」中更改 Heartbeat。"
 
-#: includes/admin/trait-docs.php:779 includes/admin/trait-settings.php:549
+#: includes/admin/trait-docs.php:783 includes/admin/trait-settings.php:549
 msgid "General cleanup options"
 msgstr "常规清理选项"
 
-#: includes/admin/trait-docs.php:786 includes/admin/trait-settings.php:1500
+#: includes/admin/trait-docs.php:790 includes/admin/trait-settings.php:1500
 msgid "Compatibility with other plugins"
 msgstr "与其他插件的兼容性"
 
-#: includes/admin/trait-docs.php:793 includes/admin/trait-settings.php:1659
+#: includes/admin/trait-docs.php:797 includes/admin/trait-settings.php:1659
 msgid "Import / export settings"
 msgstr "导入 / 导出设置"
 
-#: includes/admin/trait-docs.php:820
+#: includes/admin/trait-docs.php:824
 msgid "Send a JSON POST to an external URL whenever WPOptimizing finishes a scan, a cleanup, a deletion or a dataset upload. Compatible with Slack, Zapier, n8n and any custom HTTP endpoint, and signed with HMAC-SHA256 when you set a secret."
 msgstr "每当 WPOptimizing 完成扫描、清理、删除或数据集上传时，向外部 URL 发送 JSON POST 请求。兼容 Slack、Zapier、n8n 及任何自定义 HTTP 端点；设置密钥后会使用 HMAC-SHA256 签名。"
 
-#: includes/admin/trait-docs.php:821
+#: includes/admin/trait-docs.php:825
 msgid "Webhooks let you integrate WPOptimizing events into your existing automation workflows. There is one endpoint, set in Settings › Webhooks, and a POST request goes to it whenever one of the events you selected occurs (with none selected, all of them are sent). The payload is a JSON object with the event, the site URL, the plugin version, a timestamp and the event data."
 msgstr "Webhook 让您将 WPOptimizing 事件集成到现有的自动化工作流中。只有一个端点，在“设置 › Webhooks”中设置；每当您所选的某个事件发生时，就会向其发送 POST 请求（若未选择任何事件，则发送全部事件）。有效载荷是一个 JSON 对象，包含事件、站点 URL、插件版本、时间戳和事件数据。"
 
-#: includes/admin/trait-docs.php:822
+#: includes/admin/trait-docs.php:826
 msgid "Every request carries an X-WPOptimizing-Event header with the event name. If you set a signing secret (optional), it also carries X-WPOptimizing-Signature: sha256= followed by the HMAC-SHA256 of the raw JSON body keyed with that secret, so your endpoint can confirm the request is genuine and was not altered in transit."
 msgstr "每个请求都带有一个 X-WPOptimizing-Event 标头，其中包含事件名称。如果您设置了签名密钥（可选），请求还会带有 X-WPOptimizing-Signature: sha256=，后跟以该密钥计算的原始 JSON 正文的 HMAC-SHA256，以便您的端点确认请求是真实的且在传输过程中未被篡改。"
 
-#: includes/admin/trait-docs.php:823
+#: includes/admin/trait-docs.php:827
 msgid "Events: scan_completed, cleanup_completed, items_deleted and dataset_uploaded. items_deleted includes the names or paths of what was deleted (up to 100 per request), so send it only to a system you trust."
 msgstr "事件：scan_completed、cleanup_completed、items_deleted 和 dataset_uploaded。items_deleted 包含已删除内容的名称或路径（每个请求最多 100 个），因此请仅将其发送到您信任的系统。"
 
-#: includes/admin/trait-docs.php:832
+#: includes/admin/trait-docs.php:836
 msgid "What it needs: the MainWP Child plugin, active on this site and connected to your Dashboard, and the free WPOptimizing for MainWP extension on the MainWP Dashboard. WPOptimizing opens no route of its own: every request arrives through the signed connection of the MainWP Child, so only the Dashboard this site is connected to can send it."
 msgstr "所需条件：MainWP Child 插件在此站点上启用并已连接到你的 Dashboard，且 MainWP Dashboard 上安装了免费扩展 WPOptimizing for MainWP。WPOptimizing 不开放任何自己的路由：每个请求都通过 MainWP Child 的签名连接到达，因此只有此站点所连接的 Dashboard 才能发送。"
 
-#: includes/admin/trait-docs.php:833
+#: includes/admin/trait-docs.php:837
 msgid "On every sync the Dashboard receives the status of the site: the optimization health, what can be recovered, the orphans, the last analysis and cleanup, the next scheduled ones and the state of the page and object caches. Never the rows of the analysis, personal data or server paths."
 msgstr "每次同步时，Dashboard 都会收到站点的状态：优化健康度、可回收的空间、孤立项、最近一次分析和清理、下一次计划的任务，以及页面缓存和对象缓存的状态。绝不包括分析的行、个人数据或服务器路径。"
 
-#: includes/admin/trait-docs.php:836
+#: includes/admin/trait-docs.php:840
 msgid "Cleanup from MainWP (Pro, with an active license): it needs “Allow cleanup from MainWP”, in Settings › MainWP on this site, which is on from the moment your Dashboard has the extension until you change it. The Dashboard then runs the general cleanup here with one of the quick profiles, for that run only, so the settings of this site do not change. It is the same cleanup as the button in Cleanup: everything it deletes is backed up first and can be restored. A long cleanup carries on in the background with the same profile."
 msgstr "从 MainWP 清理（Pro，需有效许可证）：需要在此站点的 设置 › MainWP 中开启“允许从 MainWP 清理”，自你的 Dashboard 装有该扩展起即为开启，直到你更改为止。之后 Dashboard 会在这里使用某个快速配置方案运行常规清理，仅限该次运行，因此此站点的设置不会改变。这与清理中的按钮是同一种清理：删除的所有内容都会先备份并可恢复。耗时较长的清理会以同一配置方案在后台继续。"
 
-#: includes/admin/trait-docs.php:837
+#: includes/admin/trait-docs.php:841
 msgid "Schedules from MainWP (Pro, with an active license): the Dashboard can set the automatic cleanup and the automatic analysis of this site to off, daily, weekly or monthly. They are the same settings as in Settings, and the time of day of the site is kept. It can also read a summary of the last analysis, counted by type and status. Turning the automatic cleanup on from MainWP also needs “Allow cleanup from MainWP”; the analysis and turning a schedule off do not."
 msgstr "从 MainWP 设置计划（Pro，需有效许可证）：Dashboard 可以将此站点的自动清理和自动分析设为关闭、每天、每周或每月。它们与“设置”中的设置相同，并保留站点的执行时刻。它还可以读取最近一次分析的摘要，按类型和状态计数。 从 MainWP 开启自动清理同样需要“允许从 MainWP 清理”；分析和关闭计划则不需要。"
 
-#: includes/admin/trait-docs.php:845
+#: includes/admin/trait-docs.php:849
 msgid "WPOptimizing uses a community manifest that maps plugin and theme slugs to their known database tables, options and files. The more sites that contribute their scan results, the more accurate attribution becomes for everyone."
 msgstr "WPOptimizing 使用社区清单，将插件和主题标识符映射到其已知的数据库表、选项和文件。贡献扫描结果的网站越多，归属对所有人来说就越准确。"
 
-#: includes/admin/trait-docs.php:846
+#: includes/admin/trait-docs.php:850
 msgid "Attribution accuracy is the core quality metric of WPOptimizing: the more precisely the plugin can say \"this option belongs to plugin X\", the safer and more useful the cleanup is. The shared dataset is a crowd-sourced manifest that grows with every participating site. When your site uploads its scan results, the new data is merged into the dataset and made available to every participating site on the next update."
 msgstr "归因准确性是 WPOptimizing 的核心质量指标：插件越能精确地说「此选项属于插件 X」，清理就越安全有效。共享数据集是一个众包清单，随着每个参与站点的加入而增长。当您的站点上传扫描结果时，新数据会被合并到数据集中，并在下次更新时向所有参与的站点提供。"
 
-#: includes/admin/trait-docs.php:847
+#: includes/admin/trait-docs.php:851
 msgid "Dataset uploads never include page URLs, post content, user data, option values or personal information. The upload contains only structural metadata: table names, option key patterns, file path patterns, and the plugin slug they are associated with, plus your site’s domain, which authorizes the exchange."
 msgstr "数据集上传从不包含页面 URL、文章内容、用户数据、选项值或个人信息。上传只包含结构元数据：表名、选项键模式、文件路径模式以及与之关联的插件 slug，另外还有用于授权交换的你的站点域名。"
 
-#: includes/admin/trait-docs.php:852
+#: includes/admin/trait-docs.php:856
 msgid "Languages and custom translations"
 msgstr "语言与自定义翻译"
 
-#: includes/admin/trait-docs.php:854
+#: includes/admin/trait-docs.php:858
 msgid "English plus eight complete translations. If you want to change a string, put your catalogue in wp-content/languages/plugins/ — never inside the plugin folder, where an update would delete it and where it would not be read."
 msgstr "英文加八种完整翻译。要修改某条文本，请把你的语言文件放在 wp-content/languages/plugins/，绝不要放进插件文件夹——更新会把它删掉，而且它也不会被读取。"
 
-#: includes/admin/trait-docs.php:855
+#: includes/admin/trait-docs.php:859
 msgid "The plugin ships English as its source language and eight complete translations: Spanish (es_ES), German (de_DE), French (fr_FR), Italian (it_IT), Portuguese for Portugal (pt_PT), Russian (ru_RU), Arabic (ar) and Chinese Simplified (zh_CN). Portuguese is pt_PT and is not the same as Brazilian Portuguese (pt_BR); a pt_BR site falls back to English until someone contributes that locale."
 msgstr "插件以英文为源语言，并附带八种完整翻译：西班牙语（es_ES）、德语（de_DE）、法语（fr_FR）、意大利语（it_IT）、葡萄牙语-葡萄牙（pt_PT）、俄语（ru_RU）、阿拉伯语（ar）和简体中文（zh_CN）。葡萄牙语是 pt_PT，与巴西葡萄牙语（pt_BR）不同；pt_BR 站点会保持英文，直到有人贡献该语言。"
 
-#: includes/admin/trait-docs.php:856
+#: includes/admin/trait-docs.php:860
 msgid "Catalogues are shipped in the WordPress 6.5 performance format (.l10n.php), which loads faster than the classic .mo and is the format WordPress prefers. The .pot template ships too, which is what a translation tool needs to start a new locale or to send us a correction."
 msgstr "语言文件以 WordPress 6.5 的性能格式（.l10n.php）分发，它比传统的 .mo 加载更快，也是 WordPress 优先使用的格式。.pot 模板同样包含在内，那正是翻译工具新增语言或向我们提交修正时所需要的。"
 
-#: includes/admin/trait-docs.php:857
+#: includes/admin/trait-docs.php:861
 msgid "Where to put your own catalogue:"
 msgstr "你自己的语言文件该放在哪里："
 
-#: includes/admin/trait-docs.php:858
+#: includes/admin/trait-docs.php:862
 msgid "wp-content/languages/plugins/, named wpoptimizing-<locale>.mo (or .l10n.php). WordPress searches that folder BEFORE the plugin's own, so your file wins, and it survives plugin updates — anything inside the plugin folder is replaced on every update."
 msgstr "wp-content/languages/plugins/，命名为 wpoptimizing-<语言代码>.mo（或 .l10n.php）。WordPress 会先搜索该文件夹，之后才是插件自己的文件夹，所以你的文件会胜出，而且能在插件更新后保留下来：插件文件夹内的一切在每次更新时都会被替换。"
 
-#: includes/admin/trait-docs.php:859
+#: includes/admin/trait-docs.php:863
 msgid "The one trap worth knowing:"
 msgstr "唯一值得知道的陷阱："
 
-#: includes/admin/trait-docs.php:860
+#: includes/admin/trait-docs.php:864
 msgid "do not drop your .mo inside the plugin's own languages/ folder. Since WordPress 6.5 the .l10n.php in the SAME folder is preferred over a .mo, so your file would sit there being ignored with no error to tell you. In wp-content/languages/plugins/ there is no .l10n.php of ours to shadow it, which is exactly why that is the right place."
 msgstr "不要把你的 .mo 放进插件自身的 languages/ 文件夹。自 WordPress 6.5 起，同一文件夹中的 .l10n.php 会优先于 .mo，因此你的文件会被静静忽略，也不会有任何错误提示。在 wp-content/languages/plugins/ 里没有我们的 .l10n.php 去遮盖它，这正是该目录才是正确位置的原因。"
 
-#: includes/admin/trait-docs.php:861
+#: includes/admin/trait-docs.php:865
 msgid "Loco Translate and similar tools already save to that folder by default, so following their defaults is correct. If you improve a translation, send it back and it ships for everyone."
 msgstr "Loco Translate 等工具默认就保存到该文件夹，因此按它们的默认设置操作即可。如果你改进了某个翻译，请发回给我们，我们会分发给所有人。"
 
-#: includes/admin/trait-docs.php:886
+#: includes/admin/trait-docs.php:890
 msgid "How to get the key, step by step"
 msgstr "如何一步步获取密钥"
 
-#: includes/admin/trait-docs.php:888
+#: includes/admin/trait-docs.php:892
 msgid "Sign in to the Google Cloud console with any Google account and create a project, or pick one you already have. No card or payment details are needed."
 msgstr "用任意 Google 账号登录 Google Cloud 控制台，创建一个项目，或选择已有的项目。不需要银行卡或付款信息。"
 
 #. translators: %s: link to the PageSpeed Insights API page in the Google Cloud console.
-#: includes/admin/trait-docs.php:890
+#: includes/admin/trait-docs.php:894
 #, php-format
 msgid "Open the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">PageSpeed Insights API</a> page in the API library and press «Enable»."
 msgstr "在 API 库中打开 <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">PageSpeed Insights API</a> 页面并点击“启用”。"
 
 #. translators: %s: link to the Chrome UX Report API page in the Google Cloud console.
-#: includes/admin/trait-docs.php:894
+#: includes/admin/trait-docs.php:898
 #, php-format
 msgid "For the real-visitor history, open the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome UX Report API</a> page as well and press «Enable»."
 msgstr "如需真实访客历史，还请打开 <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Chrome UX Report API</a> 页面并点击“启用”。"
 
 #. translators: %s: link to the Google Cloud console credentials page.
-#: includes/admin/trait-docs.php:896
+#: includes/admin/trait-docs.php:900
 #, php-format
 msgid "Go to <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">Credentials</a> and choose «Create credentials» › «API key»."
 msgstr "前往 <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">凭据</a>，选择“创建凭据” › “API 密钥”。"
 
-#: includes/admin/trait-docs.php:897
+#: includes/admin/trait-docs.php:901
 msgid "Edit the new key: under «API restrictions» choose «Restrict key» and tick «PageSpeed Insights API» and, for the real-visitor history, «Chrome UX Report API». If you want, under «Application restrictions» choose «IP addresses» and add the IP of your server. Save."
 msgstr "编辑新密钥：在“API 限制”中选择“限制密钥”，勾选“PageSpeed Insights API”，如需真实访客历史再勾选“Chrome UX Report API”。如果愿意，可在“应用限制”中选择“IP 地址”并添加你的服务器 IP。保存。"
 
-#: includes/admin/trait-docs.php:898
+#: includes/admin/trait-docs.php:902
 msgid "Copy the key, paste it in the «PageSpeed API key» field of this screen, save it and press «Test the connection»."
 msgstr "复制密钥，粘贴到本页面的“PageSpeed API 密钥”字段，保存并点击“测试连接”。"
 
-#: includes/admin/trait-docs.php:900
+#: includes/admin/trait-docs.php:904
 msgid "The key is free. It gives this site its own daily quota, enough to measure every kind of page every day; without a key the measurements share an anonymous quota with every other site in the world, which often runs out, and only the home page is measured."
 msgstr "密钥是免费的。它为本站提供独立的每日配额，足以每天测量每种页面；没有密钥时，测量与全世界所有网站共享一个匿名配额，经常用完，而且只测量首页。"
 
 #. translators: 1: link to the quota page of the API in the Google Cloud console, 2: link to Google's official documentation.
-#: includes/admin/trait-docs.php:902
+#: includes/admin/trait-docs.php:906
 #, php-format
 msgid "Google shows the current limits of your key in <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">Quotas</a>. Official documentation: <a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">Get started with the PageSpeed Insights API</a>."
 msgstr "Google 在 <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">配额</a> 中显示你的密钥当前的限制。官方文档：<a href=\"%2$s\" target=\"_blank\" rel=\"noopener noreferrer\">PageSpeed Insights API 入门</a>。"
@@ -9523,12 +9528,12 @@ msgid "Max dimensions (px)"
 msgstr "最大尺寸（px）"
 
 #: includes/admin/trait-media.php:515
-msgid "Uploads larger than this (width × height) are scaled down in the same file when they are uploaded, and a copy of the original is kept. 0 on an axis disables it."
-msgstr "大于此尺寸（宽 × 高）的上传会在上传时于原文件中缩小，并保留一份原图副本。某一轴为 0 表示禁用。"
+msgid "Uploads larger than this (width × height) are scaled down in the same file when they are uploaded, and a copy of the original is kept. 0 means no limit on that side."
+msgstr "大于此尺寸（宽 × 高）的上传会在上传时于原文件中缩小，并保留一份原图副本。0 表示该边不限制。"
 
 #: includes/admin/trait-media.php:517
-msgid "Down-size images that exceed these (width × height), in the same file: on upload and when recompressing. 0 on an axis disables it."
-msgstr "在原文件中缩小超过这些尺寸（宽 × 高）的图片：上传时和重新压缩时。某一轴为 0 表示禁用。"
+msgid "Down-size images that exceed these (width × height), in the same file: on upload and when recompressing. 0 means no limit on that side."
+msgstr "在原文件中缩小超过这些尺寸（宽 × 高）的图片：上传时和重新压缩时。0 表示该边不限制。"
 
 #. translators: %d: pixels.
 #. translators: %d: size in pixels.
@@ -9650,7 +9655,7 @@ msgid "%s original restored."
 msgid_plural "%s originals restored."
 msgstr[0] "已恢复 %s 个原图。"
 
-#: includes/admin/trait-media.php:676 includes/background-tasks.php:222
+#: includes/admin/trait-media.php:676 includes/background-tasks.php:223
 msgid "Working in the background…"
 msgstr "正在后台处理…"
 
@@ -9849,7 +9854,7 @@ msgstr "AVIF 需要较新的服务器（PHP 8.1+ 的 GD 支持 AVIF，或带 lib
 
 #. translators: %s: number processed.
 #. translators: %s: number of images processed.
-#: includes/admin/trait-media.php:1103 includes/background-tasks.php:325
+#: includes/admin/trait-media.php:1103 includes/background-tasks.php:326
 #, php-format
 msgid "Processed %s…"
 msgstr "已处理 %s…"
@@ -13667,7 +13672,7 @@ msgstr[0] "检查全部 %d 个筛选出的数据表并修复损坏的数据表�
 msgid "What WPOptimizing is doing on its own right now: analyses, image optimization, cache preload, measurements, table rebuilds, cleanups and the rest of its long processes. They run in the background, so you can close the page; each one can be followed in its own screen and stopped from here."
 msgstr "WPOptimizing 当前正在自行执行的工作：分析、图片优化、缓存预加载、测量、表重建、清理以及其他长时间进程。它们在后台运行，因此您可以关闭页面；每个任务都可以在其页面中跟踪，并可在此处停止。"
 
-#: includes/admin/trait-tasks.php:33 includes/background-tasks.php:577
+#: includes/admin/trait-tasks.php:33 includes/background-tasks.php:578
 msgid "Nothing is running in the background right now."
 msgstr "目前后台没有任何任务在运行。"
 
@@ -13708,115 +13713,115 @@ msgid "The previous run of this action is still working. Wait for it to finish, 
 msgstr "此操作的上一次运行仍在进行。请等待其完成，或将其停止。"
 
 #. translators: 1: hour the low-traffic window opens, 2: hour it closes (site time, e.g. 2:00 and 6:00).
-#: includes/background-tasks.php:262
+#: includes/background-tasks.php:263
 #, php-format
 msgid "Waiting for the low-traffic window (%1$s to %2$s) to start."
 msgstr "正在等待低流量时段开始（%1$s 至 %2$s）。"
 
-#: includes/background-tasks.php:272
+#: includes/background-tasks.php:273
 msgid "Analyzing the site"
 msgstr "正在分析网站"
 
-#: includes/background-tasks.php:304
+#: includes/background-tasks.php:305
 msgid "Compressing the images"
 msgstr "正在压缩图片"
 
-#: includes/background-tasks.php:305
+#: includes/background-tasks.php:306
 msgid "Creating the WebP copies"
 msgstr "正在创建 WebP 副本"
 
-#: includes/background-tasks.php:306
+#: includes/background-tasks.php:307
 msgid "Creating the AVIF copies"
 msgstr "正在创建 AVIF 副本"
 
-#: includes/background-tasks.php:307
+#: includes/background-tasks.php:308
 msgid "Restoring the original images"
 msgstr "正在恢复原始图片"
 
-#: includes/background-tasks.php:308
+#: includes/background-tasks.php:309
 msgid "Removing the WebP copies"
 msgstr "正在删除 WebP 副本"
 
-#: includes/background-tasks.php:309
+#: includes/background-tasks.php:310
 msgid "Removing the AVIF copies"
 msgstr "正在删除 AVIF 副本"
 
-#: includes/background-tasks.php:331
+#: includes/background-tasks.php:332
 msgid "Optimizing the images"
 msgstr "正在优化图片"
 
-#: includes/background-tasks.php:373
+#: includes/background-tasks.php:374
 msgid "Preloading the page cache"
 msgstr "正在预加载页面缓存"
 
-#: includes/background-tasks.php:378
+#: includes/background-tasks.php:379
 msgid "Reading the sitemaps…"
 msgstr "正在读取站点地图…"
 
-#: includes/background-tasks.php:404
+#: includes/background-tasks.php:405
 msgid "Removing expired pages from the cache"
 msgstr "正在从缓存中删除过期页面"
 
-#: includes/background-tasks.php:428
+#: includes/background-tasks.php:429
 msgid "Critical CSS waiting to be regenerated"
 msgstr "关键 CSS 等待重新生成"
 
-#: includes/background-tasks.php:444
+#: includes/background-tasks.php:445
 msgid "Used CSS waiting to be regenerated"
 msgstr "已用 CSS 等待重新生成"
 
-#: includes/background-tasks.php:475
+#: includes/background-tasks.php:476
 msgid "PageSpeed measurements"
 msgstr "PageSpeed 测量"
 
 #. translators: %s: number of measurements waiting.
-#: includes/background-tasks.php:477
+#: includes/background-tasks.php:478
 #, php-format
 msgid "%s measurement waiting"
 msgid_plural "%s measurements waiting"
 msgstr[0] "%s 个测量等待中"
 
 #. translators: %s: table name.
-#: includes/background-tasks.php:508
+#: includes/background-tasks.php:509
 #, php-format
 msgid "Now: %s"
 msgstr "当前：%s"
 
 #. translators: %s: number of tables waiting.
-#: includes/background-tasks.php:512
+#: includes/background-tasks.php:513
 #, php-format
 msgid "%s table waiting"
 msgid_plural "%s tables waiting"
 msgstr[0] "%s 个表等待中"
 
-#: includes/background-tasks.php:517
+#: includes/background-tasks.php:518
 msgid "Rebuilding large tables"
 msgstr "正在重建大表"
 
 #. translators: %s: number of passes done.
-#: includes/background-tasks.php:548
+#: includes/background-tasks.php:549
 #, php-format
 msgid "%s pass done"
 msgid_plural "%s passes done"
 msgstr[0] "已完成 %s 轮"
 
-#: includes/background-tasks.php:572
+#: includes/background-tasks.php:573
 msgid "Waiting its turn"
 msgstr "等待轮到它"
 
 #. translators: 1: items done, 2: items in all.
-#: includes/background-tasks.php:574
+#: includes/background-tasks.php:575
 #, php-format
 msgid "%1$s of %2$s"
 msgstr "%1$s / %2$s"
 
 #. translators: %s: number of tasks under way.
-#: includes/background-tasks.php:576 includes/background-tasks.php:614
+#: includes/background-tasks.php:577 includes/background-tasks.php:615
 #, php-format
 msgid "Background tasks under way: %s."
 msgstr "正在运行的后台任务：%s。"
 
-#: includes/background-tasks.php:615
+#: includes/background-tasks.php:616
 msgid "See them"
 msgstr "查看"
 
@@ -14441,7 +14446,7 @@ msgstr "[%s] 数据库中损坏的数据表已修复"
 msgid "See the tables"
 msgstr "查看数据表"
 
-#: includes/db-health.php:726 wpoptimizing.php:1297
+#: includes/db-health.php:726 wpoptimizing.php:1299
 msgid "Sent by WPOptimizing."
 msgstr "由 WPOptimizing 发送。"
 
@@ -14592,16 +14597,16 @@ msgid "Could not write the local stylesheet."
 msgstr "无法写入本地样式表。"
 
 #. translators: 1: stylesheet count, 2: font file count.
-#: includes/google-fonts.php:680
+#: includes/google-fonts.php:691
 #, php-format
 msgid "Google Fonts stylesheets localized: %1$d (font files: %2$d). They are now served from your site."
 msgstr "已本地化的 Google Fonts 样式表：%1$d（字体文件：%2$d）。现在从您的站点提供。"
 
-#: includes/google-fonts.php:686
+#: includes/google-fonts.php:697
 msgid "Could not localize the detected Google Fonts. Check that the site can reach fonts.googleapis.com and that the uploads directory is writable."
 msgstr "无法本地化检测到的 Google Fonts。请检查站点能否访问 fonts.googleapis.com，以及上传目录是否可写。"
 
-#: includes/google-fonts.php:690
+#: includes/google-fonts.php:701
 msgid "No Google Fonts were detected yet. Open your site once with self-hosting enabled, then try again."
 msgstr "尚未检测到 Google Fonts。请在启用自托管的情况下打开你的站点一次，然后重试。"
 
@@ -18229,15 +18234,15 @@ msgstr "OPcache 重新编译的次数偏多"
 msgid "Nothing is obviously misconfigured — the cache is not full, has not restarted and has been running long enough to judge — so this is worth watching rather than acting on immediately. If it stays low, the usual cause is files changing on disk during normal traffic."
 msgstr "没有明显的配置错误——缓存没满、没有重启过，运行时间也足够长可以判断——所以这件事值得观察，而不是立刻动手。如果持续偏低，通常的原因是正常流量期间磁盘上的文件在发生变化。"
 
-#: includes/page-cache-static.php:1103
+#: includes/page-cache-static.php:1133
 msgid "WPOptimizing: the page cache settings file can be downloaded."
 msgstr "WPOptimizing：页面缓存的设置文件可以被下载。"
 
-#: includes/page-cache-static.php:1104
+#: includes/page-cache-static.php:1134
 msgid "The web server hands out the cache folder's config.php as a file. If the site runs on Nginx, copy the page cache rules again into its configuration and reload Nginx; this notice goes away after the next daily check."
 msgstr "Web 服务器把缓存文件夹中的 config.php 作为文件发送出去。如果站点运行在 Nginx 上，请把页面缓存规则重新复制到它的配置中并重新加载 Nginx；下一次每日检查后此提示会消失。"
 
-#: includes/page-cache-static.php:1106
+#: includes/page-cache-static.php:1136
 msgid "Go to the Nginx rules"
 msgstr "前往 Nginx 规则"
 
@@ -18735,7 +18740,7 @@ msgstr "分析完成。"
 msgid "There is no space left to save the results: the disk is full or the hosting account has used up its quota. The previous results have been kept."
 msgstr "没有空间保存结果：磁盘已满，或主机账户的配额已用完。已保留之前的结果。"
 
-#: includes/scan-engine.php:853
+#: includes/scan-engine.php:851
 msgid "The server is busy: the analysis goes on when it calms down…"
 msgstr "服务器繁忙：负载降低后分析将继续…"
 
@@ -18824,7 +18829,7 @@ msgstr "关键 CSS 几乎与完整样式表一样大，因此未予保留。"
 msgid "The generated file could not be written."
 msgstr "无法写入生成的文件。"
 
-#: includes/scanners/css-critical.php:685
+#: includes/scanners/css-critical.php:685 includes/wizard-setup.php:452
 msgid "Reading this page stopped the server request. Try again, or exclude what makes it so heavy."
 msgstr "读取此页面导致服务器请求中断。请重试，或排除使其过重的内容。"
 
@@ -19022,27 +19027,43 @@ msgstr "许可证的站点标识缺失或无效。"
 msgid "An error has occurred, please retry!"
 msgstr "发生错误，请重试！"
 
-#: includes/wizard-defaults.php:185
+#: includes/wizard-defaults.php:176
 msgid "your hosting already keeps one"
 msgstr "你的主机已经负责"
 
-#: includes/wizard-defaults.php:187
+#: includes/wizard-defaults.php:178
 msgid "another plugin already keeps one"
 msgstr "已有其他插件负责"
 
-#: includes/wizard-defaults.php:189
+#: includes/wizard-defaults.php:180
 msgid "wp-content/advanced-cache.php belongs to something else"
 msgstr "wp-content/advanced-cache.php 属于其他程序"
 
-#: includes/wizard-defaults.php:191
+#: includes/wizard-defaults.php:182
 msgid "wp-config.php cannot be written"
 msgstr "无法写入 wp-config.php"
 
 #. translators: %s: reason.
-#: includes/wizard-defaults.php:320
+#: includes/wizard-defaults.php:238
 #, php-format
 msgid "The page cache has not been switched on: %s. See Speed › Cache."
 msgstr "页面缓存未启用：%s。请查看“速度 › 缓存”。"
+
+#. translators: %s: list of features.
+#: includes/wizard-setup.php:503
+#, php-format
+msgid "The initial setup has finished. Now on: %s."
+msgstr "初始设置已完成。现已启用：%s。"
+
+#. translators: %s: list of features.
+#: includes/wizard-setup.php:507
+#, php-format
+msgid "Could not be switched on by itself: %s. You can do it from its screen, in Speed."
+msgstr "无法自动启用：%s。您可以在“速度”中的相应页面手动启用。"
+
+#: includes/wizard-setup.php:528
+msgid "Finishing the initial setup…"
+msgstr "正在完成初始设置…"
 
 #. translators: %s: path of the copy of wp-config.php, relative to wp-content.
 #: includes/wpconfig-block.php:166
@@ -19051,72 +19072,72 @@ msgid "The copy of wp-config.php (%s) could not be limited to its owner: this ho
 msgstr "无法将 wp-config.php 的副本（%s）限制为仅所有者可读：此主机不允许更改权限。"
 
 #. translators: %s: connection error message.
-#: wpoptimizing.php:908
+#: wpoptimizing.php:910
 #, php-format
 msgid "The license could not be checked: the license server could not be reached (%s)."
 msgstr "无法检查许可证：无法连接许可证服务器（%s）。"
 
-#: wpoptimizing.php:910
+#: wpoptimizing.php:912
 msgid "The license could not be checked: the license server sent an answer that is not a license answer."
 msgstr "无法检查许可证：许可证服务器返回的内容不是许可证响应。"
 
 #. translators: %d: HTTP status code.
-#: wpoptimizing.php:913
+#: wpoptimizing.php:915
 #, php-format
 msgid "The license could not be checked: the license server answered with HTTP code %d."
 msgstr "无法检查许可证：许可证服务器返回了 HTTP 状态码 %d。"
 
 #. translators: %s: time of the next attempt.
-#: wpoptimizing.php:920
+#: wpoptimizing.php:922
 #, php-format
 msgid "This is a temporary problem reaching the license server, not a problem with your license key: there is no need to enter it again. The plugin will try again by itself at %s."
 msgstr "这是访问许可证服务器时的临时问题，并非您的许可证密钥有误：无需重新输入。插件将在 %s 自动重试。"
 
 #. translators: %s: time of the next attempt.
-#: wpoptimizing.php:923
+#: wpoptimizing.php:925
 #, php-format
 msgid "The plugin will try again by itself at %s."
 msgstr "插件将在 %s 自动重试。"
 
 #. translators: %s: plugin name.
-#: wpoptimizing.php:1274
+#: wpoptimizing.php:1276
 #, php-format
 msgid "%s: License Key Expired"
 msgstr "%s：许可证密钥已过期"
 
-#: wpoptimizing.php:1275
+#: wpoptimizing.php:1277
 msgid "Your license key has expired and has been deactivated!"
 msgstr "你的许可证密钥已过期并被停用！"
 
-#: wpoptimizing.php:1275
+#: wpoptimizing.php:1277
 msgid "Please enter and activate your license key if you want to use this plugin!"
 msgstr "如果要使用此插件，请输入并激活你的许可证密钥！"
 
 #. translators: %s: plugin name.
-#: wpoptimizing.php:1278
+#: wpoptimizing.php:1280
 #, php-format
 msgid "%s: License Expiring Soon"
 msgstr "%s：许可证密钥即将过期"
 
 #. translators: %d: days remaining.
-#: wpoptimizing.php:1281
+#: wpoptimizing.php:1283
 #, php-format
 msgid "Your license key will expire in %d days."
 msgstr "你的许可证密钥将在 %d 天后到期。"
 
-#: wpoptimizing.php:1284
+#: wpoptimizing.php:1286
 msgid "Please renew your license to avoid service interruption."
 msgstr "请续订许可证以避免服务中断。"
 
-#: wpoptimizing.php:1296
+#: wpoptimizing.php:1298
 msgid "Open license settings"
 msgstr "打开许可证设置"
 
-#: wpoptimizing.php:3177
+#: wpoptimizing.php:3179
 msgid "Once Weekly"
 msgstr "每周一次"
 
-#: wpoptimizing.php:3183
+#: wpoptimizing.php:3185
 msgid "Once Monthly"
 msgstr "每月一次"
 

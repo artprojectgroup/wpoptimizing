@@ -92,11 +92,11 @@ function wpoptimizing_wizard_defaults_save( $what ) {
 
 /**
  * The second half, on the current site: switch the page cache on, serve it without PHP where the
- * server allows it (Pro), the browser cache, and queue the critical CSS and the reduced copies of
- * the stylesheets (Pro).
+ * server allows it (Pro), the browser cache, and launch the job that does the rest (Pro: see
+ * wizard-setup.php).
  *
  * @since 0.1.12
- * @param array $todo 'page_cache' and 'browser', as chosen in the wizard.
+ * @param array $todo 'page_cache', 'browser', 'gfonts' and 'plugins', as chosen in the wizard.
  * @return string '' when all went well or there was nothing to do; otherwise why the page cache is off.
  */
 function wpoptimizing_wizard_finish_site( array $todo ) {
@@ -133,7 +133,7 @@ function wpoptimizing_wizard_page_cache_reason( $code ) {
 
 /**
  * What the wizard left for when the first analysis ends: autoload cut down to the essential
- * options (reversible: they keep their data) and, in Pro, the plugins the pages do not need.
+ * options (reversible: they keep their data).
  *
  * @since 0.2.0
  * @return void
@@ -161,15 +161,15 @@ function wpoptimizing_wizard_after_scan() {
 add_action( 'wpoptimizing_after_scan', 'wpoptimizing_wizard_after_scan', 20, 0 );
 
 /**
- * Run the second half on the page the wizard redirects to (the address carries its mark, so no
- * other admin page pays for the check). After the import's own second half, which removes what the
- * old plugin left behind.
+ * Run the second half on the page the wizard redirects to, or on the next screen of the plugin if
+ * that one was never loaded (no other admin page pays for the check). After the import's own second
+ * half, which removes what the old plugin left behind.
  *
  * @since 0.1.12
  * @return void
  */
 function wpoptimizing_wizard_finish() {
-	if ( ! isset( $_GET['wpopt_scan_started'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only its presence; what is done was saved by the wizard behind its nonce.
+	if ( wp_doing_ajax() || ! isset( $_GET['page'] ) || 0 !== strpos( sanitize_key( wp_unslash( $_GET['page'] ) ), 'wpoptimizing' ) || isset( $_GET['wpopt_run_async'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only which screen it is; what is done was saved by the wizard behind its nonce.
 		return;
 	}
 	$todo = get_option( WPOPTIMIZING_WIZARD_FINISH_OPTION );

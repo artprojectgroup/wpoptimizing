@@ -10,7 +10,7 @@ Tested up to: 7.2
 
 Requires PHP: 7.4
 
-Stable tag: 0.5.1
+Stable tag: 0.5.2
 
 License: GNU General Public License v3 or later
 
@@ -172,6 +172,11 @@ En el propio servidor, en wp-content/wpoptimizing/backups/.
 No, salvo que actives el conjunto de datos compartido, y aun así sólo nombres, tamaños y frecuencias, nunca valores ni contenido. En *Servicios externos* tienes cada servicio que el plugin puede contactar y cuándo.
 
 ## Changelog
+
+### 0.5.2
+
+- Imágenes: las dimensiones máximas predeterminadas son ahora 1920 × 0 (1920 px de ancho, sin límite de alto); los ajustes ya guardados no cambian.
+- Tareas programadas: una petición larga ya no borra las que otros programan mientras tanto, y el análisis depende menos de que el sitio tenga visitas.
 
 ### 0.5.1
 

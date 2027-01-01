@@ -508,8 +508,8 @@ function wpoptimizing_image_settings() {
 function wpoptimizing_image_settings_normalize( $stored ) {
 	$defaults = array(
 		'quality'            => 82,
-		'max_width'          => 2560,
-		'max_height'         => 2560,
+		'max_width'          => 1920,
+		'max_height'         => 0,
 		'resize_uploads'     => false,
 		'serve_nextgen'      => true,
 		'serve_nextgen_page' => false,
@@ -1472,8 +1472,8 @@ function wpoptimizing_image_compress_one( $abs, $opts = array() ) {
 	$defaults      = array(
 		'quality'      => 82,
 		'webp_quality' => 80,
-		'max_width'    => 2560,
-		'max_height'   => 2560,
+		'max_width'    => 1920,
+		'max_height'   => 0,
 		'strip_meta'   => true,
 		'lossless'     => false,
 		'backup'       => true,

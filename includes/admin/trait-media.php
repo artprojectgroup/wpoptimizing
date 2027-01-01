@@ -378,8 +378,8 @@ trait WPOptimizing_Media_Trait {
 			if ( current_user_can( wpoptimizing_cap() ) && function_exists( 'wpoptimizing_image_settings' ) ) {
 				$page_pass_before = ! empty( wpoptimizing_image_settings()['serve_nextgen_page'] );
 				$q                = isset( $_POST['wpopt_img_quality'] ) ? absint( wp_unslash( $_POST['wpopt_img_quality'] ) ) : 82;
-				$mw               = isset( $_POST['wpopt_img_max_width'] ) ? absint( wp_unslash( $_POST['wpopt_img_max_width'] ) ) : 2560;
-				$mh               = isset( $_POST['wpopt_img_max_height'] ) ? absint( wp_unslash( $_POST['wpopt_img_max_height'] ) ) : 2560;
+				$mw               = isset( $_POST['wpopt_img_max_width'] ) ? absint( wp_unslash( $_POST['wpopt_img_max_width'] ) ) : 1920;
+				$mh               = isset( $_POST['wpopt_img_max_height'] ) ? absint( wp_unslash( $_POST['wpopt_img_max_height'] ) ) : 0;
 				update_option(
 					'wpoptimizing_image_settings',
 					array(
@@ -421,8 +421,8 @@ trait WPOptimizing_Media_Trait {
 			? wpoptimizing_image_settings()
 			: array(
 				'quality'           => 82,
-				'max_width'         => 2560,
-				'max_height'        => 2560,
+				'max_width'         => 1920,
+				'max_height'        => 0,
 				'lossless'          => false,
 				'strip_meta'        => true,
 				'resize_uploads'    => false,
@@ -445,7 +445,7 @@ trait WPOptimizing_Media_Trait {
 			(int) $img_cfg['max_height'],
 			esc_attr__( 'Max height in pixels', 'wpoptimizing' )
 		);
-		$img_dims_desc = __( 'Uploads larger than this (width × height) are scaled down in the same file when they are uploaded, and a copy of the original is kept. 0 on an axis disables it.', 'wpoptimizing' );
+		$img_dims_desc = __( 'Uploads larger than this (width × height) are scaled down in the same file when they are uploaded, and a copy of the original is kept. 0 means no limit on that side.', 'wpoptimizing' );
 		echo '<span class="description">' . esc_html( $img_dims_desc ) . '</span>';
 		$img_override = function_exists( 'wpoptimizing_image_threshold_override' ) ? wpoptimizing_image_threshold_override() : null;
 		if ( $img_override ) {

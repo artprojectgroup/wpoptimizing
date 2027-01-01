@@ -11,7 +11,8 @@
  * - Pause: the event stays scheduled (so its owner does not just add it again) but its callbacks
  *   are taken off in cron requests while it is paused.
  *
- * At file scope it only registers the pause guard, and only on a cron request.
+ * At file scope it only registers the pause guard, on a cron request, and the filters that read
+ * the schedule again before it is changed.
  *
  * @package WPOptimizing
  */
@@ -199,3 +200,45 @@ function wpoptimizing_spread_event( $hook, $schedule ) {
 		wp_schedule_event( $next + MINUTE_IN_SECONDS * ( 1 + crc32( home_url( '/' ) ) % 59 ), $schedule, $hook );
 	}
 }
+
+/**
+ * Read the schedule again before changing it.
+ *
+ * WordPress keeps every event in one option, read once per request and written back whole. A
+ * request that works for a while (a step of the analysis, a backup, an update) schedules its next
+ * event over the list it read at the start, and whatever others scheduled meanwhile is lost: the
+ * page the wizard goes to took 31 s, brought a finished analysis back and dropped its next step
+ * (31/12/2026). Only in requests that have been running for more than a second, and at most once
+ * a second.
+ *
+ * @since 0.5.2
+ * @param mixed $pre Value of the pre_* filter, returned as it is.
+ * @return mixed
+ */
+function wpoptimizing_cron_reread( $pre ) {
+	static $read = array();
+	global $wpdb;
+	$now  = microtime( true );
+	$blog = (int) get_current_blog_id();
+	if ( $now - (float) ( $read[ $blog ] ?? $GLOBALS['timestart'] ?? $now ) < 1 || wp_installing() ) {
+		return $pre;
+	}
+	$read[ $blog ] = $now;
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- The cached copy is what may be old.
+	$raw = $wpdb->get_var( "SELECT option_value FROM {$wpdb->options} WHERE option_name = 'cron' LIMIT 1" );
+	if ( ! is_string( $raw ) ) {
+		return $pre;
+	}
+	$all = wp_load_alloptions();
+	if ( ! isset( $all['cron'] ) ) {
+		wp_cache_set( 'cron', $raw, 'options' );
+	} elseif ( $all['cron'] !== $raw ) {
+		$all['cron'] = $raw;
+		wp_cache_set( 'alloptions', $all, 'options' );
+	}
+	return $pre;
+}
+foreach ( array( 'pre_schedule_event', 'pre_reschedule_event', 'pre_unschedule_event', 'pre_clear_scheduled_hook', 'pre_unschedule_hook' ) as $wpopt_cron_filter ) {
+	add_filter( $wpopt_cron_filter, 'wpoptimizing_cron_reread', PHP_INT_MIN );
+}
+unset( $wpopt_cron_filter );

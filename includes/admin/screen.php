@@ -1814,8 +1814,8 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 		? wpoptimizing_image_settings()
 		: array(
 			'quality'        => 82,
-			'max_width'      => 2560,
-			'max_height'     => 2560,
+			'max_width'      => 1920,
+			'max_height'     => 0,
 			'lossless'       => false,
 			'resize_uploads' => false,
 			'serve_nextgen'  => true,
@@ -1850,7 +1850,7 @@ function wpoptimizing_render_welcome_wizard( $scan_btn_url, $network = false ) {
 	// Quality + max dimensions.
 	echo '<div class="wpopt-wizard-panel">';
 	$wiz_size_label = __( 'Max size', 'wpoptimizing' );
-	$wiz_size_hint  = __( '0 on an axis disables resizing.', 'wpoptimizing' );
+	$wiz_size_hint  = __( '0 means no limit on that side.', 'wpoptimizing' );
 	echo '<label for="wpopt-wizard-img-maxw" class="wpopt-wizard-panel-label">' . esc_html( $wiz_size_label ) . '</label>';
 	printf( '<input type="number" id="wpopt-wizard-img-maxw" min="0" max="20000" step="10" value="%d" class="small-text" aria-label="%s"> &times; ', (int) $wiz_img['max_width'], esc_attr__( 'Max width in pixels', 'wpoptimizing' ) );
 	printf( '<input type="number" id="wpopt-wizard-img-maxh" min="0" max="20000" step="10" value="%d" class="small-text" aria-label="%s">', (int) $wiz_img['max_height'], esc_attr__( 'Max height in pixels', 'wpoptimizing' ) );
@@ -2064,15 +2064,9 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 			$wiz_todo[ $wiz_group ] = 1;
 		}
 	}
-	// Autoload and plugins by URL need the analysis: done when it ends.
-	$wiz_after = array();
-	foreach ( array( 'autoload', 'plugins' ) as $wiz_group ) {
-		if ( isset( $q[ 'wpopt_wizard_' . $wiz_group ] ) && '1' === sanitize_text_field( $q[ 'wpopt_wizard_' . $wiz_group ] ) ) {
-			$wiz_after[ $wiz_group ] = 1;
-		}
-	}
-	if ( $wiz_after ) {
-		update_option( WPOPTIMIZING_WIZARD_AFTER_SCAN_OPTION, $wiz_after, false );
+	// Autoload needs the analysis: done when it ends.
+	if ( isset( $q['wpopt_wizard_autoload'] ) && '1' === sanitize_text_field( $q['wpopt_wizard_autoload'] ) ) {
+		update_option( WPOPTIMIZING_WIZARD_AFTER_SCAN_OPTION, array( 'autoload' => 1 ), false );
 	}
 	// Independent advanced tweaks picked in the wizard (those not part of any
 	// profile). Merge them on top of whatever the profile enabled; restricted to
@@ -2092,8 +2086,8 @@ function wpoptimizing_wizard_apply_choices( array $q, array $opts = array() ) {
 	// Image-optimization settings chosen in the wizard's Images step.
 	if ( isset( $q['wpopt_wizard_img'] ) ) {
 		$wiz_iq = isset( $q['wpopt_wizard_img_quality'] ) ? absint( $q['wpopt_wizard_img_quality'] ) : 82;
-		$wiz_iw = isset( $q['wpopt_wizard_img_maxw'] ) ? absint( $q['wpopt_wizard_img_maxw'] ) : 2560;
-		$wiz_ih = isset( $q['wpopt_wizard_img_maxh'] ) ? absint( $q['wpopt_wizard_img_maxh'] ) : 2560;
+		$wiz_iw = isset( $q['wpopt_wizard_img_maxw'] ) ? absint( $q['wpopt_wizard_img_maxw'] ) : 1920;
+		$wiz_ih = isset( $q['wpopt_wizard_img_maxh'] ) ? absint( $q['wpopt_wizard_img_maxh'] ) : 0;
 		// Merged over what is saved: the wizard only asks about some settings, and writing just
 		// those dropped the rest (on-upload conversion, per-format quality, exclusions).
 		$wiz_prev = get_option( 'wpoptimizing_image_settings', array() );
